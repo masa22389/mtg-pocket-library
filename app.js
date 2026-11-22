@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v417";
+const APP_VERSION = "v418";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 const VARIANT_RENDER_LIMIT = 80;
@@ -9164,6 +9164,282 @@ $("#openSettingsGroupManager").addEventListener("click", openFavoriteGroupManage
   });
   updateDialogScrollLock();
 })();
+
+// 一人回し (solo play): goldfishing a deck on its own. The game lives only in memory: nothing is saved, and the deck
+// and collection are never changed. Reopening the same deck resumes the game until 新しいゲーム or another deck.
+// The pure game functions (soloNewGame to soloNextTurn) take the game object and change it in place.
+const SOLO_HAND_SIZE = 7;
+const SOLO_UNDO_LIMIT = 60;
+const SOLO_ZONE_LABELS = { library: "ライブラリー", hand: "手札", battlefield: "戦場", graveyard: "墓地", exile: "追放", command: "統率領域" };
+function soloShuffle(ids, random = Math.random) {
+  const list = [...ids];
+  for (let index = list.length - 1; index > 0; index--) {
+    const other = Math.floor(random() * (index + 1));
+    [list[index], list[other]] = [list[other], list[index]];
+  }
+  return list;
+}
+// cards: [{ id, section: "main" | "commander", card, land }]. The library's first id is its top card.
+function soloNewGame(cards, { life = 20, random = Math.random } = {}) {
+  const game = {
+    cards: Object.fromEntries(cards.map(item => [item.id, item])),
+    zones: { library: soloShuffle(cards.filter(item => item.section === "main").map(item => item.id), random), hand: [], battlefield: [], graveyard: [], exile: [], command: cards.filter(item => item.section === "commander").map(item => item.id) },
+    tapped: {}, counters: {}, turn: 1, life, startingLife: life, mulligans: 0, phase: "mulligan", bottomPicks: [],
+  };
+  soloDraw(game, SOLO_HAND_SIZE);
+  return game;
+}
+function soloDraw(game, count = 1) {
+  const drawn = game.zones.library.splice(0, count);
+  game.zones.hand.push(...drawn);
+  return drawn.length;
+}
+function soloZoneOf(game, id) {
+  return Object.keys(game.zones).find(zone => game.zones[zone].includes(id)) || "";
+}
+// Moves a card to a zone: the library's top or bottom, or the end of any other zone. Leaving the battlefield
+// clears its tapped state and counters.
+function soloMove(game, id, to, position = "top") {
+  const from = soloZoneOf(game, id);
+  if (!from || !game.zones[to]) return false;
+  game.zones[from] = game.zones[from].filter(item => item !== id);
+  if (to === "library" && position === "top") game.zones.library.unshift(id);
+  else game.zones[to].push(id);
+  if (to !== "battlefield") { delete game.tapped[id]; delete game.counters[id]; }
+  game.bottomPicks = game.bottomPicks.filter(item => item !== id);
+  return true;
+}
+// London mulligan: the hand goes back, the library is shuffled and 7 are drawn; on keeping, one card per mulligan
+// goes to the bottom.
+function soloMulligan(game, random = Math.random) {
+  game.zones.library = soloShuffle([...game.zones.library, ...game.zones.hand], random);
+  game.zones.hand = [];
+  game.mulligans += 1;
+  game.bottomPicks = [];
+  soloDraw(game, SOLO_HAND_SIZE);
+}
+function soloKeep(game) {
+  const needed = Math.min(game.mulligans, game.zones.hand.length);
+  game.phase = needed ? "bottom" : "play";
+  game.bottomPicks = [];
+}
+function soloToggleBottomPick(game, id) {
+  if (game.bottomPicks.includes(id)) game.bottomPicks = game.bottomPicks.filter(item => item !== id);
+  else if (game.bottomPicks.length < Math.min(game.mulligans, game.zones.hand.length)) game.bottomPicks.push(id);
+}
+function soloConfirmBottom(game) {
+  if (game.bottomPicks.length !== Math.min(game.mulligans, game.zones.hand.length)) return false;
+  for (const id of game.bottomPicks) soloMove(game, id, "library", "bottom");
+  game.bottomPicks = [];
+  game.phase = "play";
+  return true;
+}
+function soloNextTurn(game) {
+  game.tapped = {};
+  game.turn += 1;
+  return soloDraw(game, 1);
+}
+function soloIsLand(card) {
+  const type = String(card?.typeLine || card?.type_line || "").split(" // ")[0];
+  return /\bLand\b|土地/.test(type);
+}
+
+// The deck screen's cards (the version shown, copies dealt out of the owned lots as the deck screen shows them).
+// Side and candidate cards stay out; 型崩れ lent copies are played too.
+function soloCardsForDeck(deck) {
+  const entries = (deck?.entries || []).filter(entry => ["main", "commander"].includes(entry.section) && Number(entry.quantity || 0) > 0);
+  const parts = deckEntryDisplayParts(entries, "split");
+  const cards = [];
+  for (const entry of entries) {
+    for (const part of parts.get(`${entry.section}\n${entry.cardId}`) || [{ card: cardForDeckEntry(entry), quantity: Number(entry.quantity || 0) }]) {
+      if (!part.card) continue;
+      for (let copy = 0; copy < part.quantity; copy++) cards.push({ id: `c${cards.length + 1}`, section: entry.section, card: part.card, land: soloIsLand(part.card) });
+    }
+  }
+  return cards;
+}
+
+const solo = { game: null, deckId: "", deckName: "", undo: [], sheetId: "", libraryMode: "", libraryCount: 3 };
+function soloSnapshot(game) {
+  const { cards, ...rest } = game;
+  return JSON.stringify(rest);
+}
+function soloAct(change) {
+  if (!solo.game) return;
+  solo.undo.push(soloSnapshot(solo.game));
+  if (solo.undo.length > SOLO_UNDO_LIMIT) solo.undo.shift();
+  change(solo.game);
+  renderSoloPlay();
+}
+function soloUndo() {
+  const saved = solo.undo.pop();
+  if (!saved || !solo.game) return;
+  solo.game = { ...JSON.parse(saved), cards: solo.game.cards };
+  $("#soloCardSheet").open && $("#soloCardSheet").close();
+  renderSoloPlay();
+}
+function startSoloGame() {
+  const deck = state.editingDeck;
+  const cards = soloCardsForDeck(deck);
+  solo.game = soloNewGame(cards, { life: isCommanderDeck(deck) ? 40 : 20 });
+  solo.deckId = deck.id;
+  solo.deckName = els.deckName.value.trim() || deck.name || "名称未設定のデッキ";
+  solo.undo = [];
+}
+function openSoloPlay() {
+  if (!state.editingDeck) return;
+  const main = (state.editingDeck.entries || []).filter(entry => entry.section === "main").reduce((sum, entry) => sum + Number(entry.quantity || 0), 0);
+  if (!main) { showToast("メインにカードを入れてから一人回しを始めてください"); return; }
+  if (!solo.game || solo.deckId !== state.editingDeck.id) startSoloGame();
+  renderSoloPlay();
+  $("#soloPlayDialog").showModal();
+  $("#soloPlayDialog .solo-play").scrollTop = 0;
+}
+
+function soloCardImage(item, eager = false) {
+  const card = item.card;
+  return `<img ${localizedImageAttrs(card)} src="${esc(card.image || imageOf(card) || "")}" alt=""${eager ? "" : ` loading="lazy"`} decoding="async" draggable="false">`;
+}
+function soloCardButton(id, zone) {
+  const game = solo.game, item = game.cards[id];
+  const tapped = zone === "battlefield" && game.tapped[id];
+  const counters = zone === "battlefield" ? Number(game.counters[id] || 0) : 0;
+  const picked = game.phase === "bottom" && zone === "hand" && game.bottomPicks.includes(id);
+  const name = nameOf(item.card);
+  return `<button type="button" class="solo-card${tapped ? " solo-tapped" : ""}${picked ? " solo-picked" : ""}" data-solo-card="${esc(id)}" data-solo-zone="${esc(zone)}" aria-label="${esc(`${name}${tapped ? "（タップ）" : ""}${counters ? `、カウンター${counters}` : ""}`)}">${soloCardImage(item)}${counters ? `<b class="solo-counter">${counters > 0 ? "+" : ""}${counters}</b>` : ""}${picked ? '<b class="solo-pick-mark">下へ</b>' : ""}</button>`;
+}
+function soloZoneHtml(title, ids, zone, empty, open = true) {
+  const body = ids.length ? `<div class="solo-zone-cards">${ids.map(id => soloCardButton(id, zone)).join("")}</div>` : `<p class="solo-zone-empty">${esc(empty)}</p>`;
+  return `<details class="solo-zone solo-zone-${zone}"${open ? " open" : ""}><summary><span>${esc(title)}</span><b>${ids.length}</b></summary>${body}</details>`;
+}
+function renderSoloPlay() {
+  const game = solo.game;
+  if (!game) return;
+  const zones = game.zones;
+  $("#soloDeckName").textContent = solo.deckName;
+  $("#soloTurn").textContent = `ターン ${game.turn}・ライブラリー ${zones.library.length}枚${game.mulligans ? `・マリガン ${game.mulligans}回` : ""}`;
+  $("#soloLife").textContent = game.life;
+  $("#soloUndo").disabled = !solo.undo.length;
+  const playing = game.phase === "play";
+  $("#soloDraw").disabled = !playing || !zones.library.length;
+  $("#soloNextTurn").disabled = !playing;
+  const needed = Math.min(game.mulligans, zones.hand.length);
+  const banner = $("#soloMulligan");
+  banner.hidden = playing;
+  if (game.phase === "mulligan") banner.innerHTML = `<p>${game.mulligans ? `マリガン ${game.mulligans}回目の手札です。` : "初手です。"}キープしますか？</p><div><button type="button" data-solo-mulligan="keep">キープ</button><button type="button" class="ghost" data-solo-mulligan="again">マリガン</button></div>`;
+  if (game.phase === "bottom") banner.innerHTML = `<p>ライブラリーの下に置くカードを手札から${needed}枚選んでください（${game.bottomPicks.length} / ${needed}）</p><div><button type="button" data-solo-mulligan="bottom"${game.bottomPicks.length === needed ? "" : " disabled"}>決定</button></div>`;
+  const others = zones.battlefield.filter(id => !game.cards[id].land), lands = zones.battlefield.filter(id => game.cards[id].land);
+  $("#soloZones").innerHTML = [
+    zones.command.length || Object.values(game.cards).some(item => item.section === "commander") ? soloZoneHtml("統率領域", zones.command, "command", "統率者は統率領域の外にいます") : "",
+    soloZoneHtml("戦場", others, "battlefield", "手札のカードをタップして「戦場に出す」を選ぶと、ここに出ます"),
+    soloZoneHtml("戦場（土地）", lands, "battlefield", "土地はここに並びます"),
+    soloZoneHtml("手札", zones.hand, "hand", "手札はありません"),
+    soloZoneHtml("墓地", zones.graveyard, "graveyard", "墓地にカードはありません", zones.graveyard.length > 0),
+    soloZoneHtml("追放", zones.exile, "exile", "追放されたカードはありません", zones.exile.length > 0),
+  ].join("");
+  if ($("#soloLibraryDialog").open) renderSoloLibrary();
+}
+
+// The card sheet: what can be done with one card, by the zone it is in.
+function soloSheetActions(zone, item) {
+  const moves = [["hand", "手札へ"], ["battlefield", "戦場に出す"], ["graveyard", "墓地へ"], ["exile", "追放へ"], ["library-top", "ライブラリーの上へ"], ["library-bottom", "ライブラリーの下へ"]];
+  if (item.section === "commander") moves.push(["command", "統率領域へ"]);
+  return moves.filter(([to]) => to !== zone);
+}
+function openSoloCardSheet(id) {
+  const game = solo.game, item = game.cards[id], zone = soloZoneOf(game, id);
+  if (!item || !zone) return;
+  if (game.phase === "bottom" && zone === "hand") { soloAct(g => soloToggleBottomPick(g, id)); return; }
+  solo.sheetId = id;
+  const counters = Number(game.counters[id] || 0);
+  const tapButton = zone === "battlefield" ? `<button type="button" data-solo-do="tap">${game.tapped[id] ? "アンタップする" : "タップする"}</button>` : "";
+  const counterRow = zone === "battlefield" ? `<div class="solo-counter-row"><span>カウンター</span><button type="button" class="ghost" data-solo-do="counter-minus" aria-label="カウンターを1つ減らす">−</button><output>${counters}</output><button type="button" class="ghost" data-solo-do="counter-plus" aria-label="カウンターを1つ増やす">＋</button></div>` : "";
+  $("#soloCardSheetBody").innerHTML = `<div class="solo-sheet-card">${soloCardImage(item, true)}</div><p class="solo-sheet-title"><strong>${esc(nameOf(item.card))}</strong><small>${esc(SOLO_ZONE_LABELS[zone])}</small></p>${tapButton}${counterRow}<div class="solo-sheet-moves">${soloSheetActions(zone, item).map(([to, label]) => `<button type="button" class="ghost" data-solo-do="move:${to}">${esc(label)}</button>`).join("")}</div>`;
+  if (!$("#soloCardSheet").open) $("#soloCardSheet").showModal();
+}
+function soloSheetDo(action) {
+  const id = solo.sheetId;
+  if (!solo.game || !id) return;
+  if (action === "tap") soloAct(game => { if (game.tapped[id]) delete game.tapped[id]; else game.tapped[id] = true; });
+  else if (action === "counter-plus" || action === "counter-minus") {
+    soloAct(game => { const next = Number(game.counters[id] || 0) + (action === "counter-plus" ? 1 : -1); if (next) game.counters[id] = next; else delete game.counters[id]; });
+    openSoloCardSheet(id);
+    return;
+  } else if (action.startsWith("move:")) {
+    const to = action.slice(5);
+    soloAct(game => to.startsWith("library") ? soloMove(game, id, "library", to === "library-top" ? "top" : "bottom") : soloMove(game, id, to));
+  }
+  $("#soloCardSheet").close();
+}
+
+// ライブラリー: look at the top cards (in order) or search the whole library (by name, shuffled when closed).
+function renderSoloLibrary() {
+  const game = solo.game;
+  const library = game.zones.library;
+  $("#soloLibraryCount").textContent = `残り ${library.length}枚`;
+  const list = $("#soloLibraryCards");
+  const note = $("#soloLibraryNote");
+  if (solo.libraryMode === "top") {
+    const ids = library.slice(0, solo.libraryCount);
+    note.textContent = `上から${ids.length}枚（左が一番上）。タップすると手札・戦場・一番下などへ動かせます。`;
+    list.innerHTML = ids.map(id => soloCardButton(id, "library")).join("") || '<p class="solo-zone-empty">ライブラリーにカードがありません</p>';
+  } else if (solo.libraryMode === "search") {
+    const ids = [...library].sort((a, b) => nameOf(game.cards[a].card).localeCompare(nameOf(game.cards[b].card), "ja"));
+    note.textContent = "名前順に全部表示しています。閉じるとライブラリーをシャッフルします。";
+    list.innerHTML = ids.map(id => soloCardButton(id, "library")).join("") || '<p class="solo-zone-empty">ライブラリーにカードがありません</p>';
+  } else {
+    note.textContent = "";
+    list.innerHTML = "";
+  }
+}
+function openSoloLibrary(mode = "") {
+  solo.libraryMode = mode;
+  renderSoloLibrary();
+  if (!$("#soloLibraryDialog").open) $("#soloLibraryDialog").showModal();
+}
+function closeSoloLibrary() {
+  if (solo.libraryMode === "search" && solo.game) { soloAct(game => { game.zones.library = soloShuffle(game.zones.library); }); showToast("ライブラリーをシャッフルしました"); }
+  solo.libraryMode = "";
+  $("#soloLibraryDialog").close();
+}
+
+$("#openSoloPlay")?.addEventListener("click", openSoloPlay);
+$("#closeSoloPlay").addEventListener("click", () => $("#soloPlayDialog").close());
+$("#soloUndo").addEventListener("click", soloUndo);
+$("#soloDraw").addEventListener("click", () => soloAct(game => soloDraw(game, 1)));
+$("#soloNextTurn").addEventListener("click", () => soloAct(game => soloNextTurn(game)));
+$("#soloRestart").addEventListener("click", () => {
+  if (!confirm("今のゲームを終えて、シャッフルからやり直しますか？")) return;
+  startSoloGame();
+  renderSoloPlay();
+  $("#soloPlayDialog .solo-play").scrollTop = 0;
+});
+$("#soloOpenLibrary").addEventListener("click", () => openSoloLibrary(""));
+document.querySelectorAll("[data-solo-life]").forEach(button => button.addEventListener("click", () => soloAct(game => { game.life += Number(button.dataset.soloLife); })));
+$("#soloMulligan").addEventListener("click", event => {
+  const action = event.target.closest("[data-solo-mulligan]")?.dataset.soloMulligan;
+  if (action === "keep") soloAct(soloKeep);
+  if (action === "again") soloAct(game => soloMulligan(game));
+  if (action === "bottom") soloAct(soloConfirmBottom);
+});
+$("#soloZones").addEventListener("click", event => {
+  const card = event.target.closest("[data-solo-card]");
+  if (card) openSoloCardSheet(card.dataset.soloCard);
+});
+$("#soloLibraryCards").addEventListener("click", event => {
+  const card = event.target.closest("[data-solo-card]");
+  if (card) openSoloCardSheet(card.dataset.soloCard);
+});
+$("#soloCardSheet").addEventListener("click", event => {
+  const action = event.target.closest("[data-solo-do]")?.dataset.soloDo;
+  if (action) soloSheetDo(action);
+  else if (event.target.closest("#closeSoloCardSheet")) $("#soloCardSheet").close();
+});
+$("#soloLookTop").addEventListener("click", () => { solo.libraryCount = Math.max(1, Number($("#soloLookCount").value) || 1); openSoloLibrary("top"); });
+$("#soloSearchLibrary").addEventListener("click", () => openSoloLibrary("search"));
+$("#soloShuffleLibrary").addEventListener("click", () => { soloAct(game => { game.zones.library = soloShuffle(game.zones.library); }); solo.libraryMode = ""; renderSoloLibrary(); showToast("ライブラリーをシャッフルしました"); });
+$("#closeSoloLibrary").addEventListener("click", closeSoloLibrary);
+$("#soloLibraryDialog").addEventListener("cancel", event => { event.preventDefault(); closeSoloLibrary(); });
 
 $("#moreDeckSearchResults").addEventListener("click", () => { deckSearchRenderLimit += 50; renderDeckSearchAddDialog(); });
 function setPrintKey(card) { return `${String(card.set || '').toLowerCase()}:${card.collector_number || card.collectorNumber || ''}`; }

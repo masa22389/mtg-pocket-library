@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=417">
-  <link rel="stylesheet" href="mobile-inputs.css?v=417">
+  <link rel="stylesheet" href="styles.css?v=418">
+  <link rel="stylesheet" href="mobile-inputs.css?v=418">
 </head>
 <body>
   <header class="app-header">
@@ -425,6 +425,47 @@ const BACKGROUND_THEME_CHROME = {
     </form>
   </dialog>
 
+  <dialog id="soloPlayDialog" class="solo-play-dialog" aria-label="一人回し">
+    <div class="solo-play">
+      <header class="solo-head">
+        <div class="solo-title"><span class="eyebrow">一人回し</span><strong id="soloDeckName"></strong><small id="soloTurn"></small></div>
+        <button id="closeSoloPlay" class="dialog-close" type="button" aria-label="一人回しを閉じる">×</button>
+      </header>
+      <div class="solo-bar">
+        <div class="solo-life" role="group" aria-label="ライフ"><button type="button" class="ghost" data-solo-life="-1" aria-label="ライフを1減らす">−</button><span><small>ライフ</small><output id="soloLife">20</output></span><button type="button" class="ghost" data-solo-life="1" aria-label="ライフを1増やす">＋</button></div>
+        <button id="soloUndo" type="button" class="ghost">↶ 元に戻す</button>
+      </div>
+      <div class="solo-actions">
+        <button id="soloDraw" type="button">1枚引く</button>
+        <button id="soloNextTurn" type="button">次のターン</button>
+        <button id="soloOpenLibrary" type="button" class="ghost">ライブラリー</button>
+        <button id="soloRestart" type="button" class="ghost">新しいゲーム</button>
+      </div>
+      <p class="solo-help">「次のターン」で全部アンタップして1枚引きます。カードをタップすると動かせます。</p>
+      <div id="soloMulligan" class="solo-mulligan"></div>
+      <section id="soloZones" class="solo-zones" aria-label="ゲームの領域"></section>
+    </div>
+  </dialog>
+  <dialog id="soloCardSheet" class="solo-card-sheet" aria-label="カードの操作">
+    <div class="dialog-card">
+      <button id="closeSoloCardSheet" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <div id="soloCardSheetBody" class="solo-sheet-body"></div>
+    </div>
+  </dialog>
+  <dialog id="soloLibraryDialog" class="solo-library-dialog" aria-label="ライブラリー">
+    <div class="dialog-card">
+      <button id="closeSoloLibrary" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2>ライブラリー <small id="soloLibraryCount"></small></h2>
+      <div class="solo-library-tools">
+        <label class="solo-look">上から<select id="soloLookCount"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>7</option><option>10</option></select>枚</label>
+        <button id="soloLookTop" type="button">見る</button>
+        <button id="soloSearchLibrary" type="button" class="ghost">サーチ（全部見る）</button>
+        <button id="soloShuffleLibrary" type="button" class="ghost">シャッフル</button>
+      </div>
+      <p id="soloLibraryNote" class="muted"></p>
+      <div id="soloLibraryCards" class="solo-zone-cards solo-library-cards"></div>
+    </div>
+  </dialog>
   <dialog id="deckDialog">
     <form method="dialog" class="dialog-card deck-editor">
       <button class="dialog-close" value="cancel" aria-label="閉じる">×</button>
@@ -434,6 +475,7 @@ const BACKGROUND_THEME_CHROME = {
       <label class="favorite-filter deck-in-use-toggle"><input id="deckBroken" type="checkbox"><span>型崩れ（一部のカードを他のデッキで使用中）</span></label>
       <p id="deckBrokenNote" class="muted deck-broken-note" hidden>カードをタップして「抜いている枚数」を＋−で入れると、その枚数を一時的に減らして表示します。デッキの中身は変わりません。抜いた分は「使用中カード」に数えません。</p>
       <div class="deck-summary"><b id="deckCount">0枚</b><span id="deckMissing">不足なし</span></div>
+      <button id="openSoloPlay" type="button" class="ghost solo-play-open">一人回しで試す</button>
       <section id="deckStats" class="deck-stats" hidden></section>
       <section id="deckMissingList" class="deck-missing-list" hidden></section>
       <details id="deckTokenPanel" class="deck-stats deck-token-panel"><summary class="deck-stats-title"><span><b>トークン</b><small id="deckTokenCount"></small></span><em></em></summary>
@@ -587,12 +629,12 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=417" defer></script>
-  <script src="scanner-host.js?v=417" defer></script>
+  <script src="storage.js?v=418" defer></script>
+  <script src="scanner-host.js?v=418" defer></script>
   <script src="mtg-jp-card-index.js?h=9b352f851b04" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
-  <script src="scanner/card-images.js?v=417" defer></script>
-  <script src="app.js?v=417" defer></script>
+  <script src="scanner/card-images.js?v=418" defer></script>
+  <script src="app.js?v=418" defer></script>
 </body>
 </html>
