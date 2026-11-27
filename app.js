@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v422";
+const APP_VERSION = "v423";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -1966,7 +1966,7 @@ const JP_INDEX_BY_SCRYFALL_ID = new Map();
 const JP_INDEX_BY_ORACLE_ID = new Map();
 const JP_INDEX_BY_EN_NAME = new Map();
 const JP_STANDALONE_NAMES = new Map();
-const JP_ALIAS_TARGETS_EXACT = new Map();
+let JP_ALIAS_TARGETS_EXACT = new Map();
 const JP_ALIAS_TARGET_CACHE = new Map();
 let jpNormalizationCache = null, jpAliasNormalizationCache = null;
 // The bundled DB is immutable during a page session. Build these only on use.
@@ -3118,37 +3118,68 @@ function preferredIndexedJapaneseName(card) {
   return sortJapaneseDisplayNames(items.flatMap(displayJaNamesForIndexItem))[0] || "";
 }
 
-function buildJpSearchIndexes() {
-  jpNormalizationCache = new Map(); jpAliasNormalizationCache = new Map();
-  try {
-  JP_CARD_SEARCH_INDEX.forEach(item => {
-    const targets = jpIndexCardTitles(item);
-    // Multi-face aliases also contain spell names: never map those to the full card title.
-    const singleNames = [...new Set(targets)];
-    if (singleNames.length === 1 && !singleNames[0].includes("//")) {
+// First pass for one index item: its Scryfall ID, oracle ID, English names and standalone Japanese name.
+function indexJpItem(item) {
+  const targets = jpIndexCardTitles(item);
+  // Multi-face aliases also contain spell names: never map those to the full card title.
+  const singleNames = [...new Set(targets)];
+  if (singleNames.length === 1 && !singleNames[0].includes("//")) {
+    const key = normalizeCardName(singleNames[0]);
+    if (!JP_STANDALONE_NAMES.has(key)) {
       const japaneseName = sortJapaneseDisplayNames((item.jaNames || [])
         .map(stripJapaneseReadings).filter(name => isJapanese(name) && !name.includes("//")))[0];
-      const key = normalizeCardName(singleNames[0]);
-      if (japaneseName && !JP_STANDALONE_NAMES.has(key)) JP_STANDALONE_NAMES.set(key, japaneseName);
+      if (japaneseName) JP_STANDALONE_NAMES.set(key, japaneseName);
     }
-    if (item.scryfallId && !JP_INDEX_BY_SCRYFALL_ID.has(item.scryfallId)) JP_INDEX_BY_SCRYFALL_ID.set(item.scryfallId, item);
-    if (item.oracleId && betterJapaneseIndexItem(item, JP_INDEX_BY_ORACLE_ID.get(item.oracleId))) JP_INDEX_BY_ORACLE_ID.set(item.oracleId, item);
-    targets.forEach(name => {
-      const key = normalizeCardName(name);
-      if (key && betterJapaneseIndexItem(item, JP_INDEX_BY_EN_NAME.get(key))) JP_INDEX_BY_EN_NAME.set(key, item);
-    });
+  }
+  if (item.scryfallId && !JP_INDEX_BY_SCRYFALL_ID.has(item.scryfallId)) JP_INDEX_BY_SCRYFALL_ID.set(item.scryfallId, item);
+  if (item.oracleId && betterJapaneseIndexItem(item, JP_INDEX_BY_ORACLE_ID.get(item.oracleId))) JP_INDEX_BY_ORACLE_ID.set(item.oracleId, item);
+  targets.forEach(name => {
+    const key = normalizeCardName(name);
+    if (key && betterJapaneseIndexItem(item, JP_INDEX_BY_EN_NAME.get(key))) JP_INDEX_BY_EN_NAME.set(key, item);
   });
-  // Localized spell names depend on the complete standalone-name map above.
-  JP_CARD_SEARCH_INDEX.forEach(item => {
+}
+// Second pass: every name (and localized spell name) of an item points to its card titles.
+function addJpAliasTargets(items, map) {
+  items.forEach(item => {
     const targets = jpIndexCardTitles(item);
-    jpIndexNames(item).forEach(name => {
-      pushUniqueTarget(JP_ALIAS_TARGETS_EXACT, normalizeAliasKey(name), targets);
-    });
+    jpIndexNames(item).forEach(name => pushUniqueTarget(map, normalizeAliasKey(name), targets));
   });
+}
+function buildJpSearchIndexes(items = JP_CARD_SEARCH_INDEX) {
+  jpNormalizationCache = new Map(); jpAliasNormalizationCache = new Map();
+  try {
+    items.forEach(indexJpItem);
+    // Localized spell names depend on the complete standalone-name map above.
+    addJpAliasTargets(items, JP_ALIAS_TARGETS_EXACT);
   } finally { jpNormalizationCache = null; jpAliasNormalizationCache = null; }
 }
 
-buildJpSearchIndexes();
+// Building every map from the large MTGJSON list took seconds on a phone before the app could show anything.
+// Startup builds the small hand-made index only; the MTGJSON part follows in short slices after the first screen.
+// The end result is the same as building everything at once: items are added in the same order, and the alias map
+// is rebuilt over the whole list, then swapped in. Searches wait for it (jpIndexReady).
+async function completeJpSearchIndexes(extraItems) {
+  const SLICE = 1000;
+  const pause = () => new Promise(resolve => setTimeout(resolve, 0));
+  await pause();
+  for (let index = 0; index < extraItems.length; index += SLICE) {
+    jpNormalizationCache = new Map();
+    try { extraItems.slice(index, index + SLICE).forEach(indexJpItem); } finally { jpNormalizationCache = null; }
+    await pause();
+  }
+  const aliases = new Map();
+  for (let index = 0; index < JP_CARD_SEARCH_INDEX.length; index += SLICE) {
+    jpNormalizationCache = new Map(); jpAliasNormalizationCache = new Map();
+    try { addJpAliasTargets(JP_CARD_SEARCH_INDEX.slice(index, index + SLICE), aliases); } finally { jpNormalizationCache = null; jpAliasNormalizationCache = null; }
+    await pause();
+  }
+  JP_ALIAS_TARGETS_EXACT = aliases;
+  JP_ALIAS_TARGET_CACHE.clear();
+}
+buildJpSearchIndexes(MTG_JP_CARD_INDEX);
+const jpIndexReady = MTGJSON_JP_SEARCH_INDEX.length
+  ? completeJpSearchIndexes(MTGJSON_JP_SEARCH_INDEX).catch(error => console.error(error))
+  : Promise.resolve();
 
 function jpIndexMatchesCard(item, card) {
   const cardScryfallId = card.id || card.scryfallId || "";
@@ -3586,6 +3617,7 @@ function isSetScopedCardSearch(query) {
 }
 
 async function fetchCompleteSetCandidates(setCode, filters) {
+  await jpIndexReady;
   const normalizedSet = resolveSetInput(setCode);
   const localItems = localIndexItemsForSet(normalizedSet);
   const normalizedFilters = String(filters || "").trim().replace(/\s+/g, " ");
@@ -3649,6 +3681,7 @@ async function fetchCompleteSetCandidates(setCode, filters) {
 }
 
 async function fetchSearchCandidates(query, filters, preferredLang, exactMatch, maxCards = 30, options = {}) {
+  await jpIndexReady;
   const exhaustive = Boolean(options.exhaustive);
   const localizedSubtype = String(options.localizedSubtype || "").trim();
   const runSearch = exhaustive || !Number.isFinite(maxCards) ? fetchAllScryfallSearch : fetchScryfallSearch;
@@ -4501,6 +4534,18 @@ function compactCard(card) {
   };
 }
 
+// A non-English printing has no dollar price of its own on Scryfall; the English printing's, filled in by
+// hydrateEnglishPriceFallbacks, stays when the lot is edited instead of being replaced by the empty one.
+const ENGLISH_PRICE_FIELDS = [["priceUsd", "priceUsdSource", "priceUsdFromEnglish"], ["priceUsdFoil", "priceUsdFoilSource", "priceUsdFoilFromEnglish"], ["priceUsdEtched", "priceUsdEtchedSource", "priceUsdEtchedFromEnglish"]];
+function keepEnglishPriceFallback(lot, before) {
+  for (const [field, source, fromEnglish] of ENGLISH_PRICE_FIELDS) {
+    if ((lot[field] == null || lot[field] === "") && before[fromEnglish] === true && before[field] != null && before[field] !== "") {
+      lot[field] = before[field]; lot[source] = before[source]; lot[fromEnglish] = true;
+    }
+  }
+  return lot;
+}
+
 async function saveSelectedCardQuantity() {
   const target = Number(els.cardQuantity.value || 0);
   const owned = formOwnedLot();
@@ -4525,6 +4570,7 @@ async function saveSelectedCardQuantity() {
       const incoming = compactCard(state.selectedCard);
       incoming.quantity = target;
       if (owned) {
+        const before = { ...owned };
         Object.assign(owned, incoming, {
           id: owned.id,
           quantity: target,
@@ -4532,6 +4578,7 @@ async function saveSelectedCardQuantity() {
           favoriteGroupIds: Array.isArray(owned.favoriteGroupIds) ? owned.favoriteGroupIds : [],
           addedAt: owned.addedAt || incoming.addedAt,
         });
+        keepEnglishPriceFallback(owned, before);
         state.selectedOwnedId = owned.id;
         state.selectedOwnedFormEmpty = false;
       } else {
@@ -4540,7 +4587,10 @@ async function saveSelectedCardQuantity() {
         state.selectedOwnedFormEmpty = false;
       }
     }
-    await persist(["collection"]);
+    if (!(await persist(["collection"]))) {
+      showInlineStatus(els.cardActionStatus, "別の画面で保存された内容があったため、この変更は保存していません。最新の内容を確認して、もう一度保存してください。", { sticky: true });
+      return;
+    }
   } catch (error) {
     state.collection = previousCollection;
     state.selectedOwnedId = previousOwnedId;
@@ -5975,11 +6025,12 @@ async function importDeckFromTextFile(file) {
   deck.memo = deckImportMemo(file.name, imported, skipped);
   state.decks.unshift(deck);
   state.editingDeck = structuredClone(deck);
-  await persist();
+  const saved = await persist();
   renderDecks();
   els.deleteDeckButton.hidden = false;
   fillDeckDialog();
-  showToast(`デッキをインポートしました（${imported.length}/${rows.length}行）`);
+  // On a conflict the imported deck stays open in the editor; 保存 adds it again.
+  if (saved) showToast(`デッキをインポートしました（${imported.length}/${rows.length}行）`);
 }
 
 function openDeck(id) {
@@ -7500,8 +7551,10 @@ async function confirmCopyDeckCard() {
     const updated = copyCardIntoDeck(target, copyDeckCard, Number($("#copyDeckQuantity").value), $("#copyDeckSection").value);
     const index = state.decks.indexOf(target);
     state.decks[index] = updated;
-    try { await persist(["decks"]); }
+    let saved;
+    try { saved = await persist(["decks"]); }
     catch (error) { state.decks[index] = target; throw error; }
+    if (!saved) { $("#copyDeckStatus").textContent = "別の画面で保存された内容があったため、この変更は保存していません。最新の内容を確認して、もう一度保存してください。"; return; }
     renderDecks();
     $("#copyDeckCardDialog").close();
     showInlineStatus(els.deckEntryCollectionStatus, `${updated.name}に${$("#copyDeckQuantity").value}枚追加しました`);
@@ -8063,7 +8116,9 @@ async function saveDeck() {
   storeDeckVersion(deck);
   const index = state.decks.findIndex(item => item.id === deck.id);
   if (index >= 0) state.decks[index] = deck; else state.decks.unshift(deck);
-  await persist(); els.deckDialog.close(); renderDecks(); showToast("デッキを保存しました");
+  // On a conflict the editor stays open with this deck; saving again puts it into the reloaded list.
+  if (!(await persist())) return;
+  els.deckDialog.close(); renderDecks(); showToast("デッキを保存しました");
 }
 
 async function duplicateDeck() {
@@ -8090,11 +8145,10 @@ async function duplicateDeck() {
   copy.updatedAt = now;
   state.decks.unshift(copy);
   state.editingDeck = structuredClone(copy);
-  await persist();
+  if (!(await persist())) { state.editingDeck = source; return; }
   els.deleteDeckButton.hidden = false;
   fillDeckDialog();
   renderDecks();
-  setTimeout(() => showToast("\u30c7\u30c3\u30ad\u3092\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f"), 0);
   showToast("デッキをコピーしました");
 }
 
@@ -8103,7 +8157,8 @@ async function deleteDeck() {
   cancelDeckTextSave();
   deckTextListDirty = false;
   state.decks = state.decks.filter(deck => deck.id !== state.editingDeck.id);
-  await persist(); els.deckDialog.close(); renderDecks(); showToast("デッキを削除しました");
+  if (!(await persist())) return;
+  els.deckDialog.close(); renderDecks(); showToast("デッキを削除しました");
 }
 
 function buildPurchaseTransfer(purchases, collection, purchaseId, quantity) {
@@ -9686,6 +9741,8 @@ $("#deckCompareTarget").addEventListener("change", renderDeckComparison);
 window.MtgCardImages?.observe(document);
 // END SCANNER TRIAL BRIDGE
 warnUnreadableData();
+// Names shown in Japanese can come from the MTGJSON index, finished after the first screen: show them once it is.
+jpIndexReady.then(() => { renderCollection(); renderDecks(); renderPurchases(); if (deckTab === "inUse") renderInUseCards(); });
 }
 // Storage that never opened, or the app failing after it opened: the two get different messages.
 startMtgApp().catch(error => window.mtgStorage.ready.then(() => (window.mtgStorage.showAppStartupError || window.mtgStorage.showStartupError)(error), () => window.mtgStorage.showStartupError()));

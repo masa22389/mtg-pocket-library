@@ -1,7 +1,10 @@
 importScripts('./scanner/card-image-cache.js');
-const CACHE = "mtg-pocket-v422";
-const OFFLINE_PAGE = "./index.html?v=422";
-const SHELL = ["./scanner/data/japanese-image-manifest.json","./scanner/card-image-cache.js","./scanner/card-images.js?v=402","./scanner/data/japanese-images.json","./mobile-inputs.css?v=402","./scanner-host.js?v=402", OFFLINE_PAGE, "./styles.css?v=402", "./app.js?v=402", "./storage.js?v=402", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
+const CACHE = "mtg-pocket-v423";
+const OFFLINE_PAGE = "./index.html?v=423";
+// The page asks for its files with the same ?v= as OFFLINE_PAGE: precache exactly those, so an update downloads
+// the files the page will use (they were stuck at ?v=402, fetched but never used, while the real ones were not saved).
+const VERSION_QUERY = OFFLINE_PAGE.slice(OFFLINE_PAGE.indexOf("?"));
+const SHELL = ["./scanner/data/japanese-image-manifest.json","./scanner/card-image-cache.js","./scanner/card-images.js" + VERSION_QUERY,"./scanner/data/japanese-images.json","./mobile-inputs.css" + VERSION_QUERY,"./scanner-host.js" + VERSION_QUERY, OFFLINE_PAGE, "./styles.css" + VERSION_QUERY, "./app.js" + VERSION_QUERY, "./storage.js" + VERSION_QUERY, "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
 // The large search indexes are named by content hash (scripts/update-asset-hashes.mjs) and kept in their own
 // cache across app versions, so an update downloads them only when their contents change.
 const DATA_CACHE = "mtg-pocket-data";

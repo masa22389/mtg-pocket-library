@@ -6,7 +6,7 @@ const els={cardQuantity:field('3'),cardCondition:field('NM'),cardFinish:field('n
 const c={els,state:{selectedCard:{id:'p1'},selectedOwnedId:'a',selectedOwnedFormEmpty:false,cardDialogMode:'collection',
   collection:[{id:'a',scryfallId:'p1',quantity:3,finish:'normal',condition:'NM',language:'en',location:'',purchasePriceYen:100}]}};
 c.n=0;Object.assign(c,{cardScryfallId:card=>card?.scryfallId||card?.id||'',normalizeCardCondition:v=>v||'NM',initialCardOwnedQuantity:(m,q)=>q,
-  updateCardOwnedActions(){},renderCollection(){},renderDeckEditor(){},showInlineStatus(){},showToast(){},nameOf:()=>'x',persist:async()=>{},
+  updateCardOwnedActions(){},renderCollection(){},renderDeckEditor(){},showInlineStatus(){},showToast(){},nameOf:()=>'x',persist:async()=>true,keepEnglishPriceFallback:lot=>lot,
   compactCard:card=>({id:'new'+(++c.n),scryfallId:card.id,quantity:1,finish:els.cardFinish.value,condition:els.cardCondition.value,language:els.cardLanguage.value,location:els.cardLocation.value.trim()}),
   structuredClone});
 vm.createContext(c);
