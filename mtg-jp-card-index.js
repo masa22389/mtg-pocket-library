@@ -14507,7 +14507,8 @@ window.MTG_JP_CARD_INDEX = [
     "setCode": "MID",
     "collectorNumber": "221",
     "scryfallId": "50752ca9-ea85-4c4b-9bf5-4f8759a7dcec",
-    "oracleId": "b997a982-0b9f-4b43-a606-403b9ddfd7ae",
+    "oracleId": "b997a982-09e1-4ae1-a972-3c2e5f101e8c",
+    "noScryfallJapanese": true,
     "setNameJa": "イニストラード：真夜中の狩り",
     "jaNames": [
       "信仰の繕い"

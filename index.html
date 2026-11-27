@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=418">
-  <link rel="stylesheet" href="mobile-inputs.css?v=418">
+  <link rel="stylesheet" href="styles.css?v=419">
+  <link rel="stylesheet" href="mobile-inputs.css?v=419">
 </head>
 <body>
   <header class="app-header">
@@ -179,7 +179,7 @@ const BACKGROUND_THEME_CHROME = {
       </div>
       <section class="card deck-list-filter">
         <label>表示フォーマット<select id="deckFormatFilter"><option value="">すべて</option></select></label>
-        <label class="favorite-filter deck-in-use-filter"><input id="deckInUseOnly" type="checkbox"><span>使用中のみ</span></label>
+        <div class="deck-status-filters" role="group" aria-label="デッキの状態で絞り込む"><label class="favorite-filter deck-in-use-filter"><input id="deckInUseOnly" type="checkbox"><span>使用中</span></label><label class="favorite-filter deck-in-use-filter"><input id="deckBrokenOnly" type="checkbox"><span>型崩れ</span></label></div>
       </section>
       <div id="deckList" class="deck-grid"></div>
       <section id="inUseCardsPanel" class="card in-use-cards" hidden>
@@ -471,8 +471,7 @@ const BACKGROUND_THEME_CHROME = {
       <button class="dialog-close" value="cancel" aria-label="閉じる">×</button>
       <label>デッキ名<input id="deckName" maxlength="60" placeholder="新しいデッキ"></label>
       <label>フォーマット<select id="deckFormat"><option>統率者戦</option><option>スタンダード</option><option>パイオニア</option><option>モダン</option><option>レガシー</option><option>プレモダン</option><option>ミドルスクール</option><option>パウパー</option><option>カジュアル</option></select></label>
-      <label class="favorite-filter deck-in-use-toggle"><input id="deckInUse" type="checkbox"><span>使用中（今組んでいるデッキ）</span></label>
-      <label class="favorite-filter deck-in-use-toggle"><input id="deckBroken" type="checkbox"><span>型崩れ（一部のカードを他のデッキで使用中）</span></label>
+      <fieldset class="deck-status-choice"><legend>デッキの状態</legend><div class="deck-status-options"><label><input type="radio" name="deckStatus" value=""><span>なし</span></label><label><input type="radio" name="deckStatus" value="inUse"><span>使用中</span></label><label><input type="radio" name="deckStatus" value="broken"><span>型崩れ</span></label></div><p class="muted deck-status-help">使用中：今組んでいるデッキ／型崩れ：一部のカードを他のデッキで使用中</p></fieldset>
       <p id="deckBrokenNote" class="muted deck-broken-note" hidden>カードをタップして「抜いている枚数」を＋−で入れると、その枚数を一時的に減らして表示します。デッキの中身は変わりません。抜いた分は「使用中カード」に数えません。</p>
       <div class="deck-summary"><b id="deckCount">0枚</b><span id="deckMissing">不足なし</span></div>
       <button id="openSoloPlay" type="button" class="ghost solo-play-open">一人回しで試す</button>
@@ -629,12 +628,12 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=418" defer></script>
-  <script src="scanner-host.js?v=418" defer></script>
-  <script src="mtg-jp-card-index.js?h=9b352f851b04" defer></script>
+  <script src="storage.js?v=419" defer></script>
+  <script src="scanner-host.js?v=419" defer></script>
+  <script src="mtg-jp-card-index.js?h=f6bafbfd6fa6" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
-  <script src="scanner/card-images.js?v=418" defer></script>
-  <script src="app.js?v=418" defer></script>
+  <script src="scanner/card-images.js?v=419" defer></script>
+  <script src="app.js?v=419" defer></script>
 </body>
 </html>

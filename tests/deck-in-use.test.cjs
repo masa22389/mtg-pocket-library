@@ -2,17 +2,27 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const root=path.join(__dirname,'..');
 const code=fs.readFileSync(path.join(root,'app.js'),'utf8'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const c={};vm.createContext(c);
-vm.runInContext(code.slice(code.indexOf('function visibleDeckList('),code.indexOf('function renderDecks(')),c);
-const decks=[{id:'a',format:'モダン',inUse:true},{id:'b',format:'モダン'},{id:'c',format:'統率者戦',inUse:true},{id:'d',format:'統率者戦',inUse:false}];
+vm.runInContext(code.slice(code.indexOf('// A deck is in one state'),code.indexOf('function renderDecks(')),c);
+const decks=[{id:'a',format:'モダン',inUse:true},{id:'b',format:'モダン'},{id:'c',format:'統率者戦',inUse:true},{id:'d',format:'統率者戦',inUse:false},{id:'e',format:'モダン',broken:true},{id:'f',format:'統率者戦',inUse:true,broken:true}];
 const ids=list=>list.map(d=>d.id).join(',');
-assert.equal(ids(c.visibleDeckList(decks,'',false)),'a,b,c,d','no filter shows every deck');
-assert.equal(ids(c.visibleDeckList(decks,'',true)),'a,c','使用中のみ keeps only marked decks; old decks without the field are not in use');
-assert.equal(ids(c.visibleDeckList(decks,'統率者戦',true)),'c','format and 使用中 combine');
-// The controls exist, the tile shows a badge, a copy starts unmarked, and the mark does not touch 更新日.
-assert.match(html,/<input id="deckInUseOnly" type="checkbox">/);
-assert.match(html,/<input id="deckInUse" type="checkbox">/);
-assert.match(code,/deck\.inUse === true \? '<span class="deck-in-use-badge">使用中<\/span>'/);
+assert.equal(ids(c.visibleDeckList(decks,'',false,false)),'a,b,c,d,e,f','no filter shows every deck');
+assert.equal(ids(c.visibleDeckList(decks,'',true,false)),'a,c','使用中 keeps only 使用中 decks; old decks without the field are not in use');
+assert.equal(ids(c.visibleDeckList(decks,'',false,true)),'e,f','型崩れ keeps only 型崩れ decks; an old deck marked both counts as 型崩れ');
+assert.equal(ids(c.visibleDeckList(decks,'',true,true)),'a,c,e,f','both boxes show 使用中 and 型崩れ decks');
+assert.equal(ids(c.visibleDeckList(decks,'統率者戦',true,false)),'c','format and the state combine');
+assert.equal(ids(c.visibleDeckList(decks,'モダン',false,true)),'e');
+assert.equal(c.deckStatus({inUse:true,broken:true}),'broken');
+assert.equal(c.deckStatus({}),'');
+assert.equal(c.deckCountsAsInUse({broken:true}),true,'a 型崩れ deck still counts in 使用中カード');
+assert.equal(c.deckCountsAsInUse({inUse:false}),false);
+// The controls exist, the editor offers one state, the tile shows one badge, a copy starts unmarked, and the state does not touch 更新日.
+assert.match(html,/<input id="deckInUseOnly" type="checkbox"><span>使用中<\/span>/);
+assert.match(html,/<input id="deckBrokenOnly" type="checkbox"><span>型崩れ<\/span>/);
+for(const value of ['','inUse','broken'])assert.match(html,new RegExp(`<input type="radio" name="deckStatus" value="${value}">`));
+assert.doesNotMatch(html,/id="deckInUse"|id="deckBroken"/,'the two editor checkboxes are gone');
+assert.match(code,/deckStatus\(deck\) === "inUse" \? '<span class="deck-in-use-badge">使用中<\/span>'/);
 assert.match(code,/copy\.inUse = false;/);
-const toggle=code.slice(code.indexOf('$("#deckInUse").addEventListener'),code.indexOf('els.deckFormatFilter.addEventListener("change"'));
+const toggle=code.slice(code.indexOf('document.querySelectorAll(\'input[name="deckStatus"]\').forEach(input => input.addEventListener'),code.indexOf('els.deckFormatFilter.addEventListener("change"'));
+assert.match(toggle,/deck\.inUse = status === "inUse";\n  deck\.broken = status === "broken";/,'choosing a state sets both fields');
 assert.doesNotMatch(toggle,/updatedAt|autoSaveEditingDeck/);
-console.log('PASS: decks can be marked 使用中, filtered by it, and copies start unmarked.');
+console.log('PASS: a deck has one state (なし, 使用中 or 型崩れ), the list filters by either, and copies start unmarked.');

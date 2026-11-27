@@ -9,8 +9,8 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v418";
-const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1" };
+const APP_VERSION = "v419";
+const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 const VARIANT_RENDER_LIMIT = 80;
 const COLLECTION_RENDER_LIMIT = 50;
@@ -44,6 +44,7 @@ const state = {
   collectionSortStack: read(KEYS.collectionSortStack, []),
   deckFormatFilter: appStorage.getItem(KEYS.deckFormatFilter) || "",
   deckInUseOnly: appStorage.getItem(KEYS.deckInUseOnly) === "1",
+  deckBrokenOnly: appStorage.getItem(KEYS.deckBrokenOnly) === "1",
   // 使用中カード: "print" splits rows by print, Foil and language; "name" groups every printing of a card name.
   inUseCardGrouping: appStorage.getItem(KEYS.inUseCardGrouping) === "name" ? "name" : "print",
   defaultCardLanguage: appStorage.getItem(KEYS.defaultCardLanguage) === "ja" ? "ja" : "en",
@@ -3980,6 +3981,7 @@ async function loadCardVariantLanguage() {
   const card = state.selectedCard;
   const lang = els.variantFilter.value;
   state.variantRenderLimit = VARIANT_RENDER_LIMIT;
+  state.showNoLanguagePrints = false;
   state.cardVariants = [];
   els.variantCount.textContent = "";
   els.cardVariants.innerHTML = '<span class="muted">収録版を読み込み中…</span>';
@@ -4363,19 +4365,33 @@ function renderSelectedVariant() {
   updateCardOwnedActions();
 }
 
+// The 日本語 list shows Japanese printings. Printings Scryfall has only in English (promos, Dragon's Maze split cards,
+// English-only Secret Lairs) stay folded behind a button, so an English promo is not mistaken for a Japanese one; they
+// open by themselves when nothing else is listed or the chosen printing is one of them.
 function renderVariantGallery() {
   const lang = els.variantFilter.value;
-  const variants = state.cardVariants.filter(card => !lang || card.lang === lang || card._noLanguagePrint === lang);
-  const missing = variants.filter(card => card._noLanguagePrint).length;
+  const matching = state.cardVariants.filter(card => !lang || card.lang === lang || card._noLanguagePrint === lang);
+  const localized = matching.filter(card => !card._noLanguagePrint);
+  const missing = matching.length - localized.length;
+  const selectedId = state.selectedCard?.id;
+  const showMissing = state.showNoLanguagePrints || !localized.length || matching.some(card => card._noLanguagePrint && card.id === selectedId);
+  const variants = showMissing ? matching : localized;
   const visibleVariants = variants.slice(0, state.variantRenderLimit || VARIANT_RENDER_LIMIT);
   const jaCount = state.cardVariants.filter(card => card.lang === "ja").length;
   const enCount = state.cardVariants.filter(card => card.lang === "en").length;
-  els.variantCount.textContent = lang ? `${variants.length}版${missing ? `（うち日本語版の画像なし ${missing}版）` : ""}` : `${state.cardVariants.length}版（日${jaCount}・英${enCount}）`;
-  if (!variants.length) { els.cardVariants.innerHTML = '<span class="muted">該当する収録版がありません</span>'; return; }
+  els.variantCount.textContent = lang ? `${localized.length}版${missing ? `（ほかに日本語版の画像なし ${missing}版）` : ""}` : `${state.cardVariants.length}版（日${jaCount}・英${enCount}）`;
+  if (!matching.length) { els.cardVariants.innerHTML = '<span class="muted">該当する収録版がありません</span>'; return; }
+  const missingToggle = missing && visibleVariants.length === variants.length && localized.length
+    ? `<button type="button" class="variant-missing-toggle ghost" data-variant-missing="${showMissing ? "hide" : "show"}" aria-expanded="${showMissing}">${showMissing ? "日本語版の画像がない版を隠す" : `日本語版の画像がない版（英語版の画像）${missing}版を表示`}</button>`
+    : "";
   els.cardVariants.innerHTML = `${visibleVariants.map(card => `
     <button type="button" class="variant-option ${card.id === state.selectedCard.id ? "selected" : ""}" data-id="${card.id}" aria-label="${esc(nameOf(card))} ${(card.set || "").toUpperCase()} ${card.collector_number || ""} ${displayLanguageLabel(card)}">
       <img ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="" loading="lazy" decoding="async"><span>${actualLanguageLabel(card)} · ${esc((card.set || "").toUpperCase())} #${esc(card.collector_number || "")}${card._noLanguagePrint ? "<small>日本語版の画像なし</small>" : ""}</span>
-    </button>`).join("")}${visibleVariants.length < variants.length ? `<button type="button" class="variant-option variant-more" data-variant-more="1"><span>さらに表示<br>${variants.length - visibleVariants.length}版</span></button>` : ""}`;
+    </button>`).join("")}${visibleVariants.length < variants.length ? `<button type="button" class="variant-option variant-more" data-variant-more="1"><span>さらに表示<br>${variants.length - visibleVariants.length}版</span></button>` : ""}${missingToggle}`;
+  els.cardVariants.querySelector("[data-variant-missing]")?.addEventListener("click", event => {
+    state.showNoLanguagePrints = event.currentTarget.dataset.variantMissing === "show";
+    renderVariantGallery();
+  });
   els.cardVariants.querySelectorAll("button[data-id]").forEach(button => button.addEventListener("click", () => {
     const card = state.cardVariants.find(item => item.id === button.dataset.id);
     if (card) { const picker = $("#cardVariantDialog"); setVariantPickerReturn({ dialogScroll: picker.scrollTop, formScroll: picker.querySelector(".dialog-card")?.scrollTop || 0 }); ++cardLanguageRequestId; selectVariant(["ja", "en"].includes(card.lang) ? { ...card, _chosenLanguage: card.lang } : card); $("#cardLanguageStatus").hidden = true; $("#cardVariantDialog").close(); }
@@ -5624,9 +5640,20 @@ function inUseDeckEntries(deck) {
   });
 }
 
-// A deck marked 使用中 is one the user has built right now; old decks that were taken apart stay unmarked.
-function visibleDeckList(decks, format, inUseOnly) {
-  return decks.filter(deck => (!format || deck.format === format) && (!inUseOnly || deck.inUse === true));
+// A deck is in one state: 使用中 (built right now), 型崩れ (built, but some copies are lent to other decks) or neither
+// (taken apart). Older data could mark both; 型崩れ wins then, since it keeps the lent counts.
+function deckStatus(deck) {
+  return deck?.broken === true ? "broken" : deck?.inUse === true ? "inUse" : "";
+}
+// 使用中カード counts the cards of 使用中 and 型崩れ decks; a 型崩れ deck's lent copies are left out.
+function deckCountsAsInUse(deck) {
+  return deckStatus(deck) !== "";
+}
+// The deck list's state boxes: with none ticked every deck shows; with some ticked a deck shows when its state is
+// one of them (a deck has only one state, so both boxes show 使用中 and 型崩れ decks). The format filter applies too.
+function visibleDeckList(decks, format, inUseOnly, brokenOnly = false) {
+  const states = [inUseOnly && "inUse", brokenOnly && "broken"].filter(Boolean);
+  return decks.filter(deck => (!format || deck.format === format) && (!states.length || states.includes(deckStatus(deck))));
 }
 
 // 使用中カード: the cards of every deck marked 使用中, read from each deck's latest version (what opening it shows),
@@ -5636,7 +5663,7 @@ function visibleDeckList(decks, format, inUseOnly) {
 function inUseCardPrintGroups(decks, collection) {
   const groups = new Map();
   const lookOf = card => ({ id: card.scryfallId || cardScryfallId(card), finish: cardFinishKind(card), language: card.language || card.lang || "" });
-  for (const deck of decks.filter(item => item.inUse === true)) {
+  for (const deck of decks.filter(deckCountsAsInUse)) {
     const entries = inUseDeckEntries(deck)
       .map(entry => ({ ...entry, section: ["commander", "main", "side", "maybe"].includes(entry.section) ? entry.section : "main" }))
       .filter(entry => entry.section !== "maybe" && Number(entry.quantity || 0) > 0 && cardForDeckEntry(entry));
@@ -5671,7 +5698,7 @@ function inUsePrintLabel(group) {
 
 function inUseCardGroups(decks, collection) {
   const groups = new Map();
-  for (const deck of decks.filter(item => item.inUse === true)) {
+  for (const deck of decks.filter(deckCountsAsInUse)) {
     for (const entry of inUseDeckEntries(deck)) {
       const section = ["commander", "main", "side", "maybe"].includes(entry.section) ? entry.section : "main";
       const quantity = Number(entry.quantity || 0);
@@ -5707,10 +5734,10 @@ function setDeckTab(tab) {
 function renderInUseCards() {
   const list = $("#inUseCardList");
   const summary = $("#inUseCardSummary");
-  const deckCount = state.decks.filter(deck => deck.inUse === true).length;
+  const deckCount = state.decks.filter(deckCountsAsInUse).length;
   if (!deckCount) {
     summary.textContent = "";
-    list.innerHTML = '<div class="empty">使用中のデッキがありません。デッキ画面で「使用中」にチェックを入れると、そのデッキで使っているカードがここに表示されます。</div>';
+    list.innerHTML = '<div class="empty">使用中のデッキがありません。デッキ画面で状態を「使用中」か「型崩れ」にすると、そのデッキで使っているカードがここに表示されます。</div>';
     return;
   }
   const query = $("#inUseCardSearch").value.trim();
@@ -5734,10 +5761,10 @@ function renderDecks() {
     return;
   }
   let migrated = false;
-  const visibleDecks = visibleDeckList(state.decks, state.deckFormatFilter, state.deckInUseOnly);
+  const visibleDecks = visibleDeckList(state.decks, state.deckFormatFilter, state.deckInUseOnly, state.deckBrokenOnly);
   if (!visibleDecks.length) {
     finishDeckListReorderMode();
-    els.deckList.innerHTML = `<div class="empty">${esc(state.deckFormatFilter)}${state.deckInUseOnly ? "の使用中" : ""}のデッキはまだありません</div>`;
+    els.deckList.innerHTML = `<div class="empty">${esc(state.deckFormatFilter)}${state.deckInUseOnly || state.deckBrokenOnly ? `の${[state.deckInUseOnly && "使用中", state.deckBrokenOnly && "型崩れ"].filter(Boolean).join("・")}` : ""}のデッキはまだありません</div>`;
     return;
   }
   if (deckListReorderSelection && !visibleDecks.some(deck => deck.id === deckListReorderSelection)) {
@@ -5748,7 +5775,7 @@ function renderDecks() {
     const total = deck.entries.filter(entry => isDeckBuildSection(entry.section)).reduce((sum, entry) => sum + entry.quantity, 0);
     const missing = missingCount(deck);
     const selected = deckListReorderMode && deckListReorderSelection === deck.id;
-    return `<button type="button" class="deck-tile${deck.coverImage ? " has-cover" : ""}${selected ? " deck-list-reorder-selected" : ""}" data-id="${deck.id}">${deck.coverImage ? `<span class="deck-cover-art"><img class="deck-cover-image${deckCoverArtUrl(deck.coverImage) === deck.coverImage && !deck.coverImage.includes("/art_crop/") ? " deck-cover-cropped" : ""}" src="${esc(deckCoverArtUrl(deck.coverImage))}" alt="" loading="lazy" decoding="async"></span>` : ""}<div class="deck-tile-info"><span class="eyebrow">${esc(deck.format)}</span>${deck.inUse === true ? '<span class="deck-in-use-badge">使用中</span>' : ""}${deck.broken === true ? `<span class="deck-in-use-badge deck-broken-badge">型崩れ${deckLentTotal(deck) ? ` 抜き${deckLentTotal(deck)}` : ""}</span>` : ""}<h2>${esc(deck.name)}</h2><span class="deck-total">${total}</span> 枚<p>${deck.entries.length}種類${missing ? ` · <b>${missing}枚不足</b>` : " · 所持内で構築可能"}</p><small class="deck-date-line">作成 ${formatDeckDate(deck.createdAt)} · 更新 ${formatDeckDate(deck.updatedAt)}</small></div></button>`;
+    return `<button type="button" class="deck-tile${deck.coverImage ? " has-cover" : ""}${selected ? " deck-list-reorder-selected" : ""}" data-id="${deck.id}">${deck.coverImage ? `<span class="deck-cover-art"><img class="deck-cover-image${deckCoverArtUrl(deck.coverImage) === deck.coverImage && !deck.coverImage.includes("/art_crop/") ? " deck-cover-cropped" : ""}" src="${esc(deckCoverArtUrl(deck.coverImage))}" alt="" loading="lazy" decoding="async"></span>` : ""}<div class="deck-tile-info"><span class="eyebrow">${esc(deck.format)}</span>${deckStatus(deck) === "inUse" ? '<span class="deck-in-use-badge">使用中</span>' : ""}${deckStatus(deck) === "broken" ? `<span class="deck-in-use-badge deck-broken-badge">型崩れ${deckLentTotal(deck) ? ` 抜き${deckLentTotal(deck)}` : ""}</span>` : ""}<h2>${esc(deck.name)}</h2><span class="deck-total">${total}</span> 枚<p>${deck.entries.length}種類${missing ? ` · <b>${missing}枚不足</b>` : " · 所持内で構築可能"}</p><small class="deck-date-line">作成 ${formatDeckDate(deck.createdAt)} · 更新 ${formatDeckDate(deck.updatedAt)}</small></div></button>`;
   }).join("");
   if (migrated) persist();
   els.deckList.querySelectorAll(".deck-tile").forEach(button => {
@@ -6088,8 +6115,7 @@ function fillDeckDialog() {
   ensureDeckDates(state.editingDeck);
   els.deckName.value = state.editingDeck.name;
   els.deckFormat.value = state.editingDeck.format;
-  $("#deckInUse").checked = state.editingDeck.inUse === true;
-  $("#deckBroken").checked = state.editingDeck.broken === true;
+  setDeckStatusChoice(deckStatus(state.editingDeck));
   $("#deckBrokenNote").hidden = state.editingDeck.broken !== true;
   els.deckDates.textContent = `作成日 ${formatDeckDate(state.editingDeck.createdAt)}・更新日 ${formatDeckDate(state.editingDeck.updatedAt)}`;
   els.deckMemo.value = state.editingDeck.memo || "";
@@ -8937,37 +8963,40 @@ $("#deckInUseOnly").addEventListener("change", event => {
   appStorage.setItem(KEYS.deckInUseOnly, state.deckInUseOnly ? "1" : "");
   renderDecks();
 });
-// Marking a deck 使用中 is not an edit of its cards, so the deck's 更新日 stays as it was.
-$("#deckInUse").addEventListener("change", event => {
-  if (!state.editingDeck) return;
-  state.editingDeck.inUse = event.target.checked;
-  const saved = state.decks.find(deck => deck.id === state.editingDeck.id);
-  if (!saved) return;
-  saved.inUse = state.editingDeck.inUse;
-  persist(["decks"]);
+$("#deckBrokenOnly").checked = state.deckBrokenOnly;
+$("#deckBrokenOnly").addEventListener("change", event => {
+  state.deckBrokenOnly = event.target.checked;
+  appStorage.setItem(KEYS.deckBrokenOnly, state.deckBrokenOnly ? "1" : "");
   renderDecks();
 });
-// Unchecking 型崩れ means the deck is whole again, so everything taken out goes back.
-$("#deckBroken").addEventListener("change", event => {
+function setDeckStatusChoice(status) {
+  document.querySelectorAll('input[name="deckStatus"]').forEach(input => { input.checked = input.value === status; });
+}
+// A deck's state is one of なし, 使用中 and 型崩れ. Changing it is not an edit of the cards, so 更新日 stays as it was.
+// Leaving 型崩れ means the deck is whole again (or taken apart), so everything taken out goes back.
+document.querySelectorAll('input[name="deckStatus"]').forEach(input => input.addEventListener("change", event => {
   const deck = state.editingDeck;
-  if (!deck) return;
+  if (!deck || !event.target.checked) return;
+  const status = event.target.value;
   const lent = deckLentTotal(deck);
-  if (!event.target.checked && lent && !confirm(`一時的に抜いている${lent}枚をデッキに戻し、型崩れを解除しますか？`)) {
-    event.target.checked = true;
+  if (status !== "broken" && deckStatus(deck) === "broken" && lent && !confirm(`一時的に抜いている${lent}枚をデッキに戻し、型崩れを解除しますか？`)) {
+    setDeckStatusChoice("broken");
     return;
   }
-  deck.broken = event.target.checked;
+  deck.inUse = status === "inUse";
+  deck.broken = status === "broken";
   if (!deck.broken) delete deck.lent;
   $("#deckBrokenNote").hidden = !deck.broken;
   const saved = state.decks.find(item => item.id === deck.id);
   if (saved) {
+    saved.inUse = deck.inUse;
     saved.broken = deck.broken;
     if (deck.broken) saved.lent = structuredClone(deck.lent || {}); else delete saved.lent;
     persist(["decks"]);
   }
   renderDeckEditor();
   renderDecks();
-});
+}));
 $("#deckEntryLentRows").addEventListener("click", event => {
   const button = event.target.closest("[data-lent-section]");
   if (!button) return;

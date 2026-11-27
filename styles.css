@@ -625,3 +625,20 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .solo-look{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14px}.solo-look select{width:76px;font-size:16px}
 .solo-library-tools button{min-height:46px}.solo-library-tools .ghost{border:1px solid var(--line)}
 .solo-library-cards{padding:0}
+
+/* デッキの状態 */
+.deck-status-filters{display:flex;gap:8px;flex-wrap:wrap}
+.deck-status-choice{margin:0;padding:0;border:0;display:grid;gap:6px;min-width:0}
+.deck-status-choice legend{padding:0;margin-bottom:6px;font-size:14px;font-weight:800;color:var(--ink)}
+.deck-status-options{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.deck-status-options label{position:relative;display:flex}
+.deck-status-options label+label{border-left:1px solid var(--line)}
+.deck-status-options input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.deck-status-options span{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--green);cursor:pointer}
+.deck-status-options input:checked+span{background:var(--green);color:#fff}
+.deck-status-options input[value="broken"]:checked+span{background:var(--gold)}
+.deck-status-options input:focus-visible+span{outline:3px solid var(--gold);outline-offset:-3px}
+.deck-status-help{margin:0;font-size:12px}
+
+/* 日本語版の画像がない版の表示切り替え */
+.variant-missing-toggle{grid-column:1/-1;min-height:46px;border:1px solid var(--line);background:#fff;color:var(--green);font-size:14px}

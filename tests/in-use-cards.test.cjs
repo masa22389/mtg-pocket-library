@@ -6,7 +6,7 @@ const c={state:{collection:[]},nameOf:card=>card.printedName||card.name,normaliz
 vm.createContext(c);
 vm.runInContext(pick('function cardForDeckEntry(','function ownedQuantityForEntry(')+pick('function deckLatestEntries(','function deckUsageForCard(')+
   pick('function isSameOwnedCardName(','function sameCardNameOwnedTotal(')+pick('function sameCardNameOwnedTotal(','\n}\n')+'\n}\n'+
-  pick('const DECK_LEND_SECTIONS','// A deck marked 使用中')+pick('function inUseCardGroups(','let deckTab'),c);
+  pick('const DECK_LEND_SECTIONS',"// The deck list's state boxes")+pick('function inUseCardGroups(','let deckTab'),c);
 const fable={oracleId:'fable',name:'Fable of the Mirror-Breaker',printedName:'鏡割りの寓話'};
 const bolt={oracleId:'bolt',name:'Lightning Bolt',printedName:'稲妻'};
 c.state.collection=[{id:'f1',...fable,quantity:4,finish:'normal'},{id:'f2',...fable,quantity:1,finish:'foil'},{id:'b1',...bolt,quantity:2}];
@@ -30,7 +30,7 @@ assert.deepEqual(lentView([lentDeck]),['鏡割りの寓話 使用1'],'2 of 3 mai
 assert.deepEqual(lentView([{...lentDeck,broken:false}]),['鏡割りの寓話 使用4'],'lent counts do nothing when the deck is not 型崩れ');
 assert.equal(c.deckLentTotal(lentDeck),3);
 assert.equal(lentDeck.entries[0].quantity,3,'the deck itself keeps its quantity');
-assert.match(html,/<input id="deckBroken" type="checkbox">/);
+assert.match(html,/<input type="radio" name="deckStatus" value="broken">/);
 assert.match(html,/<option>プレモダン<\/option><option>ミドルスクール<\/option>/);
 assert.match(html,/data-deck-tab="inUse"/);assert.match(html,/<input id="inUseCardSearch" type="search"/);
 assert(code.includes('<span class="in-use-deck-format">${esc(deck.format)}</span>'),'each deck row names its format');
