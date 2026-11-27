@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v423";
+const APP_VERSION = "v424";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -792,14 +792,6 @@ function unitYenValueOf(card) { const value = yenValueOf(card); const quantity =
 function purchasePriceOf(card) {
   const price = card?.purchasePriceYen;
   return price == null || price === "" || !Number.isFinite(Number(price)) ? null : Number(price);
-}
-// Merging two lots averages by quantity; when only one has a price, that price is kept.
-function mergedPurchasePrice(priceA, quantityA, priceB, quantityB) {
-  const a = priceA == null || priceA === "" ? null : Number(priceA), b = priceB == null || priceB === "" ? null : Number(priceB);
-  if (a == null) return b;
-  if (b == null) return a;
-  const total = Number(quantityA || 0) + Number(quantityB || 0);
-  return total > 0 ? Math.round((a * Number(quantityA || 0) + b * Number(quantityB || 0)) / total) : a;
 }
 // Gain counts only lots with both a purchase price and a current price, so it never compares unlike totals.
 function purchaseTotals(cards, valueOf) {
@@ -2925,7 +2917,7 @@ async function searchCards() {
     els.searchStatus.textContent = `${displayedCards.length}種類を表示（日本語 ${jaCount}件・英語 ${enCount}件）`;
   } catch (err) {
     if (requestId !== searchRequestId) return;
-    els.searchStatus.textContent = err.message || "検索に失敗しました。通信状態を確認してください";
+    els.searchStatus.textContent = readableErrorMessage(err, "検索に失敗しました。通信状態を確認してください");
   } finally {
     if (requestId === searchRequestId) {
       els.searchButton.disabled = false;
@@ -2968,6 +2960,12 @@ async function fetchSearchPage(url) {
   const pending = searchPagePending.get(url);
   try { return JSON.parse(await pending); }
   finally { if (searchPagePending.get(url) === pending) searchPagePending.delete(url); }
+}
+
+// The app's own errors are already in Japanese; a browser error ("Failed to fetch", a JSON parse error) is not shown as is.
+function readableErrorMessage(error, fallback = "通信に失敗しました。通信状態を確認して、もう一度お試しください。") {
+  const message = String(error?.message || "");
+  return /[\u3040-\u30ff\u4e00-\u9fff]/.test(message) ? message : fallback;
 }
 
 async function fetchScryfallSearch(q, options = {}) {
@@ -4044,7 +4042,7 @@ async function loadCardVariantLanguage() {
     state.cardVariants = variants;
     renderVariantGallery();
   } catch (error) {
-    if (request === variantPickerRequestId && $("#cardVariantDialog").open) els.cardVariants.textContent = error.message;
+    if (request === variantPickerRequestId && $("#cardVariantDialog").open) els.cardVariants.textContent = readableErrorMessage(error, "収録版を読み込めませんでした。通信状態を確認してください");
   }
 }
 
@@ -4881,7 +4879,6 @@ function ownedCardToApiCard(card) {
 
 function applyCardMetadata(ownedCard, apiCard) {
   // Scryfall is ahead of CardTrader in the price order, so its dollar prices always replace CardTrader's in these fields.
-  const keepCardTraderNormal = false, keepCardTraderFoil = false, keepCardTraderEtched = false;
   if (apiCard.legalities) ownedCard.legalities = { ...apiCard.legalities };
   ownedCard.illustrationId = cardIllustrationKey(apiCard);
   ownedCard.illustrationMetadataVersion = 1;
@@ -4896,19 +4893,19 @@ function applyCardMetadata(ownedCard, apiCard) {
   ownedCard.foil = apiCard.foil === true;
   ownedCard.nonfoil = apiCard.nonfoil === true;
   // A Japanese printing has no dollar price on Scryfall: keep the English printing's price filled in earlier.
-  if (!keepCardTraderNormal && state.useScryfallPrices && (apiCard.prices?.usd || !ownedCard.priceUsdFromEnglish)) {
+  if (state.useScryfallPrices && (apiCard.prices?.usd || !ownedCard.priceUsdFromEnglish)) {
     ownedCard.priceUsd = apiCard.prices?.usd || null;
     ownedCard.priceUsdSource = apiCard.prices?.usd ? "scryfall" : "";
     ownedCard.priceUsdFromEnglish = false;
   }
   // A Japanese printing has no dollar price on Scryfall: keep the English printing's price filled in earlier.
-  if (!keepCardTraderFoil && state.useScryfallPrices && (apiCard.prices?.usd_foil || !ownedCard.priceUsdFoilFromEnglish)) {
+  if (state.useScryfallPrices && (apiCard.prices?.usd_foil || !ownedCard.priceUsdFoilFromEnglish)) {
     ownedCard.priceUsdFoil = apiCard.prices?.usd_foil || null;
     ownedCard.priceUsdFoilSource = apiCard.prices?.usd_foil ? "scryfall" : "";
     ownedCard.priceUsdFoilFromEnglish = false;
   }
   // A Japanese printing has no dollar price on Scryfall: keep the English printing's price filled in earlier.
-  if (!keepCardTraderEtched && state.useScryfallPrices && (apiCard.prices?.usd_etched || !ownedCard.priceUsdEtchedFromEnglish)) {
+  if (state.useScryfallPrices && (apiCard.prices?.usd_etched || !ownedCard.priceUsdEtchedFromEnglish)) {
     ownedCard.priceUsdEtched = apiCard.prices?.usd_etched || null;
     ownedCard.priceUsdEtchedSource = apiCard.prices?.usd_etched ? "scryfall" : "";
     ownedCard.priceUsdEtchedFromEnglish = false;
@@ -4941,7 +4938,8 @@ async function hydrateEnglishPriceFallbacks() {
         card.englishPriceUpdatedAt = Date.now();
         const englishCard = english.get(printingKey(card));
         if (!englishCard) return;
-        // Fill (or refresh) only fields the non-English printing itself has no price for, and never over CardTrader's.
+        // Fill (or refresh) only fields the non-English printing itself has no price for. An old CardTrader dollar price
+        // in these fields is replaced, as Scryfall comes first in the price order (CardTrader's own is in the price cache).
         for (const [field, fromEnglish, source, price] of [["priceUsd", "priceUsdFromEnglish", "priceUsdSource", "usd"], ["priceUsdFoil", "priceUsdFoilFromEnglish", "priceUsdFoilSource", "usd_foil"], ["priceUsdEtched", "priceUsdEtchedFromEnglish", "priceUsdEtchedSource", "usd_etched"]]) {
           if (!englishCard.prices?.[price] || (card[field] && card[source] !== "cardtrader" && !card[fromEnglish])) continue;
           card[field] = englishCard.prices[price]; card[source] = "scryfall"; card[fromEnglish] = true;
@@ -5951,6 +5949,12 @@ function deckImportCardMatches(card, names) {
   return names.some(name => titles.includes(normalizeCardName(name)));
 }
 
+// A search that failed (no connection, Scryfall busy) throws, so the row is reported as such, not as "not found".
+// Scryfall answers 404 when nothing matches: that one is a normal "not found".
+class DeckImportSearchError extends Error {}
+function throwIfSearchFailed(result) {
+  if (!result.ok && Number(result.error?.status) !== 404) throw new DeckImportSearchError(result.error?.details || "search failed");
+}
 async function findCardForDeckImport(name) {
   const preferredLang = isJapanese(name) ? "ja" : "en";
   const names = deckImportNames(name);
@@ -5958,11 +5962,13 @@ async function findCardForDeckImport(name) {
     const exactName = escapeScryfallText(target);
     for (const query of [`!"${exactName}" lang:${preferredLang}`, `!"${exactName}"`]) {
       const result = await fetchScryfallSearch(query, { unique: "cards", order: "name" });
+      throwIfSearchFailed(result);
       const card = result.ok && result.data.data?.find(card => deckImportCardMatches(card, names));
       if (card) return applyJpIndexToCard(card);
     }
   }
   const exactCandidates = await fetchSearchCandidates(name, "", preferredLang, true, 30);
+  if (!exactCandidates.cards.length && exactCandidates.error) throwIfSearchFailed({ ok: false, error: exactCandidates.error });
   const card = exactCandidates.cards.find(card => deckImportCardMatches(card, names));
   return card ? applyJpIndexToCard(card) : null;
 }
@@ -6011,8 +6017,16 @@ async function importDeckFromTextFile(file) {
     updatedAt: now,
   };
   const imported = [];
+  let failedSearches = 0;
   for (const row of rows) {
-    const card = await findCardForDeckImport(row.name);
+    let card;
+    try { card = await findCardForDeckImport(row.name); }
+    catch (error) {
+      if (!(error instanceof DeckImportSearchError)) throw error;
+      failedSearches++;
+      skipped.push({ ...row, reason: "通信エラーのため検索できませんでした" });
+      continue;
+    }
     if (!card) {
       skipped.push({ ...row, reason: "カード検索で見つかりませんでした" });
       continue;
@@ -6022,6 +6036,11 @@ async function importDeckFromTextFile(file) {
     imported.push(row);
     await new Promise(resolve => setTimeout(resolve, 80));
   }
+  // Nothing could be looked up at all (offline partway, Scryfall down): make no empty deck.
+  if (!imported.length && failedSearches) {
+    showToast("通信エラーのため、カードを検索できませんでした。通信状態を確認して、もう一度インポートしてください。", { sticky: true });
+    return;
+  }
   deck.memo = deckImportMemo(file.name, imported, skipped);
   state.decks.unshift(deck);
   state.editingDeck = structuredClone(deck);
@@ -6030,7 +6049,9 @@ async function importDeckFromTextFile(file) {
   els.deleteDeckButton.hidden = false;
   fillDeckDialog();
   // On a conflict the imported deck stays open in the editor; 保存 adds it again.
-  if (saved) showToast(`デッキをインポートしました（${imported.length}/${rows.length}行）`);
+  if (saved) showToast(failedSearches
+    ? `デッキをインポートしました（${imported.length}/${rows.length}行）。通信エラーで${failedSearches}行を検索できませんでした。メモに一覧があります`
+    : `デッキをインポートしました（${imported.length}/${rows.length}行）`, { sticky: failedSearches > 0 });
 }
 
 function openDeck(id) {
@@ -7559,7 +7580,7 @@ async function confirmCopyDeckCard() {
     $("#copyDeckCardDialog").close();
     showInlineStatus(els.deckEntryCollectionStatus, `${updated.name}に${$("#copyDeckQuantity").value}枚追加しました`);
   } catch (error) {
-    $("#copyDeckStatus").textContent = `追加できませんでした：${error.message}`;
+    $("#copyDeckStatus").textContent = `追加できませんでした：${readableErrorMessage(error, `保存処理でエラーが発生しました（${error?.name || "不明"}）`)}`;
   } finally { button.disabled = false; }
 }
 
@@ -7623,7 +7644,7 @@ async function loadDeckEntryVariants() {
     state.deckEntryVariants = variants;
     renderDeckEntryVariantGallery();
   } catch (error) {
-    if (request === deckVariantRequestId && els.deckEntryVariantDialog.open) els.deckEntryVariants.textContent = error.message;
+    if (request === deckVariantRequestId && els.deckEntryVariantDialog.open) els.deckEntryVariants.textContent = readableErrorMessage(error, "収録版を読み込めませんでした。通信状態を確認してください");
   }
 }
 
@@ -9659,7 +9680,7 @@ async function openSetCollection(code) {
     setBrowser.loading = false; renderSetCards();
   } catch (error) {
     if (request !== setBrowser.request) return;
-    setBrowser.loading = false; $('#setContentsStatus').textContent = error.message; $('#retrySetContents').hidden = false;
+    setBrowser.loading = false; $('#setContentsStatus').textContent = readableErrorMessage(error, '取得に失敗しました。通信状態を確認してください。'); $('#retrySetContents').hidden = false;
   }
 }
 function setCardMatchesFilters(card, filters) {

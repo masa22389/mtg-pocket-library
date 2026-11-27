@@ -21,5 +21,5 @@ assert.match(code, /if \(!\(await persist\(\["collection"\]\)\)\) \{\n\s+showInl
 assert.match(code, /if \(!\(await persist\(\)\)\) return;\n  els\.deckDialog\.close\(\); renderDecks\(\); showToast\("デッキを保存しました"\);/);
 assert.match(code, /if \(!\(await persist\(\)\)\) return;\n  els\.deckDialog\.close\(\); renderDecks\(\); showToast\("デッキを削除しました"\);/);
 assert.match(code, /if \(!saved\) \{ \$\("#copyDeckStatus"\)/);
-assert.match(code, /if \(saved\) showToast\(`デッキをインポートしました/);
+assert.match(code, /if \(saved\) showToast\(failedSearches\n/);
 console.log('PASS: lot edits keep the English reference price; conflicted saves do not say saved.');

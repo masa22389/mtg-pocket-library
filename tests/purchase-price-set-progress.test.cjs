@@ -6,11 +6,6 @@ vm.runInContext(code.slice(code.indexOf('// What was paid per card (yen)'),code.
 assert.equal(c.purchasePriceOf({purchasePriceYen:0}),0);
 assert.equal(c.purchasePriceOf({}),null);
 assert.equal(c.purchasePriceOf({purchasePriceYen:'x'}),null);
-// Merged lots average by quantity; one missing price keeps the other.
-assert.equal(c.mergedPurchasePrice(100,2,400,1),200);
-assert.equal(c.mergedPurchasePrice(null,2,400,1),400);
-assert.equal(c.mergedPurchasePrice(100,2,null,1),100);
-assert.equal(c.mergedPurchasePrice(null,2,null,1),null);
 // Gain only compares lots with both prices; unpriced lots stay in the paid total alone.
 const lots=[{purchasePriceYen:100,quantity:2,v:500},{purchasePriceYen:1000,quantity:1,v:null},{quantity:4,v:9999},{purchasePriceYen:50,quantity:0,v:0}];
 const totals=c.purchaseTotals(lots,card=>card.v);
