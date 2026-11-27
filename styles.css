@@ -642,3 +642,10 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 
 /* 日本語版の画像がない版の表示切り替え */
 .variant-missing-toggle{grid-column:1/-1;min-height:46px;border:1px solid var(--line);background:#fff;color:var(--green);font-size:14px}
+
+/* デッキ一覧の絞り込みを1行に：表示フォーマットが残りの幅を使い、使用中・型崩れは詰めて右に並べる */
+.deck-list-filter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+.deck-list-filter>label{max-width:none;min-width:0}
+.deck-list-filter select{width:100%;min-width:0}
+.deck-status-filters{flex-wrap:nowrap;gap:6px}
+.deck-status-filters .deck-in-use-filter{gap:5px;padding:0 9px}
