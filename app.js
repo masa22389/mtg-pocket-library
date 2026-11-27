@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v420";
+const APP_VERSION = "v421";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 const VARIANT_RENDER_LIMIT = 80;
@@ -5731,6 +5731,26 @@ function setDeckTab(tab) {
   if (deckTab === "inUse") renderInUseCards();
 }
 
+// 使用中カード's 詳細検索: the same color (identity), mana value and card type choices as card search, read from the
+// card data already stored with each card, so it works offline. Cards stored without that data may fall outside.
+function inUseCardMatchesFilters(card, { color = "", mana = "", type = "" } = {}) {
+  const identity = card?.colorIdentity || card?.color_identity || card?.colors || [];
+  if (color && !(color === "C" ? identity.length === 0 : color === "M" ? identity.length > 1 : identity.includes(color))) return false;
+  const manaValue = Number(card?.manaValue ?? card?.cmc ?? 0);
+  if (mana && !(mana === "7+" ? manaValue >= 7 : manaValue === Number(mana))) return false;
+  const typeLine = String(card?.typeLine || card?.type_line || "").toLowerCase();
+  return !type || typeLine.includes(type.toLowerCase());
+}
+function inUseFilterValues() {
+  return { color: $("#inUseColor").value, mana: $("#inUseMana").value, type: $("#inUseType").value };
+}
+function updateInUseFilterSummary() {
+  const chips = [["#inUseColor", "色"], ["#inUseMana", "マナ"], ["#inUseType", "タイプ"]]
+    .filter(([selector]) => $(selector).value)
+    .map(([selector, label]) => `${label}:${$(selector).selectedOptions[0]?.textContent || ""}`);
+  $("#inUseFilterSummary").textContent = chips.length ? `詳細条件：${chips.join("・")}` : "詳細条件：指定なし";
+}
+
 function renderInUseCards() {
   const list = $("#inUseCardList");
   const summary = $("#inUseCardSummary");
@@ -5743,8 +5763,11 @@ function renderInUseCards() {
   const query = $("#inUseCardSearch").value.trim();
   const byPrint = state.inUseCardGrouping === "print";
   const groups = byPrint ? inUseCardPrintGroups(state.decks, state.collection) : inUseCardGroups(state.decks, state.collection);
-  const shown = query ? groups.filter(group => collectionCardMatchesText(group.card, query)) : groups;
-  summary.textContent = `使用中デッキ ${deckCount}個・${byPrint ? "" : "カード "}${groups.length}${byPrint ? "行" : "種類"}${query ? `（${shown.length}件が該当）` : ""}`;
+  const filters = inUseFilterValues();
+  const filtering = Boolean(query || filters.color || filters.mana || filters.type);
+  updateInUseFilterSummary();
+  const shown = groups.filter(group => (!query || collectionCardMatchesText(group.card, query)) && inUseCardMatchesFilters(group.card, filters));
+  summary.textContent = `使用中デッキ ${deckCount}個・${byPrint ? "" : "カード "}${groups.length}${byPrint ? "行" : "種類"}${filtering ? `（${shown.length}件が該当）` : ""}`;
   list.innerHTML = shown.length ? shown.map(group => {
     const short = Math.max(0, group.used - group.owned);
     const decks = group.decks.map(({ deck, counts }) => `<button type="button" class="ghost" data-open-deck="${esc(deck.id)}"><span class="in-use-deck-name">${esc(deck.name || "名称未設定")}${deck.format ? `<span class="in-use-deck-format">${esc(deck.format)}</span>` : ""}</span><small>${["commander", "main", "side"].filter(section => counts[section] > 0).map(section => `${sectionLabel(section)} ${counts[section]}`).join("・")}</small></button>`).join("");
@@ -8947,6 +8970,16 @@ els.deckImportInput?.addEventListener("change", async event => {
 });
 document.querySelectorAll("[data-deck-tab]").forEach(button => button.addEventListener("click", () => setDeckTab(button.dataset.deckTab)));
 $("#inUseCardSearch").addEventListener("input", renderInUseCards);
+["#inUseColor", "#inUseMana", "#inUseType"].forEach(selector => $(selector).addEventListener("change", renderInUseCards));
+$("#openInUseAdvanced").addEventListener("click", event => {
+  const panel = $("#inUseAdvancedPanel");
+  panel.hidden = !panel.hidden;
+  event.currentTarget.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+});
+$("#clearInUseFilters").addEventListener("click", () => {
+  ["#inUseColor", "#inUseMana", "#inUseType"].forEach(selector => { $(selector).value = ""; });
+  renderInUseCards();
+});
 $("#inUseCardGrouping").value = state.inUseCardGrouping;
 $("#inUseCardGrouping").addEventListener("change", event => {
   state.inUseCardGrouping = event.target.value === "name" ? "name" : "print";

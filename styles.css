@@ -649,3 +649,15 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .deck-list-filter select{width:100%;min-width:0}
 .deck-status-filters{flex-wrap:nowrap;gap:6px}
 .deck-status-filters .deck-in-use-filter{gap:5px;padding:0 9px}
+
+/* 使用中カードの詳細検索 */
+.in-use-advanced-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:10px}
+.in-use-advanced-row .advanced-search-summary{margin:0}
+.in-use-advanced-row .advanced-search-open{min-height:44px}
+.in-use-advanced-panel{margin-top:8px;padding:10px;border-radius:14px;background:var(--surface)}
+.in-use-advanced-panel[hidden]{display:none}
+.in-use-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end}
+.in-use-filters label{min-width:0}
+.in-use-filters select{width:100%;min-width:0;min-height:46px;font-size:16px}
+.in-use-filters .filter-reset{min-height:46px}
+@media (max-width:560px){.in-use-filters{grid-template-columns:1fr 1fr}.in-use-filters .filter-reset{grid-column:1/-1;width:100%}}

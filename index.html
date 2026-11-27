@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=420">
-  <link rel="stylesheet" href="mobile-inputs.css?v=420">
+  <link rel="stylesheet" href="styles.css?v=421">
+  <link rel="stylesheet" href="mobile-inputs.css?v=421">
 </head>
 <body>
   <header class="app-header">
@@ -186,6 +186,18 @@ const BACKGROUND_THEME_CHROME = {
         <div class="in-use-card-controls">
           <label>カード名で検索<input id="inUseCardSearch" type="search" placeholder="日本語名・英語名" autocomplete="off"></label>
           <label>まとめ方<select id="inUseCardGrouping"><option value="print">収録版・Foil・言語ごと</option><option value="name">カード名でまとめる</option></select></label>
+        </div>
+        <div class="in-use-advanced-row">
+          <p id="inUseFilterSummary" class="advanced-search-summary">詳細条件：指定なし</p>
+          <button id="openInUseAdvanced" class="advanced-search-open" type="button" aria-expanded="false" aria-controls="inUseAdvancedPanel">詳細検索</button>
+        </div>
+        <div id="inUseAdvancedPanel" class="in-use-advanced-panel" hidden>
+          <div class="in-use-filters" aria-label="使用中カードの絞り込み条件">
+            <label>色（固有色）<select id="inUseColor"><option value="">すべて</option><option value="W">白</option><option value="U">青</option><option value="B">黒</option><option value="R">赤</option><option value="G">緑</option><option value="C">無色</option><option value="M">多色</option></select></label>
+            <label>マナ総量<select id="inUseMana"><option value="">すべて</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7+">7以上</option></select></label>
+            <label>カードタイプ<select id="inUseType"><option value="">すべて</option><option value="Creature">クリーチャー</option><option value="Instant">インスタント</option><option value="Sorcery">ソーサリー</option><option value="Artifact">アーティファクト</option><option value="Enchantment">エンチャント</option><option value="Planeswalker">プレインズウォーカー</option><option value="Land">土地</option><option value="Battle">バトル</option><option value="Kindred">同族</option></select></label>
+            <button id="clearInUseFilters" class="filter-reset" type="button">条件をクリア</button>
+          </div>
         </div>
         <p id="inUseCardSummary" class="muted" role="status"></p>
         <div id="inUseCardList" class="in-use-card-list"></div>
@@ -628,12 +640,12 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=420" defer></script>
-  <script src="scanner-host.js?v=420" defer></script>
+  <script src="storage.js?v=421" defer></script>
+  <script src="scanner-host.js?v=421" defer></script>
   <script src="mtg-jp-card-index.js?h=f6bafbfd6fa6" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
-  <script src="scanner/card-images.js?v=420" defer></script>
-  <script src="app.js?v=420" defer></script>
+  <script src="scanner/card-images.js?v=421" defer></script>
+  <script src="app.js?v=421" defer></script>
 </body>
 </html>
