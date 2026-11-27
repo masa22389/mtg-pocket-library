@@ -9,9 +9,13 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v421";
+const APP_VERSION = "v422";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
+// Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
+// empty on screen, but never saved over, so the original stays for recovery; restoring a backup (a forced save) clears it.
+const GUARDED_DATA_KEYS = new Set([KEYS.collection, KEYS.decks, KEYS.purchases, KEYS.favoriteGroups]);
+const unreadableKeys = new Set();
 const VARIANT_RENDER_LIMIT = 80;
 const COLLECTION_RENDER_LIMIT = 50;
 const BACKGROUND_THEMES = window.mtgThemes.backgrounds;
@@ -186,15 +190,31 @@ function applyBackgroundTheme(themeKey = state.backgroundTheme, options = {}) {
 applyBackgroundTheme();
 
 function read(key, fallback) {
-  try { return JSON.parse(appStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  const raw = appStorage.getItem(key);
+  if (raw === null || raw === undefined) return fallback;
+  try {
+    const value = JSON.parse(raw);
+    if (value === null || value === undefined) return fallback;
+    if (!Array.isArray(fallback) || Array.isArray(value)) { unreadableKeys.delete(key); return value; }
+  } catch {}
+  if (GUARDED_DATA_KEYS.has(key)) unreadableKeys.add(key);
+  return fallback;
+}
+const UNREADABLE_LABELS = { [KEYS.collection]: "所持カード", [KEYS.decks]: "デッキ", [KEYS.purchases]: "購入予定", [KEYS.favoriteGroups]: "お気に入りグループ" };
+function warnUnreadableData() {
+  if (!unreadableKeys.size) return;
+  const names = [...unreadableKeys].map(key => UNREADABLE_LABELS[key] || key).join("・");
+  window.mtgStorage.showDataWarning?.(`保存されている${names}のデータを読み込めませんでした。元のデータを上書きしないよう、この項目は保存を止めています。設定の「復元」でバックアップファイルを読み込んで元に戻してください。`);
 }
 
 async function persist(fields = ["collection", "decks", "fx", "priceCache", "cardTrader", "wisdomGuild", "favoriteGroups", "priceSourceMode"], options = {}) {
   try {
     // Most saves change one field: skip fields whose saved text is already identical instead of rewriting everything.
     const entries = fields.map(field => [KEYS[field], field === "priceSourceMode" ? priceSourceMode() : JSON.stringify(field === "priceCache" ? state.priceCache || {} : state[field])])
-      .filter(([key, value]) => value !== appStorage.getItem(key));
+      .filter(([key, value]) => value !== appStorage.getItem(key))
+      .filter(([key]) => options.force || !unreadableKeys.has(key));
     if (entries.length) await appStorage.writeBatch(entries, options);
+    for (const [key] of entries) unreadableKeys.delete(key);
     return true;
   } catch (error) {
     if (error?.name !== "StorageConflictError") throw error;
@@ -8103,6 +8123,7 @@ function buildPurchaseTransfer(purchases, collection, purchaseId, quantity) {
 }
 
 async function savePurchaseTransfer(next) {
+  if (unreadableKeys.has(KEYS.collection) || unreadableKeys.has(KEYS.purchases)) throw new Error("保存データを読み込めなかったため、保存を止めています");
   await appStorage.writeBatch([[KEYS.collection, JSON.stringify(next.collection)], [KEYS.purchases, JSON.stringify(next.purchases)]]);
   state.collection = next.collection;
   state.purchases = next.purchases;
@@ -9664,5 +9685,7 @@ $("#confirmCopyDeckCard").addEventListener("click", confirmCopyDeckCard);
 $("#deckCompareTarget").addEventListener("change", renderDeckComparison);
 window.MtgCardImages?.observe(document);
 // END SCANNER TRIAL BRIDGE
+warnUnreadableData();
 }
-startMtgApp().catch(window.mtgStorage.showStartupError);
+// Storage that never opened, or the app failing after it opened: the two get different messages.
+startMtgApp().catch(error => window.mtgStorage.ready.then(() => (window.mtgStorage.showAppStartupError || window.mtgStorage.showStartupError)(error), () => window.mtgStorage.showStartupError()));

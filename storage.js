@@ -130,10 +130,20 @@ if (typeof window !== "undefined" && !window.MTG_STORAGE_TEST) {
     status.hidden = kind !== "error";
     message.textContent = kind === "error" ? text : "";
   };
-  const showStartupError = () => {
-    notify("error", "保存データを開けませんでした。元データは削除していません。他の画面を閉じて再読み込みしてください。");
+  const addReloadButton = () => {
     if (!status.querySelector("button")) { const button=document.createElement("button"); button.textContent="再読み込み"; button.onclick=()=>location.reload(); status.append(button); }
   };
+  const showStartupError = () => {
+    notify("error", "保存データを開けませんでした。元データは削除していません。他の画面を閉じて再読み込みしてください。");
+    addReloadButton();
+  };
+  // The saved data opened, but the app itself failed while starting: say so, instead of blaming the saved data.
+  const showAppStartupError = error => {
+    notify("error", "アプリの起動中にエラーが発生しました。保存データは変更していません。再読み込みしてください。（" + (error?.name || "Error") + (error?.message ? "：" + String(error.message).slice(0, 120) : "") + "）");
+    addReloadButton();
+  };
+  // A saved item that could not be read stays as it is; the app says so and does not save over it.
+  const showDataWarning = text => notify("error", text);
   startupTimer = setTimeout(() => {
     if (hasError) return;
     message.textContent = "保存データを準備しています。初回は既存データを引き継ぎます…";
@@ -144,6 +154,6 @@ if (typeof window !== "undefined" && !window.MTG_STORAGE_TEST) {
   // Ask the browser not to evict this site's data when the device runs low on space.
   // Chrome grants or denies silently; denial leaves the existing best-effort storage unchanged.
   const persisted = ready.then(() => navigator.storage?.persist?.() ?? false).catch(() => false);
-  window.mtgStorage = {ready, showStartupError, persisted};
+  window.mtgStorage = {ready, showStartupError, showAppStartupError, showDataWarning, persisted};
   ready.then(() => notify("saved", ""), () => {});
 }

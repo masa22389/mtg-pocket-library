@@ -1,7 +1,7 @@
 (async()=>{
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const code=fs.readFileSync(require('node:path').join(__dirname,'../app.js'),'utf8');
-const context={normalizeCardCondition:x=>x||'NM',uid:()=> 'new-owned',state:{},KEYS:{collection:'collection',purchases:'purchases'}};
+const context={normalizeCardCondition:x=>x||'NM',uid:()=> 'new-owned',unreadableKeys:new Set(),state:{},KEYS:{collection:'collection',purchases:'purchases'}};
 vm.createContext(context);
 vm.runInContext(code.slice(code.indexOf('function buildPurchaseTransfer('),code.indexOf("$('#purchaseTransferCancel')")),context);
 const card={id:'wish',scryfallId:'print1',name:'Card',quantity:3,language:'ja',finish:'foil',condition:'NM',location:'',image:'image'};
