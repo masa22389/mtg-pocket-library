@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=424">
-  <link rel="stylesheet" href="mobile-inputs.css?v=424">
+  <link rel="stylesheet" href="styles.css?v=425">
+  <link rel="stylesheet" href="mobile-inputs.css?v=425">
 </head>
 <body>
   <header class="app-header">
@@ -84,7 +84,7 @@ const BACKGROUND_THEME_CHROME = {
           <button id="clearSearchFilters" class="filter-reset" type="button">条件をクリア</button>
         </div>
         <p id="searchStatus" class="muted">Scryfallのカードデータを使用します</p>
-        <div class="search-result-actions"><button id="openReservedList" class="ghost reserved-list-open" type="button">再録禁止一覧</button><button id="clearSearchResults" class="ghost compact" type="button" disabled>検索結果をクリア</button></div>
+        <div class="search-result-actions"><button id="openReservedList" class="ghost reserved-list-open" type="button">再録禁止一覧</button><button id="openSchedule" class="ghost schedule-open" type="button">今後の予定</button><button id="clearSearchResults" class="ghost compact" type="button" disabled>検索結果をクリア</button></div>
         <div id="searchResults" class="search-results"></div>
         <button id="moreSearchResults" type="button" class="ghost compact" hidden>さらに50件表示</button>
       </section>
@@ -392,6 +392,29 @@ const BACKGROUND_THEME_CHROME = {
       <button id="reservedListTop" class="reserved-list-top" type="button" hidden>↑ 上に戻る</button>
     </form>
   </dialog>
+  <dialog id="scheduleDialog" class="schedule-dialog" aria-label="今後の予定">
+    <form method="dialog" class="dialog-card">
+      <button id="closeSchedule" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2>今後の予定</h2>
+      <div class="schedule-filters" role="group" aria-label="予定の種類で絞り込む">
+        <button type="button" data-schedule-filter="" aria-pressed="true">すべて</button><button type="button" data-schedule-filter="release" aria-pressed="false">発売</button><button type="button" data-schedule-filter="event" aria-pressed="false">大会</button><button type="button" data-schedule-filter="rotation" aria-pressed="false">ローテーション</button><button type="button" data-schedule-filter="mine" aria-pressed="false">自分の予定</button>
+      </div>
+      <p id="scheduleStatus" class="muted" role="status"></p>
+      <div id="scheduleList" class="schedule-list"></div>
+      <details class="schedule-add">
+        <summary>自分の予定を追加</summary>
+        <div class="schedule-add-form">
+          <label>日付<input id="myEventDate" type="date"></label>
+          <label>終了日（任意）<input id="myEventEndDate" type="date"></label>
+          <label class="schedule-add-wide">予定<input id="myEventTitle" type="text" maxlength="80" placeholder="例：店舗大会（モダン）"></label>
+          <label class="schedule-add-wide">メモ（任意）<input id="myEventMemo" type="text" maxlength="200" placeholder="例：19時から・参加費1000円"></label>
+          <button id="addMyEvent" type="button">追加</button>
+        </div>
+        <p id="myEventStatus" class="muted" role="status"></p>
+      </details>
+      <p id="scheduleSourceNote" class="muted schedule-source"></p>
+    </form>
+  </dialog>
   <dialog id="purchaseSheet" class="purchase-sheet" aria-label="購入予定カードの操作">
     <div class="purchase-sheet-card">
       <button id="closePurchaseSheet" class="dialog-close" type="button" aria-label="閉じる">×</button>
@@ -640,12 +663,13 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=424" defer></script>
-  <script src="scanner-host.js?v=424" defer></script>
+  <script src="storage.js?v=425" defer></script>
+  <script src="scanner-host.js?v=425" defer></script>
   <script src="mtg-jp-card-index.js?h=f6bafbfd6fa6" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
-  <script src="scanner/card-images.js?v=424" defer></script>
-  <script src="app.js?v=424" defer></script>
+  <script src="mtg-schedule.js?h=e0a0cb0edfe6" defer></script>
+  <script src="scanner/card-images.js?v=425" defer></script>
+  <script src="app.js?v=425" defer></script>
 </body>
 </html>

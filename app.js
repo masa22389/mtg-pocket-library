@@ -9,12 +9,12 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v424";
-const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1" };
+const APP_VERSION = "v425";
+const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
 // empty on screen, but never saved over, so the original stays for recovery; restoring a backup (a forced save) clears it.
-const GUARDED_DATA_KEYS = new Set([KEYS.collection, KEYS.decks, KEYS.purchases, KEYS.favoriteGroups]);
+const GUARDED_DATA_KEYS = new Set([KEYS.collection, KEYS.decks, KEYS.purchases, KEYS.favoriteGroups, KEYS.myEvents]);
 const unreadableKeys = new Set();
 const VARIANT_RENDER_LIMIT = 80;
 const COLLECTION_RENDER_LIMIT = 50;
@@ -28,6 +28,8 @@ const state = {
   cardTrader: read(KEYS.cardTrader, { token: "", expansionMap: null, expansionMapUpdatedAt: 0, blueprintsBySet: {}, blueprintsUpdatedAt: {}, priceUpdatedAt: 0, lastError: "", lastStats: null, priceLanguageMode: "english-reference" }),
   wisdomGuild: read(KEYS.wisdomGuild, { priceUpdatedAt: 0, lastError: "", lastStats: null }),
   favoriteGroups: read(KEYS.favoriteGroups, []),
+  myEvents: read(KEYS.myEvents, []),
+  rotationCards: read(KEYS.rotationCards, {}),
   backupMeta: read(KEYS.backupMeta, { lastExportedAt: 0 }),
   searchResults: [],
   searchGroups: [],
@@ -200,7 +202,7 @@ function read(key, fallback) {
   if (GUARDED_DATA_KEYS.has(key)) unreadableKeys.add(key);
   return fallback;
 }
-const UNREADABLE_LABELS = { [KEYS.collection]: "所持カード", [KEYS.decks]: "デッキ", [KEYS.purchases]: "購入予定", [KEYS.favoriteGroups]: "お気に入りグループ" };
+const UNREADABLE_LABELS = { [KEYS.collection]: "所持カード", [KEYS.decks]: "デッキ", [KEYS.purchases]: "購入予定", [KEYS.favoriteGroups]: "お気に入りグループ", [KEYS.myEvents]: "自分の予定" };
 function warnUnreadableData() {
   if (!unreadableKeys.size) return;
   const names = [...unreadableKeys].map(key => UNREADABLE_LABELS[key] || key).join("・");
@@ -227,7 +229,7 @@ async function persist(fields = ["collection", "decks", "fx", "priceCache", "car
 
 // Another screen (scanner, other tab) saved these keys first: show its data instead of overwriting it.
 function reloadStoredFields(keys) {
-  const fields = ["collection", "decks", "purchases", "fx", "priceCache", "cardTrader", "wisdomGuild", "favoriteGroups"].filter(field => keys.includes(KEYS[field]));
+  const fields = ["collection", "decks", "purchases", "fx", "priceCache", "cardTrader", "wisdomGuild", "favoriteGroups", "myEvents"].filter(field => keys.includes(KEYS[field]));
   for (const field of fields) state[field] = read(KEYS[field], state[field]);
   if (keys.includes(KEYS.priceSourceMode)) state.priceSourceMode = appStorage.getItem(KEYS.priceSourceMode) || state.priceSourceMode;
   if (fields.includes("collection") || fields.includes("favoriteGroups")) { normalizeFavoriteGroups(); renderFavoriteGroupOptions(); }
@@ -1966,6 +1968,7 @@ const JP_NORMALIZED_NAMES = new WeakMap();
 let jpItemsBySet = null;
 
 const SET_JA_NAMES = {
+  nau: "ノークティス：深淵の水府", nac: "ノークティス：深淵の水府 統率者", big: "ビッグ・スコア",
   spm: "マーベル スパイダーマン",
   mar: "マーベル・マテリアル",
   spe: "マーベル スパイダーマン ウェルカム・デッキ",
@@ -8630,6 +8633,253 @@ function scannerDraftsSaved() {
   catch { return null; }
 }
 
+// ===== 今後の予定 =====
+// 発売予定はScryfallのセット一覧（起動時に取得して保存しているもの）から自動で作る。大会・ローテーションは
+// mtg-schedule.js（公式発表をもとに手作業で更新）、自分の予定はこの端末の保存データ（バックアップに含む）。
+const SCHEDULE_TYPE_LABELS = { release: "発売", event: "大会", rotation: "ローテーション", mine: "自分の予定" };
+const RELEASE_SET_TYPES = new Set(["expansion", "core", "masters", "draft_innovation", "commander", "funny", "starter"]);
+const RELEASE_MAIN_SET_TYPES = ["expansion", "core", "masters", "draft_innovation", "funny", "starter", "commander"];
+const SCHEDULE_PAST_DAYS = 30;
+const ROTATION_DECK_FORMATS = { standard: "スタンダード" };
+const ROTATION_CARDS_MAX_AGE = 7 * DAY_MS;
+let scheduleFilter = "";
+const rotationLoading = new Set();
+
+function localDateKey(date = new Date()) {
+  const pad = number => String(number).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+function dateFromKey(key) {
+  const [year, month, day] = String(key || "").split("-").map(Number);
+  return new Date(year, (month || 1) - 1, day || 1);
+}
+function shiftDateKey(key, days) {
+  const date = dateFromKey(key);
+  date.setDate(date.getDate() + days);
+  return localDateKey(date);
+}
+function isDateKey(value) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(value || "")) && localDateKey(dateFromKey(value)) === value;
+}
+function formatScheduleDate(item, today) {
+  const week = "日月火水木金土";
+  const label = (key, withYear) => { const date = dateFromKey(key); return `${withYear ? `${date.getFullYear()}年` : ""}${date.getMonth() + 1}月${date.getDate()}日（${week[date.getDay()]}）`; };
+  const showYear = item.date.slice(0, 4) !== today.slice(0, 4);
+  return item.endDate && item.endDate !== item.date ? `${label(item.date, showYear)}～${label(item.endDate, false)}` : label(item.date, showYear);
+}
+function scheduleCountdown(item, today) {
+  const end = item.endDate || item.date;
+  if (end < today) return "終了";
+  if (item.date <= today) return item.date === end ? "今日" : "開催中";
+  const days = Math.round((dateFromKey(item.date) - dateFromKey(today)) / DAY_MS);
+  return days === 1 ? "明日" : `あと${days}日`;
+}
+function scheduleSetName(set) {
+  return getSetJapaneseName(set.code) || set.name || String(set.code || "").toUpperCase();
+}
+// Sets released on the same day (a set and its Commander decks) are one entry, named after the main set.
+function releaseScheduleItems(sets, today, notes = {}) {
+  const from = shiftDateKey(today, -SCHEDULE_PAST_DAYS);
+  const byDate = new Map();
+  for (const set of sets || []) {
+    if (!RELEASE_SET_TYPES.has(set.set_type) || !isDateKey(set.released_at) || set.released_at < from) continue;
+    if (!byDate.has(set.released_at)) byDate.set(set.released_at, []);
+    byDate.get(set.released_at).push(set);
+  }
+  return [...byDate].map(([date, group]) => {
+    const ordered = [...group].sort((a, b) => RELEASE_MAIN_SET_TYPES.indexOf(a.set_type) - RELEASE_MAIN_SET_TYPES.indexOf(b.set_type) || String(a.code).localeCompare(String(b.code)));
+    const main = ordered[0], others = ordered.slice(1);
+    const note = ordered.map(set => notes[set.code]).find(Boolean);
+    return {
+      id: `release-${date}-${main.code}`, type: "release", date, title: scheduleSetName(main),
+      detail: [others.length ? `同時発売：${others.map(scheduleSetName).join("、")}` : "", note?.detail || ""].filter(Boolean).join("／"),
+      url: note?.url || "", sets: ordered.map(set => set.code),
+    };
+  });
+}
+function scheduleItems(today = localDateKey()) {
+  const schedule = window.MTG_SCHEDULE || {};
+  const from = shiftDateKey(today, -SCHEDULE_PAST_DAYS);
+  const official = (schedule.events || []).filter(item => isDateKey(item.date));
+  const mine = (state.myEvents || []).filter(item => isDateKey(item.date)).map(item => ({ ...item, type: "mine" }));
+  return [...releaseScheduleItems(state.sets, today, schedule.releaseNotes), ...official, ...mine]
+    .filter(item => (item.endDate || item.date) >= from)
+    .sort((a, b) => a.date.localeCompare(b.date) || Object.keys(SCHEDULE_TYPE_LABELS).indexOf(a.type) - Object.keys(SCHEDULE_TYPE_LABELS).indexOf(b.type));
+}
+
+// Cards that leave a format: printed in a leaving set and not in any set that stays. The staying sets are the
+// expansions and core sets released since the oldest leaving set (Scryfall's in: matches any printing of a card).
+function rotationStayingSets(item, sets) {
+  const leaving = new Set(item.leavingSets || []);
+  const oldest = (sets || []).filter(set => leaving.has(set.code)).map(set => set.released_at).sort()[0];
+  if (!oldest) return null;
+  return (sets || []).filter(set => ["expansion", "core"].includes(set.set_type) && set.released_at >= oldest && !leaving.has(set.code)).map(set => set.code).sort();
+}
+function rotationQuery(item, sets) {
+  const staying = rotationStayingSets(item, sets);
+  if (!staying) return "";
+  return `legal:${item.format} -t:basic (${item.leavingSets.map(code => `in:${code}`).join(" or ")})${staying.map(code => ` -in:${code}`).join("")}`;
+}
+function rotationCardKey(card) {
+  return card?.oracleId || card?.oracle_id || "";
+}
+function rotationMatcher(rotating) {
+  const ids = new Set(rotating?.oracleIds || []), names = new Set(rotating?.names || []);
+  return card => {
+    const id = rotationCardKey(card);
+    if (id) return ids.has(id);
+    return Boolean(card?.name) && names.has(normalizeCardName(card.name));
+  };
+}
+// What a rotation takes from this collection and from decks of that format (their latest version; 候補 left out).
+function rotationImpact(item, rotating, collection, decks) {
+  const leaves = rotationMatcher(rotating);
+  const owned = new Map();
+  for (const lot of collection || []) {
+    const quantity = Math.max(0, Number(lot.quantity || 0));
+    if (!quantity || !leaves(lot)) continue;
+    const key = rotationCardKey(lot) || normalizeCardName(lot.name);
+    if (!owned.has(key)) owned.set(key, { card: lot, quantity: 0 });
+    owned.get(key).quantity += quantity;
+  }
+  const formatName = ROTATION_DECK_FORMATS[item.format];
+  const formatDecks = (decks || []).filter(deck => formatName && deck.format === formatName);
+  const affected = formatDecks.map(deck => {
+    const cards = new Map();
+    for (const entry of deckLatestEntries(deck)) {
+      const card = cardForDeckEntry(entry);
+      const quantity = Number(entry.quantity || 0);
+      if (entry.section === "maybe" || !(quantity > 0) || !leaves(card)) continue;
+      const key = rotationCardKey(card) || normalizeCardName(card.name);
+      if (!cards.has(key)) cards.set(key, { card, quantity: 0 });
+      cards.get(key).quantity += quantity;
+    }
+    return { deck, cards: [...cards.values()] };
+  }).filter(result => result.cards.length);
+  const byName = (a, b) => nameOf(a.card).localeCompare(nameOf(b.card), "ja");
+  return {
+    owned: [...owned.values()].sort(byName),
+    decks: affected.map(result => ({ ...result, cards: result.cards.sort(byName) })),
+    formatDeckCount: formatDecks.length,
+  };
+}
+async function loadRotationCards(item, { force = false } = {}) {
+  const query = rotationQuery(item, state.sets);
+  const cached = state.rotationCards?.[item.id];
+  const fresh = cached && cached.query === query && Date.now() - Number(cached.fetchedAt || 0) < ROTATION_CARDS_MAX_AGE;
+  if (!query || rotationLoading.has(item.id) || (fresh && !force) || !navigator.onLine) { renderSchedule(); return; }
+  rotationLoading.add(item.id);
+  renderSchedule();
+  try {
+    const result = await fetchAllScryfallSearch(query, { unique: "cards", order: "name" });
+    if (result.ok) {
+      const cards = result.data.data || [];
+      state.rotationCards = { ...(state.rotationCards || {}), [item.id]: {
+        query, fetchedAt: Date.now(),
+        oracleIds: [...new Set(cards.map(card => card.oracle_id).filter(Boolean))],
+        names: [...new Set(cards.map(card => normalizeCardName(card.name)).filter(Boolean))],
+      } };
+      // A cache, not user data: kept on this device only, never in the backup.
+      await appStorage.setItem(KEYS.rotationCards, JSON.stringify(state.rotationCards)).catch(() => {});
+    } else if (Number(result.error?.status) === 404) {
+      state.rotationCards = { ...(state.rotationCards || {}), [item.id]: { query, fetchedAt: Date.now(), oracleIds: [], names: [] } };
+    } else if (!cached) showToast("ローテーションで落ちるカードを取得できませんでした。通信状態を確認してください");
+  } finally {
+    rotationLoading.delete(item.id);
+    renderSchedule();
+  }
+}
+function rotationCardListHtml(rows) {
+  return `<ul>${rows.map(row => `<li>${esc(nameOf(row.card))} ×${row.quantity}</li>`).join("")}</ul>`;
+}
+function rotationImpactHtml(item, today) {
+  if ((item.date || "") < today) return "";
+  const cached = state.rotationCards?.[item.id];
+  if (rotationLoading.has(item.id)) return `<div class="rotation-impact"><p>落ちるカードを確認しています…</p></div>`;
+  if (!cached) {
+    const reason = !state.sets?.length ? "セット情報がまだないため確認できません。オンラインで開き直してください。" : !navigator.onLine ? "オフラインのため確認できません。" : "";
+    return `<div class="rotation-impact"><p>${reason || "落ちるカードを確認できませんでした。"}</p>${reason ? "" : `<button type="button" class="ghost" data-rotation-refresh="${esc(item.id)}">もう一度確認する</button>`}</div>`;
+  }
+  const impact = rotationImpact(item, cached, state.collection, state.decks);
+  const ownedCopies = impact.owned.reduce((sum, row) => sum + row.quantity, 0);
+  const formatName = ROTATION_DECK_FORMATS[item.format] || item.format;
+  const deckPart = !impact.formatDeckCount
+    ? `<p>${esc(formatName)}のデッキはありません。</p>`
+    : impact.decks.length
+      ? `<details><summary>影響のある${esc(formatName)}のデッキ：${impact.decks.length}個（全${impact.formatDeckCount}個中）</summary>${impact.decks.map(result => `<details class="rotation-deck"><summary>${esc(result.deck.name || "名称未設定のデッキ")}：${result.cards.length}種類・${result.cards.reduce((sum, row) => sum + row.quantity, 0)}枚</summary>${rotationCardListHtml(result.cards)}</details>`).join("")}</details>`
+      : `<p>${esc(formatName)}のデッキ${impact.formatDeckCount}個には、落ちるカードは入っていません。</p>`;
+  const ownedPart = impact.owned.length
+    ? `<details><summary>落ちる所持カード：${impact.owned.length}種類・${ownedCopies}枚</summary>${rotationCardListHtml(impact.owned)}</details>`
+    : "<p>落ちる所持カードはありません。</p>";
+  return `<div class="rotation-impact"><p><strong>あなたのカードへの影響</strong>（落ちるカード ${cached.oracleIds.length.toLocaleString("ja-JP")}種類・${new Date(cached.fetchedAt).toLocaleDateString("ja-JP")}確認）</p>${deckPart}${ownedPart}<button type="button" class="ghost" data-rotation-refresh="${esc(item.id)}">最新の情報で確認し直す</button></div>`;
+}
+function scheduleItemHtml(item, today) {
+  const past = (item.endDate || item.date) < today;
+  const leaving = item.type === "rotation" && item.leavingSets?.length
+    ? `<p>落ちるセット：${esc(item.leavingSets.map(code => { const set = (state.sets || []).find(entry => entry.code === code); return set ? scheduleSetName(set) : getSetJapaneseName(code) || code.toUpperCase(); }).join("、"))}</p>`
+    : "";
+  return `<article class="schedule-item schedule-${item.type}${past ? " past" : ""}">
+    <div class="schedule-date"><strong>${esc(formatScheduleDate(item, today))}</strong><small>${esc(scheduleCountdown(item, today))}</small></div>
+    <div class="schedule-body"><span class="schedule-type">${SCHEDULE_TYPE_LABELS[item.type] || ""}</span><h3>${esc(item.title)}</h3>
+      ${item.place ? `<p>${esc(item.place)}</p>` : ""}${item.detail ? `<p>${esc(item.detail)}</p>` : ""}${item.memo ? `<p>${esc(item.memo)}</p>` : ""}${leaving}
+      ${item.type === "rotation" ? rotationImpactHtml(item, today) : ""}
+      ${/^https:\/\//.test(item.url || "") ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">公式の発表を開く</a>` : ""}
+      ${item.type === "mine" ? `<button type="button" class="ghost schedule-delete" data-delete-my-event="${esc(item.id)}">この予定を削除</button>` : ""}
+    </div></article>`;
+}
+function renderSchedule() {
+  const dialog = $("#scheduleDialog");
+  if (!dialog?.open) return;
+  const today = localDateKey();
+  dialog.querySelectorAll("[data-schedule-filter]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.scheduleFilter === scheduleFilter)));
+  const items = scheduleItems(today).filter(item => !scheduleFilter || item.type === scheduleFilter);
+  $("#scheduleList").innerHTML = items.map(item => scheduleItemHtml(item, today)).join("") || '<p class="muted">表示する予定はありません。</p>';
+  $("#scheduleStatus").textContent = !state.sets?.length ? "発売予定はセット情報を取得してから表示します（オンラインで開き直してください）。" : "";
+  $("#scheduleStatus").hidden = !$("#scheduleStatus").textContent;
+  const checkedAt = window.MTG_SCHEDULE?.checkedAt;
+  $("#scheduleSourceNote").textContent = `大会・ローテーションは公式の発表をもとに手作業で更新しています${checkedAt ? `（最終確認：${checkedAt.replaceAll("-", "/")}）` : ""}。発売予定はScryfallのセット情報から自動で表示します。日付は開催地・発売地の日付です。`;
+}
+function openSchedule() {
+  $("#scheduleDialog").showModal();
+  $("#scheduleDialog .dialog-card").scrollTop = 0;
+  renderSchedule();
+  const today = localDateKey();
+  for (const item of window.MTG_SCHEDULE?.events || []) if (item.type === "rotation" && item.date >= today) loadRotationCards(item);
+}
+async function addMyEvent() {
+  const status = $("#myEventStatus");
+  const date = $("#myEventDate").value, endDate = $("#myEventEndDate").value, title = $("#myEventTitle").value.trim(), memo = $("#myEventMemo").value.trim();
+  if (!isDateKey(date)) { status.textContent = "日付を入力してください"; return; }
+  if (!title) { status.textContent = "予定の名前を入力してください"; return; }
+  if (endDate && (!isDateKey(endDate) || endDate < date)) { status.textContent = "終了日は開始日以降にしてください"; return; }
+  const previous = state.myEvents;
+  state.myEvents = [...(state.myEvents || []), { id: uid(), date, ...(endDate && endDate !== date ? { endDate } : {}), title, ...(memo ? { memo } : {}), createdAt: Date.now() }];
+  try {
+    if (!(await persist(["myEvents"]))) { status.textContent = "別の画面で保存された内容があったため、追加していません。もう一度お試しください。"; renderSchedule(); return; }
+  } catch {
+    state.myEvents = previous;
+    status.textContent = "保存できませんでした。端末の空き容量を確認してください。";
+    return;
+  }
+  ["#myEventDate", "#myEventEndDate", "#myEventTitle", "#myEventMemo"].forEach(selector => { $(selector).value = ""; });
+  status.textContent = `「${title}」を追加しました`;
+  renderSchedule();
+}
+async function deleteMyEvent(id) {
+  const target = (state.myEvents || []).find(item => item.id === id);
+  if (!target || !confirm(`「${target.title}」を削除しますか？`)) return;
+  const previous = state.myEvents;
+  state.myEvents = state.myEvents.filter(item => item.id !== id);
+  try {
+    if (!(await persist(["myEvents"]))) showToast("別の画面で保存された内容があったため、削除していません。もう一度お試しください。");
+    else showToast("予定を削除しました");
+  } catch {
+    state.myEvents = previous;
+    showToast("削除できませんでした。");
+  }
+  renderSchedule();
+}
+
 function backupPayload() {
   const scannerDrafts = scannerDraftsSaved()?.events || [];
   return {
@@ -8648,6 +8898,7 @@ function backupPayload() {
     priceCache: state.priceCache || {},
     fx: state.fx,
     favoriteGroups: state.favoriteGroups,
+    myEvents: state.myEvents,
     scannerDrafts,
     settings: { defaultCardLanguage: state.defaultCardLanguage, deckDisplayMode: state.deckDisplayMode, purchasePriceDisplay: state.purchasePriceDisplay, backgroundTheme: state.backgroundTheme, priceSourceMode: priceSourceMode() },
   };
@@ -8679,6 +8930,7 @@ async function importBackup(file) {
     if (!isRecord(data) || !Array.isArray(data.collection) || !Array.isArray(data.decks) || !data.collection.every(isRecord) || !data.decks.every(isRecord)) throw new Error();
     purchases = data.purchases === undefined ? state.purchases : validatePurchases(data.purchases);
     if (data.scannerDrafts !== undefined && (!Array.isArray(data.scannerDrafts) || !data.scannerDrafts.every(isRecord))) throw new Error();
+    if (data.myEvents !== undefined && (!Array.isArray(data.myEvents) || !data.myEvents.every(isRecord))) throw new Error();
   } catch { showToast("正しいバックアップファイルではありません"); els.importInput.value = ""; return; }
   const incomingTotal = data.collection.reduce((sum, card) => sum + Number(card.quantity || 0), 0);
   const currentTotal = state.collection.reduce((sum, card) => sum + Number(card.quantity || 0), 0);
@@ -8693,11 +8945,12 @@ async function importBackup(file) {
     "",
     data.purchases === undefined ? "このバックアップには購入予定がないため、現在の購入予定は維持します。" : `購入予定：${purchases.length}種類に置き換えます。`,
     data.scannerDrafts === undefined ? "このバックアップにはスキャンの仮リストがないため、現在の仮リストは維持します。" : `スキャンの仮リスト：${data.scannerDrafts.length}件に置き換えます。`,
+    data.myEvents === undefined ? "このバックアップには自分の予定がないため、現在の予定は維持します。" : `自分の予定：${data.myEvents.length}件に置き換えます。`,
     "復元してよろしいですか？",
   ].join("\n");
   if (!confirm(message)) { els.importInput.value = ""; return; }
   // Prepare and save the restored data first; on any failure put the current data back untouched.
-  const restoredFields = ["purchases", "collection", "decks", "priceCache", "fx", "favoriteGroups", "priceSourceMode"];
+  const restoredFields = ["purchases", "collection", "decks", "priceCache", "fx", "favoriteGroups", "priceSourceMode", "myEvents"];
   const previous = Object.fromEntries(restoredFields.map(field => [field, state[field]]));
   try {
     state.purchases = purchases;
@@ -8706,11 +8959,12 @@ async function importBackup(file) {
     state.priceCache = data.priceCache && typeof data.priceCache === "object" ? data.priceCache : {};
     if (data.fx && typeof data.fx === "object") state.fx = data.fx;
     state.favoriteGroups = Array.isArray(data.favoriteGroups) ? data.favoriteGroups : [];
+    if (Array.isArray(data.myEvents)) state.myEvents = data.myEvents;
     if (data.settings?.priceSourceMode) state.priceSourceMode = data.settings.priceSourceMode;
     normalizeCollectionConditions();
     normalizeFavoriteGroups();
     // Restoring intentionally replaces whatever another screen saved.
-    await persist(["collection", "decks", "fx", "priceCache", "cardTrader", "wisdomGuild", "favoriteGroups", "priceSourceMode", "purchases"], { force: true });
+    await persist(["collection", "decks", "fx", "priceCache", "cardTrader", "wisdomGuild", "favoriteGroups", "priceSourceMode", "purchases", "myEvents"], { force: true });
   } catch {
     Object.assign(state, previous);
     renderFavoriteGroupOptions(); renderCollection(); renderDecks(); renderPurchases();
@@ -8947,6 +9201,21 @@ $("#reservedListSets").addEventListener("toggle", event => {
   if (closedAbove) details.querySelector("summary").scrollIntoView({ block: "nearest" });
 }, true);
 $("#closeReservedList").addEventListener("click", () => $("#reservedListDialog").close());
+$("#openSchedule").addEventListener("click", openSchedule);
+$("#closeSchedule").addEventListener("click", () => $("#scheduleDialog").close());
+$("#scheduleDialog .schedule-filters").addEventListener("click", event => {
+  const button = event.target.closest("[data-schedule-filter]");
+  if (!button) return;
+  scheduleFilter = button.dataset.scheduleFilter;
+  renderSchedule();
+});
+$("#scheduleList").addEventListener("click", event => {
+  const remove = event.target.closest("[data-delete-my-event]");
+  if (remove) { deleteMyEvent(remove.dataset.deleteMyEvent); return; }
+  const refresh = event.target.closest("[data-rotation-refresh]");
+  if (refresh) { const item = (window.MTG_SCHEDULE?.events || []).find(entry => entry.id === refresh.dataset.rotationRefresh); if (item) loadRotationCards(item, { force: true }); }
+});
+$("#addMyEvent").addEventListener("click", addMyEvent);
 $("#closePurchaseArtworks").addEventListener("click", () => $("#purchaseArtworksDialog").close());
 $("#purchaseArtworksList").addEventListener("click", event => {
   const lot = purchaseArtworkLots[Number(event.target.closest(".purchase-artwork")?.dataset.index)];
@@ -9244,12 +9513,12 @@ els.cardTraderToken?.addEventListener("focus", () => {
 els.cardTraderToken?.addEventListener("blur", updateCardTraderSettingsUi);
 els.importInput.addEventListener("change", () => els.importInput.files[0] && importBackup(els.importInput.files[0]));
 $("#clearButton").addEventListener("click", async () => {
-  if (!confirm("所持カード・デッキ・購入予定・お気に入りグループ・スキャンの仮リストをすべて削除しますか？")) return;
+  if (!confirm("所持カード・デッキ・購入予定・お気に入りグループ・自分の予定・スキャンの仮リストをすべて削除しますか？")) return;
   // Everything the backup holds is cleared together, including the scanner's list and the last-backup date.
-  await appStorage.writeBatch([[KEYS.collection, "[]"], [KEYS.decks, "[]"], [KEYS.purchases, "[]"], [KEYS.priceCache, "{}"], [KEYS.favoriteGroups, "[]"], [SCANNER_DRAFTS_KEY, null], [KEYS.backupMeta, null]], { force: true });
+  await appStorage.writeBatch([[KEYS.collection, "[]"], [KEYS.decks, "[]"], [KEYS.purchases, "[]"], [KEYS.priceCache, "{}"], [KEYS.favoriteGroups, "[]"], [KEYS.myEvents, "[]"], [SCANNER_DRAFTS_KEY, null], [KEYS.backupMeta, null]], { force: true });
   appStorage.removeLegacy([KEYS.collection, KEYS.decks, KEYS.purchases, KEYS.priceCache, KEYS.favoriteGroups, KEYS.backupMeta]);
   window.mtgScannerHost?.release?.();
-  state.collection = []; state.decks = []; state.purchases = []; state.priceCache = {}; state.favoriteGroups = []; state.backupMeta = { lastExportedAt: 0 };
+  state.collection = []; state.decks = []; state.purchases = []; state.priceCache = {}; state.favoriteGroups = []; state.myEvents = []; state.backupMeta = { lastExportedAt: 0 };
   normalizeFavoriteGroups(); renderFavoriteGroupOptions();
   renderPurchases(); renderCollection(); renderDecks(); renderBackupSummary(); showToast("すべて削除しました");
 });

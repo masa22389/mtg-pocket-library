@@ -30,3 +30,13 @@ The app also skips fields whose saved text is unchanged, so most saves write one
 
 The UI's explicit Delete All action also removes the corresponding migration-time localStorage copies.
 Scanner recognition data has its own IndexedDB database and is not migrated by this change.
+
+Since v422 saved collection, decks, purchases and favorite groups that cannot be read (broken JSON, or not a
+list) are shown as empty but never saved over; a banner asks for a backup restore, which (a forced save) replaces
+them and lifts the hold.
+
+Since v425 two keys are added. `mtg-pocket.myEvents.v1` holds the user's own schedule entries (a list of
+`{id, date, endDate?, title, memo?, createdAt}`); it is guarded like the data above, included in the JSON backup
+as `myEvents`, and a backup without it keeps the current entries. `mtg-pocket.rotationCards.v1` is a cache of
+the cards leaving a format at each rotation in `mtg-schedule.js` (oracle IDs and names from Scryfall), refetched
+after 7 days; it is not part of the backup.

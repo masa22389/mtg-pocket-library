@@ -661,3 +661,40 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .in-use-filters select{width:100%;min-width:0;min-height:46px;font-size:16px}
 .in-use-filters .filter-reset{min-height:46px}
 @media (max-width:560px){.in-use-filters{grid-template-columns:1fr 1fr}.in-use-filters .filter-reset{grid-column:1/-1;width:100%}}
+
+/* 今後の予定 */
+.schedule-open{min-height:44px}
+.schedule-dialog .dialog-card{max-width:760px}
+.schedule-filters{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.schedule-filters button{min-height:44px;padding:0 12px;border-radius:999px;background:#fff;color:var(--green);border:1px solid var(--line);font-size:14px;font-weight:800}
+.schedule-filters button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.schedule-list{display:grid;gap:8px}
+.schedule-item{display:grid;grid-template-columns:minmax(92px,auto) minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--line);border-left-width:5px;border-radius:12px;background:#fff}
+.schedule-item.schedule-release{border-left-color:#3d7bd9}
+.schedule-item.schedule-event{border-left-color:#c58a12}
+.schedule-item.schedule-rotation{border-left-color:#c0392b}
+.schedule-item.schedule-mine{border-left-color:#2e8b57}
+.schedule-item.past{opacity:.6}
+.schedule-date{display:grid;align-content:start;gap:2px;font-size:13px}
+.schedule-date strong{font-size:15px}
+.schedule-date small{color:var(--muted)}
+.schedule-body{min-width:0;display:grid;gap:3px}
+.schedule-body h3{margin:0;font-size:16px;overflow-wrap:anywhere}
+.schedule-body p{margin:0;font-size:13px;overflow-wrap:anywhere}
+.schedule-type{font-size:12px;color:var(--muted)}
+.schedule-body a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.schedule-body .schedule-delete{justify-self:start;min-height:44px}
+.rotation-impact{display:grid;gap:4px;margin-top:6px;padding:8px;border-radius:8px;background:rgba(192,57,43,.07)}
+.rotation-impact details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px}
+.rotation-impact ul{margin:0 0 6px;padding-left:20px;font-size:13px}
+.rotation-impact .rotation-deck{margin-left:8px}
+.rotation-impact button{justify-self:start;min-height:44px}
+.schedule-add{margin-top:12px}
+.schedule-add summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.schedule-add-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+.schedule-add-form label{display:grid;gap:4px;font-size:13px}
+.schedule-add-form input{min-height:44px;font-size:16px}
+.schedule-add-wide{grid-column:1 / -1}
+.schedule-add-form button{min-height:44px;grid-column:1 / -1}
+.schedule-source{font-size:12px;margin-top:12px}
+@media (max-width:420px){.schedule-item{grid-template-columns:1fr;gap:4px}.schedule-date{grid-auto-flow:column;justify-content:start;gap:8px;align-items:baseline}}
