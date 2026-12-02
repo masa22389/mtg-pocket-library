@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v425";
+const APP_VERSION = "v426";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -8820,10 +8820,11 @@ function scheduleItemHtml(item, today) {
     : "";
   return `<article class="schedule-item schedule-${item.type}${past ? " past" : ""}">
     <div class="schedule-date"><strong>${esc(formatScheduleDate(item, today))}</strong><small>${esc(scheduleCountdown(item, today))}</small></div>
-    <div class="schedule-body"><span class="schedule-type">${SCHEDULE_TYPE_LABELS[item.type] || ""}</span><h3>${esc(item.title)}</h3>
+    <div class="schedule-body"><span class="schedule-type">${SCHEDULE_TYPE_LABELS[item.type] || ""}${item.domestic ? "・国内" : ""}</span><h3>${esc(item.title)}</h3>
       ${item.place ? `<p>${esc(item.place)}</p>` : ""}${item.detail ? `<p>${esc(item.detail)}</p>` : ""}${item.memo ? `<p>${esc(item.memo)}</p>` : ""}${leaving}
       ${item.type === "rotation" ? rotationImpactHtml(item, today) : ""}
       ${/^https:\/\//.test(item.url || "") ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">公式の発表を開く</a>` : ""}
+      ${(item.links || []).filter(link => /^https:\/\//.test(link?.url || "")).map(link => `<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label || "関連ページを開く")}</a>`).join("")}
       ${item.type === "mine" ? `<button type="button" class="ghost schedule-delete" data-delete-my-event="${esc(item.id)}">この予定を削除</button>` : ""}
     </div></article>`;
 }
@@ -8832,7 +8833,8 @@ function renderSchedule() {
   if (!dialog?.open) return;
   const today = localDateKey();
   dialog.querySelectorAll("[data-schedule-filter]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.scheduleFilter === scheduleFilter)));
-  const items = scheduleItems(today).filter(item => !scheduleFilter || item.type === scheduleFilter);
+  // 国内大会: official events marked domestic in mtg-schedule.js.
+  const items = scheduleItems(today).filter(item => !scheduleFilter || (scheduleFilter === "domestic" ? item.type === "event" && item.domestic === true : item.type === scheduleFilter));
   $("#scheduleList").innerHTML = items.map(item => scheduleItemHtml(item, today)).join("") || '<p class="muted">表示する予定はありません。</p>';
   $("#scheduleStatus").textContent = !state.sets?.length ? "発売予定はセット情報を取得してから表示します（オンラインで開き直してください）。" : "";
   $("#scheduleStatus").hidden = !$("#scheduleStatus").textContent;

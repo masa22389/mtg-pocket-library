@@ -18,7 +18,11 @@ for (const item of schedule.events) {
   assert.ok(['event', 'rotation'].includes(item.type), item.id);
   assert.ok(c.isDateKey(item.date) && (!item.endDate || (c.isDateKey(item.endDate) && item.endDate >= item.date)), item.id);
   assert.match(item.url, /^https:\/\//, item.id);
+  for (const link of item.links || []) { assert.match(link.url, /^https:\/\//, item.id); assert.ok(link.label, item.id); }
+  assert.ok(item.domestic === undefined || (item.domestic === true && item.type === 'event' && /日本/.test(item.place)), item.id);
 }
+assert.ok(schedule.events.some(item => item.id === 'pc-aichi-2027' && item.domestic && item.date === '2027-02-06'), 'PC Aichi 2027 is listed as a domestic event');
+assert.match(code, /scheduleFilter === "domestic" \? item\.type === "event" && item\.domestic === true/);
 assert.equal(new Set(schedule.events.map(item => item.id)).size, schedule.events.length, 'ids are unique');
 
 const sets = [

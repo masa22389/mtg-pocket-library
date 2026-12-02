@@ -1,8 +1,9 @@
 // 今後の予定（大型大会・ローテーション）。発売予定はScryfallのセット一覧から自動で作るので、ここには載せない。
 // 更新したら node scripts/update-asset-hashes.mjs を実行する。日付は現地日付（YYYY-MM-DD）。
-// checkedAt: 公式の発表を最後に確かめた日。
+// checkedAt: 公式の発表を最後に確かめた日。domestic: true は日本国内の大会（「国内」で絞り込める）。
+// links: 公式ページが複数あるときの追加リンク（label と url）。
 window.MTG_SCHEDULE = {
-  checkedAt: "2026-12-02",
+  checkedAt: "2026-12-03",
   // 発売予定に添える情報（セット略号ごと）。
   releaseNotes: {
     nau: {
@@ -21,6 +22,17 @@ window.MTG_SCHEDULE = {
       // 落ちるセット（Scryfallの略号）。
       leavingSets: ["woe", "lci", "mkm", "otj", "big", "blb", "dsk"],
       url: "https://magic.wizards.com/en/news/announcements/banned-and-restricted-october-12-2026",
+    },
+    {
+      id: "pc-aichi-2027",
+      type: "event",
+      domestic: true,
+      date: "2027-02-06", endDate: "2027-02-07",
+      title: "プレイヤーズコンベンション愛知2027",
+      place: "日本・愛知県（主催：BIG MAGIC）",
+      detail: "チャンピオンズカップファイナル（シーズン5 ラウンド2・スタンダード、地域選手権）を併催。上位16名は東京のプロツアーへ。デッキリスト提出期限：2月5日 22:00",
+      url: "https://mtg-jp.com/events/detail/0000053/",
+      links: [{ label: "チャンピオンズカップファイナルの大会概要", url: "https://ssl.bigmagic.net/championscup/factsheet-final-season5?round=2" }],
     },
     {
       id: "pt-nauctis-2027",
@@ -51,6 +63,7 @@ window.MTG_SCHEDULE = {
       id: "pt-tokyo-2027",
       type: "event",
       date: "2027-05-14", endDate: "2027-05-16",
+      domestic: true,
       title: "プロツアー（2027年 第2戦）",
       place: "日本・東京（MagicCon: Tokyo）",
       detail: "ブースター・ドラフト／スタンダード",
@@ -63,6 +76,16 @@ window.MTG_SCHEDULE = {
       title: "マジック・リミテッド・チャンピオンシップ",
       place: "アメリカ・ミネアポリス",
       url: "https://magic.wizards.com/en/news/announcements/magiccon-heads-to-japan-europe-and-the-us-in-2027",
+    },
+    {
+      id: "spotlight-kamigawa-shizuoka-2027",
+      type: "event",
+      domestic: true,
+      date: "2027-07-24", endDate: "2027-07-25",
+      title: "Magic Spotlight: Kamigawa Titanbreach",
+      place: "日本・静岡県（主催：BIG MAGIC）",
+      detail: "リミテッド",
+      url: "https://magic.wizards.com/en/news/announcements/everything-new-for-competitive-play-in-2027",
     },
     {
       id: "pt-las-vegas-2027",
