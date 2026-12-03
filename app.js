@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v426";
+const APP_VERSION = "v427";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -6619,7 +6619,21 @@ function deckReferencePrice(entries) {
 // Tokens a deck can make, from Scryfall's related-card links. Emblems, dungeons and markers like The Monarch
 // count as tokens here; "combo_piece" links to ordinary cards do not.
 function tokenPartsOf(card) {
-  return (card?.all_parts || []).filter(part => part.name !== card.name && (part.component === "token" || /^(Emblem|Dungeon)\b/.test(part.type_line || "") || part.type_line === "Card"));
+  const parts = (card?.all_parts || []).filter(part => part.name !== card.name && (part.component === "token" || /^(Emblem|Dungeon)\b/.test(part.type_line || "") || part.type_line === "Card"));
+  return makesCopyToken(card) ? [...parts, COPY_TOKEN_PART] : parts;
+}
+
+// Scryfall doesn't link cards to the blank "Copy" token, so it is added when the rules text makes a token copy
+// (myriad, embalm, storm or casualty on a permanent, "create a token that's a copy"). Copies of instants and sorceries aren't tokens.
+const COPY_TOKEN_PART = { id: "4e119457-948d-4ef8-8c27-59fa675f766f", name: "Copy", type_line: "Token", component: "token" };
+function makesCopyToken(card) {
+  const text = [card?.oracle_text, ...(card?.card_faces || []).map(face => face.oracle_text)].filter(Boolean).join("\n");
+  return /\btokens? that(?:'s| are) (?:a )?cop(?:y|ies)\b|\bcop(?:y|ies) (?:of (?:it|that \w+) )?becomes? (?:a )?tokens?\b/i.test(text);
+}
+
+// A dungeon's own tokens (Treasure, Goblin, Skeleton, The Atropal). Its links to other dungeons and venture cards are left out.
+function dungeonTokenParts(detail) {
+  return /^Dungeon\b/.test(detail?.type_line || "") ? (detail.all_parts || []).filter(part => part.component === "token") : [];
 }
 
 function deckTokenLookup(card) {
@@ -6643,9 +6657,11 @@ function buildDeckTokenList(sources, details) {
 }
 
 // Japanese token subtypes, taken by lining up English and Japanese type lines and rules text on Scryfall's Japanese cards.
-const TOKEN_JA_WORDS = {Army:"軍団",Aetherborn:"霊基体",Alien:"エイリアン",Ally:"同盟者",Angel:"天使",Ape:"類人猿",Assassin:"暗殺者","Assembly-Worker":"組立作業員",Astartes:"アスタルテス",Aura:"オーラ",Avatar:"アバター",Badger:"アナグマ",Bat:"コウモリ",Bear:"熊",Beast:"ビースト",Berserker:"狂戦士",Bird:"鳥",Blood:"血",Boar:"猪",Cat:"猫",Centaur:"ケンタウルス",Citizen:"市民",Cleric:"クレリック",Clown:"道化師",Clue:"手掛かり",Construct:"構築物",Crab:"カニ",Dalek:"ダーレク",Demon:"デーモン",Detective:"探偵",Devil:"デビル",Dinosaur:"恐竜",Djinn:"ジン",Dog:"犬",Dragon:"ドラゴン",Drake:"ドレイク",Drone:"ドローン",Druid:"ドルイド",Dryad:"ドライアド",Dwarf:"ドワーフ",Egg:"卵",Elder:"エルダー",Eldrazi:"エルドラージ",Elemental:"エレメンタル",Elephant:"象",Elf:"エルフ",Elk:"大鹿",Equipment:"装備品",Faerie:"フェアリー",Fish:"魚",Food:"食物",Fox:"狐",Fractal:"フラクタル",Frog:"カエル",Fungus:"ファンガス",Gargoyle:"ガーゴイル",Germ:"細菌",Giant:"巨人",Glimmer:"光霊",Gnome:"ノーム",Goat:"ヤギ",Goblin:"ゴブリン",God:"神",Gold:"金",Golem:"ゴーレム",Gremlin:"グレムリン",Griffin:"グリフィン",Halfling:"ハーフリング",Hamster:"ハムスター",Harpy:"ハーピー",Hellion:"ヘリオン",Hero:"英雄",Hippo:"カバ",Homunculus:"ホムンクルス",Horror:"ホラー",Horse:"馬",Human:"人間",Hydra:"ハイドラ",Illusion:"イリュージョン",Imp:"インプ",Incubator:"培養器",Inkling:"墨獣",Insect:"昆虫",Jackal:"ジャッカル",Junk:"ジャンク",Kavu:"カヴー",Kithkin:"キスキン",Knight:"騎士",Kobold:"コボルド",Kor:"コー",Kraken:"クラーケン",Leviathan:"リバイアサン",Lhurgoyf:"ルアゴイフ",Lizard:"トカゲ",Manticore:"マンティコア",Map:"地図",Mercenary:"傭兵",Merfolk:"マーフォーク",Minion:"ミニオン",Minotaur:"ミノタウルス",Mite:"ダニ",Monk:"モンク",Monkey:"猿",Moonfolk:"ムーンフォーク",Mouse:"ハツカネズミ",Mutant:"ミュータント",Myr:"マイア",Necron:"ネクロン",Nightmare:"ナイトメア",Ninja:"忍者",Noble:"貴族",Octopus:"タコ",Ogre:"オーガ",Ooze:"ウーズ",Orc:"オーク",Otter:"カワウソ",Ox:"雄牛",Pegasus:"ペガサス",Pest:"邪魔者",Phyrexian:"ファイレクシアン",Pilot:"操縦士",Pirate:"海賊",Plant:"植物",Possum:"フクロネズミ",Powerstone:"パワーストーン",Rabbit:"兎",Raccoon:"アライグマ",Rat:"ネズミ",Rebel:"レベル",Reflection:"反射",Rhino:"サイ",Robot:"ロボット",Rogue:"ならず者",Role:"役割",Salamander:"サラマンダー",Samurai:"侍",Saproling:"苗木",Satyr:"サテュロス",Scarecrow:"カカシ",Scientist:"科学者",Scion:"末裔",Scorpion:"蠍",Scout:"スカウト",Sculpture:"彫像",Serf:"農奴",Serpent:"海蛇",Servo:"霊気装置",Shaman:"シャーマン",Shapeshifter:"多相の戦士",Shard:"破片",Shark:"サメ",Sheep:"羊",Shrine:"祭殿",Skeleton:"スケルトン",Sliver:"スリヴァー",Slug:"ナメクジ",Snail:"カタツムリ",Snake:"蛇",Soldier:"兵士",Spacecraft:"宇宙船",Spawn:"落とし子",Sphinx:"スフィンクス",Spider:"蜘蛛",Spirit:"スピリット",Squid:"イカ",Squirrel:"リス",Survivor:"生存者",Tentacle:"触手",Thopter:"飛行機械",Thrull:"スラル",Toy:"玩具",Treasure:"宝物",Treefolk:"ツリーフォーク",Troll:"トロール",Turtle:"海亀",Tyranid:"ティラニッド",Vampire:"吸血鬼",Varmint:"匪獣",Vehicle:"機体",Vibranium:"ヴィブラニウム",Villain:"悪人",Wall:"壁",Warlock:"邪術師",Warrior:"戦士",Weird:"奇魔",Whale:"鯨",Wizard:"ウィザード",Wolf:"狼",Worm:"蟲",Wraith:"レイス",Wurm:"ワーム",Zombie:"ゾンビ"};
-const TOKEN_JA_NAMES = { "The Monarch": "統治者", "The Initiative": "イニシアチブ", "The Ring": "指輪", "Poison Counter": "毒カウンター", "Energy Reserve": "エネルギー" };
-const TOKEN_JA_TYPES = { Token: "トークン", Creature: "クリーチャー", Artifact: "アーティファクト", Enchantment: "エンチャント", Land: "土地", Legendary: "伝説の", Snow: "氷雪" };
+const TOKEN_JA_WORDS = {Army:"軍団",Aetherborn:"霊基体",Alien:"エイリアン",Ally:"同盟者",Angel:"天使",Ape:"類人猿",Assassin:"暗殺者","Assembly-Worker":"組立作業員",Astartes:"アスタルテス",Aura:"オーラ",Avatar:"アバター",Badger:"アナグマ",Bat:"コウモリ",Bear:"熊",Beast:"ビースト",Berserker:"狂戦士",Bird:"鳥",Blood:"血",Boar:"猪",Cat:"猫",Centaur:"ケンタウルス",Citizen:"市民",Cleric:"クレリック",Clown:"道化師",Clue:"手掛かり",Construct:"構築物",Crab:"カニ",Dalek:"ダーレク",Demon:"デーモン",Detective:"探偵",Devil:"デビル",Dinosaur:"恐竜",Djinn:"ジン",Dog:"犬",Dragon:"ドラゴン",Drake:"ドレイク",Drone:"ドローン",Druid:"ドルイド",Dryad:"ドライアド",Dwarf:"ドワーフ",Egg:"卵",Elder:"エルダー",Eldrazi:"エルドラージ",Elemental:"エレメンタル",Elephant:"象",Elf:"エルフ",Elk:"大鹿",Equipment:"装備品",Faerie:"フェアリー",Fish:"魚",Food:"食物",Fox:"狐",Fractal:"フラクタル",Frog:"カエル",Fungus:"ファンガス",Gargoyle:"ガーゴイル",Germ:"細菌",Giant:"巨人",Glimmer:"光霊",Gnome:"ノーム",Goat:"ヤギ",Goblin:"ゴブリン",God:"神",Gold:"金",Golem:"ゴーレム",Gremlin:"グレムリン",Griffin:"グリフィン",Halfling:"ハーフリング",Hamster:"ハムスター",Harpy:"ハーピー",Hellion:"ヘリオン",Hero:"英雄",Hippo:"カバ",Homunculus:"ホムンクルス",Horror:"ホラー",Horse:"馬",Human:"人間",Hydra:"ハイドラ",Illusion:"イリュージョン",Imp:"インプ",Incubator:"培養器",Inkling:"墨獣",Insect:"昆虫",Jackal:"ジャッカル",Junk:"ジャンク",Kavu:"カヴー",Kithkin:"キスキン",Knight:"騎士",Kobold:"コボルド",Kor:"コー",Kraken:"クラーケン",Leviathan:"リバイアサン",Lhurgoyf:"ルアゴイフ",Lizard:"トカゲ",Manticore:"マンティコア",Map:"地図",Mercenary:"傭兵",Merfolk:"マーフォーク",Minion:"ミニオン",Minotaur:"ミノタウルス",Mite:"ダニ",Monk:"モンク",Monkey:"猿",Moonfolk:"ムーンフォーク",Mouse:"ハツカネズミ",Mutant:"ミュータント",Myr:"マイア",Necron:"ネクロン",Nightmare:"ナイトメア",Ninja:"忍者",Noble:"貴族",Octopus:"タコ",Ogre:"オーガ",Ooze:"ウーズ",Orc:"オーク",Otter:"カワウソ",Ox:"雄牛",Pegasus:"ペガサス",Pest:"邪魔者",Phyrexian:"ファイレクシアン",Pilot:"操縦士",Pirate:"海賊",Plant:"植物",Possum:"フクロネズミ",Powerstone:"パワーストーン",Rabbit:"兎",Raccoon:"アライグマ",Rat:"ネズミ",Rebel:"レベル",Reflection:"反射",Rhino:"サイ",Robot:"ロボット",Rogue:"ならず者",Role:"役割",Salamander:"サラマンダー",Samurai:"侍",Saproling:"苗木",Satyr:"サテュロス",Scarecrow:"カカシ",Scientist:"科学者",Scion:"末裔",Scorpion:"蠍",Scout:"スカウト",Sculpture:"彫像",Serf:"農奴",Serpent:"海蛇",Servo:"霊気装置",Shaman:"シャーマン",Shapeshifter:"多相の戦士",Shard:"破片",Shark:"サメ",Sheep:"羊",Shrine:"祭殿",Skeleton:"スケルトン",Sliver:"スリヴァー",Slug:"ナメクジ",Snail:"カタツムリ",Snake:"蛇",Soldier:"兵士",Spacecraft:"宇宙船",Spawn:"落とし子",Sphinx:"スフィンクス",Spider:"蜘蛛",Spirit:"スピリット",Squid:"イカ",Squirrel:"リス",Survivor:"生存者",Tentacle:"触手",Thopter:"飛行機械",Thrull:"スラル",Toy:"玩具",Treasure:"宝物",Treefolk:"ツリーフォーク",Troll:"トロール",Turtle:"海亀",Undercity:"地下街",Tyranid:"ティラニッド",Vampire:"吸血鬼",Varmint:"匪獣",Vehicle:"機体",Vibranium:"ヴィブラニウム",Villain:"悪人",Wall:"壁",Warlock:"邪術師",Warrior:"戦士",Weird:"奇魔",Whale:"鯨",Wizard:"ウィザード",Wolf:"狼",Worm:"蟲",Wraith:"レイス",Wurm:"ワーム",Zombie:"ゾンビ"};
+// Dungeon names are the official Japanese ones (Japanese card text and the Battle for Baldur's Gate mechanics article).
+const TOKEN_JA_NAMES = { "The Monarch": "統治者", "The Initiative": "イニシアチブ", "The Ring": "指輪", "Poison Counter": "毒カウンター", "Energy Reserve": "エネルギー", Copy: "コピー",
+  "Lost Mine of Phandelver": "ファンデルヴァーの失われた鉱山", "Dungeon of the Mad Mage": "狂える魔道士の迷宮", "Tomb of Annihilation": "魂を喰らう墓", "Undercity // The Initiative": "地下街／イニシアチブ", Undercity: "地下街" };
+const TOKEN_JA_TYPES = { Token: "トークン", Creature: "クリーチャー", Artifact: "アーティファクト", Enchantment: "エンチャント", Land: "土地", Legendary: "伝説の", Snow: "氷雪", Dungeon: "ダンジョン" };
 
 // A name that is only known subtypes is translated; a proper name stays in English.
 function tokenJapaneseName(name, typeLine = "") {
@@ -6660,7 +6676,8 @@ function tokenJapaneseType(typeLine) {
   const typeWords = types.split(/\s+/).filter(Boolean), subWords = subtypes.split(/\s+/).filter(Boolean);
   if (!typeWords.length || !typeWords.every(word => TOKEN_JA_TYPES[word]) || !subWords.every(word => TOKEN_JA_WORDS[word])) return "";
   const translated = typeWords.map(word => TOKEN_JA_TYPES[word]);
-  const legendary = translated[0] === "伝説の" ? translated.shift() : "";
+  // Scryfall writes both "Legendary Token Creature" and "Token Legendary Creature"; Japanese puts 伝説の first either way.
+  const legendary = translated.includes("伝説の") ? translated.splice(translated.indexOf("伝説の"), 1)[0] : "";
   return legendary + translated.join("・") + (subWords.length ? ` — ${subWords.map(word => TOKEN_JA_WORDS[word]).join("・")}` : "");
 }
 
@@ -6717,8 +6734,16 @@ async function refreshDeckTokens() {
       });
     }
     const sources = [...lookups.values()].map(lookup => ({ name: lookup.name, parts: deckTokenPartsCache.get(lookup.key) || [] }));
-    const partIds = [...new Set(sources.flatMap(source => source.parts.map(part => part.id)))].filter(id => !deckTokenDetailCache.has(id));
-    await fetchDeckTokenChunks(partIds.map(id => ({ id })), card => deckTokenDetailCache.set(card.id, card));
+    const fetchDetails = parts => fetchDeckTokenChunks([...new Set(parts.map(part => part.id))].filter(id => !deckTokenDetailCache.has(id)).map(id => ({ id })), card => deckTokenDetailCache.set(card.id, card));
+    await fetchDetails(sources.flatMap(source => source.parts));
+    // Then the tokens the deck's dungeons make, credited to the dungeon.
+    const dungeons = new Map();
+    sources.flatMap(source => source.parts).forEach(part => {
+      const detail = deckTokenDetailCache.get(part.id), parts = dungeonTokenParts(detail);
+      if (parts.length && !dungeons.has(detail.name)) dungeons.set(detail.name, { name: detail.name, parts, dungeon: true });
+    });
+    await fetchDetails([...dungeons.values()].flatMap(source => source.parts));
+    sources.push(...dungeons.values());
     await loadJapaneseTokenImages();
     if (request !== deckTokenRequest) return;
     deckTokenUnchecked = [...lookups.keys()].filter(key => !deckTokenPartsCache.has(key)).length;
@@ -6750,11 +6775,29 @@ function renderDeckTokens() {
   els.deckTokenStatus.textContent = notes.join("");
   els.deckTokenStatus.hidden = !notes.length;
   const japaneseOn = deckTokenLanguage === "ja";
-  els.deckTokenList.innerHTML = tokens.map(token => {
+  els.deckTokenList.innerHTML = tokens.map((token, index) => {
     const stats = token.power != null ? `${token.power}/${token.toughness}` : "";
-    const image = (deckTokenLanguage === "ja" && deckTokenJaImages?.get(token.oracleId)?.image) || token.image;
-    return `<li>${image ? `<img src="${esc(image)}" alt="" loading="lazy">` : ""}<div><b>${esc(japaneseOn && tokenJapaneseName(token.name, token.typeLine) || token.name)}${stats ? ` <span>${esc(stats)}</span>` : ""}</b><small>${esc(token.typeLine === "Card" ? "補助カード" : japaneseOn && /^Emblem\b/.test(token.typeLine) ? token.name.replace(/ Emblem$/, "") : japaneseOn && tokenJapaneseType(token.typeLine) || token.typeLine)}</small><small>${esc(token.sources.join("、"))}</small></div></li>`;
+    const image = deckTokenImage(token);
+    const name = japaneseOn && tokenJapaneseName(token.name, token.typeLine) || token.name;
+    // Dungeon names are the only sources that aren't the deck's own (already localized) card names.
+    const sources = token.sources.map(source => japaneseOn && TOKEN_JA_NAMES[source] || source);
+    return `<li${image ? ` data-token-index="${index}"` : ""}>${image ? `<button type="button" class="deck-token-image" aria-label="${esc(name)}の画像を拡大"><img src="${esc(image)}" alt="" loading="lazy"></button>` : ""}<div><b>${esc(name)}${stats ? ` <span>${esc(stats)}</span>` : ""}</b><small>${esc(token.typeLine === "Card" ? "補助カード" : japaneseOn && /^Emblem\b/.test(token.typeLine) ? token.name.replace(/ Emblem$/, "") : japaneseOn && tokenJapaneseType(token.typeLine) || token.typeLine)}</small><small>${esc(sources.join("、"))}</small></div></li>`;
   }).join("");
+}
+
+function deckTokenImage(token) {
+  return (deckTokenLanguage === "ja" && deckTokenJaImages?.get(token.oracleId)?.image) || token.image;
+}
+
+// Tapping a token shows its image large; Scryfall's "large" size is sharper than the list's "normal".
+function openTokenImage(index) {
+  const token = deckTokenRows[index], image = token && deckTokenImage(token);
+  if (!image) return;
+  const dialog = $("#tokenImageDialog"), large = $("#tokenImageLarge");
+  large.src = image.replace("/normal/", "/large/");
+  large.onerror = () => { large.onerror = null; large.src = image; };
+  $("#tokenImageCaption").textContent = deckTokenLanguage === "ja" && tokenJapaneseName(token.name, token.typeLine) || token.name;
+  dialog.showModal();
 }
 
 function resetDeckTokenPanel() {
@@ -9250,6 +9293,11 @@ els.savePurchasePriceButton?.addEventListener("click", saveSelectedPurchasePrice
 els.clearPurchasePriceButton?.addEventListener("click", clearSelectedPurchasePrice);
 els.deleteCardButton.addEventListener("click", deleteSelectedOwned);
 els.deckTokenPanel.addEventListener("toggle", () => { if (els.deckTokenPanel.open) refreshDeckTokens(); });
+els.deckTokenList.addEventListener("click", event => {
+  const row = event.target.closest("[data-token-index]");
+  if (row) openTokenImage(Number(row.dataset.tokenIndex));
+});
+$("#tokenImageDialog").addEventListener("click", () => $("#tokenImageDialog").close());
 els.deckTokenLanguage.addEventListener("click", event => {
   const language = event.target.closest("[data-token-language]")?.dataset.tokenLanguage;
   if (!language) return;

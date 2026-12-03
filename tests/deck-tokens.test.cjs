@@ -38,4 +38,24 @@ assert.equal(c.tokenJapaneseType('Token Artifact — Clue'),'トークン・ア�
 assert.equal(c.tokenJapaneseType('Legendary Token Creature — Avatar'),'伝説のトークン・クリーチャー — アバター');
 assert.equal(c.tokenJapaneseType('Token Creature — Nonsense'),'');
 assert.equal(c.tokenJapaneseType('Card'),'');
+// Copy tokens: a permanent with storm, myriad or "a token that's a copy" adds the blank Copy token; spell copies don't.
+assert.deepEqual(names({name:'Stormscale Scion',type_line:'Creature — Dragon',oracle_text:'Flying\nStorm (When you cast this spell, copy it for each spell cast before it this turn. Copies become tokens.)'}),['Copy']);
+assert.equal(c.makesCopyToken({oracle_text:"Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token that's a copy of this creature that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)"}),true);
+assert.equal(c.makesCopyToken({card_faces:[{oracle_text:'Create two tokens that are copies of target creature.'}]}),true);
+assert.equal(c.makesCopyToken({oracle_text:'Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)\nGrapeshot deals 1 damage to any target.'}),false);
+assert.equal(c.makesCopyToken({oracle_text:'Copy target instant or sorcery spell.'}),false);
+// A dungeon's own tokens count; its links to other dungeons and venture cards don't, and other cards give none.
+assert.deepEqual(Array.from(c.dungeonTokenParts({type_line:'Dungeon',all_parts:[{name:'Goblin',component:'token'},{name:'Treasure',component:'token'},{name:'Tomb of Annihilation',component:'combo_piece',type_line:'Dungeon'},{name:'Shortcut Seeker',component:'combo_piece'}]})).map(p=>p.name),['Goblin','Treasure']);
+assert.equal(c.dungeonTokenParts({type_line:'Dungeon — Undercity // Card',all_parts:[{name:'Skeleton',component:'token'}]}).length,1);
+assert.equal(c.dungeonTokenParts({type_line:'Token Artifact — Treasure',all_parts:[{name:'Treasure',component:'token'}]}).length,0);
+assert.equal(c.dungeonTokenParts(undefined).length,0);
+// Dungeons and Copy have Japanese names.
+assert.equal(c.tokenJapaneseName('Lost Mine of Phandelver','Dungeon'),'ファンデルヴァーの失われた鉱山');
+assert.equal(c.tokenJapaneseName('Tomb of Annihilation','Dungeon'),'魂を喰らう墓');
+assert.equal(c.tokenJapaneseName('Undercity // The Initiative','Dungeon — Undercity // Card'),'地下街／イニシアチブ');
+assert.equal(c.tokenJapaneseName('Copy','Token'),'コピー');
+assert.equal(c.tokenJapaneseType('Dungeon'),'ダンジョン');
+assert.equal(c.tokenJapaneseType('Dungeon — Undercity // Card'),'ダンジョン — 地下街');
+assert.equal(c.tokenJapaneseType('Token'),'トークン');
+assert.equal(c.tokenJapaneseType('Token Legendary Creature — God Horror'),'伝説のトークン・クリーチャー — 神・ホラー');
 console.log('PASS: token parts, lookups and the merged list.');

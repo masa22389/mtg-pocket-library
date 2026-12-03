@@ -698,3 +698,8 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .schedule-add-form button{min-height:44px;grid-column:1 / -1}
 .schedule-source{font-size:12px;margin-top:12px}
 @media (max-width:420px){.schedule-item{grid-template-columns:1fr;gap:4px}.schedule-date{grid-auto-flow:column;justify-content:start;gap:8px;align-items:baseline}}
+/* トークン画像の拡大 */
+.deck-token-list li[data-token-index]{cursor:pointer}.deck-token-image{display:block;min-height:44px;padding:0;border:0;background:none;border-radius:5px;cursor:zoom-in}
+.token-image-dialog{padding:0;border:0;background:transparent;box-shadow:none;width:auto;max-width:min(92vw,488px);max-height:none;overflow:visible}.token-image-dialog::backdrop{background:rgba(0,0,0,.78)}
+.token-image-dialog figure{margin:0;display:grid;gap:8px;justify-items:center}.token-image-dialog img{width:min(92vw,488px);max-height:82vh;object-fit:contain;border-radius:4.75%/3.5%}.token-image-dialog figcaption{color:#fff;font-size:16px;font-weight:700;text-align:center}
+.token-image-dialog .dialog-close{position:absolute;top:-12px;right:-6px;min-width:44px;min-height:44px}
