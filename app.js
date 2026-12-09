@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v427";
+const APP_VERSION = "v428";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -4422,13 +4422,20 @@ function renderSelectedVariant() {
 // The 日本語 list shows Japanese printings. Printings Scryfall has only in English (promos, Dragon's Maze split cards,
 // English-only Secret Lairs) stay folded behind a button, so an English promo is not mistaken for a Japanese one; they
 // open by themselves when nothing else is listed or the chosen printing is one of them.
+// Special printings (bundle, Chocobo Track Foil, prerelease, neon ink, serialized and other promos) are always listed,
+// marked 日本語版の画像なし: they have no Japanese counterpart to be mistaken for.
+const ORDINARY_PROMO_TYPES = new Set(["universesbeyond", "boosterfun"]);
+function isSpecialPrint(card) {
+  return card?.promo === true || (card?.promo_types || []).some(type => !ORDINARY_PROMO_TYPES.has(type) && !/^ff[ivx]+$/.test(type));
+}
+
 function renderVariantGallery() {
   const lang = els.variantFilter.value;
   const matching = state.cardVariants.filter(card => !lang || card.lang === lang || card._noLanguagePrint === lang);
-  const localized = matching.filter(card => !card._noLanguagePrint);
+  const localized = matching.filter(card => !card._noLanguagePrint || isSpecialPrint(card));
   const missing = matching.length - localized.length;
   const selectedId = state.selectedCard?.id;
-  const showMissing = state.showNoLanguagePrints || !localized.length || matching.some(card => card._noLanguagePrint && card.id === selectedId);
+  const showMissing = state.showNoLanguagePrints || !localized.some(card => !card._noLanguagePrint) || matching.some(card => card._noLanguagePrint && card.id === selectedId);
   const variants = showMissing ? matching : localized;
   const visibleVariants = variants.slice(0, state.variantRenderLimit || VARIANT_RENDER_LIMIT);
   const jaCount = state.cardVariants.filter(card => card.lang === "ja").length;
