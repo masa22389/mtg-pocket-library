@@ -25,3 +25,14 @@ assert.equal(c.isSpecialPrint({ promo_types: ['serialized', 'headliner', 'univer
 assert.equal(c.isSpecialPrint({ promo_types: ['universesbeyond', 'ffvii', 'boosterfun'] }), false);
 assert.equal(c.isSpecialPrint({ name: 'Turn // Burn' }), false);
 console.log('PASS: shop-picture Japanese printings are added, and English-only printings are folded in the 日本語 list.');
+// FINAL FANTASY scene boxes (FIC #442-465) and Chocobo Bundle (FIC #466-483, FIN #564-571): Scryfall has them in English only.
+const finalFantasy = index.filter(row => row.releasedAt === '2025-12-05' && /^(FIC|FIN)$/.test(row.setCode));
+assert.equal(finalFantasy.length, 50);
+assert.equal(new Set(finalFantasy.map(row => row.scryfallId)).size, 50);
+for (const row of finalFantasy) {
+  assert.equal(row.noScryfallJapanese, true, `${row.setCode} #${row.collectorNumber} is found by a Japanese search`);
+  assert.match(row.images.normal, /^https:\/\/media\.wizards\.com\/2025\/fin\/\w+\/jp_\w+\.webp$/);
+}
+const birds = finalFantasy.find(row => row.collectorNumber === '483');
+assert.deepEqual([birds.jaNames, birds.searchNames], [['極楽鳥'], ['楽園チョコボ']], 'the printed name finds Birds of Paradise without renaming it');
+assert.deepEqual(finalFantasy.find(row => row.collectorNumber === '444').jaNames, ['伝承に記されし白魔術士']);

@@ -41106,5 +41106,1108 @@ window.MTG_JP_CARD_INDEX = [
     },
     "releasedAt": "2026-10-02",
     "setName": "Reality Fracture Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff1",
+    "setCode": "FIC",
+    "collectorNumber": "442",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "王族攫いの騎士、ガーランド"
+    ],
+    "enNames": [
+      "Garland, Royal Kidnapper"
+    ],
+    "scryfallName": "Garland, Royal Kidnapper",
+    "oracleId": "ab914053-4384-415f-b1e8-09fecb5a30b8",
+    "scryfallId": "b81c3f08-9319-4265-a75b-5b12b09aba89",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_8a4917ca0d.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff1",
+    "setCode": "FIC",
+    "collectorNumber": "443",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "伝承に記されし戦士"
+    ],
+    "enNames": [
+      "The Destined Warrior"
+    ],
+    "scryfallName": "The Destined Warrior",
+    "oracleId": "393a5d32-fc8e-422b-a957-59e545a54cb6",
+    "scryfallId": "743ee254-07f1-4d13-9ec7-6cb6358b9303",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_9fe5546684.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff1",
+    "setCode": "FIC",
+    "collectorNumber": "444",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "伝承に記されし白魔術士"
+    ],
+    "enNames": [
+      "The Destined White Mage"
+    ],
+    "scryfallName": "The Destined White Mage",
+    "oracleId": "c8110200-209e-423a-96b7-81a3ac32447c",
+    "scryfallId": "8b52f14c-e6b9-4ad0-8515-6644b201e2ea",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_977b0c7c25.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff1",
+    "setCode": "FIC",
+    "collectorNumber": "445",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "カオス神殿の黒水晶"
+    ],
+    "enNames": [
+      "Chaos Shrine's Black Crystal"
+    ],
+    "scryfallName": "Chaos Shrine's Black Crystal",
+    "oracleId": "b1ffba56-1c1b-44a5-ad8c-097c417ab276",
+    "scryfallId": "417d0d15-4c90-45dc-86f8-4c17fc2dd3f4",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_110f951ad5.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff1",
+    "setCode": "FIC",
+    "collectorNumber": "446",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "伝承に記されしシーフ"
+    ],
+    "enNames": [
+      "The Destined Thief"
+    ],
+    "scryfallName": "The Destined Thief",
+    "oracleId": "7857c7b6-9676-47ac-bb28-d0b4cbda5fa7",
+    "scryfallId": "de95250d-294d-4a0e-8049-e0a877078e2e",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_d1ff96219c.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff1",
+    "setCode": "FIC",
+    "collectorNumber": "447",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "伝承に記されし黒魔術士"
+    ],
+    "enNames": [
+      "The Destined Black Mage"
+    ],
+    "scryfallName": "The Destined Black Mage",
+    "oracleId": "ef2aa67a-9531-495c-85c7-7f745bc19ce1",
+    "scryfallId": "cbba90d0-c45e-4ef1-ba0e-a2160533e27f",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_8fc968bcd3.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff8",
+    "setCode": "FIC",
+    "collectorNumber": "448",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "繋がりし魔女、イデア"
+    ],
+    "enNames": [
+      "Edea, Possessed Sorceress"
+    ],
+    "scryfallName": "Edea, Possessed Sorceress",
+    "oracleId": "7beb7505-b765-486d-a205-78325922a10f",
+    "scryfallId": "6db60c73-5943-49da-9a8a-f4a382a1c0f0",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_443fadd009.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff8",
+    "setCode": "FIC",
+    "collectorNumber": "449",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "導かれし衝突"
+    ],
+    "enNames": [
+      "Fated Clash"
+    ],
+    "scryfallName": "Fated Clash",
+    "oracleId": "610d9f58-4182-49cb-855c-9b6030e7f714",
+    "scryfallId": "bd84f688-a2bb-4f1e-ae24-1a5cf8a05445",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_e96ba8e073.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff8",
+    "setCode": "FIC",
+    "collectorNumber": "450",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "天使の翼、リノア"
+    ],
+    "enNames": [
+      "Rinoa, Angel Wing"
+    ],
+    "scryfallName": "Rinoa, Angel Wing",
+    "oracleId": "47b29cf9-8ef3-4b6a-a9a3-3ab822c5dea4",
+    "scryfallId": "76a9b08e-53f7-48d7-a024-3e2bf2318391",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_ad9a4526f3.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff8",
+    "setCode": "FIC",
+    "collectorNumber": "451",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "バラムのライバル、サイファー"
+    ],
+    "enNames": [
+      "Seifer, Balamb Rival"
+    ],
+    "scryfallName": "Seifer, Balamb Rival",
+    "oracleId": "417b9d9c-0a67-4554-a275-a6ae15a04bfb",
+    "scryfallId": "8a24c7c8-18c6-4e0d-b49b-05c19deaf31e",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_ed2cb73108.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff8",
+    "setCode": "FIC",
+    "collectorNumber": "452",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "決闘者の炎"
+    ],
+    "enNames": [
+      "Duelist's Flame"
+    ],
+    "scryfallName": "Duelist's Flame",
+    "oracleId": "bbc990e4-1601-498f-9031-0cd663139367",
+    "scryfallId": "230e997e-3736-4afd-8571-1cc1b1d6ed96",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_55016dc6fe.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff8",
+    "setCode": "FIC",
+    "collectorNumber": "453",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "ガンブレードの決闘者、スコール"
+    ],
+    "enNames": [
+      "Squall, Gunblade Duelist"
+    ],
+    "scryfallName": "Squall, Gunblade Duelist",
+    "oracleId": "880c2b0a-b708-4f11-a88a-ec990c904602",
+    "scryfallId": "682b9f3c-960b-4600-b650-eefd588071d3",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_9017b59593.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff9",
+    "setCode": "FIC",
+    "collectorNumber": "454",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "輝かしき翼"
+    ],
+    "enNames": [
+      "Brilliant Wings"
+    ],
+    "scryfallName": "Brilliant Wings",
+    "oracleId": "ed06b85a-e85f-47c4-ba90-1664e69a338f",
+    "scryfallId": "c358af5d-61e3-4c4d-9d7d-2f3e43210339",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_36365e97cc.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff9",
+    "setCode": "FIC",
+    "collectorNumber": "455",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "アレクサンダーの裁き"
+    ],
+    "enNames": [
+      "Judgment of Alexander"
+    ],
+    "scryfallName": "Judgment of Alexander",
+    "oracleId": "eb226c0d-a71b-4f9c-9fce-47d61dcfa8f8",
+    "scryfallId": "2327bf49-348c-44e5-9a6b-97ef1c810079",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_05b822d925.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff9",
+    "setCode": "FIC",
+    "collectorNumber": "456",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "メガフレア"
+    ],
+    "enNames": [
+      "Mega Flare"
+    ],
+    "scryfallName": "Mega Flare",
+    "oracleId": "891c6ca5-d238-4ac2-8df4-c6dc9a807562",
+    "scryfallId": "daecaf9c-f327-435a-963b-a4631b6cca5c",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_6b86d804e9.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff9",
+    "setCode": "FIC",
+    "collectorNumber": "457",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "裏稼業の男、サラマンダー"
+    ],
+    "enNames": [
+      "Amarant Coral"
+    ],
+    "scryfallName": "Amarant Coral",
+    "oracleId": "322d2407-fa9f-48d0-bdf0-88f6d24cf865",
+    "scryfallId": "00ef8f06-dfcc-4ffa-a054-b0c81b39dcc0",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_7f41318d77.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff9",
+    "setCode": "FIC",
+    "collectorNumber": "458",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "ビビの根気"
+    ],
+    "enNames": [
+      "Vivi's Persistence"
+    ],
+    "scryfallName": "Vivi's Persistence",
+    "oracleId": "fd4a1f4b-674d-41f3-a9a6-c2b65bf5c1ab",
+    "scryfallId": "be6ba2e4-e657-4a2d-8f5f-255376d861b3",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_243c0de24d.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff9",
+    "setCode": "FIC",
+    "collectorNumber": "459",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "ダガーを探して"
+    ],
+    "enNames": [
+      "Search for Dagger"
+    ],
+    "scryfallName": "Search for Dagger",
+    "oracleId": "9bdd6ece-b78c-4814-ac40-b48f91b405b5",
+    "scryfallId": "9adaef20-1d82-4941-b4bb-a037cf3d63db",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_04de12628c.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff15",
+    "setCode": "FIC",
+    "collectorNumber": "460",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "真の王、ノクティス"
+    ],
+    "enNames": [
+      "Noctis, Heir Apparent"
+    ],
+    "scryfallName": "Noctis, Heir Apparent",
+    "oracleId": "7abe351e-0889-4fc1-91ae-8372bcd28acb",
+    "scryfallId": "c8c69ad3-e999-4beb-85f5-527a00f482da",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_08ca35476c.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff15",
+    "setCode": "FIC",
+    "collectorNumber": "461",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "釣り道具"
+    ],
+    "enNames": [
+      "Fishing Gear"
+    ],
+    "scryfallName": "Fishing Gear",
+    "oracleId": "7d309b18-8dc5-41ee-888c-e275761029e7",
+    "scryfallId": "b2a1b5b3-8d7a-4614-b7f9-d13db5654d03",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_a9d2a03481.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff15",
+    "setCode": "FIC",
+    "collectorNumber": "462",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "チョコボキャンプ・安らぎの場"
+    ],
+    "enNames": [
+      "Chocobo Camp"
+    ],
+    "scryfallName": "Chocobo Camp",
+    "oracleId": "ed77fdf2-59c0-4310-9b12-80d28beeaeef",
+    "scryfallId": "4fcd08ad-4dac-4236-9030-f59e473b3ec7",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_bcd9aee05b.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff15",
+    "setCode": "FIC",
+    "collectorNumber": "463",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "ファンシー・フラッシュ"
+    ],
+    "enNames": [
+      "Flash Photography"
+    ],
+    "scryfallName": "Flash Photography",
+    "oracleId": "a92ae7b0-cbbb-44a8-bfd8-2a68f4c1ce1a",
+    "scryfallId": "2bca2cd2-4d4a-44e4-87c3-732692b77921",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_ab12c5b605.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff15",
+    "setCode": "FIC",
+    "collectorNumber": "464",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "シェフズセレクト"
+    ],
+    "enNames": [
+      "Campsite Cuisine"
+    ],
+    "scryfallName": "Campsite Cuisine",
+    "oracleId": "45f58002-c831-4b35-8b8c-9a502118e2ec",
+    "scryfallId": "ec6d3402-eed6-44be-a572-9ec0678af403",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_4996db90f2.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-scene-box-ff15",
+    "setCode": "FIC",
+    "collectorNumber": "465",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "戦士の心掛け"
+    ],
+    "enNames": [
+      "Warrior's Resolve"
+    ],
+    "scryfallName": "Warrior's Resolve",
+    "oracleId": "e3f68aff-9347-452a-8f26-b344016a275d",
+    "scryfallId": "7263ef64-dc8d-4a58-91b9-ff4f718e53ae",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_ca4b43425d.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "466",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "タタル・タル"
+    ],
+    "enNames": [
+      "Tataru Taru"
+    ],
+    "scryfallName": "Tataru Taru",
+    "oracleId": "70dd5013-f18f-4501-882f-70590c424e20",
+    "scryfallId": "545c98b3-dc78-4070-8dcb-f6a246abce09",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/Lv5VxXSlL9/jp_f7785dd43e.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "467",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "厳格なガード、ルールー"
+    ],
+    "enNames": [
+      "Lulu, Stern Guardian"
+    ],
+    "scryfallName": "Lulu, Stern Guardian",
+    "oracleId": "969fa9b9-161f-461e-8878-9ebcff5a2669",
+    "scryfallId": "99cb1ba3-e16b-414d-8682-fb3b2f350ea2",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_8775c0087b.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "468",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "ニギヤカなガード、リュック"
+    ],
+    "enNames": [
+      "Rikku, Resourceful Guardian"
+    ],
+    "scryfallName": "Rikku, Resourceful Guardian",
+    "oracleId": "81ba75af-eddc-4344-befb-419ebfb855a3",
+    "scryfallId": "b62cd4af-7d7a-4b0b-b2d6-2086281c7b21",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_d8133d2439.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "469",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "瞬唱の魔道士"
+    ],
+    "enNames": [
+      "Snapcaster Mage"
+    ],
+    "scryfallName": "Snapcaster Mage",
+    "oracleId": "2bb2eda7-3b38-4c56-870f-c3218a1056f5",
+    "scryfallId": "4790a887-26dd-4a5f-9b85-10346cb6328b",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_ebc4b50c1e.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "470",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "マテリアハンター、ユフィ"
+    ],
+    "enNames": [
+      "Yuffie, Materia Hunter"
+    ],
+    "scryfallName": "Yuffie, Materia Hunter",
+    "oracleId": "acdcbb49-9d71-4c36-8ccb-650fb11c3a58",
+    "scryfallId": "f8417267-c953-4d58-8a9e-af3d0da01509",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_78176c167a.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "471",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "最後の古代種エアリス"
+    ],
+    "enNames": [
+      "Aerith, Last Ancient"
+    ],
+    "scryfallName": "Aerith, Last Ancient",
+    "oracleId": "d6cba688-faff-4d9f-8148-37d389fa5fb3",
+    "scryfallId": "aa1bd238-a9f5-4145-9668-eb49a3b4c2bf",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_63f7c4d86c.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "472",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "アバランチのリーダー、バレット"
+    ],
+    "enNames": [
+      "Barret, Avalanche Leader"
+    ],
+    "scryfallName": "Barret, Avalanche Leader",
+    "oracleId": "83f776d9-f3b6-40c2-8008-1ace4d110825",
+    "scryfallId": "b39a7df7-12b8-4537-9f17-25dfc6d2a5c6",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_0c9bbe6fac.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "473",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "第三の座、エメトセルク"
+    ],
+    "enNames": [
+      "Emet-Selch of the Third Seat"
+    ],
+    "scryfallName": "Emet-Selch of the Third Seat",
+    "oracleId": "634475d9-a1d7-4146-9a37-645d3d162af1",
+    "scryfallId": "8a38634f-a100-4493-87c3-0ecc51ca565d",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_8aeb92af18.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "474",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "エスティニアン・ヴァーリノ"
+    ],
+    "enNames": [
+      "Estinien Varlineau"
+    ],
+    "scryfallName": "Estinien Varlineau",
+    "oracleId": "29cf1dc2-3a6a-4a8b-8d61-4b6f0e74f271",
+    "scryfallId": "356432cf-a17c-4147-9d02-921960032d0e",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_197ad18257.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "475",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "トレジャーハンター、ロック"
+    ],
+    "enNames": [
+      "Locke, Treasure Hunter"
+    ],
+    "scryfallName": "Locke, Treasure Hunter",
+    "oracleId": "a800bec4-bacc-43f9-a773-dd795959935b",
+    "scryfallId": "af4481b1-43b0-43e6-a9ea-f4ec0a551e61",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_3fe737e0ec.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "476",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "モーグリ族の戦士、モグ"
+    ],
+    "enNames": [
+      "Mog, Moogle Warrior"
+    ],
+    "scryfallName": "Mog, Moogle Warrior",
+    "oracleId": "f18cce8c-8fb6-49a7-8f79-2529c0ee3ecc",
+    "scryfallId": "f8ed092f-3a85-45d5-b986-2d400d6e1bad",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_65696a2293.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "477",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "敬虔なガード、ワッカ"
+    ],
+    "enNames": [
+      "Wakka, Devoted Guardian"
+    ],
+    "scryfallName": "Wakka, Devoted Guardian",
+    "oracleId": "fbd37284-35ff-4409-b6d5-f813c06c4931",
+    "scryfallId": "8e036ebd-1749-4c41-9840-8dc5f69d6c86",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_af79fd1828.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "478",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "平地"
+    ],
+    "enNames": [
+      "Plains"
+    ],
+    "scryfallName": "Plains",
+    "oracleId": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+    "scryfallId": "a8d4a0cf-9bbc-43da-a88c-47cb43fe13af",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_bbdf56b538.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "479",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "島"
+    ],
+    "enNames": [
+      "Island"
+    ],
+    "scryfallName": "Island",
+    "oracleId": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+    "scryfallId": "95ef40f4-7d88-4fb6-bfdd-8d07c96e4ff8",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_edc62817a0.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "480",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "沼"
+    ],
+    "enNames": [
+      "Swamp"
+    ],
+    "scryfallName": "Swamp",
+    "oracleId": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+    "scryfallId": "6c0ea7e6-0659-4944-a997-f46e00340542",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_054108704c.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "481",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "山"
+    ],
+    "enNames": [
+      "Mountain"
+    ],
+    "scryfallName": "Mountain",
+    "oracleId": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+    "scryfallId": "9a58d03b-1b47-4d3c-9d8a-18f20c8f978b",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_a18a279b74.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "482",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "森"
+    ],
+    "enNames": [
+      "Forest"
+    ],
+    "scryfallName": "Forest",
+    "oracleId": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+    "scryfallId": "0a45560e-ce25-45a5-aa43-aa33d1964cd8",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_98b5c8f595.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIC",
+    "collectorNumber": "483",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY 統率者",
+    "jaNames": [
+      "極楽鳥"
+    ],
+    "searchNames": [
+      "楽園チョコボ"
+    ],
+    "enNames": [
+      "Birds of Paradise"
+    ],
+    "scryfallName": "Birds of Paradise",
+    "oracleId": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a",
+    "scryfallId": "9f8b95bd-c709-4259-b3fe-92119b92acae",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_f728a656de.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIN",
+    "collectorNumber": "564",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY",
+    "jaNames": [
+      "ミッドガルの傭兵、クラウド"
+    ],
+    "enNames": [
+      "Cloud, Midgar Mercenary"
+    ],
+    "scryfallName": "Cloud, Midgar Mercenary",
+    "oracleId": "33d2584b-bf29-4c22-bd45-14ba2fb98c0e",
+    "scryfallId": "b358dadc-9cc9-4baf-afec-3b50d0822609",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_133a8e18a4.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIN",
+    "collectorNumber": "565",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY",
+    "jaNames": [
+      "モーグリの商人、スティルツキン"
+    ],
+    "enNames": [
+      "Stiltzkin, Moogle Merchant"
+    ],
+    "scryfallName": "Stiltzkin, Moogle Merchant",
+    "oracleId": "958c2a27-9fb1-42b4-a0ef-296584763a98",
+    "scryfallId": "c7d9c54d-edec-40a8-82d8-b12cee7daa21",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_5e6f787499.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIN",
+    "collectorNumber": "566",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY",
+    "jaNames": [
+      "新生エオルゼア"
+    ],
+    "enNames": [
+      "A Realm Reborn"
+    ],
+    "scryfallName": "A Realm Reborn",
+    "oracleId": "fd230ab5-874e-4827-9b5c-6d39d079cee6",
+    "scryfallId": "13f4b6f3-736f-4f33-9d05-9bfd0b05b214",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_5057c02c12.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIN",
+    "collectorNumber": "567",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY",
+    "jaNames": [
+      "ティファ・ロックハート"
+    ],
+    "enNames": [
+      "Tifa Lockhart"
+    ],
+    "scryfallName": "Tifa Lockhart",
+    "oracleId": "878df304-9d6d-4ce9-b65b-1439c251f3e0",
+    "scryfallId": "39a038ed-9ed9-4a32-9613-989e4809ec94",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_9455dfc419.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIN",
+    "collectorNumber": "568",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY",
+    "jaNames": [
+      "旅するチョコボ"
+    ],
+    "enNames": [
+      "Traveling Chocobo"
+    ],
+    "scryfallName": "Traveling Chocobo",
+    "oracleId": "2e5675d3-3fb0-43b5-a65c-95aacbe48bf9",
+    "scryfallId": "f58e882a-c59f-4f72-91b5-0291f8360a2c",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_a290bc9b89.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIN",
+    "collectorNumber": "569",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY",
+    "jaNames": [
+      "桃源郷の探求者、チョコ"
+    ],
+    "enNames": [
+      "Choco, Seeker of Paradise"
+    ],
+    "scryfallName": "Choco, Seeker of Paradise",
+    "oracleId": "7979bf83-5091-4e62-8885-ca1833a97306",
+    "scryfallId": "1ce688fa-1fdb-4acd-b9b0-bf7325a6b8e0",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_dbf315bcda.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIN",
+    "collectorNumber": "570",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY",
+    "jaNames": [
+      "迷える黒魔道士、ビビ"
+    ],
+    "enNames": [
+      "Vivi Ornitier"
+    ],
+    "scryfallName": "Vivi Ornitier",
+    "oracleId": "0452be2a-e97a-4269-a9e3-b616265ecb2e",
+    "scryfallId": "25ef2d44-c261-4511-b96f-85e7a291e318",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_9859192e48.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://magic.wizards.com/ja/products/final-fantasy/card-image-gallery?cigproduct=fin-products-chocobo-bundle",
+    "setCode": "FIN",
+    "collectorNumber": "571",
+    "setNameJa": "マジック：ザ・ギャザリング——FINAL FANTASY",
+    "jaNames": [
+      "スピラの希望、ユウナ"
+    ],
+    "enNames": [
+      "Yuna, Hope of Spira"
+    ],
+    "scryfallName": "Yuna, Hope of Spira",
+    "oracleId": "3dee768a-612c-4960-bad2-2fe5b83a70c3",
+    "scryfallId": "d9228c15-06d1-4701-8619-1ad08d63275a",
+    "noScryfallJapanese": true,
+    "images": {
+      "normal": "https://media.wizards.com/2025/fin/L1V561F5J6AU/jp_24c833f2a6.webp"
+    },
+    "releasedAt": "2025-12-05",
+    "setName": "Final Fantasy"
   }
 ];
