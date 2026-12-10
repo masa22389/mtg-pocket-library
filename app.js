@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v429";
+const APP_VERSION = "v430";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -3237,6 +3237,13 @@ function localizeJapaneseFaceNames(value) {
   ).join(" // ");
 }
 
+// A printing can carry another name than its card: FCA #42 刃を咲かせる者、ナジーラ is printed as クラウド・ストライフ.
+const PRINTED_NAME_BY_PRINT = new Map(MTG_JP_CARD_INDEX.filter(item => item.searchNames?.length)
+  .map(item => [`${item.setCode}:${item.collectorNumber}`.toLowerCase(), item.searchNames[0]]));
+function printedNameOf(card) {
+  return PRINTED_NAME_BY_PRINT.get(`${card?.set || card?.setCode || ""}:${card?.collector_number || card?.collectorNumber || ""}`.toLowerCase()) || "";
+}
+
 function displayJaNamesForIndexItem(item) {
   const names = item?.jaNames || [];
   const cleanNames = names.map(stripJapaneseReadings).map(localizeJapaneseFaceNames).filter(Boolean);
@@ -3516,6 +3523,23 @@ async function fetchLocalSearchCandidates(query, filters, exactMatch, maxCards =
     .sort((a, b) => (localOrder.get(a.item) ?? 9999) - (localOrder.get(b.item) ?? 9999))
     .map(entry => (preferJpDisplay && entry.item ? { ...entry.card, _preferJpDisplay: true } : entry.card))
     .slice(0, maxCards);
+  // Found by the name on one printing (クラウド・ストライフ): show that printing instead of the card's usual one.
+  const printedItems = exactMatch ? [] : localItems.filter(item => (item.searchNames || []).some(name => normalizeAliasKey(name).includes(queryKey))
+    && !(item.jaNames || []).some(name => normalizeAliasKey(name).includes(queryKey))).slice(0, 12);
+  if (queryKey && printedItems.length) {
+    const wantsJapanese = /\blang:ja\b/i.test(filters);
+    const prints = printedItems.map(item => `(set:${item.setCode} cn:"${item.collectorNumber}")`).join(" or ");
+    const result = await fetchScryfallSearch(`(${prints}) ${wantsJapanese ? `${stripLanguageFilter(filters)} (lang:ja or lang:en)` : filters}`.replace(/\s+/g, " ").trim(), { unique: "prints" });
+    for (const item of result.ok ? printedItems : []) {
+      const found = result.data.data.filter(card => card.oracle_id === item.oracleId);
+      const card = wantsJapanese
+        ? found.find(print => print.lang === "ja") || (found[0] && item.noScryfallJapanese ? supplementalJpVariantForCard(found[0]) : null)
+        : found[0];
+      if (!card || seen.has(card.oracle_id)) continue;
+      seen.add(card.oracle_id);
+      cards.push(card);
+    }
+  }
   for (const [queryIndex, scryfallQuery] of queries.entries()) {
     const result = await (exactMatch ? fetchScryfallSearch : fetchAllScryfallSearch)(scryfallQuery, exactMatch
       ? { unique: "prints", order: "released", dir: "desc" }
@@ -3586,6 +3610,8 @@ function localIndexItemsForSet(setCode) {
   if (!jpItemsBySet) {
     jpItemsBySet = new Map();
     for (const item of JP_CARD_SEARCH_INDEX) {
+      // A row that only adds a printed name repeats a card already listed.
+      if (item.searchNames && !item.scryfallId) continue;
       const key = String(item.setCode || "").trim().toLocaleLowerCase("en");
       if (!jpItemsBySet.has(key)) jpItemsBySet.set(key, []);
       jpItemsBySet.get(key).push(item);
@@ -3868,7 +3894,7 @@ function renderSearchResults(append = false) {
   const html = (group, index) => `
     <button class="search-result" data-index="${index}">
       <img ${localizedImageAttrs(group.card)} src="${esc(imageOf(group.card))}" alt="" loading="lazy" decoding="async">
-      <span><strong>${esc(nameOf(group.card))}</strong><small><span class="language-tag">日英版</span>${altNameOf(group.card) ? `${esc(altNameOf(group.card))} · ` : ""}タップして別イラストを選択</small></span>
+      <span><strong>${esc(nameOf(group.card))}</strong><small><span class="language-tag">日英版</span>${printedNameOf(group.card) ? `カード上の名前：${esc(printedNameOf(group.card))} · ` : ""}${altNameOf(group.card) ? `${esc(altNameOf(group.card))} · ` : ""}タップして別イラストを選択</small></span>
     </button>`;
   if (!append) els.searchResults.innerHTML = visibleGroups.map(html).join("");
   else els.searchResults.insertAdjacentHTML("beforeend", visibleGroups.slice(oldButtons.length).map((group, index) => html(group, index + oldButtons.length)).join(""));
@@ -4409,7 +4435,7 @@ function renderSelectedVariant() {
   const card = state.selectedCard;
   const owned = selectedOwnedCard();
   const backImage = backImageOf(card);
-  els.cardPreview.innerHTML = `<div class="card-detail-preview"><div class="card-detail-images${backImage ? " two-faces" : ""}"><img class="card-detail-image" ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="${esc(nameOf(card))}">${backImage ? `<img class="card-detail-image card-detail-back" ${localizedImageAttrs(card, 1)} src="${esc(backImage)}" alt="${esc(altNameOf(card) || nameOf(card))} 裏面">` : ""}</div><div><span class="eyebrow">${esc((card.set || "").toUpperCase())} #${esc(card.collector_number)} · ${displayLanguageLabel(card)}</span>${reservedBadge(card)}<h2>${esc(nameOf(card))}</h2><p class="muted">${altNameOf(card) ? `${esc(altNameOf(card))}<br>` : ""}${esc(typeOf(card))}</p></div></div>`;
+  els.cardPreview.innerHTML = `<div class="card-detail-preview"><div class="card-detail-images${backImage ? " two-faces" : ""}"><img class="card-detail-image" ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="${esc(nameOf(card))}">${backImage ? `<img class="card-detail-image card-detail-back" ${localizedImageAttrs(card, 1)} src="${esc(backImage)}" alt="${esc(altNameOf(card) || nameOf(card))} 裏面">` : ""}</div><div><span class="eyebrow">${esc((card.set || "").toUpperCase())} #${esc(card.collector_number)} · ${displayLanguageLabel(card)}</span>${reservedBadge(card)}<h2>${esc(nameOf(card))}</h2><p class="muted">${printedNameOf(card) ? `カード上の名前：${esc(printedNameOf(card))}<br>` : ""}${altNameOf(card) ? `${esc(altNameOf(card))}<br>` : ""}${esc(typeOf(card))}</p></div></div>`;
   els.cardQuantity.value = initialCardOwnedQuantity(state.cardDialogMode, selectedOwnedQuantity());
   els.cardCondition.value = normalizeCardCondition(owned?.condition || "NM");
   els.cardFinish.value = owned?.finish || defaultCardFinish(card);
@@ -8358,7 +8384,7 @@ function renderPurchaseSearchResults() {
   $("#purchaseSearchResults").innerHTML = visible.map((card, index) => `
     <button type="button" class="search-result" data-index="${index}">
       <img ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="" loading="lazy" decoding="async">
-      <span><strong>${esc(nameOf(card))}</strong><small>${altNameOf(card) ? `${esc(altNameOf(card))} · ` : ""}タップして版を選び、購入予定に追加</small></span>
+      <span><strong>${esc(nameOf(card))}</strong><small>${printedNameOf(card) ? `カード上の名前：${esc(printedNameOf(card))} · ` : ""}${altNameOf(card) ? `${esc(altNameOf(card))} · ` : ""}タップして版を選び、購入予定に追加</small></span>
     </button>`).join("");
   $("#closePurchaseSearchResults").hidden = !purchaseSearchCards.length;
   const more = $("#morePurchaseSearchResults");

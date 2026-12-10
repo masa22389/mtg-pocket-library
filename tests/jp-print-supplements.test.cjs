@@ -35,4 +35,16 @@ for (const row of finalFantasy) {
 }
 const birds = finalFantasy.find(row => row.collectorNumber === '483');
 assert.deepEqual([birds.jaNames, birds.searchNames], [['極楽鳥'], ['楽園チョコボ']], 'the printed name finds Birds of Paradise without renaming it');
+// 継承史 (FCA): all 64 cards can be found by the name printed on them, and keep their own card name.
+const throughTheAges = index.filter(row => row.setCode === 'FCA');
+assert.equal(new Set(throughTheAges.map(row => row.collectorNumber)).size, 64);
+for (const row of throughTheAges) assert.equal(row.searchNames.length === 1 && row.searchNames[0] !== row.jaNames[0], true);
+const cloud = throughTheAges.find(row => row.collectorNumber === '42');
+assert.deepEqual([cloud.jaNames, cloud.searchNames, cloud.enNames], [['刃を咲かせる者、ナジーラ'], ['クラウド・ストライフ'], ['Najeela, the Blade-Blossom']]);
+const printed = { MTG_JP_CARD_INDEX: index };
+vm.createContext(printed);
+vm.runInContext(code.slice(code.indexOf('const PRINTED_NAME_BY_PRINT'), code.indexOf('function displayJaNamesForIndexItem(')), printed);
+assert.equal(printed.printedNameOf({ set: 'fca', collector_number: '42' }), 'クラウド・ストライフ');
+assert.equal(printed.printedNameOf({ setCode: 'FIC', collectorNumber: '483' }), '楽園チョコボ');
+assert.equal(printed.printedNameOf({ set: 'cmr', collector_number: '514' }), '');
 assert.deepEqual(finalFantasy.find(row => row.collectorNumber === '444').jaNames, ['伝承に記されし白魔術士']);

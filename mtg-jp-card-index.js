@@ -42209,5 +42209,1221 @@ window.MTG_JP_CARD_INDEX = [
     },
     "releasedAt": "2025-12-05",
     "setName": "Final Fantasy"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "1",
+    "jaNames": [
+      "輝かしい聖戦士、エーデリン"
+    ],
+    "searchNames": [
+      "光の英雄"
+    ],
+    "enNames": [
+      "Adeline, Resplendent Cathar"
+    ],
+    "scryfallName": "Adeline, Resplendent Cathar",
+    "oracleId": "38515f89-348b-4cf3-b7bd-1f6fe4ce2fba",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "2",
+    "jaNames": [
+      "イーオスのレインジャー長"
+    ],
+    "searchNames": [
+      "サンドリア騎士団"
+    ],
+    "enNames": [
+      "Ranger-Captain of Eos"
+    ],
+    "scryfallName": "Ranger-Captain of Eos",
+    "oracleId": "cada3481-cc2b-4412-b9b5-0436af53aad2",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "3",
+    "jaNames": [
+      "上級建設官、スラム"
+    ],
+    "searchNames": [
+      "剣士、フリオニール"
+    ],
+    "enNames": [
+      "Sram, Senior Edificer"
+    ],
+    "scryfallName": "Sram, Senior Edificer",
+    "oracleId": "7e00b0cd-d212-4604-ba07-da21f4fe00b0",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "4",
+    "jaNames": [
+      "対抗呪文"
+    ],
+    "searchNames": [
+      "のばらの反乱軍"
+    ],
+    "enNames": [
+      "Counterspell"
+    ],
+    "scryfallName": "Counterspell",
+    "oracleId": "cc187110-1148-4090-bbb8-e205694a39f5",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "5",
+    "jaNames": [
+      "最高工匠卿、ウルザ"
+    ],
+    "searchNames": [
+      "ティナ・ブランフォード"
+    ],
+    "enNames": [
+      "Urza, Lord High Artificer"
+    ],
+    "scryfallName": "Urza, Lord High Artificer",
+    "oracleId": "e87906d2-db1a-4e19-b910-adb4eb339945",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "6",
+    "jaNames": [
+      "造物の学者、ヴェンセール"
+    ],
+    "searchNames": [
+      "魔王ザンデ"
+    ],
+    "enNames": [
+      "Venser, Shaper Savant"
+    ],
+    "scryfallName": "Venser, Shaper Savant",
+    "oracleId": "0f41cefc-d6ff-4db7-ba35-502b7e081de1",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "7",
+    "jaNames": [
+      "ボーラスの城塞"
+    ],
+    "searchNames": [
+      "がれきの塔"
+    ],
+    "enNames": [
+      "Bolas's Citadel"
+    ],
+    "scryfallName": "Bolas's Citadel",
+    "oracleId": "2bd111bb-ce02-414c-b5b7-e0e037d8d96b",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "8",
+    "jaNames": [
+      "暗黒の儀式"
+    ],
+    "searchNames": [
+      "永遠の闇"
+    ],
+    "enNames": [
+      "Dark Ritual"
+    ],
+    "scryfallName": "Dark Ritual",
+    "oracleId": "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "9",
+    "jaNames": [
+      "致命的な一押し"
+    ],
+    "searchNames": [
+      "ビッグブリッジの死闘"
+    ],
+    "enNames": [
+      "Fatal Push"
+    ],
+    "scryfallName": "Fatal Push",
+    "oracleId": "16437a83-be52-44cd-a768-a767c9347eb2",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "10",
+    "jaNames": [
+      "厳格な者、コンラッド卿"
+    ],
+    "searchNames": [
+      "漆黒の甲冑、ゴルベーザ"
+    ],
+    "enNames": [
+      "Syr Konrad, the Grim"
+    ],
+    "scryfallName": "Syr Konrad, the Grim",
+    "oracleId": "14c3ff84-1e82-4606-a433-869fc52cc382",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "11",
+    "jaNames": [
+      "スランの医師、ヨーグモス"
+    ],
+    "searchNames": [
+      "世界を支配せんとする者、皇帝"
+    ],
+    "enNames": [
+      "Yawgmoth, Thran Physician"
+    ],
+    "scryfallName": "Yawgmoth, Thran Physician",
+    "oracleId": "a1e232c0-dc38-47be-a5a0-f68bc1d86a29",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "12",
+    "jaNames": [
+      "エインシャント・カッパー・ドラゴン"
+    ],
+    "searchNames": [
+      "グルグ火山の赤竜"
+    ],
+    "enNames": [
+      "Ancient Copper Dragon"
+    ],
+    "scryfallName": "Ancient Copper Dragon",
+    "oracleId": "48daee9d-ddaf-410f-8c3a-12fa1064ab56",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "13",
+    "jaNames": [
+      "山賊の頭、伍堂"
+    ],
+    "searchNames": [
+      "武人ギルガメッシュ"
+    ],
+    "enNames": [
+      "Godo, Bandit Warlord"
+    ],
+    "scryfallName": "Godo, Bandit Warlord",
+    "oracleId": "f890d51a-dc90-4179-8423-4738a72a527c",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "14",
+    "jaNames": [
+      "鍛冶の神、パーフォロス"
+    ],
+    "searchNames": [
+      "ケフカ・パラッツォ"
+    ],
+    "enNames": [
+      "Purphoros, God of the Forge"
+    ],
+    "scryfallName": "Purphoros, God of the Forge",
+    "oracleId": "4fdbbec2-e921-4b63-958d-f9ba1e417197",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "15",
+    "jaNames": [
+      "迷える探求者、梓"
+    ],
+    "searchNames": [
+      "セーラ姫"
+    ],
+    "enNames": [
+      "Azusa, Lost but Seeking"
+    ],
+    "scryfallName": "Azusa, Lost but Seeking",
+    "oracleId": "6c2c8bf3-9bf8-4a86-89d3-3bb36260dc51",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "16",
+    "jaNames": [
+      "ニクス咲きの古きもの"
+    ],
+    "searchNames": [
+      "雲海の魔人"
+    ],
+    "enNames": [
+      "Nyxbloom Ancient"
+    ],
+    "scryfallName": "Nyxbloom Ancient",
+    "oracleId": "8b610f8f-c8dd-4eeb-bc6e-3bc706d5f63e",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "17",
+    "jaNames": [
+      "統べるもの、ジョダー"
+    ],
+    "searchNames": [
+      "光の戦士"
+    ],
+    "enNames": [
+      "Jodah, the Unifier"
+    ],
+    "scryfallName": "Jodah, the Unifier",
+    "oracleId": "490a8045-e160-4ccf-a05e-658ad2b7ac2d",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "18",
+    "jaNames": [
+      "織り手のティムナ"
+    ],
+    "searchNames": [
+      "セシル・ハーヴィ"
+    ],
+    "enNames": [
+      "Tymna the Weaver"
+    ],
+    "scryfallName": "Tymna the Weaver",
+    "oracleId": "d15642e4-e61c-4d29-af48-de837991245e",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "19",
+    "jaNames": [
+      "軍団のまとめ役、ウィノータ"
+    ],
+    "searchNames": [
+      "バッツ・クラウザー"
+    ],
+    "enNames": [
+      "Winota, Joiner of Forces"
+    ],
+    "scryfallName": "Winota, Joiner of Forces",
+    "oracleId": "02598a35-1b11-4abe-89cd-fc44c8c36c15",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "20",
+    "jaNames": [
+      "クルーグの災い魔、トラクソス"
+    ],
+    "searchNames": [
+      "バブイルの巨人"
+    ],
+    "enNames": [
+      "Traxos, Scourge of Kroog"
+    ],
+    "scryfallName": "Traxos, Scourge of Kroog",
+    "oracleId": "c1c78144-b335-4d22-a668-9173ab6a0d04",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "21",
+    "jaNames": [
+      "アクローマの意志"
+    ],
+    "searchNames": [
+      "神凪の祝福"
+    ],
+    "enNames": [
+      "Akroma's Will"
+    ],
+    "scryfallName": "Akroma's Will",
+    "oracleId": "fd949f82-fc10-4e37-8aa9-6c7569fe3c55",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "22",
+    "jaNames": [
+      "模範となる者、ダニサ・キャパシェン"
+    ],
+    "searchNames": [
+      "スコール・レオンハート"
+    ],
+    "enNames": [
+      "Danitha Capashen, Paragon"
+    ],
+    "scryfallName": "Danitha Capashen, Paragon",
+    "oracleId": "4b6377da-83e7-4519-9582-16a9c16b8faa",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "23",
+    "jaNames": [
+      "帰還した王、ケンリス"
+    ],
+    "searchNames": [
+      "ノクティス・ルシス・チェラム"
+    ],
+    "enNames": [
+      "Kenrith, the Returned King"
+    ],
+    "scryfallName": "Kenrith, the Returned King",
+    "oracleId": "d209b948-9afb-4fd1-a961-72c87282878c",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "24",
+    "jaNames": [
+      "第三の道のロラン"
+    ],
+    "searchNames": [
+      "ガーネット・ティル・アレクサンドロス17世"
+    ],
+    "enNames": [
+      "Loran of the Third Path"
+    ],
+    "scryfallName": "Loran of the Third Path",
+    "oracleId": "b3d81980-76f2-44e2-b1c9-01e30c726312",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "25",
+    "jaNames": [
+      "外交官、マンガラ"
+    ],
+    "searchNames": [
+      "反乱軍の参謀、ミンウ"
+    ],
+    "enNames": [
+      "Mangara, the Diplomat"
+    ],
+    "scryfallName": "Mangara, the Diplomat",
+    "oracleId": "cbcb6d9a-6ae5-4bcd-8013-2b657553764a",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "26",
+    "jaNames": [
+      "真夜中の一撃"
+    ],
+    "searchNames": [
+      "ニブルヘイムの思い出"
+    ],
+    "enNames": [
+      "Stroke of Midnight"
+    ],
+    "scryfallName": "Stroke of Midnight",
+    "oracleId": "9a107e48-3d50-4941-95b1-10f2b29a4245",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "27",
+    "jaNames": [
+      "前兆の壁"
+    ],
+    "searchNames": [
+      "帝都アルケイディス"
+    ],
+    "enNames": [
+      "Wall of Omens"
+    ],
+    "scryfallName": "Wall of Omens",
+    "oracleId": "5f601f48-d24b-4883-9fde-b3f620e7c9ea",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "28",
+    "jaNames": [
+      "渦まく知識"
+    ],
+    "searchNames": [
+      "暁月のフィナーレ"
+    ],
+    "enNames": [
+      "Brainstorm"
+    ],
+    "scryfallName": "Brainstorm",
+    "oracleId": "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "29",
+    "jaNames": [
+      "謎めいた命令"
+    ],
+    "searchNames": [
+      "クリスタルタワーを目指して"
+    ],
+    "enNames": [
+      "Cryptic Command"
+    ],
+    "scryfallName": "Cryptic Command",
+    "oracleId": "a3e51a35-09df-4189-b131-08a21e6a557d",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "30",
+    "jaNames": [
+      "研究室の偏執狂"
+    ],
+    "searchNames": [
+      "ヴァナ・ディールの冒険者たち"
+    ],
+    "enNames": [
+      "Laboratory Maniac"
+    ],
+    "scryfallName": "Laboratory Maniac",
+    "oracleId": "aa286dd5-aa19-446d-9003-684d81eb57ca",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "31",
+    "jaNames": [
+      "リスティックの研究"
+    ],
+    "searchNames": [
+      "最後まで…"
+    ],
+    "enNames": [
+      "Rhystic Study"
+    ],
+    "scryfallName": "Rhystic Study",
+    "oracleId": "53236dd7-845a-444c-96d5-f41ed7325d8f",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "32",
+    "jaNames": [
+      "ザルファーの魔道士、テフェリー"
+    ],
+    "searchNames": [
+      "イデア・クレイマー"
+    ],
+    "enNames": [
+      "Teferi, Mage of Zhalfir"
+    ],
+    "scryfallName": "Teferi, Mage of Zhalfir",
+    "oracleId": "2b6cbd55-5adc-4a34-ac45-8531705a7ee1",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "33",
+    "jaNames": [
+      "命取りの論争"
+    ],
+    "searchNames": [
+      "バロン王国の対抗心"
+    ],
+    "enNames": [
+      "Deadly Dispute"
+    ],
+    "scryfallName": "Deadly Dispute",
+    "oracleId": "457af74a-02b3-4659-846d-63e482667f34",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "34",
+    "jaNames": [
+      "悪魔の意図"
+    ],
+    "searchNames": [
+      "シャントットの強要"
+    ],
+    "enNames": [
+      "Diabolic Intent"
+    ],
+    "scryfallName": "Diabolic Intent",
+    "oracleId": "038519b9-bca8-4b27-b5ac-2409595469d0",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "35",
+    "jaNames": [
+      "ヨーグモスの法務官、ギックス"
+    ],
+    "searchNames": [
+      "闇の王"
+    ],
+    "enNames": [
+      "Gix, Yawgmoth Praetor"
+    ],
+    "scryfallName": "Gix, Yawgmoth Praetor",
+    "oracleId": "928d977e-cff0-4e0e-83bb-16d73a754f35",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "36",
+    "jaNames": [
+      "ヨーグモスの息子、ケリク"
+    ],
+    "searchNames": [
+      "アシエン・エメトセルク"
+    ],
+    "enNames": [
+      "K'rrik, Son of Yawgmoth"
+    ],
+    "scryfallName": "K'rrik, Son of Yawgmoth",
+    "oracleId": "cbe3a4e7-5dbe-4f58-8ee6-a1762b65acfd",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "37",
+    "jaNames": [
+      "血空の主君、ヴェラゴス"
+    ],
+    "searchNames": [
+      "アーデン・イズニア"
+    ],
+    "enNames": [
+      "Varragoth, Bloodsky Sire"
+    ],
+    "scryfallName": "Varragoth, Bloodsky Sire",
+    "oracleId": "68b41a04-8cb0-4edf-b488-a219494453ae",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "38",
+    "jaNames": [
+      "風雲船長ラネリー"
+    ],
+    "searchNames": [
+      "空賊を夢みるヴァン"
+    ],
+    "enNames": [
+      "Captain Lannery Storm"
+    ],
+    "scryfallName": "Captain Lannery Storm",
+    "oracleId": "235bf0ba-658c-463f-b112-7478ba27bd7b",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "39",
+    "jaNames": [
+      "舞台照らし"
+    ],
+    "searchNames": [
+      "果たされた約束"
+    ],
+    "enNames": [
+      "Light Up the Stage"
+    ],
+    "scryfallName": "Light Up the Stage",
+    "oracleId": "8d286376-f386-43ab-a9bd-8478fb9e2497",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "40",
+    "jaNames": [
+      "稲妻"
+    ],
+    "searchNames": [
+      "異跡の鼓動"
+    ],
+    "enNames": [
+      "Lightning Bolt"
+    ],
+    "scryfallName": "Lightning Bolt",
+    "oracleId": "4457ed35-7c10-48c8-9776-456485fdf070",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "41",
+    "jaNames": [
+      "ミジックスの熟達"
+    ],
+    "searchNames": [
+      "暁の戦士の遺産"
+    ],
+    "enNames": [
+      "Mizzix's Mastery"
+    ],
+    "scryfallName": "Mizzix's Mastery",
+    "oracleId": "40362fe0-a1a9-4d76-8c35-eac474b91af5",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "42",
+    "jaNames": [
+      "刃を咲かせる者、ナジーラ"
+    ],
+    "searchNames": [
+      "クラウド・ストライフ"
+    ],
+    "enNames": [
+      "Najeela, the Blade-Blossom"
+    ],
+    "scryfallName": "Najeela, the Blade-Blossom",
+    "oracleId": "09619943-6aec-4080-ace5-a0c6ebb23f1c",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "43",
+    "jaNames": [
+      "敏捷なこそ泥、ラガバン"
+    ],
+    "searchNames": [
+      "ジタン・トライバル"
+    ],
+    "enNames": [
+      "Ragavan, Nimble Pilferer"
+    ],
+    "scryfallName": "Ragavan, Nimble Pilferer",
+    "oracleId": "37108cd4-bbab-4ce3-9ed6-f60e8422e703",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "44",
+    "jaNames": [
+      "花の絨毯"
+    ],
+    "searchNames": [
+      "ファルシの楽園"
+    ],
+    "enNames": [
+      "Carpet of Flowers"
+    ],
+    "scryfallName": "Carpet of Flowers",
+    "oracleId": "2ffc6372-f63b-4f32-8dd0-2d7938aeb412",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "45",
+    "jaNames": [
+      "遥か見"
+    ],
+    "searchNames": [
+      "新たなる冒険"
+    ],
+    "enNames": [
+      "Farseek"
+    ],
+    "scryfallName": "Farseek",
+    "oracleId": "495e52e6-4c2b-4574-9474-eadbdcc8b4ac",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "46",
+    "jaNames": [
+      "牙持ち、フィン"
+    ],
+    "searchNames": [
+      "ヴェイン・カルダス・ソリドール"
+    ],
+    "enNames": [
+      "Fynn, the Fangbearer"
+    ],
+    "scryfallName": "Fynn, the Fangbearer",
+    "oracleId": "c0b1fba1-4338-4671-934b-098689ad2085",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "47",
+    "jaNames": [
+      "自然の要求"
+    ],
+    "searchNames": [
+      "氷漬けの幻獣を求めて"
+    ],
+    "enNames": [
+      "Nature's Claim"
+    ],
+    "scryfallName": "Nature's Claim",
+    "oracleId": "6d4e558e-9109-4918-a082-fdcbaffd516b",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "48",
+    "jaNames": [
+      "原始のタイタン"
+    ],
+    "searchNames": [
+      "巨神タイタン"
+    ],
+    "enNames": [
+      "Primeval Titan"
+    ],
+    "scryfallName": "Primeval Titan",
+    "oracleId": "ae83ef2c-960f-4c5b-97cc-52465c687c18",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "49",
+    "jaNames": [
+      "偉大なる統一者、アトラクサ"
+    ],
+    "searchNames": [
+      "救済者、セフィロス"
+    ],
+    "enNames": [
+      "Atraxa, Grand Unifier"
+    ],
+    "scryfallName": "Atraxa, Grand Unifier",
+    "oracleId": "abbcb153-0763-44c6-964f-b4ff0eb64257",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "50",
+    "jaNames": [
+      "粗野な牧人、ブルース・タール"
+    ],
+    "searchNames": [
+      "フーゴ・クプカ"
+    ],
+    "enNames": [
+      "Bruse Tarl, Boorish Herder"
+    ],
+    "scryfallName": "Bruse Tarl, Boorish Herder",
+    "oracleId": "e39a1f6b-6b13-4a8b-ac0c-63ede4636812",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "51",
+    "jaNames": [
+      "ドビンの拒否権"
+    ],
+    "searchNames": [
+      "漆黒のヴィランズ"
+    ],
+    "enNames": [
+      "Dovin's Veto"
+    ],
+    "scryfallName": "Dovin's Veto",
+    "oracleId": "1b388371-f9ef-45b4-82a3-ca20a8cd7807",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "52",
+    "jaNames": [
+      "儀式の大魔導師、イナーラ"
+    ],
+    "searchNames": [
+      "黒魔道士の製造者、クジャ"
+    ],
+    "enNames": [
+      "Inalla, Archmage Ritualist"
+    ],
+    "scryfallName": "Inalla, Archmage Ritualist",
+    "oracleId": "21bdba6e-3f9d-4ead-8212-0cbb0ce7f8cc",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "53",
+    "jaNames": [
+      "オジュタイの龍語り、イーシャイ"
+    ],
+    "searchNames": [
+      "ベネディクタ・ハーマン"
+    ],
+    "enNames": [
+      "Ishai, Ojutai Dragonspeaker"
+    ],
+    "scryfallName": "Ishai, Ojutai Dragonspeaker",
+    "oracleId": "4aae7102-301a-429d-b169-4f462384d55d",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "54",
+    "jaNames": [
+      "二天一流、一心"
+    ],
+    "searchNames": [
+      "孤高の戦士、ライトニング"
+    ],
+    "enNames": [
+      "Isshin, Two Heavens as One"
+    ],
+    "scryfallName": "Isshin, Two Heavens as One",
+    "oracleId": "65114758-9a75-43a7-96e8-0aa68faa6b24",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "55",
+    "jaNames": [
+      "眷者の神童、キナン"
+    ],
+    "searchNames": [
+      "シーモア＝グアド"
+    ],
+    "enNames": [
+      "Kinnan, Bonder Prodigy"
+    ],
+    "scryfallName": "Kinnan, Bonder Prodigy",
+    "oracleId": "8d11aa49-d4cd-48b1-aa0f-8548fa733416",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "56",
+    "jaNames": [
+      "ルーデヴィックの名作、クラム"
+    ],
+    "searchNames": [
+      "バルナバス・ザルム"
+    ],
+    "enNames": [
+      "Kraum, Ludevic's Opus"
+    ],
+    "scryfallName": "Kraum, Ludevic's Opus",
+    "oracleId": "5f694f2d-9349-4988-b2b4-788136d4293e",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "57",
+    "jaNames": [
+      "墓場波、ムルドローサ"
+    ],
+    "searchNames": [
+      "コクーンのファルシ、オーファン"
+    ],
+    "enNames": [
+      "Muldrotha, the Gravetide"
+    ],
+    "scryfallName": "Muldrotha, the Gravetide",
+    "oracleId": "e4625704-1d52-44e4-804f-2f45644d76ac",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "58",
+    "jaNames": [
+      "トリトンの英雄、トラシオス"
+    ],
+    "searchNames": [
+      "ザナルカンドの夢、ティーダ"
+    ],
+    "enNames": [
+      "Thrasios, Triton Hero"
+    ],
+    "scryfallName": "Thrasios, Triton Hero",
+    "oracleId": "3d867016-2601-4a37-a73d-308898d3bd37",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "59",
+    "jaNames": [
+      "激情の薬瓶砕き"
+    ],
+    "searchNames": [
+      "クライヴ・ロズフィールド"
+    ],
+    "enNames": [
+      "Vial Smasher the Fierce"
+    ],
+    "scryfallName": "Vial Smasher the Fierce",
+    "oracleId": "1b355139-4891-436c-9079-0ce17ecc2d65",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "60",
+    "jaNames": [
+      "虎の影、百合子"
+    ],
+    "searchNames": [
+      "ユフィ・キサラギ"
+    ],
+    "enNames": [
+      "Yuriko, the Tiger's Shadow"
+    ],
+    "scryfallName": "Yuriko, the Tiger's Shadow",
+    "oracleId": "a7043fbd-1dfd-42cf-be4b-cc343d0949e5",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "61",
+    "jaNames": [
+      "彩色の灯籠"
+    ],
+    "searchNames": [
+      "祭壇の洞窟のクリスタル"
+    ],
+    "enNames": [
+      "Chromatic Lantern"
+    ],
+    "scryfallName": "Chromatic Lantern",
+    "oracleId": "539f5396-d99a-417d-a84c-dff7930b5900",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "62",
+    "jaNames": [
+      "密輸人の回転翼機"
+    ],
+    "searchNames": [
+      "快速飛空艇シュトラール"
+    ],
+    "enNames": [
+      "Smuggler's Copter"
+    ],
+    "scryfallName": "Smuggler's Copter",
+    "oracleId": "49136bdc-bc50-49a2-999a-1ef9c16ea130",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "63",
+    "jaNames": [
+      "ストリクスヘイヴンの競技場"
+    ],
+    "searchNames": [
+      "ルカ＝スタジアム"
+    ],
+    "enNames": [
+      "Strixhaven Stadium"
+    ],
+    "scryfallName": "Strixhaven Stadium",
+    "oracleId": "2ed0c6fc-b8b4-47da-a04b-1d995bdeecb0",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "manual",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/search?cardset=398",
+    "setCode": "FCA",
+    "collectorNumber": "64",
+    "jaNames": [
+      "統率の灯台"
+    ],
+    "searchNames": [
+      "バラムガーデン"
+    ],
+    "enNames": [
+      "Command Beacon"
+    ],
+    "scryfallName": "Command Beacon",
+    "oracleId": "7e8c2a18-e404-40ff-a9e0-ec3eeb6d576e",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy: Through the Ages"
   }
 ];
