@@ -703,3 +703,14 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .token-image-dialog{padding:0;border:0;background:transparent;box-shadow:none;width:auto;max-width:min(92vw,488px);max-height:none;overflow:visible}.token-image-dialog::backdrop{background:rgba(0,0,0,.78)}
 .token-image-dialog figure{margin:0;display:grid;gap:8px;justify-items:center}.token-image-dialog img{width:min(92vw,488px);max-height:82vh;object-fit:contain;border-radius:4.75%/3.5%}.token-image-dialog figcaption{color:#fff;font-size:16px;font-weight:700;text-align:center}
 .token-image-dialog .dialog-close{position:absolute;top:-12px;right:-6px;min-width:44px;min-height:44px}
+
+/* デッキ編集：同じカードを後ろにずらして重ねる表示。ボタンは手前のカードの大きさのまま、後ろのカードだけが右上にはみ出す */
+.deck-layout-switch{margin-bottom:0}
+.deck-stack-grid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:16px 4px;padding-top:8px}
+.deck-stack-grid .deck-content-card{isolation:isolate;width:calc(100% - 22px);border:0;border-radius:6px;background:transparent;overflow:visible}
+.deck-stack-grid .deck-content-card img{border-radius:6px;box-shadow:0 1px 4px #0006}
+.deck-stack-grid .deck-content-card:after{border-radius:6px}
+.deck-stack-grid .deck-stack-back{position:absolute;inset:0;z-index:-1;transform-origin:30% 100%}
+.deck-stack-grid .deck-stack-back-1{transform:translate(2%,-1%) rotate(3deg)}
+.deck-stack-grid .deck-stack-back-2{transform:translate(4%,-2%) rotate(6deg)}
+.deck-stack-grid .deck-stack-back-3{transform:translate(6%,-3%) rotate(9deg)}

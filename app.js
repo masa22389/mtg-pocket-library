@@ -9,8 +9,8 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v430";
-const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
+const APP_VERSION = "v431";
+const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
 // empty on screen, but never saved over, so the original stays for recovery; restoring a backup (a forced save) clears it.
@@ -56,6 +56,7 @@ const state = {
   defaultCardLanguage: appStorage.getItem(KEYS.defaultCardLanguage) === "ja" ? "ja" : "en",
   // "split": the deck screen shows Foil / non-Foil and each language as separate tiles. "merged": one tile per card.
   deckDisplayMode: appStorage.getItem(KEYS.deckDisplayMode) === "merged" ? "merged" : "split",
+  deckCardLayout: appStorage.getItem(KEYS.deckCardLayout) === "stack" ? "stack" : "tile",
   // Reference prices on the purchase tab: shown unless turned off in settings.
   purchasePriceDisplay: appStorage.getItem(KEYS.purchasePriceDisplay) === "hidden" ? "hidden" : "shown",
   // Purchase tab layout: "detail" cards (default) or "images" only, where a tap opens the card's actions.
@@ -7135,11 +7136,40 @@ function deckSectionPartsWithLent(entry, displayParts) {
   return parts;
 }
 
+// 「重ねる」 view: the other copies behind the front card, up to four cards in all. The number on the card is the count.
+const DECK_STACK_MAX = 4;
+function deckStackBacks(card, shown) {
+  if (state.deckCardLayout !== "stack" || !card?.image) return "";
+  const backs = Math.min(shown, DECK_STACK_MAX) - 1;
+  return Array.from({ length: Math.max(0, backs) }, (_, index) => `<img class="deck-stack-back deck-stack-back-${backs - index}" ${localizedImageAttrs(card)} src="${esc(card.image)}" alt="" loading="lazy" draggable="false">`).join("");
+}
+
+function updateDeckLayoutSwitch() {
+  document.querySelectorAll("[data-deck-layout]").forEach(button => {
+    const active = button.dataset.deckLayout === state.deckCardLayout;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+async function setDeckCardLayout(value) {
+  const previous = state.deckCardLayout;
+  if (value === previous) return;
+  state.deckCardLayout = value === "stack" ? "stack" : "tile";
+  updateDeckLayoutSwitch();
+  if (state.editingDeck) renderDeckEditor();
+  try {
+    await appStorage.setItem(KEYS.deckCardLayout, state.deckCardLayout);
+  } catch {
+    showToast("表示は切り替えましたが、保存できませんでした");
+  }
+}
+
 function renderDeckSection(section, entries, emptyText = "", displayParts = null) {
   const label = sectionLabel(section);
   const count = entries.reduce((sum, entry) => sum + Number(entry.quantity || 0), 0);
   const content = entries.length ? `
-    <div class="deck-content-grid">
+    <div class="deck-content-grid${state.deckCardLayout === "stack" ? " deck-stack-grid" : ""}">
       ${entries.flatMap(entry => deckSectionPartsWithLent(entry, displayParts).map(part => ({ entry, part }))).map(({ entry, part }) => {
         const card = part.card;
         const missing = section === "maybe" ? 0 : part.missing ?? missingQuantityForEntry(entry);
@@ -7148,7 +7178,7 @@ function renderDeckSection(section, entries, emptyText = "", displayParts = null
         const shown = part.quantity - part.lent;
         const classes = ["deck-content-card", cardFinishClass(card), missing ? "missing-card" : "", part.lent ? "deck-lent-card" : "", part.lent && !shown ? "deck-lent-all" : "", dragging ? "deck-dragging-card" : "", deckReorderMode ? "deck-reorder-mode-card" : "", selected ? "deck-reorder-selected" : ""].filter(Boolean).join(" ");
         const cardName = card ? nameOf(card) : "削除済みカード";
-        return `<button type="button" class="${classes}" draggable="false" data-card-id="${esc(entry.cardId)}" data-section="${esc(entry.section)}" aria-label="${esc(`${cardName}${cardFinishKind(card) ? `（${cardFinishKind(card) === "foil" ? "Foil" : "Etched"}）` : ""} ${label} ${part.quantity}枚を編集${part.lent ? `、${part.lent}枚を一時的に抜いている` : ""}${missing ? `、${missing}枚不足` : ""}`)}"><img ${card ? localizedImageAttrs(card) : ""} src="${esc(card?.image || "")}" alt="" loading="lazy" draggable="false"><span class="deck-card-quantity" aria-hidden="true">${shown}</span>${cardFinishBadge(card)}${part.lent ? `<span class="deck-lent-badge" aria-hidden="true">抜き ${part.lent}</span>` : ""}${missing ? `<span class="deck-missing-badge">不足 ${missing}</span>` : ""}</button>`;
+        return `<button type="button" class="${classes}" draggable="false" data-card-id="${esc(entry.cardId)}" data-section="${esc(entry.section)}" aria-label="${esc(`${cardName}${cardFinishKind(card) ? `（${cardFinishKind(card) === "foil" ? "Foil" : "Etched"}）` : ""} ${label} ${part.quantity}枚を編集${part.lent ? `、${part.lent}枚を一時的に抜いている` : ""}${missing ? `、${missing}枚不足` : ""}`)}">${deckStackBacks(card, shown)}<img ${card ? localizedImageAttrs(card) : ""} src="${esc(card?.image || "")}" alt="" loading="lazy" draggable="false"><span class="deck-card-quantity" aria-hidden="true">${shown}</span>${cardFinishBadge(card)}${part.lent ? `<span class="deck-lent-badge" aria-hidden="true">抜き ${part.lent}</span>` : ""}${missing ? `<span class="deck-missing-badge">不足 ${missing}</span>` : ""}</button>`;
       }).join("")}
     </div>` : `<div class="deck-section-empty">${esc(emptyText || `${label}にカードがありません`)}</div>`;
   const lent = deckLentTotal(state.editingDeck, entries);
@@ -8979,7 +9009,7 @@ function backupPayload() {
     favoriteGroups: state.favoriteGroups,
     myEvents: state.myEvents,
     scannerDrafts,
-    settings: { defaultCardLanguage: state.defaultCardLanguage, deckDisplayMode: state.deckDisplayMode, purchasePriceDisplay: state.purchasePriceDisplay, backgroundTheme: state.backgroundTheme, priceSourceMode: priceSourceMode() },
+    settings: { defaultCardLanguage: state.defaultCardLanguage, deckDisplayMode: state.deckDisplayMode, deckCardLayout: state.deckCardLayout, purchasePriceDisplay: state.purchasePriceDisplay, backgroundTheme: state.backgroundTheme, priceSourceMode: priceSourceMode() },
   };
 }
 
@@ -9072,6 +9102,11 @@ async function importBackup(file) {
     state.deckDisplayMode = data.settings.deckDisplayMode;
     $("#deckDisplayMode").value = state.deckDisplayMode;
   }
+  if (["tile", "stack"].includes(data.settings?.deckCardLayout)) {
+    await appStorage.setItem(KEYS.deckCardLayout, data.settings.deckCardLayout);
+    state.deckCardLayout = data.settings.deckCardLayout;
+    updateDeckLayoutSwitch();
+  }
   if (["shown", "hidden"].includes(data.settings?.purchasePriceDisplay)) {
     await appStorage.setItem(KEYS.purchasePriceDisplay, data.settings.purchasePriceDisplay);
     state.purchasePriceDisplay = data.settings.purchasePriceDisplay;
@@ -9132,6 +9167,8 @@ $("#deckDisplayMode").addEventListener("change", async event => {
     status.textContent = "保存できませんでした。端末の保存状態を確認してください。";
   }
 });
+updateDeckLayoutSwitch();
+document.querySelectorAll("[data-deck-layout]").forEach(button => button.addEventListener("click", () => setDeckCardLayout(button.dataset.deckLayout)));
 $("#purchasePriceDisplay").value = state.purchasePriceDisplay;
 $("#purchasePriceDisplay").addEventListener("change", async event => {
   const value = event.target.value === "hidden" ? "hidden" : "shown";

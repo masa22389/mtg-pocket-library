@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=430">
-  <link rel="stylesheet" href="mobile-inputs.css?v=430">
+  <link rel="stylesheet" href="styles.css?v=431">
+  <link rel="stylesheet" href="mobile-inputs.css?v=431">
 </head>
 <body>
   <header class="app-header">
@@ -548,6 +548,7 @@ const BACKGROUND_THEME_CHROME = {
           <label>並び替え<select id="deckSortMenu"><option value="">選択してください</option><option value="name">名前順</option><option value="color">色</option><option value="mana">マナ</option><option value="type">タイプ</option></select></label>
         </div>
       </div>
+      <div class="deck-view-switch deck-layout-switch" role="group" aria-label="カードの並べ方"><button type="button" data-deck-layout="tile">通常</button><button type="button" data-deck-layout="stack">重ねる</button></div>
       <div id="deckCards" class="item-list compact-list"></div>
       <div class="button-row deck-editor-actions"><button id="saveDeckButton" type="button">保存</button><button id="saveNewDeckVersion" type="button" class="ghost">新バージョンとして保存</button><button id="duplicateDeckButton" type="button" class="ghost">コピー</button><button id="deleteDeckButton" type="button" class="danger">削除</button></div>
       <section class="deck-comparison" aria-labelledby="deckComparisonTitle">
@@ -667,13 +668,13 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=430" defer></script>
-  <script src="scanner-host.js?v=430" defer></script>
+  <script src="storage.js?v=431" defer></script>
+  <script src="scanner-host.js?v=431" defer></script>
   <script src="mtg-jp-card-index.js?h=ee9b771480d5" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
-  <script src="scanner/card-images.js?v=430" defer></script>
-  <script src="app.js?v=430" defer></script>
+  <script src="scanner/card-images.js?v=431" defer></script>
+  <script src="app.js?v=431" defer></script>
 </body>
 </html>
