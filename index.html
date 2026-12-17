@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=431">
-  <link rel="stylesheet" href="mobile-inputs.css?v=431">
+  <link rel="stylesheet" href="styles.css?v=432">
+  <link rel="stylesheet" href="mobile-inputs.css?v=432">
 </head>
 <body>
   <header class="app-header">
@@ -171,7 +171,7 @@ const BACKGROUND_THEME_CHROME = {
     <section id="decksView" class="view">
       <div class="hero-card">
         <div><span class="eyebrow">DECK BUILDER</span><h1>デッキ</h1></div>
-        <div class="hero-actions"><button id="newDeckButton">＋ 新規デッキ</button><label class="import-deck-button">TXTインポート<input id="deckImportInput" type="file" accept=".txt,text/plain"></label></div>
+        <div class="hero-actions"><button id="newDeckButton">＋ 新規デッキ</button><label class="import-deck-button">TXTインポート<input id="deckImportInput" type="file" accept=".txt,text/plain"></label><button id="openBanList" type="button" class="import-deck-button">禁止カードリスト</button></div>
       </div>
       <div class="deck-view-switch" role="tablist" aria-label="デッキタブの表示">
         <button type="button" role="tab" data-deck-tab="list" class="active" aria-selected="true">デッキ一覧</button>
@@ -392,6 +392,18 @@ const BACKGROUND_THEME_CHROME = {
       <button id="reservedListTop" class="reserved-list-top" type="button" hidden>↑ 上に戻る</button>
     </form>
   </dialog>
+  <dialog id="banListDialog" class="reserved-list-dialog" aria-label="禁止カードリスト">
+    <form method="dialog" class="dialog-card">
+      <button id="closeBanList" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2>禁止カードリスト</h2>
+      <label class="reserved-list-search">フォーマット<select id="banListFormat"></select></label>
+      <label class="reserved-list-search">カード名<input id="banListQuery" type="search" placeholder="例：Black Lotus / 精神的つまづき"></label>
+      <p id="banListStatus" class="muted" role="status"></p><button id="retryBanList" type="button" class="ghost" hidden>再取得</button>
+      <div id="banListGroups" class="reserved-list-sets"></div>
+      <p id="banListSource" class="muted ban-list-source"></p>
+      <button id="banListTop" class="reserved-list-top" type="button" hidden>↑ 上に戻る</button>
+    </form>
+  </dialog>
   <dialog id="scheduleDialog" class="schedule-dialog" aria-label="今後の予定">
     <form method="dialog" class="dialog-card">
       <button id="closeSchedule" class="dialog-close" type="button" aria-label="閉じる">×</button>
@@ -510,6 +522,7 @@ const BACKGROUND_THEME_CHROME = {
       <p id="deckBrokenNote" class="muted deck-broken-note" hidden>カードをタップして「抜いている枚数」を＋−で入れると、その枚数を一時的に減らして表示します。デッキの中身は変わりません。抜いた分は「使用中カード」に数えません。</p>
       <div class="deck-summary"><b id="deckCount">0枚</b><span id="deckMissing">不足なし</span></div>
       <button id="openSoloPlay" type="button" class="ghost solo-play-open">一人回しで試す</button>
+      <details id="deckLegality" class="deck-legality" hidden><summary><b id="deckLegalityTitle"></b><span id="deckLegalityCount"></span></summary><ul id="deckLegalityList"></ul></details>
       <section id="deckStats" class="deck-stats" hidden></section>
       <section id="deckMissingList" class="deck-missing-list" hidden></section>
       <details id="deckTokenPanel" class="deck-stats deck-token-panel"><summary class="deck-stats-title"><span><b>トークン</b><small id="deckTokenCount"></small></span><em></em></summary>
@@ -613,6 +626,7 @@ const BACKGROUND_THEME_CHROME = {
     <form method="dialog" class="dialog-card deck-entry-editor">
       <button class="dialog-close" value="cancel" aria-label="閉じる">×</button>
       <div class="deck-entry-preview"><button id="openDeckEntryVariants" type="button" class="deck-entry-image-button" aria-label="イラストを変更"><img id="deckEntryImage" alt=""><span>イラスト変更</span></button><div><span id="deckEntrySet" class="eyebrow"></span><h2 id="deckEntryName"></h2><p id="deckEntryOwned" class="muted"></p><button id="addDeckEntryToCollection" type="button" class="ghost deck-entry-owned-add">所持カードに1枚追加</button></div></div>
+      <p id="deckEntryLegality" class="deck-entry-legality" role="status" hidden></p>
       <div class="deck-cover-actions"><button id="openCopyDeckCard" type="button" class="ghost">別デッキに追加</button><button id="setDeckCover" type="button" class="ghost">デッキの代表画像に設定</button><button id="clearDeckCover" type="button" class="ghost" hidden>代表画像を解除</button></div>
       <p id="deckEntryCollectionStatus" class="deck-add-status" aria-live="polite"></p>
       <label hidden>追加先<select id="deckEntrySection"><option value="main">メイン</option><option value="side">サイド</option><option value="commander">統率者</option><option value="maybe">候補</option></select></label>
@@ -668,13 +682,14 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=431" defer></script>
-  <script src="scanner-host.js?v=431" defer></script>
+  <script src="storage.js?v=432" defer></script>
+  <script src="scanner-host.js?v=432" defer></script>
   <script src="mtg-jp-card-index.js?h=ee9b771480d5" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
-  <script src="scanner/card-images.js?v=431" defer></script>
-  <script src="app.js?v=431" defer></script>
+  <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
+  <script src="scanner/card-images.js?v=432" defer></script>
+  <script src="app.js?v=432" defer></script>
 </body>
 </html>

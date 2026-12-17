@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v431";
+const APP_VERSION = "v432";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -1228,8 +1228,8 @@ async function loadReservedList(force = false) {
     reservedListView.loading = false;
   }
 }
-async function openReservedListCard(id) {
-  const status = $("#reservedListStatus"), before = status.textContent;
+async function openReservedListCard(id, status = $("#reservedListStatus")) {
+  const before = status.textContent;
   status.textContent = "カードを開いています…";
   const result = await fetchScryfallCardsByIds([id]);
   const found = result.ok ? result.data.data?.[0] : null;
@@ -6845,6 +6845,212 @@ function resetDeckTokenPanel() {
   els.deckTokenList.replaceChildren();
 }
 
+// 禁止カードリスト (deck tab) and the 禁止／使用不可 marks in the deck editor. Scryfall says what is banned and legal
+// now; mtg-ban-list.js (scripts/update-ban-list.mjs) adds since when, and Middle School, which Scryfall doesn't know.
+// カジュアル has no ban list, so it has no key here.
+const BAN_LIST = window.MTG_BAN_LIST || { checkedAt: "", dates: {}, middleSchool: { banned: [], extraCards: [] } };
+const FORMAT_LEGALITY_KEYS = { "統率者戦": "commander", "スタンダード": "standard", "パイオニア": "pioneer", "モダン": "modern", "レガシー": "legacy", "プレモダン": "premodern", "ミドルスクール": "middleschool", "パウパー": "pauper" };
+const MIDDLE_SCHOOL_BANNED = new Set(BAN_LIST.middleSchool.banned);
+const MIDDLE_SCHOOL_EXTRA = new Set(BAN_LIST.middleSchool.extraCards);
+const BAN_REASON_GROUPS = { sticker: "ステッカー・アトラクション関連", conspiracy: "「策略」カード", offensive: "文化的に不適切とされたカード", ante: "アンティ（賭け）のカード" };
+
+// "banned", "not_legal", "legal", or "" when unknown: an unknown card is never marked.
+function cardFormatStatus(name, legalities, formatKey) {
+  if (!formatKey || !legalities) return "";
+  if (formatKey === "middleschool") {
+    if (MIDDLE_SCHOOL_BANNED.has(name)) return "banned";
+    // Middle School plays Premodern's sets plus a few more, with its own ban list.
+    if (["legal", "banned"].includes(legalities.premodern) || MIDDLE_SCHOOL_EXTRA.has(name)) return "legal";
+    return legalities.premodern ? "not_legal" : "";
+  }
+  const value = legalities[formatKey];
+  return value === "restricted" ? "legal" : ["legal", "banned", "not_legal"].includes(value) ? value : "";
+}
+function banMonthText(month) {
+  const [year, number] = String(month || "").split("-");
+  return year && number ? `${year}年${Number(number)}月` : "";
+}
+function banSinceText(formatKey, name) {
+  return banMonthText(BAN_LIST.dates[formatKey]?.[name]?.[0]);
+}
+// Newest first; the special groups (dozens of sticker or Conspiracy cards) go last; cards without a known date before them.
+function banListGroups(rows, formatKey) {
+  const groups = new Map(), dates = BAN_LIST.dates[formatKey] || {};
+  for (const row of rows) {
+    const [month = "", reason = ""] = dates[row.name] || [];
+    const key = reason || month || "unknown";
+    if (!groups.has(key)) {
+      const since = banMonthText(month);
+      const unknown = formatKey === "premodern" ? "2018年6月より前（時期の記録なし）" : formatKey === "middleschool" ? "禁止時期の公表なし" : "禁止時期を未登録";
+      groups.set(key, { key, month, reason, label: reason ? `${BAN_REASON_GROUPS[reason] || reason}${since ? `（${since}〜）` : ""}` : since ? `${since}〜` : unknown, rows: [] });
+    }
+    groups.get(key).rows.push(row);
+  }
+  const rank = group => group.reason ? 2 : group.month ? 0 : 1;
+  return [...groups.values()].sort((a, b) => rank(a) - rank(b) || b.month.localeCompare(a.month))
+    .map(group => ({ ...group, rows: group.rows.sort((a, b) => a.name.localeCompare(b.name)) }));
+}
+function banListRows(english, japanese) {
+  const japaneseByOracle = new Map();
+  for (const card of japanese) if (card.lang === "ja" && !japaneseByOracle.has(card.oracle_id)) japaneseByOracle.set(card.oracle_id, card);
+  const seen = new Set();
+  return english.filter(card => card.oracle_id && !seen.has(card.oracle_id) && seen.add(card.oracle_id)).map(card => {
+    const ja = japaneseByOracle.get(card.oracle_id);
+    const front = value => value?.image_uris?.normal || value?.card_faces?.[0]?.image_uris?.normal || "";
+    return {
+      oracleId: card.oracle_id, name: card.name, jaName: ja?.printed_name || ja?.card_faces?.map(face => face.printed_name).filter(Boolean).join(" // ") || "",
+      set: String(card.set || "").toLowerCase(), number: String(card.collector_number || ""), id: card.id, jaId: ja?.id || "", image: front(card),
+      jaSet: ja?.set || "", jaNumber: ja?.collector_number || "",
+      jaImage: ja && !["placeholder", "missing"].includes(ja.image_status) ? front(ja) : "",
+    };
+  });
+}
+
+// One saved list per format for a day, under its own key, which backups do not include.
+const BAN_LIST_CACHE_KEY = "mtg-pocket.banListCache.v1";
+const BAN_LIST_CACHE_MS = 24 * 60 * 60 * 1000;
+const banListView = { format: "", lists: null, loading: new Set() };
+function banListName(row) {
+  return row.jaName || preferredIndexedJapaneseName({ oracle_id: row.oracleId, name: row.name }) || row.name;
+}
+function banListQuery(formatKey) {
+  return formatKey === "middleschool" ? `(${BAN_LIST.middleSchool.banned.map(name => `!"${name}"`).join(" or ")})` : `banned:${formatKey}`;
+}
+function renderBanList(message = "") {
+  const format = banListView.format, formatKey = FORMAT_LEGALITY_KEYS[format];
+  const saved = banListView.lists?.[formatKey], rows = saved?.rows || [];
+  const query = normalizeCardName($("#banListQuery").value || "");
+  const matches = query ? rows.filter(row => [row.name, banListName(row)].some(name => normalizeCardName(name).includes(query))) : rows;
+  $("#banListStatus").textContent = message || (saved ? `${format}の禁止カード ${rows.length}種${query ? `・該当 ${matches.length}種` : ""}` : "");
+  $("#banListSource").textContent = formatKey === "middleschool" ? "ミドルスクールはEternal Central（2023年5月1日版）の禁止リストです。" : formatKey === "premodern" ? "プレモダンの禁止時期は公式サイトの告知によります。" : "禁止時期は公式告知をまとめたMTG Wikiの年表によります。解除後に再び禁止されたカードは、今の禁止が始まった時期です。";
+  $("#banListGroups").innerHTML = banListGroups(matches, formatKey).map(group => `<details class="reserved-list-set ban-list-group" data-ban-group="${esc(group.key)}"${group.reason && !query ? "" : " open"}><summary><span>${esc(group.label)}</span><small>${group.rows.length}種</small></summary><div class="set-card-grid reserved-list-grid">${group.rows.map(row => {
+    const name = banListName(row);
+    const lookup = row.jaId && !row.jaImage ? `data-japanese-image="${esc(JSON.stringify({ set: row.jaSet, number: row.jaNumber, oracleId: row.oracleId, language: "ja", face: 0, fallbackUrl: row.image }))}"` : "";
+    return `<button type="button" class="set-card reserved-list-card" data-ban-card="${esc(row.jaId || row.id)}" aria-label="${esc(name)}の詳細を開く"><span class="set-card-image"><img ${lookup} src="${esc(row.jaImage || row.image)}" alt="${esc(name)}" loading="lazy" decoding="async"></span><span class="reserved-list-name">${esc(name)}</span></button>`;
+  }).join("")}</div></details>`).join("") || (saved && query ? '<p class="muted">該当するカードはありません。</p>' : "");
+}
+async function loadBanList(format, force = false) {
+  const formatKey = FORMAT_LEGALITY_KEYS[format];
+  banListView.format = format;
+  if (!banListView.lists) {
+    try { banListView.lists = JSON.parse(appStorage.getItem(BAN_LIST_CACHE_KEY) || "null"); } catch {}
+    if (!banListView.lists || typeof banListView.lists !== "object") banListView.lists = {};
+  }
+  const saved = banListView.lists[formatKey];
+  $("#retryBanList").hidden = true;
+  if (saved && !force && Date.now() - saved.fetchedAt < BAN_LIST_CACHE_MS) { renderBanList(); return; }
+  renderBanList(saved ? "" : "Scryfallから禁止カードを取得中…");
+  if (banListView.loading.has(formatKey)) return;
+  banListView.loading.add(formatKey);
+  try {
+    const query = banListQuery(formatKey);
+    const [english, japanese] = await Promise.all([
+      fetchAllScryfallSearch(`${query} lang:en`, { unique: "cards" }),
+      fetchAllScryfallSearch(`${query} lang:ja`, { unique: "cards" }),
+    ]);
+    if (english.ok) {
+      // !"Flash" also finds other cards with a face of that name, so Middle School keeps only the listed names.
+      const cards = formatKey === "middleschool" ? english.data.data.filter(card => MIDDLE_SCHOOL_BANNED.has(card.name)) : english.data.data;
+      banListView.lists[formatKey] = { fetchedAt: Date.now(), rows: banListRows(cards, japanese.ok ? japanese.data.data : []) };
+      appStorage.setItem(BAN_LIST_CACHE_KEY, JSON.stringify(banListView.lists));
+    }
+    // Another format may have been picked meanwhile.
+    if (banListView.format !== format) return;
+    if (english.ok) renderBanList();
+    else {
+      renderBanList(saved ? "最新の一覧を取得できなかったため、保存済みの一覧を表示しています。" : "禁止カードを取得できませんでした。時間をおいて「再取得」を押してください。");
+      $("#retryBanList").hidden = false;
+    }
+  } finally {
+    banListView.loading.delete(formatKey);
+  }
+}
+function openBanList() {
+  const select = $("#banListFormat"), formats = Object.keys(FORMAT_LEGALITY_KEYS);
+  if (!select.options.length) select.innerHTML = formats.map(format => `<option>${esc(format)}</option>`).join("");
+  select.value = banListView.format || (formats.includes(state.deckFormatFilter) ? state.deckFormatFilter : "スタンダード");
+  $("#banListQuery").value = "";
+  $("#banListDialog").showModal();
+  $("#banListDialog .dialog-card").scrollTop = 0;
+  $("#banListTop").hidden = true;
+  loadBanList(select.value);
+}
+
+// Legalities for the cards in decks: card key -> { name, legalities, at }. Kept apart from the decks (and out of
+// backups), because what is legal changes with every rotation and announcement.
+const DECK_LEGALITY_CACHE_KEY = "mtg-pocket.deckLegalityCache.v1";
+const DECK_LEGALITY_CACHE_MS = 24 * 60 * 60 * 1000;
+const DECK_LEGALITY_RETRY_MS = 60 * 1000;
+let deckLegalityCache = null, deckLegalityTimer = null;
+const deckLegalityAsked = new Map();
+function deckLegalities() {
+  if (!deckLegalityCache) {
+    let saved = null;
+    try { saved = JSON.parse(appStorage.getItem(DECK_LEGALITY_CACHE_KEY) || "null"); } catch {}
+    deckLegalityCache = new Map(Array.isArray(saved) ? saved : []);
+  }
+  return deckLegalityCache;
+}
+// The looked-up legality first. Until then the one stored on the card, unless every format says not_legal: that is
+// how gold-bordered and other memorabilia printings of playable cards are stored.
+function deckCardStatus(card, format) {
+  const key = deckTokenLookup(card)?.key, known = key && deckLegalities().get(key);
+  const stored = card?.legalities && Object.values(card.legalities).some(value => value !== "not_legal") ? card.legalities : null;
+  return cardFormatStatus(known?.name || card?.name || "", known?.legalities || stored, FORMAT_LEGALITY_KEYS[format]);
+}
+function deckLegalityName(card) {
+  return deckLegalities().get(deckTokenLookup(card)?.key)?.name || card?.name || "";
+}
+// Marks the tiles in place, so a lookup that ends while cards are being moved never redraws the deck.
+function paintDeckLegality() {
+  const deck = state.editingDeck, panel = $("#deckLegality");
+  if (!deck) return;
+  const found = new Map();
+  els.deckCards.querySelectorAll(".deck-content-card").forEach(tile => {
+    const entry = deck.entries.find(item => item.cardId === tile.dataset.cardId && item.section === tile.dataset.section);
+    const card = entry && cardForDeckEntry(entry), status = card ? deckCardStatus(card, deck.format) : "";
+    const banned = status === "banned", off = banned || status === "not_legal";
+    tile.classList.toggle("deck-banned-card", banned);
+    tile.classList.toggle("deck-unusable-card", off && !banned);
+    tile.querySelector(".deck-legality-badge")?.remove();
+    tile.dataset.label ||= tile.getAttribute("aria-label") || "";
+    tile.setAttribute("aria-label", `${tile.dataset.label}${off ? `、${deck.format}で${banned ? "禁止" : "使用不可"}` : ""}`);
+    if (!off) return;
+    tile.insertAdjacentHTML("beforeend", `<span class="deck-legality-badge" aria-hidden="true">${banned ? "禁止" : "使用不可"}</span>`);
+    const name = deckLegalityName(card) || entry.cardId;
+    if (!found.has(name)) found.set(name, { label: nameOf(card), banned, since: banned ? banSinceText(FORMAT_LEGALITY_KEYS[deck.format], name) : "" });
+  });
+  const rows = [...found.values()].sort((a, b) => b.banned - a.banned), bannedCount = rows.filter(row => row.banned).length;
+  panel.hidden = !rows.length;
+  $("#deckLegalityTitle").textContent = `${deck.format}で使えないカード`;
+  $("#deckLegalityCount").textContent = [bannedCount && `禁止 ${bannedCount}種`, rows.length - bannedCount && `使用不可 ${rows.length - bannedCount}種`].filter(Boolean).join("・");
+  $("#deckLegalityList").innerHTML = rows.map(row => `<li><b class="${row.banned ? "banned" : ""}">${row.banned ? "禁止" : "使用不可"}</b><span>${esc(row.label)}${row.since ? `<small>${esc(row.since)}から禁止</small>` : ""}</span></li>`).join("");
+}
+function refreshDeckLegality() {
+  paintDeckLegality();
+  clearTimeout(deckLegalityTimer);
+  if (!FORMAT_LEGALITY_KEYS[state.editingDeck?.format]) return;
+  deckLegalityTimer = setTimeout(loadDeckLegality, 300);
+}
+async function loadDeckLegality() {
+  const deck = state.editingDeck, known = deckLegalities(), now = Date.now(), wanted = new Map();
+  for (const entry of deck?.entries || []) {
+    const lookup = deckTokenLookup(cardForDeckEntry(entry));
+    if (!lookup || now - (known.get(lookup.key)?.at || 0) < DECK_LEGALITY_CACHE_MS || now - (deckLegalityAsked.get(lookup.key) || 0) < DECK_LEGALITY_RETRY_MS) continue;
+    wanted.set(lookup.key, lookup.identifier);
+  }
+  if (!wanted.size) return;
+  wanted.forEach((identifier, key) => deckLegalityAsked.set(key, now));
+  try {
+    await fetchDeckTokenChunks([...wanted.values()], card => {
+      const legalities = Object.fromEntries(Object.values(FORMAT_LEGALITY_KEYS).filter(key => card.legalities?.[key]).map(key => [key, card.legalities[key]]));
+      [`oracle:${card.oracle_id}`, `id:${card.id}`, `name:${card.name}`].forEach(key => { if (wanted.has(key)) known.set(key, { name: card.name, legalities, at: now }); });
+    });
+    appStorage.setItem(DECK_LEGALITY_CACHE_KEY, JSON.stringify([...known]));
+  } catch { /* offline or Scryfall down: the marks stay as they are, and the next redraw a minute later asks again */ }
+  if (state.editingDeck) paintDeckLegality();
+}
+
 function scheduleDeckTokenRefresh() {
   clearTimeout(deckTokenTimer);
   if (els.deckTokenPanel.open) deckTokenTimer = setTimeout(refreshDeckTokens, 300);
@@ -7501,6 +7707,7 @@ function renderDeckEditor() {
   els.deckCards.querySelectorAll(".deck-content-card").forEach(button => {
     attachDeckContentCardHandlers(button);
   });
+  refreshDeckLegality();
 }
 
 function renderDeckOwnedAddDialog() {
@@ -7871,6 +8078,10 @@ function renderDeckEntryEditor() {
   els.deckEntrySet.textContent = `${card?.set || ""} #${card?.collectorNumber || ""}`;
   els.deckEntryName.textContent = card ? nameOf(card) : "削除済みカード";
   els.deckEntryOwned.textContent = `所持 ${owned}枚・デッキ ${deckTotalForCard}枚${deckTotalForCard > owned ? `・${deckTotalForCard - owned}枚不足` : "・不足なし"}`;
+  const legality = deckCardStatus(card, state.editingDeck?.format), legalityNote = $("#deckEntryLegality");
+  const bannedSince = banSinceText(FORMAT_LEGALITY_KEYS[state.editingDeck?.format], deckLegalityName(card));
+  legalityNote.hidden = !["banned", "not_legal"].includes(legality);
+  legalityNote.textContent = legality === "banned" ? `${state.editingDeck.format}で禁止されています${bannedSince ? `（${bannedSince}から）` : ""}` : `${state.editingDeck?.format || ""}では使えないカードです（使用可能なセットに収録なし）`;
   syncCommanderOptions();
   els.deckEntrySection.value = entry?.section || state.editingDeckEntry?.section || "main";
   els.deckEntryQuantity.value = entry?.quantity || 1;
@@ -9317,6 +9528,17 @@ $("#reservedListSets").addEventListener("toggle", event => {
   if (closedAbove) details.querySelector("summary").scrollIntoView({ block: "nearest" });
 }, true);
 $("#closeReservedList").addEventListener("click", () => $("#reservedListDialog").close());
+$("#openBanList").addEventListener("click", openBanList);
+$("#closeBanList").addEventListener("click", () => $("#banListDialog").close());
+$("#banListFormat").addEventListener("change", event => loadBanList(event.target.value));
+$("#banListQuery").addEventListener("input", () => renderBanList());
+$("#retryBanList").addEventListener("click", () => loadBanList($("#banListFormat").value, true));
+$("#banListDialog .dialog-card").addEventListener("scroll", event => { $("#banListTop").hidden = event.currentTarget.scrollTop < 400; }, { passive: true });
+$("#banListTop").addEventListener("click", () => { $("#banListDialog .dialog-card").scrollTop = 0; });
+$("#banListGroups").addEventListener("click", event => {
+  const button = event.target.closest("[data-ban-card]");
+  if (button) openReservedListCard(button.dataset.banCard, $("#banListStatus"));
+});
 $("#openSchedule").addEventListener("click", openSchedule);
 $("#closeSchedule").addEventListener("click", () => $("#scheduleDialog").close());
 $("#scheduleDialog .schedule-filters").addEventListener("click", event => {
