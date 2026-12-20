@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v432";
+const APP_VERSION = "v433";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -7946,12 +7946,14 @@ function apiSeedFromDeckCard(card) {
 
 let deckVariantRequestId = 0;
 let deckVariantRenderLimit = VARIANT_RENDER_LIMIT;
+let deckShowNoLanguagePrints = false;
 async function loadDeckEntryVariants() {
   const card = deckEntryCurrentCard();
   if (!card) return;
   const request = ++deckVariantRequestId;
   const lang = els.deckEntryVariantFilter.value;
   deckVariantRenderLimit = VARIANT_RENDER_LIMIT;
+  deckShowNoLanguagePrints = false;
   state.deckEntryVariants = [];
   els.deckEntryVariantCount.textContent = "";
   els.deckEntryVariants.innerHTML = '<span class="muted">収録版を読み込み中…</span>';
@@ -7993,19 +7995,35 @@ async function openDeckEntryVariantDialog() {
   }
 }
 
+// Same fold as the card screen's list: under 日本語, plain English-only printings wait behind a button; special
+// printings (bundle, prerelease and other promos) and the printing in the deck stay listed.
+function deckEntryVariantView(all, currentId, showMissing) {
+  const localized = all.filter(card => !card._noLanguagePrint || isSpecialPrint(card) || card.id === currentId);
+  const missing = all.length - localized.length;
+  const open = showMissing || !localized.some(card => !card._noLanguagePrint);
+  return { variants: open ? all : localized, localized, missing, open };
+}
+
 function renderDeckEntryVariantGallery() {
   const currentId = deckEntryCurrentScryfallId();
-  const variants = state.deckEntryVariants;
+  const { variants, localized, missing, open } = deckEntryVariantView(state.deckEntryVariants, currentId, deckShowNoLanguagePrints);
   const visible = variants.slice(0, deckVariantRenderLimit);
-  els.deckEntryVariantCount.textContent = `${variants.length}版`;
+  els.deckEntryVariantCount.textContent = `${localized.length}版${missing ? `（ほかに日本語版の画像なし ${missing}版）` : ""}`;
+  const missingToggle = missing && visible.length === variants.length && localized.some(card => !card._noLanguagePrint)
+    ? `<button type="button" class="variant-missing-toggle ghost" data-variant-missing="${open ? "hide" : "show"}" aria-expanded="${open}">${open ? "日本語版の画像がない版を隠す" : `日本語版の画像がない版（英語版の画像）${missing}版を表示`}</button>`
+    : "";
   if (!variants.length) {
     els.deckEntryVariants.innerHTML = '<span class="muted">該当する収録版がありません</span>';
     return;
   }
   els.deckEntryVariants.innerHTML = visible.map(card => `
     <button type="button" class="variant-option ${card.id === currentId ? "selected" : ""}" data-id="${esc(card.id)}" aria-label="${esc(nameOf(card))} ${(card.set || "").toUpperCase()} ${card.collector_number || ""}">
-      <img ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="" loading="lazy" decoding="async"><span>${cardLanguageMark(card.lang)} · ${esc((card.set || "").toUpperCase())} #${esc(card.collector_number || "")}</span>
-    </button>`).join("") + (visible.length < variants.length ? '<button type="button" class="variant-option" data-more>さらに表示</button>' : "");
+      <img ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="" loading="lazy" decoding="async"><span>${cardLanguageMark(card.lang)} · ${esc((card.set || "").toUpperCase())} #${esc(card.collector_number || "")}${card._noLanguagePrint ? "<small>日本語版の画像なし</small>" : ""}</span>
+    </button>`).join("") + (visible.length < variants.length ? '<button type="button" class="variant-option" data-more>さらに表示</button>' : "") + missingToggle;
+  els.deckEntryVariants.querySelector("[data-variant-missing]")?.addEventListener("click", event => {
+    deckShowNoLanguagePrints = event.currentTarget.dataset.variantMissing === "show";
+    renderDeckEntryVariantGallery();
+  });
   els.deckEntryVariants.querySelectorAll("button[data-id]").forEach(button => button.addEventListener("click", () => {
     const card = state.deckEntryVariants.find(item => item.id === button.dataset.id);
     if (card) replaceDeckEntryVariant(card);
