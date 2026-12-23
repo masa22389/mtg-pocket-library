@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v433";
+const APP_VERSION = "v434";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -6298,7 +6298,7 @@ function deckCardSnapshot(card) {
   };
 }
 
-// Deck export: Arena, Arena in Japanese and Magic Online text.
+// Deck export: Arena, Arena in Japanese and Magic Online text, and XMage's own .dck file.
 // Split cards (and rooms) keep both halves; other two-faced cards use the front face, as both clients do.
 function deckExportUsesFullName(card, layout = card?.layout) {
   if (layout) return layout === "split" || layout === "aftermath";
@@ -6345,7 +6345,43 @@ function deckExportLines(entries, section, format) {
   return [...rows.values()].map(row => `${row.quantity} ${row.name}`);
 }
 
+// XMage (.dck) matches names in plain ASCII, and older Java on Japanese Windows does not read UTF-8.
+function xmageText(value) {
+  return String(value || "").replace(/Æ/g, "Ae").replace(/æ/g, "ae").replace(/Φ/g, "Ph").replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
+    .replace(/★/g, "*").replace(/†/g, "+").normalize("NFD").replace(/[^\x20-\x7e]/g, "").trim();
+}
+
+// One line per print, so the chosen art carries over. XMage looks a card up by name when it lacks the print, so a card
+// with no known print still gets a placeholder.
+function xmageDeckLines(entries, section) {
+  const rows = new Map();
+  for (const entry of entries || []) {
+    if (entry.section !== section) continue;
+    const card = cardForDeckEntry(entry);
+    const quantity = Number(entry.quantity || 0);
+    if (!card || quantity <= 0) continue;
+    const name = xmageText(deckExportName(card, "arena", card.layout || entry.card?.layout));
+    if (!name) continue;
+    const set = xmageText(card.set).toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const number = xmageText(card.collectorNumber || card.collector_number).replace(/[\]:\s]/g, "");
+    const key = `[${set && number ? `${set}:${number}` : "XXX:0"}] ${name}`;
+    rows.set(key, (rows.get(key) || 0) + quantity);
+  }
+  return [...rows].map(([key, quantity]) => `${quantity} ${key}`);
+}
+
+function buildXmageDeckText(deck) {
+  const entries = deck?.entries || [];
+  // XMage takes the commander from the sideboard.
+  const side = [...(deck?.format === "統率者戦" ? xmageDeckLines(entries, "commander") : []), ...xmageDeckLines(entries, "side")];
+  const lines = [...xmageDeckLines(entries, "main"), ...side.map(line => `SB: ${line}`)];
+  if (!lines.length) return "";
+  const name = String(deck?.name || "").trim();
+  return [...(/^[\x20-\x7e]+$/.test(name) ? [`NAME:${name}`] : []), ...lines].join("\n");
+}
+
 function buildDeckExportText(deck, format) {
+  if (format === "xmage") return buildXmageDeckText(deck);
   const entries = deck?.entries || [];
   const commander = deck?.format === "統率者戦" ? deckExportLines(entries, "commander", format) : [];
   const main = deckExportLines(entries, "main", format);
@@ -6363,9 +6399,9 @@ function buildDeckExportText(deck, format) {
   ].filter(([, lines]) => lines.length).map(([title, lines]) => [title, ...lines].join("\n")).join("\n\n");
 }
 
-function deckExportFileName(deck) {
+function deckExportFileName(deck, format = "") {
   const name = String(deck?.name || "").replace(/[\\/:*?"<>|\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
-  return `${name || "deck"}.txt`;
+  return `${name || "deck"}.${format === "xmage" ? "dck" : "txt"}`;
 }
 
 function renderDeckExportPreview() {
@@ -6382,9 +6418,11 @@ async function runDeckExport() {
   if (!text) return;
   const label = els.deckExportFormat.selectedOptions[0]?.textContent || "テキスト";
   if (els.deckExportMethod.value === "download") {
+    // As plain text, a phone may save the file as .dck.txt, which XMage reads as another format.
+    const xmage = els.deckExportFormat.value === "xmage";
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([`${text}\n`], { type: "text/plain;charset=utf-8" }));
-    link.download = deckExportFileName(state.editingDeck);
+    link.href = URL.createObjectURL(new Blob([`${text}\n`], { type: xmage ? "application/octet-stream" : "text/plain;charset=utf-8" }));
+    link.download = deckExportFileName(state.editingDeck, els.deckExportFormat.value);
     document.body.append(link);
     link.click();
     link.remove();
@@ -9681,7 +9719,11 @@ els.cardDialog.addEventListener("cancel", event => {
 els.cardDialog.addEventListener("close", () => { setVariantPickerReturn(null); });
 $("#newDeckButton").addEventListener("click", newDeck);
 els.deckExportPanel?.addEventListener("toggle", renderDeckExportPreview);
-els.deckExportFormat?.addEventListener("change", renderDeckExportPreview);
+els.deckExportFormat?.addEventListener("change", () => {
+  // XMage opens a .dck file.
+  if (els.deckExportFormat.value === "xmage") els.deckExportMethod.value = "download";
+  renderDeckExportPreview();
+});
 els.deckExportMethod?.addEventListener("change", renderDeckExportPreview);
 els.deckExportButton?.addEventListener("click", runDeckExport);
 els.deckImportInput?.addEventListener("change", async event => {

@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=433">
-  <link rel="stylesheet" href="mobile-inputs.css?v=433">
+  <link rel="stylesheet" href="styles.css?v=434">
+  <link rel="stylesheet" href="mobile-inputs.css?v=434">
 </head>
 <body>
   <header class="app-header">
@@ -542,8 +542,8 @@ const BACKGROUND_THEME_CHROME = {
       <button id="undoDeckMerge" type="button" class="ghost" hidden>直前の統合を元に戻す</button>
       </details>
       <details id="deckExportPanel" class="deck-memo-panel deck-export-panel"><summary>エクスポート</summary>
-        <label>形式<select id="deckExportFormat"><option value="arena">アリーナ用テキスト</option><option value="arena-ja">アリーナ用テキスト（日本語）</option><option value="mtgo">MO用テキスト</option></select></label>
-        <label>出力方法<select id="deckExportMethod"><option value="copy">クリップボードにコピー</option><option value="download">テキストファイルをダウンロード</option></select></label>
+        <label>形式<select id="deckExportFormat"><option value="arena">アリーナ用テキスト</option><option value="arena-ja">アリーナ用テキスト（日本語）</option><option value="mtgo">MO用テキスト</option><option value="xmage">XMage用ファイル（.dck）</option></select></label>
+        <label>出力方法<select id="deckExportMethod"><option value="copy">クリップボードにコピー</option><option value="download">ファイルをダウンロード</option></select></label>
         <label>プレビュー<textarea id="deckExportPreview" rows="10" readonly spellcheck="false"></textarea></label>
         <p id="deckExportStatus" class="muted" role="status" aria-live="polite"></p>
         <button id="deckExportButton" type="button">コピー</button>
@@ -682,14 +682,14 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=433" defer></script>
-  <script src="scanner-host.js?v=433" defer></script>
+  <script src="storage.js?v=434" defer></script>
+  <script src="scanner-host.js?v=434" defer></script>
   <script src="mtg-jp-card-index.js?h=ee9b771480d5" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
-  <script src="scanner/card-images.js?v=433" defer></script>
-  <script src="app.js?v=433" defer></script>
+  <script src="scanner/card-images.js?v=434" defer></script>
+  <script src="app.js?v=434" defer></script>
 </body>
 </html>

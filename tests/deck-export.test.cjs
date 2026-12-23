@@ -15,7 +15,7 @@ const take = name => {
   vm.runInContext(code.slice(start, end), c);
 };
 ['normalizeDisplayName', 'normalizeCardName', 'stripJapaneseReadings', 'normalizeAliasKey', 'isJapanese', 'pushUniqueTarget', 'buildJpSearchIndexes', 'indexJpItem', 'addJpAliasTargets', 'betterJapaneseIndexItem', 'preferredIndexedJapaneseName', 'jpIndexCardTitles', 'jpIndexNames', 'jpIndexNormalizedNames', 'scoreJapaneseDisplayName', 'sortJapaneseDisplayNames', 'localizeJapaneseFaceNames', 'displayJaNamesForIndexItem', 'splitDisplayNamesForFaces', 'joinedDisplayNameForFaces',
-  'deckExportUsesFullName', 'deckExportJapaneseName', 'deckExportName', 'deckExportLines', 'buildDeckExportText', 'deckExportFileName', 'parseDeckImportText'].forEach(take);
+  'deckExportUsesFullName', 'deckExportJapaneseName', 'deckExportName', 'deckExportLines', 'xmageText', 'xmageDeckLines', 'buildXmageDeckText', 'buildDeckExportText', 'deckExportFileName', 'parseDeckImportText'].forEach(take);
 c.buildJpSearchIndexes();
 vm.runInContext('function cardForDeckEntry(entry) { return entry.card || null; }', c);
 
@@ -57,6 +57,26 @@ assert.equal(c.buildDeckExportText(edh, 'arena'), 'Commander\n1 Surrak, Elusive 
 assert.equal(c.buildDeckExportText(edh, 'arena-ja'), '統率者\n1 神出鬼没の狩人、スーラク\n\nデッキ\n1 ラノワールのエルフ');
 assert.equal(c.buildDeckExportText(edh, 'mtgo'), '1 Llanowar Elves\n\nSideboard\n1 Surrak, Elusive Hunter');
 assert.equal(c.buildDeckExportText({ entries: [entry('maybe', 1, 'Forest')] }, 'arena'), '');
+
+// XMage .dck: one line per print, SB: for the sideboard and the commander, ASCII only. The pattern is XMage's own.
+const XMAGE_LINE = /^(SB:)?\s*(\d*)\s*\[([^\]:]+):([^\]:]+)\]\s*(.*)\s*$/;
+const xdeck = { name: 'Test', format: 'モダン', entries: [
+  entry('main', 2, 'Forest', { set: 'fdn', collectorNumber: '280' }),
+  entry('main', 1, 'Forest', { set: 'FDN', collector_number: '280', finish: 'foil' }),
+  entry('main', 3, 'Forest', { set: 'TDM', collectorNumber: '276' }),
+  entry('main', 1, 'Fire // Ice', { set: 'APC', collectorNumber: '128', layout: 'split' }),
+  entry('main', 1, 'Delver of Secrets // Insectile Aberration', { set: 'ISD', collectorNumber: '51', layout: 'transform' }),
+  entry('main', 1, "Lim-Dûl's Vault", { set: 'ALL', collectorNumber: '107' }),
+  entry('main', 1, 'Arlinn, Voice of the Pack', { set: 'WAR', collectorNumber: '150★' }),
+  entry('side', 2, 'Séance'),
+  entry('maybe', 1, 'Torpor Orb', { set: 'NPH', collectorNumber: '162' }),
+] };
+const xmage = c.buildDeckExportText(xdeck, 'xmage');
+assert.equal(xmage, "NAME:Test\n3 [FDN:280] Forest\n3 [TDM:276] Forest\n1 [APC:128] Fire // Ice\n1 [ISD:51] Delver of Secrets\n1 [ALL:107] Lim-Dul's Vault\n1 [WAR:150*] Arlinn, Voice of the Pack\nSB: 2 [XXX:0] Seance");
+for (const line of xmage.split('\n').slice(1)) assert.match(line, XMAGE_LINE);
+assert.equal(c.buildDeckExportText({ name: '統率者デッキ', format: '統率者戦', entries: [entry('commander', 1, 'Surrak, Elusive Hunter', { set: 'TDM', collectorNumber: '161' }), entry('main', 1, 'Forest', { set: 'TDM', collectorNumber: '276' })] }, 'xmage'), '1 [TDM:276] Forest\nSB: 1 [TDM:161] Surrak, Elusive Hunter');
+assert.equal(c.buildDeckExportText({ name: 'x', entries: [entry('maybe', 1, 'Forest')] }, 'xmage'), '');
+assert.equal(c.deckExportFileName({ name: '青白' }, 'xmage'), '青白.dck');
 
 assert.equal(c.deckExportFileName({ name: 'Mono-Green Landfall' }), 'Mono-Green Landfall.txt');
 assert.equal(c.deckExportFileName({ name: 'a/b:c?' }), 'a b c.txt');
