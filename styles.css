@@ -740,3 +740,5 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .variant-empty{grid-column:1/-1}
 #cardPreview .card-detail-image{cursor:pointer}
 #cardPreview .card-detail-image:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* 禁止カードリスト and ゲームチェンジャーリスト side by side on a phone */
+@media (max-width:430px){#decksView .hero-actions .import-deck-button{padding:0 10px;white-space:nowrap}}

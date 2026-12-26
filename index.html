@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=436">
-  <link rel="stylesheet" href="mobile-inputs.css?v=436">
+  <link rel="stylesheet" href="styles.css?v=437">
+  <link rel="stylesheet" href="mobile-inputs.css?v=437">
 </head>
 <body>
   <header class="app-header">
@@ -171,7 +171,7 @@ const BACKGROUND_THEME_CHROME = {
     <section id="decksView" class="view">
       <div class="hero-card">
         <div><span class="eyebrow">DECK BUILDER</span><h1>デッキ</h1></div>
-        <div class="hero-actions"><button id="newDeckButton">＋ 新規デッキ</button><label class="import-deck-button">TXTインポート<input id="deckImportInput" type="file" accept=".txt,text/plain"></label><button id="openBanList" type="button" class="import-deck-button">禁止カードリスト</button></div>
+        <div class="hero-actions"><button id="newDeckButton">＋ 新規デッキ</button><label class="import-deck-button">TXTインポート<input id="deckImportInput" type="file" accept=".txt,text/plain"></label><button id="openBanList" type="button" class="import-deck-button">禁止カードリスト</button><button id="openGameChangers" type="button" class="import-deck-button">ゲームチェンジャーリスト</button></div>
       </div>
       <div class="deck-view-switch" role="tablist" aria-label="デッキタブの表示">
         <button type="button" role="tab" data-deck-tab="list" class="active" aria-selected="true">デッキ一覧</button>
@@ -402,6 +402,17 @@ const BACKGROUND_THEME_CHROME = {
       <div id="banListGroups" class="reserved-list-sets"></div>
       <p id="banListSource" class="muted ban-list-source"></p>
       <button id="banListTop" class="reserved-list-top" type="button" hidden>↑ 上に戻る</button>
+    </form>
+  </dialog>
+  <dialog id="gameChangerDialog" class="reserved-list-dialog" aria-label="ゲームチェンジャーリスト">
+    <form method="dialog" class="dialog-card">
+      <button id="closeGameChangers" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2>ゲームチェンジャーリスト</h2>
+      <label class="reserved-list-search">カード名<input id="gameChangerQuery" type="search" placeholder="例：意志の力 / Mana Vault"></label>
+      <p id="gameChangerStatus" class="muted" role="status"></p><button id="retryGameChangers" type="button" class="ghost" hidden>再取得</button>
+      <div id="gameChangerGroups" class="reserved-list-sets"></div>
+      <p id="gameChangerSource" class="muted ban-list-source"></p>
+      <button id="gameChangerTop" class="reserved-list-top" type="button" hidden>↑ 上に戻る</button>
     </form>
   </dialog>
   <dialog id="scheduleDialog" class="schedule-dialog" aria-label="今後の予定">
@@ -684,14 +695,14 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=436" defer></script>
-  <script src="scanner-host.js?v=436" defer></script>
+  <script src="storage.js?v=437" defer></script>
+  <script src="scanner-host.js?v=437" defer></script>
   <script src="mtg-jp-card-index.js?h=ee9b771480d5" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
-  <script src="scanner/card-images.js?v=436" defer></script>
-  <script src="app.js?v=436" defer></script>
+  <script src="scanner/card-images.js?v=437" defer></script>
+  <script src="app.js?v=437" defer></script>
 </body>
 </html>

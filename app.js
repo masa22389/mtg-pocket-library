@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v436";
+const APP_VERSION = "v437";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -7061,6 +7061,11 @@ function banListName(row) {
 function banListQuery(formatKey) {
   return formatKey === "middleschool" ? `(${BAN_LIST.middleSchool.banned.map(name => `!"${name}"`).join(" or ")})` : `banned:${formatKey}`;
 }
+function banListTile(row) {
+  const name = banListName(row);
+  const lookup = row.jaId && !row.jaImage ? `data-japanese-image="${esc(JSON.stringify({ set: row.jaSet, number: row.jaNumber, oracleId: row.oracleId, language: "ja", face: 0, fallbackUrl: row.image }))}"` : "";
+  return `<button type="button" class="set-card reserved-list-card" data-ban-card="${esc(row.jaId || row.id)}" aria-label="${esc(name)}の詳細を開く"><span class="set-card-image"><img ${lookup} src="${esc(row.jaImage || row.image)}" alt="${esc(name)}" loading="lazy" decoding="async"></span><span class="reserved-list-name">${esc(name)}</span></button>`;
+}
 function renderBanList(message = "") {
   const format = banListView.format, formatKey = FORMAT_LEGALITY_KEYS[format];
   const saved = banListView.lists?.[formatKey], rows = saved?.rows || [];
@@ -7068,11 +7073,7 @@ function renderBanList(message = "") {
   const matches = query ? rows.filter(row => [row.name, banListName(row)].some(name => normalizeCardName(name).includes(query))) : rows;
   $("#banListStatus").textContent = message || (saved ? `${format}の禁止カード ${rows.length}種${query ? `・該当 ${matches.length}種` : ""}` : "");
   $("#banListSource").textContent = formatKey === "middleschool" ? "ミドルスクールはEternal Central（2023年5月1日版）の禁止リストです。" : formatKey === "premodern" ? "プレモダンの禁止時期は公式サイトの告知によります。" : "禁止時期は公式告知をまとめたMTG Wikiの年表によります。解除後に再び禁止されたカードは、今の禁止が始まった時期です。";
-  $("#banListGroups").innerHTML = banListGroups(matches, formatKey).map(group => `<details class="reserved-list-set ban-list-group" data-ban-group="${esc(group.key)}"${group.reason && !query ? "" : " open"}><summary><span>${esc(group.label)}</span><small>${group.rows.length}種</small></summary><div class="set-card-grid reserved-list-grid">${group.rows.map(row => {
-    const name = banListName(row);
-    const lookup = row.jaId && !row.jaImage ? `data-japanese-image="${esc(JSON.stringify({ set: row.jaSet, number: row.jaNumber, oracleId: row.oracleId, language: "ja", face: 0, fallbackUrl: row.image }))}"` : "";
-    return `<button type="button" class="set-card reserved-list-card" data-ban-card="${esc(row.jaId || row.id)}" aria-label="${esc(name)}の詳細を開く"><span class="set-card-image"><img ${lookup} src="${esc(row.jaImage || row.image)}" alt="${esc(name)}" loading="lazy" decoding="async"></span><span class="reserved-list-name">${esc(name)}</span></button>`;
-  }).join("")}</div></details>`).join("") || (saved && query ? '<p class="muted">該当するカードはありません。</p>' : "");
+  $("#banListGroups").innerHTML = banListGroups(matches, formatKey).map(group => `<details class="reserved-list-set ban-list-group" data-ban-group="${esc(group.key)}"${group.reason && !query ? "" : " open"}><summary><span>${esc(group.label)}</span><small>${group.rows.length}種</small></summary><div class="set-card-grid reserved-list-grid">${group.rows.map(banListTile).join("")}</div></details>`).join("") || (saved && query ? '<p class="muted">該当するカードはありません。</p>' : "");
 }
 async function loadBanList(format, force = false) {
   const formatKey = FORMAT_LEGALITY_KEYS[format];
@@ -7119,6 +7120,65 @@ function openBanList() {
   $("#banListDialog .dialog-card").scrollTop = 0;
   $("#banListTop").hidden = true;
   loadBanList(select.value);
+}
+
+// ゲームチェンジャーリスト (統率者戦). Scryfall says which cards are on the list now; the categories are the official
+// table of 2026-12-14. A card added later shows under 「カテゴリー未登録」 until it is entered here.
+const GAME_CHANGER_DATE = "2026年12月14日";
+const GAME_CHANGER_CATEGORIES = [
+  ["妨害", ["Aura Shards", "Braids, Cabal Minion", "Cyclonic Rift", "Drannith Magistrate", "Farewell", "Fierce Guardianship", "Force of Will", "Glacial Chasm", "Grand Arbiter Augustin IV", "Humility", "Narset, Parter of Veils", "Notion Thief", "Opposition Agent", "Orcish Bowmasters", "Teferi's Protection", "Tergrid, God of Fright", "The Tabernacle at Pendrell Vale"]],
+  ["チューター", ["Crop Rotation", "Demonic Consultation", "Demonic Tutor", "Enlightened Tutor", "Entomb", "Gamble", "Gifts Ungiven", "Imperial Seal", "Intuition", "Mystical Tutor", "Natural Order", "Survival of the Fittest", "Tainted Pact", "Vampiric Tutor", "Worldly Tutor"]],
+  ["リソース・アドバンテージ", ["Bolas's Citadel", "Field of the Dead", "Griselbrand", "Jeska's Will", "Mana Drain", "Necropotence", "Rhystic Study", "Seedborn Muse", "Smothering Tithe", "Sylvan Primordial", "The One Ring"]],
+  ["パーマネント・ファストマナ", ["Ancient Tomb", "Chrome Mox", "Gaea's Cradle", "Gemstone Caverns", "Grim Monolith", "Lion's Eye Diamond", "Mana Vault", "Mishra's Workshop", "Mox Amber", "Mox Diamond", "Mox Opal", "Serra's Sanctum"]],
+  ["コンボパーツ", ["Ad Nauseam", "Displacer Kitten", "Thassa's Oracle", "Underworld Breach"]],
+];
+function gameChangerGroups(rows) {
+  const front = row => row.name.split(" // ")[0];
+  const known = new Set(GAME_CHANGER_CATEGORIES.flatMap(([, names]) => names));
+  return [...GAME_CHANGER_CATEGORIES.map(([label, names]) => ({ label, rows: names.map(name => rows.find(row => front(row) === name)).filter(Boolean) })),
+    { label: "カテゴリー未登録", rows: rows.filter(row => !known.has(front(row))) }].filter(group => group.rows.length);
+}
+
+const GAME_CHANGER_CACHE_KEY = "mtg-pocket.gameChangerCache.v1";
+let gameChangerList = null, gameChangersLoading = false;
+function renderGameChangers(message = "") {
+  const rows = gameChangerList?.rows || [];
+  const query = normalizeCardName($("#gameChangerQuery").value || "");
+  const matches = query ? rows.filter(row => [row.name, banListName(row)].some(name => normalizeCardName(name).includes(query))) : rows;
+  $("#gameChangerStatus").textContent = message || (gameChangerList ? `統率者戦のゲームチェンジャー ${rows.length}種${query ? `・該当 ${matches.length}種` : ""}` : "");
+  $("#gameChangerGroups").innerHTML = gameChangerGroups(matches).map(group => `<details class="reserved-list-set ban-list-group" open><summary><span>${esc(group.label)}</span><small>${group.rows.length}種</small></summary><div class="set-card-grid reserved-list-grid">${group.rows.map(banListTile).join("")}</div></details>`).join("") || (gameChangerList && query ? '<p class="muted">該当するカードはありません。</p>' : "");
+}
+async function loadGameChangers(force = false) {
+  if (!gameChangerList) {
+    try { gameChangerList = JSON.parse(appStorage.getItem(GAME_CHANGER_CACHE_KEY) || "null"); } catch {}
+    if (!Array.isArray(gameChangerList?.rows)) gameChangerList = null;
+  }
+  $("#retryGameChangers").hidden = true;
+  if (gameChangerList && !force && Date.now() - gameChangerList.fetchedAt < BAN_LIST_CACHE_MS) { renderGameChangers(); return; }
+  renderGameChangers(gameChangerList ? "" : "Scryfallからゲームチェンジャーを取得中…");
+  if (gameChangersLoading) return;
+  gameChangersLoading = true;
+  try {
+    const [english, japanese] = await Promise.all(["en", "ja"].map(lang => fetchAllScryfallSearch(`is:gamechanger lang:${lang}`, { unique: "cards" })));
+    if (english.ok) {
+      gameChangerList = { fetchedAt: Date.now(), rows: banListRows(english.data.data, japanese.ok ? japanese.data.data : []) };
+      appStorage.setItem(GAME_CHANGER_CACHE_KEY, JSON.stringify(gameChangerList));
+      renderGameChangers();
+    } else {
+      renderGameChangers(gameChangerList ? "最新の一覧を取得できなかったため、保存済みの一覧を表示しています。" : "ゲームチェンジャーを取得できませんでした。時間をおいて「再取得」を押してください。");
+      $("#retryGameChangers").hidden = false;
+    }
+  } finally {
+    gameChangersLoading = false;
+  }
+}
+function openGameChangers() {
+  $("#gameChangerQuery").value = "";
+  $("#gameChangerSource").textContent = `カテゴリー分けは${GAME_CHANGER_DATE}更新の公式リストによります。対象のカードはScryfallの最新データです。`;
+  $("#gameChangerDialog").showModal();
+  $("#gameChangerDialog .dialog-card").scrollTop = 0;
+  $("#gameChangerTop").hidden = true;
+  loadGameChangers();
 }
 
 // Legalities for the cards in decks: card key -> { name, legalities, at }. Kept apart from the decks (and out of
@@ -9689,6 +9749,16 @@ $("#reservedListSets").addEventListener("toggle", event => {
 }, true);
 $("#closeReservedList").addEventListener("click", () => $("#reservedListDialog").close());
 $("#openBanList").addEventListener("click", openBanList);
+$("#openGameChangers").addEventListener("click", openGameChangers);
+$("#closeGameChangers").addEventListener("click", () => $("#gameChangerDialog").close());
+$("#gameChangerQuery").addEventListener("input", () => renderGameChangers());
+$("#retryGameChangers").addEventListener("click", () => loadGameChangers(true));
+$("#gameChangerDialog .dialog-card").addEventListener("scroll", event => { $("#gameChangerTop").hidden = event.currentTarget.scrollTop < 400; }, { passive: true });
+$("#gameChangerTop").addEventListener("click", () => { $("#gameChangerDialog .dialog-card").scrollTop = 0; });
+$("#gameChangerGroups").addEventListener("click", event => {
+  const button = event.target.closest("[data-ban-card]");
+  if (button) openReservedListCard(button.dataset.banCard, $("#gameChangerStatus"));
+});
 $("#closeBanList").addEventListener("click", () => $("#banListDialog").close());
 $("#banListFormat").addEventListener("change", event => loadBanList(event.target.value));
 $("#banListQuery").addEventListener("input", () => renderBanList());
