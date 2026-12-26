@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v435";
+const APP_VERSION = "v436";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -4472,7 +4472,7 @@ function renderSelectedVariant() {
   const card = state.selectedCard;
   const owned = selectedOwnedCard();
   const backImage = backImageOf(card);
-  els.cardPreview.innerHTML = `<div class="card-detail-preview"><div class="card-detail-images${backImage ? " two-faces" : ""}"><img class="card-detail-image" ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="${esc(nameOf(card))}">${backImage ? `<img class="card-detail-image card-detail-back" ${localizedImageAttrs(card, 1)} src="${esc(backImage)}" alt="${esc(altNameOf(card) || nameOf(card))} 裏面">` : ""}</div><div><span class="eyebrow">${esc((card.set || "").toUpperCase())} #${esc(card.collector_number)} · ${displayLanguageLabel(card)}</span>${reservedBadge(card)}<h2>${esc(nameOf(card))}</h2><p class="muted">${printedNameOf(card) ? `カード上の名前：${esc(printedNameOf(card))}<br>` : ""}${altNameOf(card) ? `${esc(altNameOf(card))}<br>` : ""}${esc(typeOf(card))}</p></div></div>`;
+  els.cardPreview.innerHTML = `<div class="card-detail-preview"><div class="card-detail-images${backImage ? " two-faces" : ""}"><img class="card-detail-image" role="button" tabindex="0" title="別イラスト・収録版を選ぶ" ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="${esc(nameOf(card))}">${backImage ? `<img class="card-detail-image card-detail-back" role="button" tabindex="0" title="別イラスト・収録版を選ぶ" ${localizedImageAttrs(card, 1)} src="${esc(backImage)}" alt="${esc(altNameOf(card) || nameOf(card))} 裏面">` : ""}</div><div><span class="eyebrow">${esc((card.set || "").toUpperCase())} #${esc(card.collector_number)} · ${displayLanguageLabel(card)}</span>${reservedBadge(card)}<h2>${esc(nameOf(card))}</h2><p class="muted">${printedNameOf(card) ? `カード上の名前：${esc(printedNameOf(card))}<br>` : ""}${altNameOf(card) ? `${esc(altNameOf(card))}<br>` : ""}${esc(typeOf(card))}</p></div></div>`;
   els.cardQuantity.value = initialCardOwnedQuantity(state.cardDialogMode, selectedOwnedQuantity());
   els.cardCondition.value = normalizeCardCondition(owned?.condition || "NM");
   els.cardFinish.value = owned?.finish || defaultCardFinish(card);
@@ -4483,34 +4483,37 @@ function renderSelectedVariant() {
   updateCardOwnedActions();
 }
 
-// The 日本語 list shows Japanese printings. Printings Scryfall has only in English (promos, Dragon's Maze split cards,
-// English-only Secret Lairs) stay folded behind a button, so an English promo is not mistaken for a Japanese one; they
-// open by themselves when nothing else is listed or the chosen printing is one of them.
-// Special printings (bundle, Chocobo Track Foil, prerelease, neon ink, serialized and other promos) are always listed,
-// marked 日本語版の画像なし: they have no Japanese counterpart to be mistaken for.
-const ORDINARY_PROMO_TYPES = new Set(["universesbeyond", "boosterfun"]);
-function isSpecialPrint(card) {
-  return card?.promo === true || (card?.promo_types || []).some(type => !ORDINARY_PROMO_TYPES.has(type) && !/^ff[ivx]+$/.test(type));
+// The 日本語 lists (card screen and deck editor) show Japanese printings only. Printings with no Japanese picture (English
+// promos, Dragon's Maze split cards, English-only Secret Lairs, bundle and serialized prints) never appear there by
+// themselves, not even when nothing else is listed or one of them is the chosen printing: only the button brings them in.
+function japanesePrintView(all, showMissing) {
+  const localized = all.filter(card => !card._noLanguagePrint);
+  const missing = all.length - localized.length;
+  return { variants: showMissing ? all : localized, localized, missing };
+}
+
+function missingPrintToggle(missing, showMissing) {
+  return `<button type="button" class="variant-missing-toggle ghost" data-variant-missing="${showMissing ? "hide" : "show"}" aria-expanded="${showMissing}">${showMissing ? "英語版の画像しかない版を隠す" : `英語版の画像しかない${missing}版を表示`}</button>`;
+}
+
+function emptyPrintListText(setQuery, missing) {
+  if (missing) return setQuery ? `「${setQuery}」の日本語版は見つかりませんでした` : "このカードの日本語版は見つかりませんでした";
+  return setQuery ? `「${setQuery}」に一致する収録版がありません` : "該当する収録版がありません";
 }
 
 function renderVariantGallery() {
   const lang = els.variantFilter.value;
   const setQuery = els.variantSetQuery.value.trim();
   const matching = filterPrintsBySetQuery(state.cardVariants.filter(card => !lang || card.lang === lang || card._noLanguagePrint === lang), setQuery);
-  const localized = matching.filter(card => !card._noLanguagePrint || isSpecialPrint(card));
-  const missing = matching.length - localized.length;
-  const selectedId = state.selectedCard?.id;
-  const showMissing = state.showNoLanguagePrints || !localized.some(card => !card._noLanguagePrint) || matching.some(card => card._noLanguagePrint && card.id === selectedId);
-  const variants = showMissing ? matching : localized;
+  const showMissing = state.showNoLanguagePrints;
+  const { variants, localized, missing } = japanesePrintView(matching, showMissing);
   const visibleVariants = variants.slice(0, state.variantRenderLimit || VARIANT_RENDER_LIMIT);
   const jaCount = state.cardVariants.filter(card => card.lang === "ja").length;
   const enCount = state.cardVariants.filter(card => card.lang === "en").length;
-  els.variantCount.textContent = lang ? `${localized.length}版${missing ? `（ほかに日本語版の画像なし ${missing}版）` : ""}` : `${state.cardVariants.length}版（日${jaCount}・英${enCount}）`;
-  if (!matching.length) { els.cardVariants.innerHTML = `<span class="muted variant-empty">${setQuery ? `「${esc(setQuery)}」に一致する収録版がありません` : "該当する収録版がありません"}</span>`; return; }
-  const missingToggle = missing && visibleVariants.length === variants.length && localized.length
-    ? `<button type="button" class="variant-missing-toggle ghost" data-variant-missing="${showMissing ? "hide" : "show"}" aria-expanded="${showMissing}">${showMissing ? "日本語版の画像がない版を隠す" : `日本語版の画像がない版（英語版の画像）${missing}版を表示`}</button>`
-    : "";
-  els.cardVariants.innerHTML = `${visibleVariants.map(card => `
+  els.variantCount.textContent = lang ? `${localized.length}版${missing ? `（ほかに英語版の画像のみ ${missing}版）` : ""}` : `${state.cardVariants.length}版（日${jaCount}・英${enCount}）`;
+  const missingToggle = missing && visibleVariants.length === variants.length ? missingPrintToggle(missing, showMissing) : "";
+  const emptyText = variants.length ? "" : `<span class="muted variant-empty">${esc(emptyPrintListText(setQuery, missing))}</span>`;
+  els.cardVariants.innerHTML = `${emptyText}${visibleVariants.map(card => `
     <button type="button" class="variant-option ${card.id === state.selectedCard.id ? "selected" : ""}" data-id="${card.id}" aria-label="${esc(nameOf(card))} ${(card.set || "").toUpperCase()} ${card.collector_number || ""} ${displayLanguageLabel(card)}">
       <img ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="" loading="lazy" decoding="async"><span>${actualLanguageLabel(card)} · ${esc((card.set || "").toUpperCase())} #${esc(card.collector_number || "")}${card._noLanguagePrint ? "<small>日本語版の画像なし</small>" : ""}</span>
     </button>`).join("")}${visibleVariants.length < variants.length ? `<button type="button" class="variant-option variant-more" data-variant-more="1"><span>さらに表示<br>${variants.length - visibleVariants.length}版</span></button>` : ""}${missingToggle}`;
@@ -8147,29 +8150,15 @@ async function openDeckEntryVariantDialog() {
   }
 }
 
-// Same fold as the card screen's list: under 日本語, plain English-only printings wait behind a button; special
-// printings (bundle, prerelease and other promos) and the printing in the deck stay listed.
-function deckEntryVariantView(all, currentId, showMissing) {
-  const localized = all.filter(card => !card._noLanguagePrint || isSpecialPrint(card) || card.id === currentId);
-  const missing = all.length - localized.length;
-  const open = showMissing || !localized.some(card => !card._noLanguagePrint);
-  return { variants: open ? all : localized, localized, missing, open };
-}
-
 function renderDeckEntryVariantGallery() {
   const setQuery = els.deckEntryVariantSetQuery.value.trim();
   const currentId = deckEntryCurrentScryfallId();
-  const { variants, localized, missing, open } = deckEntryVariantView(filterPrintsBySetQuery(state.deckEntryVariants, setQuery), currentId, deckShowNoLanguagePrints);
+  const { variants, localized, missing } = japanesePrintView(filterPrintsBySetQuery(state.deckEntryVariants, setQuery), deckShowNoLanguagePrints);
   const visible = variants.slice(0, deckVariantRenderLimit);
-  els.deckEntryVariantCount.textContent = `${localized.length}版${missing ? `（ほかに日本語版の画像なし ${missing}版）` : ""}`;
-  const missingToggle = missing && visible.length === variants.length && localized.some(card => !card._noLanguagePrint)
-    ? `<button type="button" class="variant-missing-toggle ghost" data-variant-missing="${open ? "hide" : "show"}" aria-expanded="${open}">${open ? "日本語版の画像がない版を隠す" : `日本語版の画像がない版（英語版の画像）${missing}版を表示`}</button>`
-    : "";
-  if (!variants.length) {
-    els.deckEntryVariants.innerHTML = `<span class="muted variant-empty">${setQuery ? `「${esc(setQuery)}」に一致する収録版がありません` : "該当する収録版がありません"}</span>`;
-    return;
-  }
-  els.deckEntryVariants.innerHTML = visible.map(card => `
+  els.deckEntryVariantCount.textContent = `${localized.length}版${missing ? `（ほかに英語版の画像のみ ${missing}版）` : ""}`;
+  const missingToggle = missing && visible.length === variants.length ? missingPrintToggle(missing, deckShowNoLanguagePrints) : "";
+  const emptyText = variants.length ? "" : `<span class="muted variant-empty">${esc(emptyPrintListText(setQuery, missing))}</span>`;
+  els.deckEntryVariants.innerHTML = emptyText + visible.map(card => `
     <button type="button" class="variant-option ${card.id === currentId ? "selected" : ""}" data-id="${esc(card.id)}" aria-label="${esc(nameOf(card))} ${(card.set || "").toUpperCase()} ${card.collector_number || ""}">
       <img ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="" loading="lazy" decoding="async"><span>${cardLanguageMark(card.lang)} · ${esc((card.set || "").toUpperCase())} #${esc(card.collector_number || "")}${card._noLanguagePrint ? "<small>日本語版の画像なし</small>" : ""}</span>
     </button>`).join("") + (visible.length < variants.length ? '<button type="button" class="variant-option" data-more>さらに表示</button>' : "") + missingToggle;
@@ -9833,6 +9822,13 @@ els.deckEntryVariantSetQuery.addEventListener("input", () => {
   if (!event.isComposing) input.blur();
 }));
 $("#openCardVariants").addEventListener("click", openCardVariantPicker);
+// The card's picture opens the same list, as the picture in the deck editor does.
+els.cardPreview.addEventListener("click", event => { if (event.target.closest(".card-detail-image")) openCardVariantPicker(); });
+els.cardPreview.addEventListener("keydown", event => {
+  if (!["Enter", " "].includes(event.key) || !event.target.closest(".card-detail-image")) return;
+  event.preventDefault();
+  openCardVariantPicker();
+});
 els.cardLanguage.addEventListener("change", () => changeCardLanguage(els.cardLanguage.value));
 [els.cardFinish, els.cardCondition, els.cardLocation].forEach(field => field.addEventListener("change", followFormOwnedLot));
 // A late close event must not empty the picker after it was reopened from the card dialog.

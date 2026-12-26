@@ -11,3 +11,5 @@ assert(css.includes('.card-detail-images.two-faces .card-detail-image{flex:1 1 0
 // The old fixed widths (72vw + 42vw) no longer apply to the back face.
 assert(!css.includes('.card-detail-back{width:min(42vw,220px)}'));
 console.log('two-face card image ok');
+// Tapping either face opens 別イラスト・収録版を選ぶ.
+assert(/els\.cardPreview\.addEventListener\("click", event => \{ if \(event\.target\.closest\("\.card-detail-image"\)\) openCardVariantPicker\(\); \}\);/.test(code));

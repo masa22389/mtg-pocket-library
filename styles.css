@@ -738,3 +738,5 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .variant-set-search{display:grid;gap:4px}
 .variant-set-search input{min-height:46px;font-size:16px}
 .variant-empty{grid-column:1/-1}
+#cardPreview .card-detail-image{cursor:pointer}
+#cardPreview .card-detail-image:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
