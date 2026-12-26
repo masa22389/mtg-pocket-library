@@ -5,7 +5,7 @@
     let indexPromise, manifestPromise;const buckets=new Map();
     if(!manifestUrl&&/^https?:/.test(indexUrl||''))manifestUrl=new URL('./japanese-image-manifest.json',indexUrl).href;
     let tail = Promise.resolve();
-    const trusted = value => { try { const u = new URL(value); return u.protocol === 'https:' && (['cards.scryfall.io','mtg-jp.com','media.wizards.com','files.hareruyamtg.com','cardshop-serra.com'].includes(u.hostname) || (u.hostname==='makeshop-multi-images.akamaized.net'&&u.pathname.startsWith('/blackfrog/itemimages/')) || (u.hostname==='cdn.shopify.com'&&u.pathname.startsWith('/s/files/1/0672/8302/6038/'))); } catch { return false; } };
+    const trusted = value => { try { const u = new URL(value); return u.protocol === 'https:' && (['cards.scryfall.io','mtg-jp.com','media.wizards.com','gatherer-static.wizards.com','files.hareruyamtg.com','cardshop-serra.com'].includes(u.hostname) || (u.hostname==='makeshop-multi-images.akamaized.net'&&u.pathname.startsWith('/blackfrog/itemimages/')) || (u.hostname==='cdn.shopify.com'&&u.pathname.startsWith('/s/files/1/0672/8302/6038/'))); } catch { return false; } };
     function displayImage(card, face = 0) {
       const native = face ? card?.card_faces?.[face]?.image_uris?.normal || card?.backImage || '' : card?.image_uris?.normal || card?.card_faces?.[0]?.image_uris?.normal || card?.image || '';
       const japanese = String(card?.lang || card?.language || '').toLowerCase() === 'ja' && card?._jpImageExact;

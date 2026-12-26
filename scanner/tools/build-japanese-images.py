@@ -12,7 +12,7 @@ for item in items:
         continue
     images = {kind: url for kind, url in item.get('images', {}).items()
               if isinstance(url, str) and urlparse(url).netloc in
-              ['cards.scryfall.io', 'mtg-jp.com', 'media.wizards.com']}
+              ['cards.scryfall.io', 'mtg-jp.com', 'media.wizards.com', 'gatherer-static.wizards.com']}
     if not images.get('normal') or not item.get('setCode') or not item.get('collectorNumber'):
         continue
     key = item['setCode'].lower() + ':' + str(item['collectorNumber'])

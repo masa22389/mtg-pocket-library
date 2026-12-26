@@ -43425,5 +43425,10322 @@ window.MTG_JP_CARD_INDEX = [
     "oracleId": "7e8c2a18-e404-40ff-a9e0-ec3eeb6d576e",
     "releasedAt": "2025-06-13",
     "setName": "Final Fantasy: Through the Ages"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/1/abundant-maw",
+    "setCode": "INR",
+    "collectorNumber": "1",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "甚だしい大口"
+    ],
+    "enNames": [
+      "Abundant Maw"
+    ],
+    "scryfallName": "Abundant Maw",
+    "oracleId": "3676b745-001d-46e6-880f-2fe26476a38d",
+    "scryfallId": "c5620c22-910c-4d33-a5e9-4c4eac8c6304",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/538B29F8D139918414D30EFB2D0A5883ADF8637C07EB21209071E9672BB4B42F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/2/decimator-of-the-provinces",
+    "setCode": "INR",
+    "collectorNumber": "2",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "州民を滅ぼすもの"
+    ],
+    "enNames": [
+      "Decimator of the Provinces"
+    ],
+    "scryfallName": "Decimator of the Provinces",
+    "oracleId": "7f522ded-09fd-457e-9efe-0a6324925e4c",
+    "scryfallId": "80fc51aa-64ca-4236-8cdb-670533b75f59",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D1A0156F5A4E1F4840795C0C160847A77A72C0898163FF5326E402EEE38B77CA.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/3/distended-mindbender",
+    "setCode": "INR",
+    "collectorNumber": "3",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "膨らんだ意識曲げ"
+    ],
+    "enNames": [
+      "Distended Mindbender"
+    ],
+    "scryfallName": "Distended Mindbender",
+    "oracleId": "36d32194-d547-4e2d-894f-f4bf13cf7da6",
+    "scryfallId": "7c1980d6-1daa-44f0-a6b5-0458d84894db",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9CC9F736D36B1193212C4164C32C3BF12A6D519733AFA66678835F9DFE9C1CC2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/4/elder-deep-fiend",
+    "setCode": "INR",
+    "collectorNumber": "4",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "老いたる深海鬼"
+    ],
+    "enNames": [
+      "Elder Deep-Fiend"
+    ],
+    "scryfallName": "Elder Deep-Fiend",
+    "oracleId": "4eafe717-4ba4-4901-8c67-11757230eb54",
+    "scryfallId": "10532d06-94e3-47bc-a036-7535be05be98",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/DFF8A552921CAE1D02E32B1B2FA287AAD987C579856F1AB7AC3ECF22E8908A6B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/5/emrakul-the-promised-end",
+    "setCode": "INR",
+    "collectorNumber": "5",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "約束された終末、エムラクール"
+    ],
+    "enNames": [
+      "Emrakul, the Promised End"
+    ],
+    "scryfallName": "Emrakul, the Promised End",
+    "oracleId": "4e7a8817-1a66-45c3-ade9-eac79b40b89f",
+    "scryfallId": "71911392-42b0-4b6d-baf7-918a4bd3b924",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FBA1C3A5223986ED7FB28976D16D513C1B25BE24B695847420A32D28C4DA5E9C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/6/it-of-the-horrid-swarm",
+    "setCode": "INR",
+    "collectorNumber": "6",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "忌まわしい群れの存在"
+    ],
+    "enNames": [
+      "It of the Horrid Swarm"
+    ],
+    "scryfallName": "It of the Horrid Swarm",
+    "oracleId": "f4ad190a-6c82-4923-af54-b4cce8d6465f",
+    "scryfallId": "ba983caf-72b4-419e-84dc-1ad0215a865c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3A45C62D25094D59ACB9F86FEE45BE496C52404985BA88C86ECE3B1887E21769.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/7/wretched-gryff",
+    "setCode": "INR",
+    "collectorNumber": "7",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "不憫なグリフ"
+    ],
+    "enNames": [
+      "Wretched Gryff"
+    ],
+    "scryfallName": "Wretched Gryff",
+    "oracleId": "83d0c4bc-aab9-4c14-a7dc-a344fcce4fea",
+    "scryfallId": "722b519a-715d-4393-9d3c-97f329896ef4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0517CBBC9183557342D1FDADCF3ED56CF23FC3B7706044A64141F5AB15DF2445.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/8/ambitious-farmhand",
+    "setCode": "INR",
+    "collectorNumber": "8",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "野心的な農場労働者 // 歴戦の聖戦士"
+    ],
+    "enNames": [
+      "Ambitious Farmhand",
+      "Seasoned Cathar",
+      "Ambitious Farmhand // Seasoned Cathar"
+    ],
+    "scryfallName": "Ambitious Farmhand // Seasoned Cathar",
+    "oracleId": "b85e7ab2-6f57-4b65-8c16-034b342996f0",
+    "scryfallId": "36cb9b12-98a3-4770-9ae0-a3b02f057c2e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FFBD2EF1B8304597DBCD89079B1ABF758C2015B3242E27872B66600C5D3D74F4.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/6C036041BC4C91921F2FEB32AA8DCF4BEA05A78B8F4693943AB7E50D5E53D133.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/9/angelic-purge",
+    "setCode": "INR",
+    "collectorNumber": "9",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "天使の粛清"
+    ],
+    "enNames": [
+      "Angelic Purge"
+    ],
+    "scryfallName": "Angelic Purge",
+    "oracleId": "b262a057-9ace-48b4-b418-1bb751ccb300",
+    "scryfallId": "ed2fe361-2885-4fc9-a10f-960cc1ac0fbf",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/13BBC6AD0231A459C32605D4893B94CA0BE79264D7D53424BE5F75BA5CECB038.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/10/apothecary-geist",
+    "setCode": "INR",
+    "collectorNumber": "10",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "薬剤師の霊"
+    ],
+    "enNames": [
+      "Apothecary Geist"
+    ],
+    "scryfallName": "Apothecary Geist",
+    "oracleId": "3420da71-0af4-46b4-a994-91a82332d0fb",
+    "scryfallId": "a79df1a1-6d60-4e5f-b4d8-668155836bb6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2DDA7F242B96496E1B60447A8DE08D442D6AF4E61F2651DCCCC011338FF67A05.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/11/archangel-avacyn",
+    "setCode": "INR",
+    "collectorNumber": "11",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "大天使アヴァシン // 浄化の天使、アヴァシン"
+    ],
+    "enNames": [
+      "Archangel Avacyn",
+      "Avacyn, the Purifier",
+      "Archangel Avacyn // Avacyn, the Purifier"
+    ],
+    "scryfallName": "Archangel Avacyn // Avacyn, the Purifier",
+    "oracleId": "432b37a5-d32a-4b78-91ab-860aa026b7cc",
+    "scryfallId": "fe675f03-cbb5-4177-b7d7-64a30260ee2a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7974365A19F11E1E7A759095C7ACA375E0A0B3D877BF5C97C0F4580C551BE7CB.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/A2287FA3FD3C1DE239C7C898D925497F512E1B8425CC9FE007E5907DC9A0007D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/12/avacynian-priest",
+    "setCode": "INR",
+    "collectorNumber": "12",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "アヴァシン教の僧侶"
+    ],
+    "enNames": [
+      "Avacynian Priest"
+    ],
+    "scryfallName": "Avacynian Priest",
+    "oracleId": "df7e296d-96de-4280-a4d8-49189544b9e3",
+    "scryfallId": "c119b314-c563-4b6b-8bac-a680e69c6b37",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/72EB38305B6E783002827A15B1FB3BDA131E1B7571596B0BD8AC11B4520CD4A2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/13/bound-by-moonsilver",
+    "setCode": "INR",
+    "collectorNumber": "13",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "月銀の拘束"
+    ],
+    "enNames": [
+      "Bound by Moonsilver"
+    ],
+    "scryfallName": "Bound by Moonsilver",
+    "oracleId": "7a98a1d1-7366-4b38-9047-48269790d328",
+    "scryfallId": "647f5c2f-3ced-4397-a366-6f0e57582566",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/06634ABF80F92729935D44ED9E83DD8DB5E4AE45FD06FECA0E3702654D415EDE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/14/bruna-the-fading-light",
+    "setCode": "INR",
+    "collectorNumber": "14",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "消えゆく光、ブルーナ"
+    ],
+    "enNames": [
+      "Bruna, the Fading Light"
+    ],
+    "scryfallName": "Bruna, the Fading Light",
+    "oracleId": "bce7e45d-b2c5-43aa-91a6-3a3c24f30850",
+    "scryfallId": "6fccdb60-5fce-4a6e-a709-b986f9a4b653",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/CDD7D3933581F6CB73FCA74A9103A3065DD9FF6CBF386AE80A87D816A3C930CB.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/15/cathar-commando",
+    "setCode": "INR",
+    "collectorNumber": "15",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "聖戦士の奇襲兵"
+    ],
+    "enNames": [
+      "Cathar Commando"
+    ],
+    "scryfallName": "Cathar Commando",
+    "oracleId": "774dce79-67e0-4820-8013-c7a7347993ce",
+    "scryfallId": "7cd21530-ca72-4986-a0f2-142b9f23c413",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/89CFBD0C21341DEED7F9E20F1B473060FEBC1C0109524912088DE4FF56E6CA82.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/16/cathars-call",
+    "setCode": "INR",
+    "collectorNumber": "16",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "聖戦士の召集"
+    ],
+    "enNames": [
+      "Cathar's Call"
+    ],
+    "scryfallName": "Cathar's Call",
+    "oracleId": "433e92d2-899a-4eed-98b9-80de5d25494b",
+    "scryfallId": "ffa1da29-08bd-431c-ae99-525a071dba23",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8939196D063C6F8D5EC864E056DBC60915F28076DF428FED352D687025AD5BF3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/17/cathars-crusade",
+    "setCode": "INR",
+    "collectorNumber": "17",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "聖戦士の進軍"
+    ],
+    "enNames": [
+      "Cathars' Crusade"
+    ],
+    "scryfallName": "Cathars' Crusade",
+    "oracleId": "cc65ac73-5bef-4ecb-ad8e-39199084c027",
+    "scryfallId": "5296e353-2efc-4d72-a877-7957eff630b9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/04117275EE74F48EC0214607D42DA50871C37B4811A07CAA8FA28CB89313130A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/18/crusader-of-odric",
+    "setCode": "INR",
+    "collectorNumber": "18",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "オドリックの十字軍"
+    ],
+    "enNames": [
+      "Crusader of Odric"
+    ],
+    "scryfallName": "Crusader of Odric",
+    "oracleId": "ea384b0d-3091-4d50-b15f-1f6763647b7c",
+    "scryfallId": "d6ae6566-3df8-4e09-b487-f0362622ca04",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/477D1DC8CABC4929FD51EB477A2737DB863F969196E05ED0EFEACA7951E81BF5.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/19/dauntless-cathar",
+    "setCode": "INR",
+    "collectorNumber": "19",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "不屈の聖戦士"
+    ],
+    "enNames": [
+      "Dauntless Cathar"
+    ],
+    "scryfallName": "Dauntless Cathar",
+    "oracleId": "c14bd133-ff17-48b3-a1c8-56c93d8c6e43",
+    "scryfallId": "b680d42c-8198-43b0-b934-2add08a02bbc",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/791E94E06B9E2256171044419C818148A0CBC32418DFF29C1168D2382273AA37.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/20/drogskol-shieldmate",
+    "setCode": "INR",
+    "collectorNumber": "20",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ドラグスコルの盾仲間"
+    ],
+    "enNames": [
+      "Drogskol Shieldmate"
+    ],
+    "scryfallName": "Drogskol Shieldmate",
+    "oracleId": "470028cf-0b99-4dd1-bb9d-aba91c52ee28",
+    "scryfallId": "ba94ea90-66e5-4fd2-80fd-4baec5f8a1e4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3969DA74F777D84E36FE657CEBD6A997D5BB80D75D579A85B0651920FE2B2F4B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/21/faith-unbroken",
+    "setCode": "INR",
+    "collectorNumber": "21",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "揺るぎない信仰"
+    ],
+    "enNames": [
+      "Faith Unbroken"
+    ],
+    "scryfallName": "Faith Unbroken",
+    "oracleId": "a57fe358-baf3-4eb5-9417-8945b41f84de",
+    "scryfallId": "514df7e7-3050-41ce-bd44-f215bbcfd1c5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/32326838B0C1BCAF0DB48E33CD2FF46CEE10BA800FB95FD703D1F7CC6A5E725C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/22/fiend-hunter",
+    "setCode": "INR",
+    "collectorNumber": "22",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "悪鬼の狩人"
+    ],
+    "enNames": [
+      "Fiend Hunter"
+    ],
+    "scryfallName": "Fiend Hunter",
+    "oracleId": "cb9d557a-fc06-428c-8be6-7d28add33028",
+    "scryfallId": "f606cf4d-e29b-415a-956c-b148045c44e9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9D8793626A92F3AC013A552C9F648836D59EFA26EC9E3BF08BB10F249BB0EBA4.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/23/gather-the-townsfolk",
+    "setCode": "INR",
+    "collectorNumber": "23",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "町民の結集"
+    ],
+    "enNames": [
+      "Gather the Townsfolk"
+    ],
+    "scryfallName": "Gather the Townsfolk",
+    "oracleId": "ff45677d-977e-4ef5-859c-52393ed71a6c",
+    "scryfallId": "81bd1cd0-fa8c-4e93-aebe-dfde70ac002b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1C0B03443F545EADEFF46F61D72E5C17C87124C3C3D9004131FDE74212BFE299.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/24/gisela-the-broken-blade",
+    "setCode": "INR",
+    "collectorNumber": "24",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "折れた刃、ギセラ"
+    ],
+    "enNames": [
+      "Gisela, the Broken Blade"
+    ],
+    "scryfallName": "Gisela, the Broken Blade",
+    "oracleId": "f3e23d5e-bd88-4e7c-a3fb-db2a8cb05b22",
+    "scryfallId": "04506bad-3856-4184-8dda-941ded60f41a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7A99909F5CABD6EEA3B9C7501F28115184433006CF8DB8401230A1A7F0E48786.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/25/gryffs-boon",
+    "setCode": "INR",
+    "collectorNumber": "25",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "グリフの加護"
+    ],
+    "enNames": [
+      "Gryff's Boon"
+    ],
+    "scryfallName": "Gryff's Boon",
+    "oracleId": "f62f3f4e-d506-43a9-91d8-bbc86e0a9167",
+    "scryfallId": "a01e7a3f-9654-4f72-8adc-20dad0b5d14e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/26589983F75BE5DD51DAE01D6E744159FCC28CB9B61BC6A5302BC8A173F20AA7.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/26/guardian-of-pilgrims",
+    "setCode": "INR",
+    "collectorNumber": "26",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "巡礼者の守護霊"
+    ],
+    "enNames": [
+      "Guardian of Pilgrims"
+    ],
+    "scryfallName": "Guardian of Pilgrims",
+    "oracleId": "a090bc9c-d253-4a29-87d6-aa849f856d36",
+    "scryfallId": "f87b5e18-d1a9-424b-bec5-6a80f7699600",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7BE4AE2AD0A702848E6917BA2324DBCDA240A33692E9DED15CCB474C69265CF8.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/27/hopeful-initiate",
+    "setCode": "INR",
+    "collectorNumber": "27",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "有望な信徒"
+    ],
+    "enNames": [
+      "Hopeful Initiate"
+    ],
+    "scryfallName": "Hopeful Initiate",
+    "oracleId": "317169b8-9014-48e6-862b-ca21b706846e",
+    "scryfallId": "c655f9e8-ff99-48d0-83a9-ea6a853f17c6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/46620963E3BEE89468EA57BD4DBC606D4C26235693CA8567FE160D1B3A248163.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/28/inspiring-captain",
+    "setCode": "INR",
+    "collectorNumber": "28",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "鼓舞する隊長"
+    ],
+    "enNames": [
+      "Inspiring Captain"
+    ],
+    "scryfallName": "Inspiring Captain",
+    "oracleId": "4a294001-645b-4691-bb32-c240ba5b5320",
+    "scryfallId": "fb56d6ab-50bf-4407-9f30-595ef7ae9492",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5BC06F0DA7733D2D47B3698837A322F373736A8A16235329E01B62A5259901FB.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/29/intangible-virtue",
+    "setCode": "INR",
+    "collectorNumber": "29",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "無形の美徳"
+    ],
+    "enNames": [
+      "Intangible Virtue"
+    ],
+    "scryfallName": "Intangible Virtue",
+    "oracleId": "d21c3c8f-d105-4ba9-bf69-e5f26f0f8ec5",
+    "scryfallId": "716d82a1-fb5d-4607-b1fa-e8e9edd4dd77",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/840A9A88FFB5D7A8BE4C7FCF865F2138492E5BEB9978F59421A52D0D109C5EBC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/30/lingering-souls",
+    "setCode": "INR",
+    "collectorNumber": "30",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "未練ある魂"
+    ],
+    "enNames": [
+      "Lingering Souls"
+    ],
+    "scryfallName": "Lingering Souls",
+    "oracleId": "0b8c3337-04dd-4798-8203-6d8b8cfb936b",
+    "scryfallId": "09cd56b2-1987-40c2-a436-5f3cbc564f1c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/AAFE8A993BD5974A0F5C767C19A5809A2B2D8393707A52E1332AF75C242650FE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/31/lunarch-mantle",
+    "setCode": "INR",
+    "collectorNumber": "31",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "月皇の外套"
+    ],
+    "enNames": [
+      "Lunarch Mantle"
+    ],
+    "scryfallName": "Lunarch Mantle",
+    "oracleId": "0da104ae-c46c-4106-919f-d975721d42d9",
+    "scryfallId": "8092b454-4c74-439b-9c74-5d90b29c4e9d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A371A81CB20F54B0A91645D995B2974D0124BF6E91EF6364B2605F126F47C1CB.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/32/lunarch-veteran",
+    "setCode": "INR",
+    "collectorNumber": "32",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "月皇の古参兵 // 光明の幻影"
+    ],
+    "enNames": [
+      "Lunarch Veteran",
+      "Luminous Phantom",
+      "Lunarch Veteran // Luminous Phantom"
+    ],
+    "scryfallName": "Lunarch Veteran // Luminous Phantom",
+    "oracleId": "0761a0e7-d443-4bab-bb15-307c83d4a6a1",
+    "scryfallId": "438e3302-daf9-436b-8b08-24b3f33295f6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F4CF2C50918C6729429ABB23D89BEF8EFCF9897CCC861D7CD55BAF36816EF3A6.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/0C1A717AC3DBF04CA2F0DB8DB85D040D287C77848E04B8C45BC1D55B2AA724D1.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/33/mausoleum-guard",
+    "setCode": "INR",
+    "collectorNumber": "33",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "霊廟の護衛"
+    ],
+    "enNames": [
+      "Mausoleum Guard"
+    ],
+    "scryfallName": "Mausoleum Guard",
+    "oracleId": "64f3af46-f8ab-4ba4-9dff-7412cefb4eea",
+    "scryfallId": "849bea7e-74e5-4310-be5a-d517d7b19be6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7523F7D8EAE596D8D8CE5B435FF480F19DA340E98ACC61F1CD0D4E620E4DD888.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/34/mentor-of-the-meek",
+    "setCode": "INR",
+    "collectorNumber": "34",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "弱者の師"
+    ],
+    "enNames": [
+      "Mentor of the Meek"
+    ],
+    "scryfallName": "Mentor of the Meek",
+    "oracleId": "b9f4f96b-6e54-4fe6-8df7-623e0fc72409",
+    "scryfallId": "280ca0f4-be07-452a-bbc0-c25570f14008",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/67CBC8F460D0FA63C549289B453576C02A870ECB6D6633D57795C1E6B4CF0D7F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/35/niblis-of-the-urn",
+    "setCode": "INR",
+    "collectorNumber": "35",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "壺のニブリス"
+    ],
+    "enNames": [
+      "Niblis of the Urn"
+    ],
+    "scryfallName": "Niblis of the Urn",
+    "oracleId": "3ea7a555-d6fa-4cc9-9348-784e6f9a8cfc",
+    "scryfallId": "1ffd406d-92d3-47f1-8887-853958fd464e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7DA29D9C8AF820DD4128165AFAA8AF222DB0DA8EC1FF4C1079EE41C48C1337E2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/36/odric-lunarch-marshal",
+    "setCode": "INR",
+    "collectorNumber": "36",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "月皇の司令官、オドリック"
+    ],
+    "enNames": [
+      "Odric, Lunarch Marshal"
+    ],
+    "scryfallName": "Odric, Lunarch Marshal",
+    "oracleId": "bad76170-c773-4be5-9457-20dc9f745cb4",
+    "scryfallId": "1db600b2-9b8b-4c21-8d8b-8033ec680a35",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/972E1C274B86B5C3A86D0C7A88A05F91F5BB7B9458700DC2EF1B93D86FAFF78D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/37/rally-the-peasants",
+    "setCode": "INR",
+    "collectorNumber": "37",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "農民の結集"
+    ],
+    "enNames": [
+      "Rally the Peasants"
+    ],
+    "scryfallName": "Rally the Peasants",
+    "oracleId": "3f0a0a15-613a-4864-9309-a340dc4cf94d",
+    "scryfallId": "9387f821-10ec-4698-9697-ad37084b4861",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/46529A28745F08EB7DC2178F78A47E277B69600C30FD687CDBFBBF67AF18E97A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/38/restoration-angel",
+    "setCode": "INR",
+    "collectorNumber": "38",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "修復の天使"
+    ],
+    "enNames": [
+      "Restoration Angel"
+    ],
+    "scryfallName": "Restoration Angel",
+    "oracleId": "dfbd3afc-9905-4cff-a4f4-df08a4d0a7fa",
+    "scryfallId": "f17f85d3-58e5-4128-90c5-98b524256af8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/54E8A8256B8545F32D2C8DCCA8B92FAA390853355C6B17EA04EA375A869739A2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/39/slayer-of-the-wicked",
+    "setCode": "INR",
+    "collectorNumber": "39",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "忌まわしきものの処刑者"
+    ],
+    "enNames": [
+      "Slayer of the Wicked"
+    ],
+    "scryfallName": "Slayer of the Wicked",
+    "oracleId": "d93299d4-3aaf-48fb-8227-26203963c8b9",
+    "scryfallId": "ca4537d3-c481-49ac-826c-b51c2e9b1fcf",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/789A45EA134969EDA1674F87DFEA1E07447F3CA9733F665831587B24B9A623AE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/40/soul-guide-gryff",
+    "setCode": "INR",
+    "collectorNumber": "40",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "魂標グリフ"
+    ],
+    "enNames": [
+      "Soul-Guide Gryff"
+    ],
+    "scryfallName": "Soul-Guide Gryff",
+    "oracleId": "e26a08de-6108-4051-9c42-b5ce9dd8b533",
+    "scryfallId": "39388258-cf07-4f29-a379-c743ecac680b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/684D1BEFF2C2A1649AB30623A75F76A768D4F2773CE2D36E802C859BD6B0A93B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/41/spectral-shepherd",
+    "setCode": "INR",
+    "collectorNumber": "41",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "霊体の羊飼い"
+    ],
+    "enNames": [
+      "Spectral Shepherd"
+    ],
+    "scryfallName": "Spectral Shepherd",
+    "oracleId": "d28b7c07-ef65-4187-a15e-2180bdc593d1",
+    "scryfallId": "a44cc0d0-5fdf-4090-bedd-a64069831df4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/245C25C061D461B3B22E59B962F8BCE45E30705C142863DF7D7350E2B9F85BA3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/42/strength-of-arms",
+    "setCode": "INR",
+    "collectorNumber": "42",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "腕っぷし"
+    ],
+    "enNames": [
+      "Strength of Arms"
+    ],
+    "scryfallName": "Strength of Arms",
+    "oracleId": "40ff84c7-cd72-49a6-86ba-a8d23c819ee7",
+    "scryfallId": "a08fb8ec-6890-48f9-97db-0584a9a77578",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8643518D84151CDC2C65040AC703DF7ED3664C0C27470B286D28941A7FFB8F40.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/43/subjugator-angel",
+    "setCode": "INR",
+    "collectorNumber": "43",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "支配の天使"
+    ],
+    "enNames": [
+      "Subjugator Angel"
+    ],
+    "scryfallName": "Subjugator Angel",
+    "oracleId": "88b1e06c-5899-4e83-8204-e2c32c0c6aff",
+    "scryfallId": "bb89585f-0c68-42e6-8115-07d5752f6c1c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/226DB2175A889B293DEA14BE3345F2F84E6674E724BB496D077784149C9553D6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/44/thalia-heretic-cathar",
+    "setCode": "INR",
+    "collectorNumber": "44",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "異端聖戦士、サリア"
+    ],
+    "enNames": [
+      "Thalia, Heretic Cathar"
+    ],
+    "scryfallName": "Thalia, Heretic Cathar",
+    "oracleId": "13be47e4-9da2-4f9e-baf0-db96f7777ccb",
+    "scryfallId": "c062937f-d519-4206-99b0-cbea01b85a0d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/521738FEE2A375EB9167EF228689D5660C24289390DBDD4D8039382CD312D9B9.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/45/thraben-inspector",
+    "setCode": "INR",
+    "collectorNumber": "45",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "スレイベンの検査官"
+    ],
+    "enNames": [
+      "Thraben Inspector"
+    ],
+    "scryfallName": "Thraben Inspector",
+    "oracleId": "caa02547-66e3-4e27-a2d3-5e94f3e7a069",
+    "scryfallId": "08a5007f-06a0-40fa-a252-c38baa6b5c6f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0A1B008C43F604267D6E0A319A84C42753BB06CD7EC3359344DFA8C7BC07FB5A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/46/town-gossipmonger",
+    "setCode": "INR",
+    "collectorNumber": "46",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "町のゴシップ屋 // 扇動された民衆"
+    ],
+    "enNames": [
+      "Town Gossipmonger",
+      "Incited Rabble",
+      "Town Gossipmonger // Incited Rabble"
+    ],
+    "scryfallName": "Town Gossipmonger // Incited Rabble",
+    "oracleId": "8a8e225b-14e4-464f-bebe-89b4c9be7fe1",
+    "scryfallId": "6c91ca3b-9d56-48dd-be0e-d3839c7d3d6c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4C773F2189CF9AF53EF95BE30B9CC46B991A162AA29F8F18884799EF89A60C29.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/B344AE8030553180C47396D44C6CF303AFD9C5070145CB970C65326EF24F6CE6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/47/twinblade-geist",
+    "setCode": "INR",
+    "collectorNumber": "47",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "双刃の霊 // 双刃の召致"
+    ],
+    "enNames": [
+      "Twinblade Geist",
+      "Twinblade Invocation",
+      "Twinblade Geist // Twinblade Invocation"
+    ],
+    "scryfallName": "Twinblade Geist // Twinblade Invocation",
+    "oracleId": "4db96d32-b4c2-44e9-a73f-aca7dad279b6",
+    "scryfallId": "88bc8cdf-adfa-4a11-a8c0-484bc03edc65",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D9D9C9733693253FCB00BC2E6D9CD745F74E625ECCC1A6BAFCC7999147AB5742.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/85F54340BF68B5A0FEA48CA5C98F79613E6807ECA3533654D6A311850F08B567.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/48/valorous-stance",
+    "setCode": "INR",
+    "collectorNumber": "48",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "勇敢な姿勢"
+    ],
+    "enNames": [
+      "Valorous Stance"
+    ],
+    "scryfallName": "Valorous Stance",
+    "oracleId": "1f938353-9081-4dc1-b8e7-d18ece038bd4",
+    "scryfallId": "04762c85-d25d-4120-adec-8681adcf581a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/97D6958EEC71D41621E6763BDB1793018DF81430D94CDBCB255903B1089875DB.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/49/vanquish-the-horde",
+    "setCode": "INR",
+    "collectorNumber": "49",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "大群退治"
+    ],
+    "enNames": [
+      "Vanquish the Horde"
+    ],
+    "scryfallName": "Vanquish the Horde",
+    "oracleId": "a332e80a-dc51-4dc6-bc85-e114a1c6fdb8",
+    "scryfallId": "68dea60e-1bd9-4fb5-bb0c-668dfa9b1eee",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/359D2B37EA6099BBE0B859B0285B4538A383E5D6C90180F66DD7EFEDD01A18B4.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/50/voice-of-the-blessed",
+    "setCode": "INR",
+    "collectorNumber": "50",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "祝福されし者の声"
+    ],
+    "enNames": [
+      "Voice of the Blessed"
+    ],
+    "scryfallName": "Voice of the Blessed",
+    "oracleId": "01e742ed-660c-43c6-b393-e589a54cbe1b",
+    "scryfallId": "62534128-2a85-4a36-bc7b-e4f4c51fa1f6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5C08F32D1825384E0F223F1404D00D0FE69198DA2436D0351AFB03D03D1B046C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/51/wedding-announcement",
+    "setCode": "INR",
+    "collectorNumber": "51",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "婚礼の発表 // 婚礼の祭典"
+    ],
+    "enNames": [
+      "Wedding Announcement",
+      "Wedding Festivity",
+      "Wedding Announcement // Wedding Festivity"
+    ],
+    "scryfallName": "Wedding Announcement // Wedding Festivity",
+    "oracleId": "259ac30c-cc05-4c04-9b23-71283f84b808",
+    "scryfallId": "4e6f365d-c5c4-4fd6-94cb-833b89239d73",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/50FE0B44DE70438F3BCB07654D975D292C70E75C2BD3B47CE52059D571D1651A.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/2666971DA2B2443B6D69EAD8455FDAD2E4E9B8DAE4C5B2C9C54A34D5CE1A38F0.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/52/aberrant-researcher",
+    "setCode": "INR",
+    "collectorNumber": "52",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "逸脱した研究者 // 完成態"
+    ],
+    "enNames": [
+      "Aberrant Researcher",
+      "Perfected Form",
+      "Aberrant Researcher // Perfected Form"
+    ],
+    "scryfallName": "Aberrant Researcher // Perfected Form",
+    "oracleId": "722ee05f-6815-41b7-9813-5ec3902c1e9f",
+    "scryfallId": "41b0eddd-9364-4ca1-ac81-0175dd1387e8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6685802D0C5B65F699F6F473906ACE4505D2F5FF87A49D498C63A20C9102B409.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/DFBD892608FFF4BDCB4CB0C022BF711F66ED578B54E8DFE599AB65009DC68C7E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/53/battleground-geist",
+    "setCode": "INR",
+    "collectorNumber": "53",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "戦場の霊"
+    ],
+    "enNames": [
+      "Battleground Geist"
+    ],
+    "scryfallName": "Battleground Geist",
+    "oracleId": "2450d35b-7d87-4885-b396-f8e1d3ac0b22",
+    "scryfallId": "3507e285-fabb-45e3-af4c-52032558cf03",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/BAAF349178B0225F9ADCA6F78D27092964D5DF97E2DF094D62AB8B647DCC0D28.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/54/biolume-egg",
+    "setCode": "INR",
+    "collectorNumber": "54",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "生物光の卵 // 生物光の海蛇"
+    ],
+    "enNames": [
+      "Biolume Egg",
+      "Biolume Serpent",
+      "Biolume Egg // Biolume Serpent"
+    ],
+    "scryfallName": "Biolume Egg // Biolume Serpent",
+    "oracleId": "7af3876e-5297-46e6-936e-6c8344f4b6ac",
+    "scryfallId": "009c8a91-8c73-4e3f-9955-45344ae07832",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A56377BDD47407D4C8FE0BEFCA3CC30C41172048C9EEE57FE3DA84124519551D.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/5DEBCC880DA4024D7B436C3783F3A77D6C2BA717E031EBCC8F9170E7AA14E648.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/55/cackling-counterpart",
+    "setCode": "INR",
+    "collectorNumber": "55",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "大笑いの写し身"
+    ],
+    "enNames": [
+      "Cackling Counterpart"
+    ],
+    "scryfallName": "Cackling Counterpart",
+    "oracleId": "9e2adca5-f39c-4a09-bcce-8238ebac2c4a",
+    "scryfallId": "a865fdc5-955a-4c4a-90c0-342c15fd7bbc",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/CD7FA3BFFAFD368EA608C9B6002083B410ECB901C32A592ABBAD26C8178B55CB.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/56/cobbled-lancer",
+    "setCode": "INR",
+    "collectorNumber": "56",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "継ぎ接ぎの槍馬"
+    ],
+    "enNames": [
+      "Cobbled Lancer"
+    ],
+    "scryfallName": "Cobbled Lancer",
+    "oracleId": "200bbf1d-835d-4d61-a6ab-a0b2abfbed79",
+    "scryfallId": "ad933b4d-e1e7-49cc-aa18-8eee2ec8c8a5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1CC77933773411CE3208EF1A35BDA511957384893F8297AB66D3B15BD8AD0F32.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/57/compelling-deterrence",
+    "setCode": "INR",
+    "collectorNumber": "57",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "抗えない抑止"
+    ],
+    "enNames": [
+      "Compelling Deterrence"
+    ],
+    "scryfallName": "Compelling Deterrence",
+    "oracleId": "fb0c9048-73ee-434b-a018-dbfbe32e56f5",
+    "scryfallId": "62ffc952-b763-4b9e-acdf-164253bdfe72",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B25EC3BE02F00C2A1B392F20C05E6AFE1E88860F16B583DEE771AB79E00702B2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/58/covetous-castaway",
+    "setCode": "INR",
+    "collectorNumber": "58",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "欲深き逃散者 // 幽体の懲罰者"
+    ],
+    "enNames": [
+      "Covetous Castaway",
+      "Ghostly Castigator",
+      "Covetous Castaway // Ghostly Castigator"
+    ],
+    "scryfallName": "Covetous Castaway // Ghostly Castigator",
+    "oracleId": "8f3e6554-eb8a-4096-81a3-2411186d9cb4",
+    "scryfallId": "4ff66f14-aee6-4ad2-be70-1c9bb39089b3",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/316E3F9019A0B2026137D221C45905D2016B602948E02B492B161F551DCA43EF.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/DF84314AD28D8AC7644A33B16F090F555EBD9D2D4AE0009100E8F32269EEA4A0.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/59/deadeye-navigator",
+    "setCode": "INR",
+    "collectorNumber": "59",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "狙い澄ましの航海士"
+    ],
+    "enNames": [
+      "Deadeye Navigator"
+    ],
+    "scryfallName": "Deadeye Navigator",
+    "oracleId": "ebef6d84-b724-4a84-bcde-8eb6dc06717d",
+    "scryfallId": "4f0791b5-fdb4-4378-8fd3-7e7367ffc05c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/63445EE2132A56C7EBB32F0963C57D938FCF2E53CEB4C5A2F57459E968959BEE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/60/delver-of-secrets",
+    "setCode": "INR",
+    "collectorNumber": "60",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "秘密を掘り下げる者 // 昆虫の逸脱者"
+    ],
+    "enNames": [
+      "Delver of Secrets",
+      "Insectile Aberration",
+      "Delver of Secrets // Insectile Aberration"
+    ],
+    "scryfallName": "Delver of Secrets // Insectile Aberration",
+    "oracleId": "edd531b9-f615-4399-8c8c-1c5e18c4acbf",
+    "scryfallId": "6904ea20-e504-47da-95a0-08739fdde260",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9855AF615621F46BF62638398E7AC4A1EB5212BC0CA45D7F0CEABAE2F95611DD.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/8F08C9357F0BC773BB66927A5B683344FB9DA98608D0DF99E2782D72E486DC48.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/61/deranged-assistant",
+    "setCode": "INR",
+    "collectorNumber": "61",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "錯乱した助手"
+    ],
+    "enNames": [
+      "Deranged Assistant"
+    ],
+    "scryfallName": "Deranged Assistant",
+    "oracleId": "9e1b0034-bd2c-4412-8d81-db3306c8814f",
+    "scryfallId": "3960ed42-b3e7-4464-b345-1b9b22719efc",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/38D42185A84E389B636BDE3097DD83BE6FD7F0E793A44A278B39938C709D0569.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/62/docent-of-perfection",
+    "setCode": "INR",
+    "collectorNumber": "62",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "完成態の講師 // 繰り返しつくしたもの"
+    ],
+    "enNames": [
+      "Docent of Perfection",
+      "Final Iteration",
+      "Docent of Perfection // Final Iteration"
+    ],
+    "scryfallName": "Docent of Perfection // Final Iteration",
+    "oracleId": "85e797de-da27-4cd5-8fa4-4aef948988b2",
+    "scryfallId": "96658239-3169-42ef-9983-cd4da24e0f4c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8F2AC3E2B463608CD8A359D860E41A5753EF717C5B4C3A7142224938E2360631.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/C83D7D07F2BBED25079BEEE373168CF294015C99878E188A59510E5DB9612BC2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/63/drunau-corpse-trawler",
+    "setCode": "INR",
+    "collectorNumber": "63",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ドルナウの死体あさり"
+    ],
+    "enNames": [
+      "Drunau Corpse Trawler"
+    ],
+    "scryfallName": "Drunau Corpse Trawler",
+    "oracleId": "870ca989-0e72-4e74-9570-57e129298f2e",
+    "scryfallId": "11b29a06-c1e1-4d81-ac50-906c94617abe",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/75E0E90FB1B4A04CED2A261A4A62A9B251AC13DFC0A36E52209AEDE14B7F6947.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/64/essence-flux",
+    "setCode": "INR",
+    "collectorNumber": "64",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "本質の変転"
+    ],
+    "enNames": [
+      "Essence Flux"
+    ],
+    "scryfallName": "Essence Flux",
+    "oracleId": "64824ae5-efab-4b55-9d3c-b9c690bad857",
+    "scryfallId": "c94b37df-aaa5-4981-be3b-c934a7971123",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5A357C05DF6F43F6FDD26BA426F7BA75CABDB386C680DB8B8766534C53D2870F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/65/forbidden-alchemy",
+    "setCode": "INR",
+    "collectorNumber": "65",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "禁忌の錬金術"
+    ],
+    "enNames": [
+      "Forbidden Alchemy"
+    ],
+    "scryfallName": "Forbidden Alchemy",
+    "oracleId": "66d65cda-e3d1-4a00-8ff3-c6d5ef0ab0c1",
+    "scryfallId": "c179a72e-2956-43d3-810c-7eeca8d3ab0d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/47E315CC24A809E68BD48779D004C3CA8687F05AF5698168D0C091E669AC8B2E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/66/geistlight-snare",
+    "setCode": "INR",
+    "collectorNumber": "66",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "霊灯の罠"
+    ],
+    "enNames": [
+      "Geistlight Snare"
+    ],
+    "scryfallName": "Geistlight Snare",
+    "oracleId": "45f159dc-a5f9-4335-896b-ad544c303801",
+    "scryfallId": "293511f6-09c2-4311-a2a6-0b0b7ef65bef",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/89C82B95B106CCC0A5355CD0003A1B38B29E60F124C9B1446FEE99FC527710BD.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/67/grizzled-angler",
+    "setCode": "INR",
+    "collectorNumber": "67",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "白髪交じりの釣り人 // 不気味なアンコウ"
+    ],
+    "enNames": [
+      "Grizzled Angler",
+      "Grisly Anglerfish",
+      "Grizzled Angler // Grisly Anglerfish"
+    ],
+    "scryfallName": "Grizzled Angler // Grisly Anglerfish",
+    "oracleId": "d37effd3-d194-4609-9994-6d70038a68f9",
+    "scryfallId": "16c0bb08-36b3-41e2-a5a9-2fcd6bb49beb",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2A9C4EB23C0E40676E354290C971852D7C632257B1A360BA7A13E8FFDDF9CD55.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/96193562DFB2683AE89C6B3CC133A180758EB68DA5C1CB5058DE7DC4ECAF6A89.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/68/hullbreaker-horror",
+    "setCode": "INR",
+    "collectorNumber": "68",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "船砕きの怪物"
+    ],
+    "enNames": [
+      "Hullbreaker Horror"
+    ],
+    "scryfallName": "Hullbreaker Horror",
+    "oracleId": "d4a84e78-d9b9-4c67-8a4b-4329e65f0f15",
+    "scryfallId": "137acb70-a1fd-4ea9-a5d9-f4b438eb5e82",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/BF2A3739F4EB222B8789706054713C8DBBD3B5C4EBCA43C3D5F71FB3A15398EC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/69/imprisoned-in-the-moon",
+    "setCode": "INR",
+    "collectorNumber": "69",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "月への封印"
+    ],
+    "enNames": [
+      "Imprisoned in the Moon"
+    ],
+    "scryfallName": "Imprisoned in the Moon",
+    "oracleId": "339a7418-9a29-4eae-a3c2-ea590d175936",
+    "scryfallId": "0d150547-09f5-45ce-a825-89944b066bd4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5BDAF91383BDABD4355739313E283F59CAABFFD7EC525451EDBB519E70A2DD0E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/70/jace-unraveler-of-secrets",
+    "setCode": "INR",
+    "collectorNumber": "70",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "秘密の解明者、ジェイス"
+    ],
+    "enNames": [
+      "Jace, Unraveler of Secrets"
+    ],
+    "scryfallName": "Jace, Unraveler of Secrets",
+    "oracleId": "ac29873e-28c3-4933-b427-61d34ff0afcd",
+    "scryfallId": "3d9c8217-013d-4e75-bdd1-9c46c8467edb",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/EEF5F399501BFDF23EDFF228DD197764BC391BBBC3513562E754BC8C54D52C26.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/71/laboratory-maniac",
+    "setCode": "INR",
+    "collectorNumber": "71",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "研究室の偏執狂"
+    ],
+    "enNames": [
+      "Laboratory Maniac"
+    ],
+    "scryfallName": "Laboratory Maniac",
+    "oracleId": "aa286dd5-aa19-446d-9003-684d81eb57ca",
+    "scryfallId": "7a5be94c-08b8-4964-a79d-e22ea6e94be8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/AB382FC2ADD731121F3D22E7D0B35725B06DCF323D54A69D749F4A3591C62C49.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/72/lantern-bearer",
+    "setCode": "INR",
+    "collectorNumber": "72",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ランタンを携える者 // ランタンの持ち上げ"
+    ],
+    "enNames": [
+      "Lantern Bearer",
+      "Lanterns' Lift",
+      "Lantern Bearer // Lanterns' Lift"
+    ],
+    "scryfallName": "Lantern Bearer // Lanterns' Lift",
+    "oracleId": "67a025eb-6e65-435c-becb-b51085175292",
+    "scryfallId": "0e568af8-9ddf-4efd-92ec-74a54b811c03",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F6C1699485E4D20F14F42A4C68EBDF09BBE986F4EA06A2CC1396D2D63708BE65.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/61312616C18AD03A51702F9B7406170C94DC24DBA7AFD242ECE7E07F8D6DB098.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/73/makeshift-mauler",
+    "setCode": "INR",
+    "collectorNumber": "73",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "その場しのぎのやっかいもの"
+    ],
+    "enNames": [
+      "Makeshift Mauler"
+    ],
+    "scryfallName": "Makeshift Mauler",
+    "oracleId": "03025ec0-75fe-439d-b0c1-9bdb0f0ff336",
+    "scryfallId": "404c6bb8-4c64-458f-a4aa-98beb2c6a77c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A3AB6F832C5F25CF8180F25E475B3314567B94B1597183037499C616387B1B5E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/74/mausoleum-wanderer",
+    "setCode": "INR",
+    "collectorNumber": "74",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "霊廟の放浪者"
+    ],
+    "enNames": [
+      "Mausoleum Wanderer"
+    ],
+    "scryfallName": "Mausoleum Wanderer",
+    "oracleId": "1803850e-9499-4bf7-a4d9-6bf655cbe87d",
+    "scryfallId": "f47bda42-8eb7-49c5-8f3b-e988e377a7f5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/EDD97D7E2A0361F30C7091EF7ABA5717DA716BB30A7F634DB38313E6A2D06661.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/75/memory-deluge",
+    "setCode": "INR",
+    "collectorNumber": "75",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "記憶の氾濫"
+    ],
+    "enNames": [
+      "Memory Deluge"
+    ],
+    "scryfallName": "Memory Deluge",
+    "oracleId": "e6fd55f2-7e26-469c-a44a-ea2eb90e19a9",
+    "scryfallId": "edcd3802-ddb3-4eb6-9b6e-a26d76557662",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0FE9C951D082DD1612C394EBF538041D5C4C00FDFD24E091057A2CDDC81A0851.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/76/mist-raven",
+    "setCode": "INR",
+    "collectorNumber": "76",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "霧鴉"
+    ],
+    "enNames": [
+      "Mist Raven"
+    ],
+    "scryfallName": "Mist Raven",
+    "oracleId": "12654457-3aae-4046-a976-8e41c3f78927",
+    "scryfallId": "557b7e56-36f7-489c-a0fe-039c463f8bc5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5CDF42AC59FDE94B5FBD02E2832069F689562D033DE3478F776B66A4F9416BCC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/77/mystic-retrieval",
+    "setCode": "INR",
+    "collectorNumber": "77",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "神秘の回復"
+    ],
+    "enNames": [
+      "Mystic Retrieval"
+    ],
+    "scryfallName": "Mystic Retrieval",
+    "oracleId": "b7cfbfa1-dd38-47ff-9138-fa6b247afc11",
+    "scryfallId": "806e5536-103b-4d6c-83b4-8659a55b25b5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FA4F132E92917488623F45DE36F6C162A183EFD12A09F168EC59AEB0DC3F9E87.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/78/nebelgast-herald",
+    "setCode": "INR",
+    "collectorNumber": "78",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ネベルガストの伝令"
+    ],
+    "enNames": [
+      "Nebelgast Herald"
+    ],
+    "scryfallName": "Nebelgast Herald",
+    "oracleId": "cf336e4c-a0d3-43aa-ad23-b98effb2b751",
+    "scryfallId": "51173564-cd0e-410f-82fc-3d071e6f4d17",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/54059E97103F6079258E5729FFA0EE511598B92FB824A9417DDB24424D206C3A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/79/necroduality",
+    "setCode": "INR",
+    "collectorNumber": "79",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "二重屍"
+    ],
+    "enNames": [
+      "Necroduality"
+    ],
+    "scryfallName": "Necroduality",
+    "oracleId": "d36acdfe-2b1b-4c19-8b81-0b3127e480fe",
+    "scryfallId": "6385509a-6814-4039-83fb-1fa5a7439696",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6EAA1D403FD121D89AAF292D3EAC69C5D876D4818E0C21CC5734E5A43BCC57C8.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/80/overcharged-amalgam",
+    "setCode": "INR",
+    "collectorNumber": "80",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "過充電縫合体"
+    ],
+    "enNames": [
+      "Overcharged Amalgam"
+    ],
+    "scryfallName": "Overcharged Amalgam",
+    "oracleId": "d4838305-5392-42b2-81d1-9b9da71b20b1",
+    "scryfallId": "2fae9b40-a1ee-425d-bbf6-fa4b0861cdc4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/443A78FFC1DB29B248FFA44133FCA7F19CD0E5BA7DDF967F9858E7273CFE4516.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/81/reckless-scholar",
+    "setCode": "INR",
+    "collectorNumber": "81",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "無謀な識者"
+    ],
+    "enNames": [
+      "Reckless Scholar"
+    ],
+    "scryfallName": "Reckless Scholar",
+    "oracleId": "604aded2-64c2-4474-b5b7-8c83e0e3fe76",
+    "scryfallId": "ceb85311-a7f7-44d5-9caa-50a24fd6d00a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8E61FD7DEF24B13556F61F5624A08F88319338BB55E1C6FF56826CCD6B6E2CEC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/82/rise-from-the-tides",
+    "setCode": "INR",
+    "collectorNumber": "82",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "潮からの蘇生"
+    ],
+    "enNames": [
+      "Rise from the Tides"
+    ],
+    "scryfallName": "Rise from the Tides",
+    "oracleId": "390b862a-2a85-44bd-832c-f5bbd3eb4ea0",
+    "scryfallId": "a16fccff-ca97-4416-b42f-86d314b1d0af",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0884A98AC4EFB91F0643942C69FB419C17C760100E37ACB49A1DEAEE216C0670.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/83/rooftop-storm",
+    "setCode": "INR",
+    "collectorNumber": "83",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "屋根の上の嵐"
+    ],
+    "enNames": [
+      "Rooftop Storm"
+    ],
+    "scryfallName": "Rooftop Storm",
+    "oracleId": "6835bf6d-7197-481b-ac26-276ce363b4ad",
+    "scryfallId": "31146f03-cb5e-4f33-aad7-ce970b914d90",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/EDAD781C799AA1943E352C060A16C9CF4BD369F6025103F3E989B3A05AC90122.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/84/silent-departure",
+    "setCode": "INR",
+    "collectorNumber": "84",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "静かな旅立ち"
+    ],
+    "enNames": [
+      "Silent Departure"
+    ],
+    "scryfallName": "Silent Departure",
+    "oracleId": "c41641f0-1abf-4776-9dec-1882f2d9badd",
+    "scryfallId": "4d1552e7-20b2-42b0-af47-6618ab163115",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F6DAF40091055503087EF1D3E48E50D8230710858472A5D25AC75154C836E610.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/85/soulcipher-board",
+    "setCode": "INR",
+    "collectorNumber": "85",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "魂暗号の木盤 // 暗号縛りの霊"
+    ],
+    "enNames": [
+      "Soulcipher Board",
+      "Cipherbound Spirit",
+      "Soulcipher Board // Cipherbound Spirit"
+    ],
+    "scryfallName": "Soulcipher Board // Cipherbound Spirit",
+    "oracleId": "6469c7fd-6c0f-4233-8c38-4742ddcf3c3f",
+    "scryfallId": "73e7ed48-8f7b-4bdf-bade-a09597ceafcd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8CDB02B28325266CD5F30FD367EF4C26E315F9BE1CE2C3DE47441F05E72D20B0.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/C8C8E3E7E7853E119FFF21FDDE06667B1D1E015F646799FA59950DA28EEC73BE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/86/spontaneous-mutation",
+    "setCode": "INR",
+    "collectorNumber": "86",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "突発的変化"
+    ],
+    "enNames": [
+      "Spontaneous Mutation"
+    ],
+    "scryfallName": "Spontaneous Mutation",
+    "oracleId": "ab78fa13-f599-4d08-bd27-d3d8740ae58f",
+    "scryfallId": "3ae07900-e07e-47d3-b8a1-f69cec94864b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/069B8039391DF352DB4F399E2C9BEB9B7257209FF1C6BFDB35D251C7E9E9E1F2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/87/stitched-mangler",
+    "setCode": "INR",
+    "collectorNumber": "87",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "縫合の刻み獣"
+    ],
+    "enNames": [
+      "Stitched Mangler"
+    ],
+    "scryfallName": "Stitched Mangler",
+    "oracleId": "4c502f1b-7361-48c0-8def-0d3b3e9ff628",
+    "scryfallId": "e90cb0f1-d6fa-4a73-83bb-8870e59b1d7d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/060EF038E4834CAB45E9680AFC498471BE47E360BF48063729CCB6E25AA46095.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/88/summary-dismissal",
+    "setCode": "INR",
+    "collectorNumber": "88",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "即時却下"
+    ],
+    "enNames": [
+      "Summary Dismissal"
+    ],
+    "scryfallName": "Summary Dismissal",
+    "oracleId": "f69d65e0-4d8a-4e27-b4dd-dd8c50acb8eb",
+    "scryfallId": "91b51351-d4ea-4bf8-aa43-29e71cd01819",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/78845F01673B65CFC7DB5F2A9181626C1F9AA40FCE22F0AA4103F89E4B5792B7.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/89/syncopate",
+    "setCode": "INR",
+    "collectorNumber": "89",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "中略"
+    ],
+    "enNames": [
+      "Syncopate"
+    ],
+    "scryfallName": "Syncopate",
+    "oracleId": "318f7f70-e374-40ef-8afb-3389c10461d8",
+    "scryfallId": "9aebd769-7ae3-4dac-81ea-458061762cce",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/996A0E37F885CE435476821C7A441A4B4AF588D9424F6D550AB43E68AFD5553E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/90/temporal-mastery",
+    "setCode": "INR",
+    "collectorNumber": "90",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "時間の熟達"
+    ],
+    "enNames": [
+      "Temporal Mastery"
+    ],
+    "scryfallName": "Temporal Mastery",
+    "oracleId": "5c58b8e6-c572-461e-893e-a8c05f20ba17",
+    "scryfallId": "0f46a800-b443-461d-87e0-5587249a42d8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7BABCAE0342024FC72D3706C150256B87536519EE34225DF6F673913C10D4F69.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/91/thing-in-the-ice",
+    "setCode": "INR",
+    "collectorNumber": "91",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "氷の中の存在 // 目覚めた恐怖"
+    ],
+    "enNames": [
+      "Thing in the Ice",
+      "Awoken Horror",
+      "Thing in the Ice // Awoken Horror"
+    ],
+    "scryfallName": "Thing in the Ice // Awoken Horror",
+    "oracleId": "f2c10591-4c0c-4286-af91-e8d8d10a4c9d",
+    "scryfallId": "7269d533-cb3f-498e-b97f-eb6c49e170c3",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/507E09C59417E28D87004E4DDE4F424C2A8E94C5B17CE3602EA12881A31F0A4F.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/96B913FF06E5BBD394BE67F5CC59C3815A71C9A98F3645AE56F673D0ECB253F9.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/92/think-twice",
+    "setCode": "INR",
+    "collectorNumber": "92",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "熟慮"
+    ],
+    "enNames": [
+      "Think Twice"
+    ],
+    "scryfallName": "Think Twice",
+    "oracleId": "fa85c5a2-8e83-4624-a35a-a0bbf17ecbb4",
+    "scryfallId": "35471afe-e14c-48f4-b901-297111be9c23",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8550A4AF17BB6E34A01BE7BB17516893891F4BB84E1275F91AF37686A59A019B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/93/tower-geist",
+    "setCode": "INR",
+    "collectorNumber": "93",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "塔の霊"
+    ],
+    "enNames": [
+      "Tower Geist"
+    ],
+    "scryfallName": "Tower Geist",
+    "oracleId": "10e19453-84fb-4845-8db0-c9da52847e09",
+    "scryfallId": "88523d44-4469-4685-8f59-dbcf255e7fe0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9C44741BA142952D8A2243853CA89CBD690786B45030B438BA04A9981484F3F8.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/94/wretched-throng",
+    "setCode": "INR",
+    "collectorNumber": "94",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "悲惨な群れ"
+    ],
+    "enNames": [
+      "Wretched Throng"
+    ],
+    "scryfallName": "Wretched Throng",
+    "oracleId": "7e484372-a052-4df6-a6b2-2c6accccabef",
+    "scryfallId": "a8ecbf3e-24ea-4bce-b97b-7f96668f2e14",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/03BBE5A70FCD4DCEDB6044358B9C394CC8752E7F0C702A09137D13D3058BC98D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/95/archghoul-of-thraben",
+    "setCode": "INR",
+    "collectorNumber": "95",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "スレイベンの大グール"
+    ],
+    "enNames": [
+      "Archghoul of Thraben"
+    ],
+    "scryfallName": "Archghoul of Thraben",
+    "oracleId": "575ffeb4-6d12-4f69-bcc9-15db325daac1",
+    "scryfallId": "687b8e00-80f4-474b-927f-d208a2e8c205",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2F12DBF6783BCC1B7572D89DE91D74B541A859DE9B5EDA404A9E418F4227486E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/96/asylum-visitor",
+    "setCode": "INR",
+    "collectorNumber": "96",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "精神病棟の訪問者"
+    ],
+    "enNames": [
+      "Asylum Visitor"
+    ],
+    "scryfallName": "Asylum Visitor",
+    "oracleId": "870deab4-8570-40e9-aeda-ac3726cebb84",
+    "scryfallId": "02046824-6c48-40bb-9f0b-4fd280c6ed85",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A050A69037C63C44B34A20602C14C5F6AF395CFBDBB2E7DF41044F2C8D7BAEB6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/97/blood-artist",
+    "setCode": "INR",
+    "collectorNumber": "97",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血の芸術家"
+    ],
+    "enNames": [
+      "Blood Artist"
+    ],
+    "scryfallName": "Blood Artist",
+    "oracleId": "310f141c-7f37-4729-aed6-dd9c09db448d",
+    "scryfallId": "036f387a-8dee-482e-b3e3-cf79b54c61e1",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2DC0CFBEB05C29434323F55DE3F1AD9C3F963CA646B69446CBAA794007E92402.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/98/bloodline-keeper",
+    "setCode": "INR",
+    "collectorNumber": "98",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血統の守り手 // 系統の王"
+    ],
+    "enNames": [
+      "Bloodline Keeper",
+      "Lord of Lineage",
+      "Bloodline Keeper // Lord of Lineage"
+    ],
+    "scryfallName": "Bloodline Keeper // Lord of Lineage",
+    "oracleId": "434e82b5-abd4-41ac-a5b1-2dd01c667374",
+    "scryfallId": "60658907-dd63-478d-a66a-123e4e9d2a00",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/CB05F3E7317CE04ABBA807B853253F41760F6DD346B466AA7A63F1590114BC9D.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/1A13BF9B29698EEE9453F51057EF028C9BF7943E3FE2973F81F46989749EB6E6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/99/butcher-ghoul",
+    "setCode": "INR",
+    "collectorNumber": "99",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "グールの解体人"
+    ],
+    "enNames": [
+      "Butcher Ghoul"
+    ],
+    "scryfallName": "Butcher Ghoul",
+    "oracleId": "28caeed4-c175-469f-8d8e-f45bc0a51a1c",
+    "scryfallId": "c4ef03c8-2047-4170-9ac4-f26cc14ebf96",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/13C60AE915590608E910F034E85517AD4D1F4A26A3EFE093A8CEFB235D2A199F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/100/captivating-vampire",
+    "setCode": "INR",
+    "collectorNumber": "100",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "蠱惑的な吸血鬼"
+    ],
+    "enNames": [
+      "Captivating Vampire"
+    ],
+    "scryfallName": "Captivating Vampire",
+    "oracleId": "acd382ee-94fb-4a29-b14e-c2a3c6dde7e0",
+    "scryfallId": "0f87aadf-7638-4691-b5a5-86f928e98462",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D221E41B320CD61478FED6686A256FE2C40AEC3303A6E357B60BDF7C84DEA8FA.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/101/collective-brutality",
+    "setCode": "INR",
+    "collectorNumber": "101",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "集団的蛮行"
+    ],
+    "enNames": [
+      "Collective Brutality"
+    ],
+    "scryfallName": "Collective Brutality",
+    "oracleId": "22a78443-db21-4656-b38a-e3e3186fd94b",
+    "scryfallId": "ae35b6c5-3bfd-483e-9c85-58629b717d7f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/50581835EFAA5CB7E776119F3CC8AB9CF5C3F4E8CFF5F62BB3EF69CA8D266F30.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/102/crawl-from-the-cellar",
+    "setCode": "INR",
+    "collectorNumber": "102",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "地下室からの這い上がり"
+    ],
+    "enNames": [
+      "Crawl from the Cellar"
+    ],
+    "scryfallName": "Crawl from the Cellar",
+    "oracleId": "16c99713-f19e-4b25-9b03-6a8d8203adfe",
+    "scryfallId": "79563dd1-640c-4ebd-a347-0b71439b79d3",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/073E0693375A63ED897B369C93A278EAFCBD158FE57A91B9980212E9877FD697.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/103/deadly-allure",
+    "setCode": "INR",
+    "collectorNumber": "103",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "命取りの魅惑"
+    ],
+    "enNames": [
+      "Deadly Allure"
+    ],
+    "scryfallName": "Deadly Allure",
+    "oracleId": "f9cdaecd-9621-4a9a-888e-748ecfe551fd",
+    "scryfallId": "7f07cf72-7f2e-44cc-8966-93463974220a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1C738CB948B4C0FF7E9FDC7C3B22102DAA855F7FF9719EF1487797136234D1EF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/104/demonic-taskmaster",
+    "setCode": "INR",
+    "collectorNumber": "104",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "悪魔の監督官"
+    ],
+    "enNames": [
+      "Demonic Taskmaster"
+    ],
+    "scryfallName": "Demonic Taskmaster",
+    "oracleId": "162e45f5-edb8-4a13-acdc-8980ce5ba8ac",
+    "scryfallId": "af33e187-b535-49ac-90fa-17a5ed72d920",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/AD3CDC0F29DBA3DDB8D862DF41C7208198786F29B85568C870385EE804E8F509.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/105/desperate-farmer",
+    "setCode": "INR",
+    "collectorNumber": "105",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "不貞腐れる農家 // 不道徳な収穫者"
+    ],
+    "enNames": [
+      "Desperate Farmer",
+      "Depraved Harvester",
+      "Desperate Farmer // Depraved Harvester"
+    ],
+    "scryfallName": "Desperate Farmer // Depraved Harvester",
+    "oracleId": "60d591f6-6d84-45d2-9d78-a2ef07a3e403",
+    "scryfallId": "0ec488de-fded-4df9-97ed-ba46cbacfdbf",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3FD4C3E726E79DE57F2BA5DB317A205C42CA5464D03B7636CD74B348D6DB6E85.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/675BA93E807D269AACF65829DE5A1896A9E07824864BC88A4C43393602FF934F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/106/eaten-alive",
+    "setCode": "INR",
+    "collectorNumber": "106",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "踊り食い"
+    ],
+    "enNames": [
+      "Eaten Alive"
+    ],
+    "scryfallName": "Eaten Alive",
+    "oracleId": "d437ecc2-2fd3-4ad3-b23e-217f55e58dae",
+    "scryfallId": "143d278d-d99b-42da-9fbd-9ab70526d53a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/ED4320B4CCFAF80FE3607BF59244858A153AF2E4AD63788C6F4FD4EF003747C2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/107/ecstatic-awakener",
+    "setCode": "INR",
+    "collectorNumber": "107",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "有頂天の呼び覚ます者 // 目覚めた悪魔"
+    ],
+    "enNames": [
+      "Ecstatic Awakener",
+      "Awoken Demon",
+      "Ecstatic Awakener // Awoken Demon"
+    ],
+    "scryfallName": "Ecstatic Awakener // Awoken Demon",
+    "oracleId": "26ff3da5-4e02-41d1-a52f-3f8e87b01a77",
+    "scryfallId": "abd587d8-2f71-4b3c-960a-d362133e967b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/21B0483BE4CF9F14A5F69867FC1CE2E514B6038C3EA0810B7D9A76C144E34697.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/280CAB3EF263FFC212A6D75847FC2B7B93A08CC1D732309DE87440A45B96F3CF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/108/edgars-awakening",
+    "setCode": "INR",
+    "collectorNumber": "108",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "エドガーの覚醒"
+    ],
+    "enNames": [
+      "Edgar's Awakening"
+    ],
+    "scryfallName": "Edgar's Awakening",
+    "oracleId": "2c04371a-af69-4e42-8cda-096cf8312b5e",
+    "scryfallId": "b2ff8b0a-f424-4a8d-a682-848bf1f3b07b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E92ECF1CBCA0800C07BB027E35EA8C8AD717DE49CB3329EC4B7C5BD4E7F63B9D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/109/falkenrath-torturer",
+    "setCode": "INR",
+    "collectorNumber": "109",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ファルケンラスの拷問者"
+    ],
+    "enNames": [
+      "Falkenrath Torturer"
+    ],
+    "scryfallName": "Falkenrath Torturer",
+    "oracleId": "f578a5e0-77e2-4c35-90b2-6628ed9b218e",
+    "scryfallId": "e0e896a7-fd51-4c24-b374-c4eace9ed1a2",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/CADEE75FB2BFC957D65E1CB2504D9519541DE956CE1BD0D9B95ECE26FDB50215.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/110/ghoulish-procession",
+    "setCode": "INR",
+    "collectorNumber": "110",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "グールの行進"
+    ],
+    "enNames": [
+      "Ghoulish Procession"
+    ],
+    "scryfallName": "Ghoulish Procession",
+    "oracleId": "39e20898-cf01-48dc-8972-7ac500c3fa79",
+    "scryfallId": "c178227f-3b66-45f7-9838-dff70f1f2003",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9C9985426E52EBE7930B4685907D7AA61A903EA61062B0C922795E708B5C7E15.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/111/gisas-bidding",
+    "setCode": "INR",
+    "collectorNumber": "111",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ギサの召集"
+    ],
+    "enNames": [
+      "Gisa's Bidding"
+    ],
+    "scryfallName": "Gisa's Bidding",
+    "oracleId": "0abc993b-18c7-4bb8-aa58-0d06a41cb48f",
+    "scryfallId": "5ad2fdbf-4a68-42e8-9c4f-7a075261ddf8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/14C7670CD4E9C5C85448EB8F08C5F294710D17BFCB5DB2B2FE41B5E084C9D4DC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/112/gluttonous-guest",
+    "setCode": "INR",
+    "collectorNumber": "112",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "大食の客人"
+    ],
+    "enNames": [
+      "Gluttonous Guest"
+    ],
+    "scryfallName": "Gluttonous Guest",
+    "oracleId": "2d338aa5-22bc-4cc4-a1e0-cc5018ce001e",
+    "scryfallId": "25e98125-6c36-4571-afc5-2d018750eb57",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/82075D4434F990C8C167EA6BF6E9CCDFA549AF1F1307BA3B59C693D2C9E5A76A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://mtg-jp.com/products/card-gallery/0000286/685945/",
+    "setCode": "INR",
+    "collectorNumber": "113",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "墓ネズミ"
+    ],
+    "enNames": [
+      "Graf Rats"
+    ],
+    "scryfallName": "Graf Rats",
+    "oracleId": "852edc00-9d98-427c-9869-7d0c8c121118",
+    "scryfallId": "f830ede6-ddbf-49b9-80cd-e3dbeccbf208",
+    "images": {
+      "normal": "https://mtg-jp.com/img_sys/cardImages/INR/687600/cardimage.png"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/114/gravecrawler",
+    "setCode": "INR",
+    "collectorNumber": "114",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "墓所這い"
+    ],
+    "enNames": [
+      "Gravecrawler"
+    ],
+    "scryfallName": "Gravecrawler",
+    "oracleId": "09ff28b1-b6c9-48e6-b12e-2f0e644f709f",
+    "scryfallId": "662e18ab-d3cf-4f91-8ecb-c559c5218061",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2B2A19FCF78A6372371E0980D532D26C4AD9DFDFF45A87701CF7C5A0275B1314.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/115/griselbrand",
+    "setCode": "INR",
+    "collectorNumber": "115",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "グリセルブランド"
+    ],
+    "enNames": [
+      "Griselbrand"
+    ],
+    "scryfallName": "Griselbrand",
+    "oracleId": "f759d112-76db-4091-a22b-b9f19ab6fa5f",
+    "scryfallId": "4069e510-f3f3-4668-9f13-3546fa9bc7c3",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/051BF4A7643F27B998354E43B21EA682ABA364121B6B60813A1A8BD768CDF113.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/116/haunted-dead",
+    "setCode": "INR",
+    "collectorNumber": "116",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "憑依された死体"
+    ],
+    "enNames": [
+      "Haunted Dead"
+    ],
+    "scryfallName": "Haunted Dead",
+    "oracleId": "03259490-a789-4f96-8c5b-b410425bdd02",
+    "scryfallId": "49fae417-c4f4-478c-86c4-83094306b8d4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4D214B0E36B1D6DED8286654498590F0F9F3191B89E8F69CF25ED09AC9EC5940.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/117/heartless-summoning",
+    "setCode": "INR",
+    "collectorNumber": "117",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "心なき召喚"
+    ],
+    "enNames": [
+      "Heartless Summoning"
+    ],
+    "scryfallName": "Heartless Summoning",
+    "oracleId": "fa1be67e-a07e-42ce-88be-446acd643dc6",
+    "scryfallId": "c50fdb09-e06c-463c-87dd-3c46f4db889a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2DE98AB12F9D786BA4785ABC4624DCE4EEC86046BFB3C0816D5CDBBF116BE1AC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/118/indulgent-aristocrat",
+    "setCode": "INR",
+    "collectorNumber": "118",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "甘やかす貴種"
+    ],
+    "enNames": [
+      "Indulgent Aristocrat"
+    ],
+    "scryfallName": "Indulgent Aristocrat",
+    "oracleId": "c7054a2d-2e7b-4487-8fc3-f6a47a716fd3",
+    "scryfallId": "07015524-874f-4856-a5c1-3148bd126886",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B66C4E071611BF4185477F40DF0BB256ED187524B0E52C6E15EA749F9E109B01.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/119/infernal-grasp",
+    "setCode": "INR",
+    "collectorNumber": "119",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "冥府の掌握"
+    ],
+    "enNames": [
+      "Infernal Grasp"
+    ],
+    "scryfallName": "Infernal Grasp",
+    "oracleId": "94f0a572-e91c-4b56-a5d1-6cbbeabd210d",
+    "scryfallId": "e2b74630-1768-4b02-b7ca-37cd35ede6cf",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4E7B33885CBED724582C62D6CEBEABD7D5E63F2A4F4C1DB44DE11C49E8995A4D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/120/invasion-of-innistrad",
+    "setCode": "INR",
+    "collectorNumber": "120",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "イニストラードへの侵攻 // 死者の氾濫"
+    ],
+    "enNames": [
+      "Invasion of Innistrad",
+      "Deluge of the Dead",
+      "Invasion of Innistrad // Deluge of the Dead"
+    ],
+    "scryfallName": "Invasion of Innistrad // Deluge of the Dead",
+    "oracleId": "a3c1af66-63c8-41ec-a401-a3da1131dc67",
+    "scryfallId": "370412b1-85ec-42a9-90fe-c35a6249e149",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/901A2D21450BC0CE238C9BCDFD459030E9F111D933AA8B12B523D5B648F03D22.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/380A4F8BFEC7C3B6B0AE8066A427BC1F9CFD9B6B3E52BCA9EA2D10FACA8A636B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/121/killing-wave",
+    "setCode": "INR",
+    "collectorNumber": "121",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "殺戮の波"
+    ],
+    "enNames": [
+      "Killing Wave"
+    ],
+    "scryfallName": "Killing Wave",
+    "oracleId": "69d6b906-5461-4eba-8667-dbb8c0ce3fcb",
+    "scryfallId": "d412f946-9063-49da-adb8-1248b828b286",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/BC2F6D7B8512C840DCB1D2D2F7A1AA02DBBD72EF369B7B2A4C4CBEFB37ACB3DD.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/122/the-meathook-massacre",
+    "setCode": "INR",
+    "collectorNumber": "122",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "食肉鉤虐殺事件"
+    ],
+    "enNames": [
+      "The Meathook Massacre"
+    ],
+    "scryfallName": "The Meathook Massacre",
+    "oracleId": "127de52b-df75-4342-95a0-20d84c5bf916",
+    "scryfallId": "70d0540f-93c6-4af5-ab2d-65e6c03001c7",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E8F2C5F18591123E393C380901B8EB8AEA9AE1B6A3FC561EA1949F1C89B78DE0.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/123/midnight-scavengers",
+    "setCode": "INR",
+    "collectorNumber": "123",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "夜深の死体あさり"
+    ],
+    "enNames": [
+      "Midnight Scavengers"
+    ],
+    "scryfallName": "Midnight Scavengers",
+    "oracleId": "1c29ae09-cc93-4a2a-b432-3c78ae01c1ed",
+    "scryfallId": "bc079c81-85e8-4a0d-83fe-533c4feaa343",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B68CB4EE85BE431AE6C3AB009FD2C3270B8C19DE3BC1AAF5E02172AE6B01076F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/124/morbid-opportunist",
+    "setCode": "INR",
+    "collectorNumber": "124",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "病的な日和見主義者"
+    ],
+    "enNames": [
+      "Morbid Opportunist"
+    ],
+    "scryfallName": "Morbid Opportunist",
+    "oracleId": "322f44f0-e6da-4ee0-b474-e7d5e9a461c5",
+    "scryfallId": "1bfd3be4-2cea-4a88-a55f-e6ebeecd4c96",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/50165069F6F296C59F29665F32663ACC2D85CE4E00253B9A4C7A92193532B994.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/125/morkrut-banshee",
+    "setCode": "INR",
+    "collectorNumber": "125",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "モークラットのバンシー"
+    ],
+    "enNames": [
+      "Morkrut Banshee"
+    ],
+    "scryfallName": "Morkrut Banshee",
+    "oracleId": "e2fe1847-4003-41c5-a64b-03afd888b81e",
+    "scryfallId": "14ab7063-1704-4c56-a58d-4f4287299bd7",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1B83CCBED2393745BB1211BDBC8CAA8F3DC6D67606EC0AD90E8241C05DB3D687.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/126/murderous-compulsion",
+    "setCode": "INR",
+    "collectorNumber": "126",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "殺人衝動"
+    ],
+    "enNames": [
+      "Murderous Compulsion"
+    ],
+    "scryfallName": "Murderous Compulsion",
+    "oracleId": "8fd8b4ef-69c8-43aa-9cbe-c46dba845ba8",
+    "scryfallId": "5fca1faf-bd47-45cd-a2d9-b2efbc75cbb5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/75C0C3C15BBCCC9A4991D5DE5B196BE95CEE63D9E1B0919D1CFF397C23E60E6D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/127/olivias-dragoon",
+    "setCode": "INR",
+    "collectorNumber": "127",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "オリヴィアの竜騎兵"
+    ],
+    "enNames": [
+      "Olivia's Dragoon"
+    ],
+    "scryfallName": "Olivia's Dragoon",
+    "oracleId": "a5019399-91a8-4233-b16f-399718c4be9c",
+    "scryfallId": "571a9e92-6f34-4bf4-b7f4-15d12560efb6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B7B7A74177CD27A67B89C86FC2A248BFD18113F28FD35B1F64A0102505CEBAD0.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/128/restless-bloodseeker",
+    "setCode": "INR",
+    "collectorNumber": "128",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "眠れぬ求血者 // 血に染まりし歓楽者"
+    ],
+    "enNames": [
+      "Restless Bloodseeker",
+      "Bloodsoaked Reveler",
+      "Restless Bloodseeker // Bloodsoaked Reveler"
+    ],
+    "scryfallName": "Restless Bloodseeker // Bloodsoaked Reveler",
+    "oracleId": "7aef5d2e-b66d-4822-b563-44d21d008272",
+    "scryfallId": "68f71dcf-b0eb-43c7-9ea5-5ff7a7f991be",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D402ABF5574BEECAA0ED05235D8AA7D93D3EB2E3A218CBD029769B62448B73FE.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/6990B6DD87485F7407D15A5DC30F1D2396790454060FED544DF3AAE84E4B9106.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/129/sanitarium-skeleton",
+    "setCode": "INR",
+    "collectorNumber": "129",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "療養所の骸骨"
+    ],
+    "enNames": [
+      "Sanitarium Skeleton"
+    ],
+    "scryfallName": "Sanitarium Skeleton",
+    "oracleId": "d09b0648-e324-4a16-b78c-d1849177c04f",
+    "scryfallId": "119020b3-9d26-4153-b7b9-28375f7fa915",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FC6DF88B05BE492AAABE8A02872BE569EB4D473E0C4999BFB7D85F34A4E4D5FB.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/130/sever-the-bloodline",
+    "setCode": "INR",
+    "collectorNumber": "130",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血統の切断"
+    ],
+    "enNames": [
+      "Sever the Bloodline"
+    ],
+    "scryfallName": "Sever the Bloodline",
+    "oracleId": "b9019332-2f02-48d9-be0a-a2b41b79e136",
+    "scryfallId": "a2d4152d-c128-453c-86f5-f2ebcfd48b98",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2334EAE22EB711C1DA3B275ACBED3905F2DFB3B2AE626BAE1044D15841130F27.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/131/siege-zombie",
+    "setCode": "INR",
+    "collectorNumber": "131",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "包囲ゾンビ"
+    ],
+    "enNames": [
+      "Siege Zombie"
+    ],
+    "scryfallName": "Siege Zombie",
+    "oracleId": "a7756bc2-26ce-4044-a322-a898af8a393d",
+    "scryfallId": "950e6466-dfd2-4ed6-83ba-be02fe612093",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5150743DAF2ED86F5DC377745C0054FE97717E3B77E8B2453817E948124C4EF5.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/132/skirsdag-high-priest",
+    "setCode": "INR",
+    "collectorNumber": "132",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "スカースダグの高僧"
+    ],
+    "enNames": [
+      "Skirsdag High Priest"
+    ],
+    "scryfallName": "Skirsdag High Priest",
+    "oracleId": "c6064c08-e4e0-49f4-9f0b-55cdecf443af",
+    "scryfallId": "7a329b20-4e6e-45c9-aee0-51fe81dce543",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FBFBA507A683C273B0E30974CD42731BD223BF4908599AA748CBC78D70FE0854.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/133/sorin-imperious-bloodlord",
+    "setCode": "INR",
+    "collectorNumber": "133",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "傲慢な血王、ソリン"
+    ],
+    "enNames": [
+      "Sorin, Imperious Bloodlord"
+    ],
+    "scryfallName": "Sorin, Imperious Bloodlord",
+    "oracleId": "fee680c6-afe2-4321-9d8a-8f81a612a53b",
+    "scryfallId": "219d3e48-e0b1-472d-ac45-11c14b292c9e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8B8FEE18D01B5A4A52694367F51A0806ED733A1A5ED75061C0E3D3205B2FDE17.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/134/tragic-slip",
+    "setCode": "INR",
+    "collectorNumber": "134",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "悲劇的な過ち"
+    ],
+    "enNames": [
+      "Tragic Slip"
+    ],
+    "scryfallName": "Tragic Slip",
+    "oracleId": "fa6e2a47-a8cb-4224-ae3e-f61c90477285",
+    "scryfallId": "132ccc20-cb42-4474-b747-7e41a661060e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4A9FB4D2EDF7BFB2E2FE8712EF82B43A99A3F0A0A4B8A7197008AA7D6E4E7EBB.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/135/tree-of-perdition",
+    "setCode": "INR",
+    "collectorNumber": "135",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "地獄の樹"
+    ],
+    "enNames": [
+      "Tree of Perdition"
+    ],
+    "scryfallName": "Tree of Perdition",
+    "oracleId": "0cdece2a-0bdf-4e6d-9ddc-4a8d58b2ec29",
+    "scryfallId": "35c80cd1-72ce-4ed0-b63a-b889a9e0619e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A81FE2987FD15BDD2AD13E47C2135134F8C95E192C886DBE374806A79F7D88CE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/136/triskaidekaphobia",
+    "setCode": "INR",
+    "collectorNumber": "136",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "十三恐怖症"
+    ],
+    "enNames": [
+      "Triskaidekaphobia"
+    ],
+    "scryfallName": "Triskaidekaphobia",
+    "oracleId": "d5b131c7-29d4-4745-95e3-70bdf9bf54b3",
+    "scryfallId": "3354807e-bea0-4903-8010-06618af4c700",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/EABC3CF4B0D9A838FCE6A14E13A29F81C6478C32476A1ECA116F51D576D2A1EC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/137/village-rites",
+    "setCode": "INR",
+    "collectorNumber": "137",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "村の儀式"
+    ],
+    "enNames": [
+      "Village Rites"
+    ],
+    "scryfallName": "Village Rites",
+    "oracleId": "365548fb-5acc-4a8a-b20b-26d28b7d029f",
+    "scryfallId": "42ed35e9-51cd-468a-86a9-9412553cf50d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9EA248A7959CCE69AB1F9A76CC51AA1CFD255AF2C9529A551BC0E6684DE8F151.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/138/voldaren-bloodcaster",
+    "setCode": "INR",
+    "collectorNumber": "138",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ヴォルダーレンの投血士 // 血コウモリの召喚士"
+    ],
+    "enNames": [
+      "Voldaren Bloodcaster",
+      "Bloodbat Summoner",
+      "Voldaren Bloodcaster // Bloodbat Summoner"
+    ],
+    "scryfallName": "Voldaren Bloodcaster // Bloodbat Summoner",
+    "oracleId": "a720f3d3-c2d7-4e50-8cc6-600120380e9c",
+    "scryfallId": "4b4390f4-451f-4575-96e0-dc4dcb45ad8f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0F4D3CD74D720C868A565C83AF445CC1B67FFF5D11EBB776BCE1FE6239439966.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/EE560A913682A074A9B840B313B8CFBC435F7080C233398BBC424910193B31ED.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/139/abrade",
+    "setCode": "INR",
+    "collectorNumber": "139",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "削剥"
+    ],
+    "enNames": [
+      "Abrade"
+    ],
+    "scryfallName": "Abrade",
+    "oracleId": "f9db72dc-9a5b-48a4-a86e-7464d9a2166a",
+    "scryfallId": "fee393c7-1868-4d11-93c3-3d143e0c8dd9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/BCB65B13041D0FE9255AD64073E8F357C4FF3A84E10A4310126357A430C3F38A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/140/alchemists-greeting",
+    "setCode": "INR",
+    "collectorNumber": "140",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "錬金術師の挨拶"
+    ],
+    "enNames": [
+      "Alchemist's Greeting"
+    ],
+    "scryfallName": "Alchemist's Greeting",
+    "oracleId": "9aaf0df7-5e2d-4f49-a8cb-66523be15ad6",
+    "scryfallId": "f36e2146-b6a9-4b61-9ccf-969a2c79b747",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/ECE33899839A536A0379744644DD5C12967092ED7007952E706DA669B01BA253.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/141/ancestral-anger",
+    "setCode": "INR",
+    "collectorNumber": "141",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "祖先の怒り"
+    ],
+    "enNames": [
+      "Ancestral Anger"
+    ],
+    "scryfallName": "Ancestral Anger",
+    "oracleId": "e0828e8d-f01f-4088-9123-6d923ddb3242",
+    "scryfallId": "eeaca66d-23bd-4e8f-8d4a-c5864dd447be",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A400F817B6F2F233AECC36378C423DD85FEF1A7D1C88FF7B15336EC13E7FBA2D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/142/bedlam-reveler",
+    "setCode": "INR",
+    "collectorNumber": "142",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "騒乱の歓楽者"
+    ],
+    "enNames": [
+      "Bedlam Reveler"
+    ],
+    "scryfallName": "Bedlam Reveler",
+    "oracleId": "01a7e0ce-c98f-4cf2-aba3-360aa0a9b9a7",
+    "scryfallId": "4780d9d6-b5a2-4646-bd63-48ec58fea6b2",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/76DA907723E7BC68C1D9C005198CF05245E9B7D87234A5A33F326827D8B272EA.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/143/blood-mist",
+    "setCode": "INR",
+    "collectorNumber": "143",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血の霧"
+    ],
+    "enNames": [
+      "Blood Mist"
+    ],
+    "scryfallName": "Blood Mist",
+    "oracleId": "22188333-69b6-4685-b96b-b8a102ad5531",
+    "scryfallId": "2c01ef93-f41a-406f-91fc-f015b6014575",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/540DA9B7A263C98994B82F34D0F9F171B4E5F40069852B698CEBA8D043C84793.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/144/blood-petal-celebrant",
+    "setCode": "INR",
+    "collectorNumber": "144",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血花の祝賀者"
+    ],
+    "enNames": [
+      "Blood Petal Celebrant"
+    ],
+    "scryfallName": "Blood Petal Celebrant",
+    "oracleId": "219cf182-0942-4569-91e9-9bc9bb1d06d0",
+    "scryfallId": "96db3d95-c0b8-42ff-956c-837f5f9cd40d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/BA99B15DE5E78763C2A9E8F291884CBFFCA9A42D0DA3345E7FA8AA74C2869F3D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/145/bloodmad-vampire",
+    "setCode": "INR",
+    "collectorNumber": "145",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血狂いの吸血鬼"
+    ],
+    "enNames": [
+      "Bloodmad Vampire"
+    ],
+    "scryfallName": "Bloodmad Vampire",
+    "oracleId": "c8a20fc7-025b-403a-b893-ff5efcbdc9d8",
+    "scryfallId": "8a9747c1-ef2c-4c61-9529-abfb6ae0f964",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1A49E23A43279D6ECAE7F057CA195BC4330678F93C24A31A76015460ADDDF9AF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/146/borrowed-hostility",
+    "setCode": "INR",
+    "collectorNumber": "146",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "敵意借用"
+    ],
+    "enNames": [
+      "Borrowed Hostility"
+    ],
+    "scryfallName": "Borrowed Hostility",
+    "oracleId": "b45fc33b-0658-4fe1-89da-54a07a12ebd4",
+    "scryfallId": "64185203-9d47-4d67-b433-1c4b09816a35",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/C129009A37D1DEC800CC49C1D6577310935CD5E4744E1E972A878E3E7D3EACFF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/147/burning-vengeance",
+    "setCode": "INR",
+    "collectorNumber": "147",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "燃え立つ復讐"
+    ],
+    "enNames": [
+      "Burning Vengeance"
+    ],
+    "scryfallName": "Burning Vengeance",
+    "oracleId": "ef1fb174-9a34-43d0-8caf-9c1938147a12",
+    "scryfallId": "389c7393-a10d-48c0-8b64-73faa8f7d3d4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D529751DFE8A16D705E0DCF6AA5C4C7FB9D0D884B2397491FE9BF86A1FFB8E71.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/148/chandra-dressed-to-kill",
+    "setCode": "INR",
+    "collectorNumber": "148",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "勝負服纏い、チャンドラ"
+    ],
+    "enNames": [
+      "Chandra, Dressed to Kill"
+    ],
+    "scryfallName": "Chandra, Dressed to Kill",
+    "oracleId": "4686f776-2055-470c-bd99-7c4bb32902c0",
+    "scryfallId": "640b112d-fe82-4294-a632-efbb7f2467f5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E7BA8E5B3C398C5EFDCBF2EAF830AD5785A2121FDD08819E22F34863CF3DF8BE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/149/collective-defiance",
+    "setCode": "INR",
+    "collectorNumber": "149",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "集団的抵抗"
+    ],
+    "enNames": [
+      "Collective Defiance"
+    ],
+    "scryfallName": "Collective Defiance",
+    "oracleId": "43ddc3e8-936b-4be0-9e64-484bbbd69016",
+    "scryfallId": "17d512c0-fc02-419f-90f2-a6acc7815bd4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A2A6119650AD51EB31FE48D8145C4836FE8904D965201E530EE3C576FBEFC7D3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/150/conduit-of-storms",
+    "setCode": "INR",
+    "collectorNumber": "150",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "嵐の伝導者 // エムラクールの伝導者"
+    ],
+    "enNames": [
+      "Conduit of Storms",
+      "Conduit of Emrakul",
+      "Conduit of Storms // Conduit of Emrakul"
+    ],
+    "scryfallName": "Conduit of Storms // Conduit of Emrakul",
+    "oracleId": "1c4cf7c9-9dc5-49da-8d43-1ecd41c74ad3",
+    "scryfallId": "a60c3aa0-9c6b-4fb2-8ece-b9a02c64c1cf",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E08D2920DA13294DC6D0F5ED95FE74DDBCF046F6B052D97CEA6FE9AB6E7A93C1.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/792FC7E39DD4E6B1EFFE6E1B7C167B81CB9F5E5ADF28B88B2A5A97C721BD2376.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/151/faithless-looting",
+    "setCode": "INR",
+    "collectorNumber": "151",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "信仰無き物あさり"
+    ],
+    "enNames": [
+      "Faithless Looting"
+    ],
+    "scryfallName": "Faithless Looting",
+    "oracleId": "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+    "scryfallId": "52e47757-0aa9-48b0-8b43-e2483d7eed67",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/120669C8D8622AAD11E21D62E363D452F6A862DD240D7008572CFA2557624C64.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/152/falkenrath-gorger",
+    "setCode": "INR",
+    "collectorNumber": "152",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ファルケンラスの過食者"
+    ],
+    "enNames": [
+      "Falkenrath Gorger"
+    ],
+    "scryfallName": "Falkenrath Gorger",
+    "oracleId": "26aba6fa-830f-4a7f-8618-488d8e00215a",
+    "scryfallId": "16c376f5-f69b-49d4-95f4-92bdd68c564c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/88605C866F8621BB89EDFA8F22A06CB3D2F335EB14E09F554ABF4E22C166A2FE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/153/festival-crasher",
+    "setCode": "INR",
+    "collectorNumber": "153",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "祭り壊し"
+    ],
+    "enNames": [
+      "Festival Crasher"
+    ],
+    "scryfallName": "Festival Crasher",
+    "oracleId": "e6ddea98-b23f-44de-a63d-5d5dfad60e71",
+    "scryfallId": "d8d050c1-ae0c-46c1-8aa7-7cde4606105b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B7DB041A4019F5B094AE9DC4B94A5619DA64BB7047DC61890604CA2A1A2E93A2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/154/fiery-temper",
+    "setCode": "INR",
+    "collectorNumber": "154",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "癇しゃく"
+    ],
+    "enNames": [
+      "Fiery Temper"
+    ],
+    "scryfallName": "Fiery Temper",
+    "oracleId": "f07bd49d-8e71-4d56-be2a-638514011318",
+    "scryfallId": "1d3a3a1d-c393-4a57-8a0e-5907d1722331",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D6EBAB5E90045C3ED86AC6E02D3D2969333BBC71B2A305A539B00CCBDFA0D122.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/155/furyblade-vampire",
+    "setCode": "INR",
+    "collectorNumber": "155",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "怒り刃の吸血鬼"
+    ],
+    "enNames": [
+      "Furyblade Vampire"
+    ],
+    "scryfallName": "Furyblade Vampire",
+    "oracleId": "f8dbfc60-33e9-4068-a0dd-0d0ed5b9b42c",
+    "scryfallId": "95a38a53-d83a-4df7-8caa-40995b0c4235",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/712FA32058408AB8E68CF1A915180E78E2AFECF9B41F958B2329C63EDEE3037B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/156/geier-reach-bandit",
+    "setCode": "INR",
+    "collectorNumber": "156",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ガイアー岬の山賊 // ヴィルディン群れの頭目"
+    ],
+    "enNames": [
+      "Geier Reach Bandit",
+      "Vildin-Pack Alpha",
+      "Geier Reach Bandit // Vildin-Pack Alpha"
+    ],
+    "scryfallName": "Geier Reach Bandit // Vildin-Pack Alpha",
+    "oracleId": "64720167-b88b-47f7-bfc1-d5e005c9fd68",
+    "scryfallId": "f0af234d-ce14-49ac-b877-00b0dd1f11e2",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/74F5C9CAD47A1F019D4B1703A4B2B5095B8FF744D47C27715F9D2703188E149A.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/D8281427D46DD86F304394BF87C986A273EC4D862DF8A045EC816C00373E7E85.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/157/hanweir-garrison",
+    "setCode": "INR",
+    "collectorNumber": "157",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ハンウィアー守備隊"
+    ],
+    "enNames": [
+      "Hanweir Garrison"
+    ],
+    "scryfallName": "Hanweir Garrison",
+    "oracleId": "7cb29569-48e1-4782-9906-fad155ebfafe",
+    "scryfallId": "1811b4fa-fed6-46ea-a6de-bb7624a5b1de",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A15B56912018057296F534C098E9335C70D1E2F85D2D134878D4440F66125C45.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/158/hanweir-watchkeep",
+    "setCode": "INR",
+    "collectorNumber": "158",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ハンウィアーの砦守り // ハンウィアーの災い"
+    ],
+    "enNames": [
+      "Hanweir Watchkeep",
+      "Bane of Hanweir",
+      "Hanweir Watchkeep // Bane of Hanweir"
+    ],
+    "scryfallName": "Hanweir Watchkeep // Bane of Hanweir",
+    "oracleId": "8bdf986e-a47e-47b6-8cdb-576c86c4041b",
+    "scryfallId": "d067706b-e2cc-4ad5-b992-28222a8af4ad",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/447765B9355EFA73B93656867752DBA80257FD0A418F32DC227E27A40AA74CF8.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/23CA6BB5F07DCDB877DF90A19D35D50DD9BFB4220CC240B5F9BD5D0C05BD34F3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/159/honeymoon-hearse",
+    "setCode": "INR",
+    "collectorNumber": "159",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ハネムーンの霊柩車"
+    ],
+    "enNames": [
+      "Honeymoon Hearse"
+    ],
+    "scryfallName": "Honeymoon Hearse",
+    "oracleId": "87925405-072b-49d6-97c0-fc3a13c10d07",
+    "scryfallId": "41867811-cc23-4841-bb85-2c0146e509fc",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/EB36AF72AC61D72D9E691D57F26E7567681447BA9DA635CE6F1F84D5B9AE7CF6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/160/hungry-ridgewolf",
+    "setCode": "INR",
+    "collectorNumber": "160",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "飢えた峰狼"
+    ],
+    "enNames": [
+      "Hungry Ridgewolf"
+    ],
+    "scryfallName": "Hungry Ridgewolf",
+    "oracleId": "5a7cd356-c07b-47dd-b089-8ecdd0e15581",
+    "scryfallId": "770fc080-ac42-4a5a-846f-6e49b4aaf4ba",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A6F9DFF142A7180D1A19CDB31C53E74448DC057ED50A074861280BA76199E432.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/161/kruin-outlaw",
+    "setCode": "INR",
+    "collectorNumber": "161",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "クルーインの無法者 // クルーイン峡の恐怖"
+    ],
+    "enNames": [
+      "Kruin Outlaw",
+      "Terror of Kruin Pass",
+      "Kruin Outlaw // Terror of Kruin Pass"
+    ],
+    "scryfallName": "Kruin Outlaw // Terror of Kruin Pass",
+    "oracleId": "cf518f59-f083-42a0-9953-fac2757bf804",
+    "scryfallId": "3c6ee666-9b5b-428a-9ddb-37c36a6272cb",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/305B291D92E11926BDABBF98DF0FD2E022D58C1D6652A5ACCCAB0F6B4CF1DE76.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/F577FC5CB90006EFA5B2A7F4E56B174511F2A8B07DF670A9E172AD26D05F7C78.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/162/lightning-axe",
+    "setCode": "INR",
+    "collectorNumber": "162",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "稲妻の斧"
+    ],
+    "enNames": [
+      "Lightning Axe"
+    ],
+    "scryfallName": "Lightning Axe",
+    "oracleId": "81b90905-fbc0-426a-a084-c3300533abb4",
+    "scryfallId": "90911c79-24c3-4566-b72c-02ccde083f1b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/AEA705DAE74ECA3640B20FBF3A48EF62B4B4E51BD79FF5F9E568C2551660F0A8.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/163/lightning-mauler",
+    "setCode": "INR",
+    "collectorNumber": "163",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "稲妻のやっかいもの"
+    ],
+    "enNames": [
+      "Lightning Mauler"
+    ],
+    "scryfallName": "Lightning Mauler",
+    "oracleId": "6c5664b1-fbb5-477e-80fd-cf2285014a10",
+    "scryfallId": "ea45c4fe-6e39-4c5f-b7f0-233dee1eff90",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1A2183F0451D9033F6A0FB4703088945C8AEF173DD6F21301922E2443CB0A54F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/164/mass-hysteria",
+    "setCode": "INR",
+    "collectorNumber": "164",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "集団恐慌"
+    ],
+    "enNames": [
+      "Mass Hysteria"
+    ],
+    "scryfallName": "Mass Hysteria",
+    "oracleId": "4500131b-7417-4f30-a1b0-97d51b2e6458",
+    "scryfallId": "3c1854c9-11df-406d-b751-302b6f3a08fd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/283BFC6A45E277DE9044C4AD26E6BDF427AD62E8016626FC9B18AAC9D87999F7.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/165/mirrorwing-dragon",
+    "setCode": "INR",
+    "collectorNumber": "165",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "鏡翼のドラゴン"
+    ],
+    "enNames": [
+      "Mirrorwing Dragon"
+    ],
+    "scryfallName": "Mirrorwing Dragon",
+    "oracleId": "9ea14a03-c6a2-49ec-953d-4249a2c27e1d",
+    "scryfallId": "409aa60d-ce4f-4019-b5b9-702ab94ed429",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/177F087DAB8374E76677887CDCC814375E3E99740F9DB3838C591C1465037791.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/166/neonates-rush",
+    "setCode": "INR",
+    "collectorNumber": "166",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "新生子の衝動"
+    ],
+    "enNames": [
+      "Neonate's Rush"
+    ],
+    "scryfallName": "Neonate's Rush",
+    "oracleId": "721aeedc-1de5-40d0-a04c-a2ebc056d06a",
+    "scryfallId": "1d623e71-05bd-46d6-b831-2c8dcff7ab45",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6B7927DC20445235C6E30426CDEB18E662ECD3877889B5EA1D0CCF67F7CE4F64.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/167/reforge-the-soul",
+    "setCode": "INR",
+    "collectorNumber": "167",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "魂の再鍛"
+    ],
+    "enNames": [
+      "Reforge the Soul"
+    ],
+    "scryfallName": "Reforge the Soul",
+    "oracleId": "ece854f8-8c60-4f30-894f-2286d3dd61b9",
+    "scryfallId": "1c3509c6-2ae7-45be-8ac9-4d14d69db32f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/68DFAA2F08CEA3937528FF41B626A98D2B7339276F984207708A60C295E07B7F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/168/runebound-wolf",
+    "setCode": "INR",
+    "collectorNumber": "168",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ルーン縛りの狼"
+    ],
+    "enNames": [
+      "Runebound Wolf"
+    ],
+    "scryfallName": "Runebound Wolf",
+    "oracleId": "955e4c54-14c4-49bb-94e1-c6cc800c6d91",
+    "scryfallId": "8e220cc1-e13f-48da-b59b-91a556829ea5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/CBC7884F020B76C47C36068876D655C23011307B76BFBD215B085711CCAC6C8C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/169/savage-alliance",
+    "setCode": "INR",
+    "collectorNumber": "169",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "粗暴な協力"
+    ],
+    "enNames": [
+      "Savage Alliance"
+    ],
+    "scryfallName": "Savage Alliance",
+    "oracleId": "57da1d3f-7469-4efa-9b82-b2d915177d89",
+    "scryfallId": "54bebcf4-7697-4b2d-9160-243cd447c1d4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/21DD86B1A04BF014DE7AF02DF137FF6773955A96B970A9A3E76570C097D5CA68.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/170/seize-the-storm",
+    "setCode": "INR",
+    "collectorNumber": "170",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "嵐の捕縛"
+    ],
+    "enNames": [
+      "Seize the Storm"
+    ],
+    "scryfallName": "Seize the Storm",
+    "oracleId": "d3455e93-3a05-42db-945d-c4c85f4ac827",
+    "scryfallId": "45ec2af6-8397-429f-900f-846a5056f8e0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F221EFD656FC0EC0D6C85C5A53A33DBA71534CF519DFE325CA1D758EAA1A04ED.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/171/smoldering-werewolf",
+    "setCode": "INR",
+    "collectorNumber": "171",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "くすぶる狼男 // 噴出する戦慄狼"
+    ],
+    "enNames": [
+      "Smoldering Werewolf",
+      "Erupting Dreadwolf",
+      "Smoldering Werewolf // Erupting Dreadwolf"
+    ],
+    "scryfallName": "Smoldering Werewolf // Erupting Dreadwolf",
+    "oracleId": "372a01f7-6e58-4424-9405-0ee4acbb9346",
+    "scryfallId": "e724d16c-d44b-4b8f-9616-64923e2cdeb2",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/218A6BA7E445E261DFDA24BDAF074E548CA0E75F92BAB14CFCF265129746F435.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/A55C35B5FA4D07C3F5D483A313E71F0757617B08CEEE98D020785C27EF8E510D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/172/stensia-masquerade",
+    "setCode": "INR",
+    "collectorNumber": "172",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ステンシア仮面舞踏会"
+    ],
+    "enNames": [
+      "Stensia Masquerade"
+    ],
+    "scryfallName": "Stensia Masquerade",
+    "oracleId": "88f5d146-420b-417c-bcf1-fe0e78312a74",
+    "scryfallId": "faaf031f-2c77-4248-8a29-f47e64773cfd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/01D5D9905723535368A54CB7430C57D794574441EBB5E75CA172DD1B291E9A59.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/173/stromkirk-occultist",
+    "setCode": "INR",
+    "collectorNumber": "173",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "流城の密教信者"
+    ],
+    "enNames": [
+      "Stromkirk Occultist"
+    ],
+    "scryfallName": "Stromkirk Occultist",
+    "oracleId": "3bdd140b-1406-4d07-8f35-78f2ba92de64",
+    "scryfallId": "b11fa9f0-82d1-4dd6-8f2d-45d73f908277",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E25FD2909E7BC9F9286C35E183F34A7BCC4104B8B9618A1481D973DA9112043E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/174/thermo-alchemist",
+    "setCode": "INR",
+    "collectorNumber": "174",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "熱錬金術師"
+    ],
+    "enNames": [
+      "Thermo-Alchemist"
+    ],
+    "scryfallName": "Thermo-Alchemist",
+    "oracleId": "228fbae1-423e-461d-b8c3-55786938a3cb",
+    "scryfallId": "78b194b3-108a-4152-bd37-52c302e25ad6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/19F84F4A8AE84CA3849B08D822B3CCFDB7BA3B46FFFE21053DCB7A7C0099CBCC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/175/through-the-breach",
+    "setCode": "INR",
+    "collectorNumber": "175",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "裂け目の突破"
+    ],
+    "enNames": [
+      "Through the Breach"
+    ],
+    "scryfallName": "Through the Breach",
+    "oracleId": "c207aaee-0b67-4520-ad02-2c289228be2a",
+    "scryfallId": "c90a3430-f6d9-4432-84d3-9952d2b82003",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8CAFB979BF78F890A05EA3E235F498289BACF6A567ACBEAC6363F0529005D16F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/176/ulrichs-kindred",
+    "setCode": "INR",
+    "collectorNumber": "176",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ウルリッチの同族"
+    ],
+    "enNames": [
+      "Ulrich's Kindred"
+    ],
+    "scryfallName": "Ulrich's Kindred",
+    "oracleId": "41fd1557-8dba-4bbf-9954-5c4f4f541812",
+    "scryfallId": "a461ca76-ce52-4f6a-bbc0-601c683eaaa0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E21313CE4616CB4E2934BC856934BF320664E6DA1DC01B70658A0A11BFE9EAD8.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/177/uncaged-fury",
+    "setCode": "INR",
+    "collectorNumber": "177",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "放たれた怒り"
+    ],
+    "enNames": [
+      "Uncaged Fury"
+    ],
+    "scryfallName": "Uncaged Fury",
+    "oracleId": "7aac51ef-ae03-4a9e-9a48-46223787f291",
+    "scryfallId": "de8f4d5b-ea3c-4d01-b163-2fcfb1bcca8e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FD5FB055C482BE289C3FC034122316CA21310D76D4073C53F4B326DB06913BF2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/178/vexing-devil",
+    "setCode": "INR",
+    "collectorNumber": "178",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "苛立たしい小悪魔"
+    ],
+    "enNames": [
+      "Vexing Devil"
+    ],
+    "scryfallName": "Vexing Devil",
+    "oracleId": "b582e485-c024-47f0-ad6f-b918d32288ba",
+    "scryfallId": "ba50e7df-9dec-4df8-94a5-5883bbedf0cb",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/C47F9E8EBB89FCA1705395C769F32ADA5D1D751CCD72B3257E6330599594AE3E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/179/village-messenger",
+    "setCode": "INR",
+    "collectorNumber": "179",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "村の伝書士 // 月の出の侵入者"
+    ],
+    "enNames": [
+      "Village Messenger",
+      "Moonrise Intruder",
+      "Village Messenger // Moonrise Intruder"
+    ],
+    "scryfallName": "Village Messenger // Moonrise Intruder",
+    "oracleId": "f6634a84-a9ce-4bbd-bc2c-3f9179b7f16a",
+    "scryfallId": "8bdc98cd-d03a-4c24-8642-b9ffb1f144c6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/356A7639B88E678DC176EF6BD9D113BAD279320A7C4F9592390B4091D4A00B97.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/FAE69143AA8737684DA5604C974AD826C548BFAD663613A7F30C8A6131BC5826.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/180/voldaren-ambusher",
+    "setCode": "INR",
+    "collectorNumber": "180",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ヴォルダーレンの伏兵"
+    ],
+    "enNames": [
+      "Voldaren Ambusher"
+    ],
+    "scryfallName": "Voldaren Ambusher",
+    "oracleId": "897f666e-0dda-4577-a3d7-792e3ac2f460",
+    "scryfallId": "b2f493be-7e6f-4634-999b-a5c35fa45447",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7902068745943C661AA1F97675CD64B6018B2BBE9358B43F236F3CDE4289329D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/181/voldaren-duelist",
+    "setCode": "INR",
+    "collectorNumber": "181",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ヴォルダーレンの決闘者"
+    ],
+    "enNames": [
+      "Voldaren Duelist"
+    ],
+    "scryfallName": "Voldaren Duelist",
+    "oracleId": "a96d0496-babc-4774-9b72-bea9d2b22743",
+    "scryfallId": "7e2df669-a996-4692-9c04-7ba236595076",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/411A940A9DC2612B4A68A2A590A4C4E6764DAC81A7556ED0C49BBB4063AC9827.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/182/voldaren-epicure",
+    "setCode": "INR",
+    "collectorNumber": "182",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ヴォルダーレンの美食家"
+    ],
+    "enNames": [
+      "Voldaren Epicure"
+    ],
+    "scryfallName": "Voldaren Epicure",
+    "oracleId": "cef82674-1f61-407b-801b-a76a3803e598",
+    "scryfallId": "e8fe855c-fe94-4de7-a033-9892a9d6ee0e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FF89089ECE19B5E8BB4F1E5FE8E296E1231B22C5D4B6B00EB722715CDD451B28.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/183/zealous-conscripts",
+    "setCode": "INR",
+    "collectorNumber": "183",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "士気溢れる徴集兵"
+    ],
+    "enNames": [
+      "Zealous Conscripts"
+    ],
+    "scryfallName": "Zealous Conscripts",
+    "oracleId": "1dae6f39-2cbd-485c-b190-017a26401fd4",
+    "scryfallId": "b5ca6c08-bfe0-4021-b6ad-e235c8905661",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E399AD3707ACCDF6944055FA5FA6972EF35AA137AC21B375C9329AA935646F6C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/184/abundant-growth",
+    "setCode": "INR",
+    "collectorNumber": "184",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "豊かな成長"
+    ],
+    "enNames": [
+      "Abundant Growth"
+    ],
+    "scryfallName": "Abundant Growth",
+    "oracleId": "947a2665-2f4d-4193-8768-118f85334549",
+    "scryfallId": "d15adc93-1a71-453b-8277-4a525a9cbc7b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/896A5B74C4027DB40891B24DE94FE4C409DEDB2E3522D38B81A062338FC26772.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/185/aim-high",
+    "setCode": "INR",
+    "collectorNumber": "185",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "狙いは高く"
+    ],
+    "enNames": [
+      "Aim High"
+    ],
+    "scryfallName": "Aim High",
+    "oracleId": "c169929a-850b-4d46-9f14-a922f4465d85",
+    "scryfallId": "b28dbf2c-9bfe-42be-be55-1e7fb523df36",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/C486E6EA91B19747B5A505DC675C8DD869372C8A2D736BE4D70F9A59CAC1DC80.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/186/ambush-viper",
+    "setCode": "INR",
+    "collectorNumber": "186",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "待ち伏せのバイパー"
+    ],
+    "enNames": [
+      "Ambush Viper"
+    ],
+    "scryfallName": "Ambush Viper",
+    "oracleId": "8957f7c2-040c-4048-9f21-efa7c97682b7",
+    "scryfallId": "37f9be6b-ae6e-4708-9749-83bebd351102",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/209BFA175DE89FB63AC7882D7049626275653DF6C5EAF9D0D3484E6F950D8C39.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/187/bramble-wurm",
+    "setCode": "INR",
+    "collectorNumber": "187",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "棘茨のワーム"
+    ],
+    "enNames": [
+      "Bramble Wurm"
+    ],
+    "scryfallName": "Bramble Wurm",
+    "oracleId": "db4f67a9-6b47-4abe-9367-718da9e0609e",
+    "scryfallId": "7ed00113-a0d7-4825-b066-f911a1ffb900",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/EEEBFF751B6A36D213BBDB35CA0556B1D38081F1E0823339CB6BC3A024FAF624.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/188/clear-shot",
+    "setCode": "INR",
+    "collectorNumber": "188",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "直接射撃"
+    ],
+    "enNames": [
+      "Clear Shot"
+    ],
+    "scryfallName": "Clear Shot",
+    "oracleId": "0b8defd2-8530-47d7-a0c6-27aa5162dff6",
+    "scryfallId": "88b8905b-68d3-491b-b7fe-eed74841e9a0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7A855459763C30411C56C773E08DFAD38F433A4DC9FDA11D9C0943F2C4EED25F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/189/cryptolith-rite",
+    "setCode": "INR",
+    "collectorNumber": "189",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "謎の石の儀式"
+    ],
+    "enNames": [
+      "Cryptolith Rite"
+    ],
+    "scryfallName": "Cryptolith Rite",
+    "oracleId": "043f869d-b11c-4c0d-9591-2bf0df7bde55",
+    "scryfallId": "0a4e707f-b760-434d-ba97-a0fe651f3f6a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B0978045360CB8351F1438EC83705E04260FBC1066F1004046F54CBF9090A151.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/190/cultivator-colossus",
+    "setCode": "INR",
+    "collectorNumber": "190",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "耕作する巨躯"
+    ],
+    "enNames": [
+      "Cultivator Colossus"
+    ],
+    "scryfallName": "Cultivator Colossus",
+    "oracleId": "4d8505d3-c8a1-4850-95d4-5ddb8ad49770",
+    "scryfallId": "426ed66e-41b3-4e44-90a2-697aafaa8c5c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E01733EE875D60D5ECFCFF15E99C57928F1DCBA6D5FA92222182611661D802A7.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/191/dawnhart-disciple",
+    "setCode": "INR",
+    "collectorNumber": "191",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ドーンハルトの信奉者"
+    ],
+    "enNames": [
+      "Dawnhart Disciple"
+    ],
+    "scryfallName": "Dawnhart Disciple",
+    "oracleId": "e86279ba-cb22-4754-90f4-38354657b8fa",
+    "scryfallId": "4463b28a-c2c9-4cbf-951e-e3ce6b1f14cb",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F4E70F3FA1DA2019C57E01E726F6A7A817AD798636443194391ABADD2DA161AA.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/192/duel-for-dominance",
+    "setCode": "INR",
+    "collectorNumber": "192",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "支配を懸けた決闘"
+    ],
+    "enNames": [
+      "Duel for Dominance"
+    ],
+    "scryfallName": "Duel for Dominance",
+    "oracleId": "5064a55a-9692-4a67-9e82-16250b9140d1",
+    "scryfallId": "c823ffae-4967-4a5d-a5d5-f00c25262e4f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7F444AC147A3FF79D0F765E09AE1F0BC65D221F540E8A492D3D30316D754EF37.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/193/duskwatch-recruiter",
+    "setCode": "INR",
+    "collectorNumber": "193",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "薄暮見の徴募兵 // 爪の群れの咆哮者"
+    ],
+    "enNames": [
+      "Duskwatch Recruiter",
+      "Krallenhorde Howler",
+      "Duskwatch Recruiter // Krallenhorde Howler"
+    ],
+    "scryfallName": "Duskwatch Recruiter // Krallenhorde Howler",
+    "oracleId": "87c43776-dd98-4e12-9b95-82d2b8f4f1ab",
+    "scryfallId": "4ef68479-ab2e-4a60-886c-ad007b64f185",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/214B010BB6BF90DA3CB2C5831A6BFBACCE420CCFB310EE24F328A5169097305C.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/3FCF5ACFFBC1EC8C03C28B96F752347A3C7E20F55914AFDFBC072292B0612FF3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/194/eccentric-farmer",
+    "setCode": "INR",
+    "collectorNumber": "194",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "風変わりな農夫"
+    ],
+    "enNames": [
+      "Eccentric Farmer"
+    ],
+    "scryfallName": "Eccentric Farmer",
+    "oracleId": "b51a852c-ccde-4d23-a3f3-a002f7eacdab",
+    "scryfallId": "fe2a1718-eae1-4330-b494-c3088b992aae",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0ADC49021B9C98364814F9498B20BAB53F4FA8B1966AFCEAE4DD9C38FD20FCB0.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/195/eldritch-evolution",
+    "setCode": "INR",
+    "collectorNumber": "195",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "異界の進化"
+    ],
+    "enNames": [
+      "Eldritch Evolution"
+    ],
+    "scryfallName": "Eldritch Evolution",
+    "oracleId": "0f77c0c9-4dc4-489a-b547-e93287c4d1a5",
+    "scryfallId": "606caf13-c0d3-4a61-9a1a-32f13b6448ab",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/588607034767FDFE5383723FA018EB5A9E9C5F30043CD713A15DE725E87D5565.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/196/festerhide-boar",
+    "setCode": "INR",
+    "collectorNumber": "196",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ただれ皮の猪"
+    ],
+    "enNames": [
+      "Festerhide Boar"
+    ],
+    "scryfallName": "Festerhide Boar",
+    "oracleId": "be1fc2cf-00b8-424f-b683-3743fba285c9",
+    "scryfallId": "b401dba6-c26e-45c1-b10a-12116fb1cb4e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F7A3FC663A97512AEEC0506B7B7FDB67A53B1107AF95D7E3C94E3DD73449E4C7.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/197/garruk-relentless",
+    "setCode": "INR",
+    "collectorNumber": "197",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "情け知らずのガラク // ヴェールの呪いのガラク"
+    ],
+    "enNames": [
+      "Garruk Relentless",
+      "Garruk, the Veil-Cursed",
+      "Garruk Relentless // Garruk, the Veil-Cursed"
+    ],
+    "scryfallName": "Garruk Relentless // Garruk, the Veil-Cursed",
+    "oracleId": "7cec9021-6f25-4fd8-b40e-adf4ffd3a7b8",
+    "scryfallId": "6897514f-e396-46d6-91e3-158366c741bb",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/AED21B50A8C925B3C010335BB08F72421002C1568E6EF0A4393CD67260800E65.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/A78585A0666D31CEEE5E05A12C79EB5C58376D8BC75E7CDD6FDD3C8BEA9649F2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/198/ghoultree",
+    "setCode": "INR",
+    "collectorNumber": "198",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "グール樹"
+    ],
+    "enNames": [
+      "Ghoultree"
+    ],
+    "scryfallName": "Ghoultree",
+    "oracleId": "5f2628e3-e29a-4d77-bc27-6e1ce240d192",
+    "scryfallId": "9c99fe73-5fe1-4fcb-8099-73c4a6fd0d35",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F1B6FD506494942B67731DFE78549AA3EC861087223CE4BFFFDC756932192A30.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/199/grapple-with-the-past",
+    "setCode": "INR",
+    "collectorNumber": "199",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "過去との取り組み"
+    ],
+    "enNames": [
+      "Grapple with the Past"
+    ],
+    "scryfallName": "Grapple with the Past",
+    "oracleId": "d14c633d-977a-4f78-85c2-88582b3c3670",
+    "scryfallId": "06e0c180-2275-461a-86e7-8ccdc5f47938",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9F626077D532113158C605273DD952E0F1BE29F6BD1023388214E4971B2AC02F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/200/groundskeeper",
+    "setCode": "INR",
+    "collectorNumber": "200",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "土地守"
+    ],
+    "enNames": [
+      "Groundskeeper"
+    ],
+    "scryfallName": "Groundskeeper",
+    "oracleId": "f2c19fba-9b06-461f-bb5e-e827ba41204d",
+    "scryfallId": "7bbc04ba-8814-4f6f-ab83-488aa5eb30c9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B44E06C7F2E67296B4C02A3805FEE327AD16CBF9B010C77FE26D10EF62C07435.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/201/hamlet-captain",
+    "setCode": "INR",
+    "collectorNumber": "201",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "小村の隊長"
+    ],
+    "enNames": [
+      "Hamlet Captain"
+    ],
+    "scryfallName": "Hamlet Captain",
+    "oracleId": "1a60dc0f-e387-4d28-8ff0-c3f1883d0c5d",
+    "scryfallId": "06e5d76a-0cec-40e0-b694-2b5c8484f6c0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/75DECCA8CDB7FC70D37FE05B65115231253929F3F1D262713BE2C8C8E828646B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/202/hermit-druid",
+    "setCode": "INR",
+    "collectorNumber": "202",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "隠遁ドルイド"
+    ],
+    "enNames": [
+      "Hermit Druid"
+    ],
+    "scryfallName": "Hermit Druid",
+    "oracleId": "16f6438d-2a29-41cb-bf0c-4d02bd66112b",
+    "scryfallId": "39c66895-9c2d-49db-8261-e300a69b6cd5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5DDBBD7FCDBD130349C9510E0DB22E65A58BE9AFA6D2C2E33E4915ABDB8D4144.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/203/hinterland-logger",
+    "setCode": "INR",
+    "collectorNumber": "203",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "内陸の木こり // 森林を切り裂くもの"
+    ],
+    "enNames": [
+      "Hinterland Logger",
+      "Timber Shredder",
+      "Hinterland Logger // Timber Shredder"
+    ],
+    "scryfallName": "Hinterland Logger // Timber Shredder",
+    "oracleId": "29b22d41-4c6e-46de-8553-983d05f12f0f",
+    "scryfallId": "34898af1-ebe6-4ede-81be-23fd62844480",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0760660FA6C8A0186D46EE2F9628E02DC78990409498077B6D2EC9F2F34AF815.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/8F8B5320AD655D16B73A22E2F4D959BB9423EDEB38655023F4B15AE40EF6BC9A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/204/howlpack-resurgence",
+    "setCode": "INR",
+    "collectorNumber": "204",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "吠え群れの復活"
+    ],
+    "enNames": [
+      "Howlpack Resurgence"
+    ],
+    "scryfallName": "Howlpack Resurgence",
+    "oracleId": "614c3f71-e231-4c12-9e6b-cb8ea1d100bf",
+    "scryfallId": "c0dc4c08-ed18-454b-b061-8901c253005c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5AAC2EFDC3FBA6252EA9B8318CAEAAD3797395AC2EF42C043C104D966AACA2B5.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/205/intrepid-provisioner",
+    "setCode": "INR",
+    "collectorNumber": "205",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "剛胆な補給兵"
+    ],
+    "enNames": [
+      "Intrepid Provisioner"
+    ],
+    "scryfallName": "Intrepid Provisioner",
+    "oracleId": "7d84873a-c079-4a0f-8878-c62e4bade20a",
+    "scryfallId": "fb0b9da3-bce8-463c-ab5e-2a2e9030df97",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D798E3A46659B37EA45D6669EE7E4D2C68295526E16B99E2423E6EC8B677B05C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/206/lumberknot",
+    "setCode": "INR",
+    "collectorNumber": "206",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "もつれ樹"
+    ],
+    "enNames": [
+      "Lumberknot"
+    ],
+    "scryfallName": "Lumberknot",
+    "oracleId": "6a9d6f32-c4a6-41ea-8188-235ea064dc53",
+    "scryfallId": "07eae396-ee57-485e-8360-962a1310ca31",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/30DF60F5F21040E986657CA4797F181E26B254F91761356981CF7BDA66B51EB4.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/207/mayor-of-avabruck",
+    "setCode": "INR",
+    "collectorNumber": "207",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "アヴァブルックの町長 // 吠え群れの頭目"
+    ],
+    "enNames": [
+      "Mayor of Avabruck",
+      "Howlpack Alpha",
+      "Mayor of Avabruck // Howlpack Alpha"
+    ],
+    "scryfallName": "Mayor of Avabruck // Howlpack Alpha",
+    "oracleId": "6e638587-30b3-4c4b-b463-fb415ea048f7",
+    "scryfallId": "ef84540b-a132-4169-b3c0-b0edeb395c9b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/34D0331092F9AA44C222644592CBB00CFD785BB5575916B7E55326DCC3881F0D.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/A46BBFB39EC09886CC5092C31E945502F4B1FB344861E5E977F38DADCADFF27A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/208/moldgraf-millipede",
+    "setCode": "INR",
+    "collectorNumber": "208",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "黴墓のヤスデ"
+    ],
+    "enNames": [
+      "Moldgraf Millipede"
+    ],
+    "scryfallName": "Moldgraf Millipede",
+    "oracleId": "48edac92-0dd8-4274-bf1b-122243770540",
+    "scryfallId": "3a163ec7-4c9a-4d45-965c-e5ddeb07a3e0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E80F864971F30A895983E089E4FEC9A32E6C23F9CB78E33CF2643731C9F86915.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/209/moonlight-hunt",
+    "setCode": "INR",
+    "collectorNumber": "209",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "月夜の狩り"
+    ],
+    "enNames": [
+      "Moonlight Hunt"
+    ],
+    "scryfallName": "Moonlight Hunt",
+    "oracleId": "f38a6cb4-79dd-4c12-9896-8c6655e275f8",
+    "scryfallId": "6d36aecd-4bd8-4350-9161-e6feecc09bb9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/56830455DFFB2ABED790FF55D2E3B767BDA1D20CF26D0052830C351A02A124B0.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/210/noose-constrictor",
+    "setCode": "INR",
+    "collectorNumber": "210",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "首絞め"
+    ],
+    "enNames": [
+      "Noose Constrictor"
+    ],
+    "scryfallName": "Noose Constrictor",
+    "oracleId": "fb1d521f-cb64-4b87-b3f4-a74e91a60349",
+    "scryfallId": "b432cccb-4291-46f3-a171-919adf8b95eb",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E6214249BD565C67EEDC614A65CEFABD4F71E1A4281CE15057A5D391CAB83D2C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/211/pack-guardian",
+    "setCode": "INR",
+    "collectorNumber": "211",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "群れの守護獣"
+    ],
+    "enNames": [
+      "Pack Guardian"
+    ],
+    "scryfallName": "Pack Guardian",
+    "oracleId": "61ad6bd2-c079-44e7-a1d9-8089f086ec69",
+    "scryfallId": "6265e9fa-3fc3-41c5-9950-cbeaae2e6187",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/17DB4AF48721E96D39FCB2320D81C841B3F5C68E750735438FD5233C5E928960.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/212/scorned-villager",
+    "setCode": "INR",
+    "collectorNumber": "212",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "軽蔑された村人 // 月傷の狼男"
+    ],
+    "enNames": [
+      "Scorned Villager",
+      "Moonscarred Werewolf",
+      "Scorned Villager // Moonscarred Werewolf"
+    ],
+    "scryfallName": "Scorned Villager // Moonscarred Werewolf",
+    "oracleId": "52855f90-19c1-46c9-8eed-88b3c1722bb0",
+    "scryfallId": "ee539a5e-2d10-4666-9b52-5064562dd233",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/03FB5641C861657C44F61070E8507392D12A884FAA2684CB33DC7DA0B06B2D8D.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/E0D4FC612C6D2575562174DB0959255384949B5B1FC14412D3DF1C5BECB304B1.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/213/second-harvest",
+    "setCode": "INR",
+    "collectorNumber": "213",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "再度の収穫"
+    ],
+    "enNames": [
+      "Second Harvest"
+    ],
+    "scryfallName": "Second Harvest",
+    "oracleId": "61a6341e-0d36-44b6-8026-9c87c8ef61cb",
+    "scryfallId": "aaecd005-b849-4e75-a8e0-24231bf2a0c9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E314AA2D32AE6F116F54FD6DC7E4BDE21A09869E880D99F524F0E4559794894C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/214/shrill-howler",
+    "setCode": "INR",
+    "collectorNumber": "214",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "けたたましく吠えるもの // 多重吠え"
+    ],
+    "enNames": [
+      "Shrill Howler",
+      "Howling Chorus",
+      "Shrill Howler // Howling Chorus"
+    ],
+    "scryfallName": "Shrill Howler // Howling Chorus",
+    "oracleId": "30c3f88f-11d3-4b5f-8936-bab1c65bd693",
+    "scryfallId": "e414e208-2e90-4b0d-b107-7a387b3f779b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/51C345A05908A58E074F1D2A9672BAFC241275DA39E03D68BF73E95BCFD5C20D.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/2808067C89086BF2361C8D39E582EF7B8B85CDE33A1928500B4445295FC7762C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/215/somberwald-sage",
+    "setCode": "INR",
+    "collectorNumber": "215",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ソンバーワルドの賢者"
+    ],
+    "enNames": [
+      "Somberwald Sage"
+    ],
+    "scryfallName": "Somberwald Sage",
+    "oracleId": "f249db15-09fa-4a1c-9461-9ae803c219b6",
+    "scryfallId": "9d8dfef3-4c87-4eb8-b0d4-8f8485de792c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/DC1897E4CC4E85EEC4F5A18D29ADE904013F47A0442978F76086C3D9FE9F6D92.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/216/spider-spawning",
+    "setCode": "INR",
+    "collectorNumber": "216",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "蜘蛛の発生"
+    ],
+    "enNames": [
+      "Spider Spawning"
+    ],
+    "scryfallName": "Spider Spawning",
+    "oracleId": "da113cc9-bb2b-4af4-9c43-32c165b87363",
+    "scryfallId": "c229cbde-f370-4fef-8765-9773d516324a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/BC6B7AA45C65D8E91C19667C37D2906AFF4E08CF7E103D81D75C1E6027C56117.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/217/splinterfright",
+    "setCode": "INR",
+    "collectorNumber": "217",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "裂け木の恐怖"
+    ],
+    "enNames": [
+      "Splinterfright"
+    ],
+    "scryfallName": "Splinterfright",
+    "oracleId": "e54c6fa9-59ca-47dc-9354-91681228371e",
+    "scryfallId": "d4d5aafc-b1a6-4387-b9bf-59fca23fff94",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5D534443B2029C2E9E629C88263C9C915EFC34F634EE57A34C8C3BC69E5BBE4C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/218/spore-crawler",
+    "setCode": "INR",
+    "collectorNumber": "218",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "這いまわる胞子"
+    ],
+    "enNames": [
+      "Spore Crawler"
+    ],
+    "scryfallName": "Spore Crawler",
+    "oracleId": "fa7c13c0-350b-4ed6-8c16-590d2b988184",
+    "scryfallId": "a2a37c40-6d33-4e32-ab7b-4a7c2d10b757",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F7B37F98C74277D50622C4C3D5E6C3792CDA494D41DD265328C8EFC6F94527B5.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/219/tireless-tracker",
+    "setCode": "INR",
+    "collectorNumber": "219",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "不屈の追跡者"
+    ],
+    "enNames": [
+      "Tireless Tracker"
+    ],
+    "scryfallName": "Tireless Tracker",
+    "oracleId": "e6555cca-e608-4c87-b835-9cd47fd1f543",
+    "scryfallId": "695ac524-b54a-4de7-90b7-ec4e5e94717e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/636BDDEBC4C6A59C1B428C1ACB2C62D8D715113002CAFEE80C35A3A4078EDE4D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/220/travel-preparations",
+    "setCode": "INR",
+    "collectorNumber": "220",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "旅の準備"
+    ],
+    "enNames": [
+      "Travel Preparations"
+    ],
+    "scryfallName": "Travel Preparations",
+    "oracleId": "8432729e-5fd4-4661-8b79-e41b1d03eb7b",
+    "scryfallId": "41190fb8-f5d5-4a8b-bdc8-a4516e7075b5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/55C0871102F7EC997DB4F3FAAB7425541C7DB793E7406760827FB7CBBEDEFA17.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/221/traverse-the-ulvenwald",
+    "setCode": "INR",
+    "collectorNumber": "221",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ウルヴェンワルド横断"
+    ],
+    "enNames": [
+      "Traverse the Ulvenwald"
+    ],
+    "scryfallName": "Traverse the Ulvenwald",
+    "oracleId": "c9dd2bf5-32e0-47f7-9a49-501c262d745b",
+    "scryfallId": "77b459cb-994c-430d-b0a6-59a8dd20adbd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/DD45487A37170594C3C8C2D528D6B7A2272A79CA7F41ED221B9D6B43D65732AE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/222/ulvenwald-mysteries",
+    "setCode": "INR",
+    "collectorNumber": "222",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ウルヴェンワルドの謎"
+    ],
+    "enNames": [
+      "Ulvenwald Mysteries"
+    ],
+    "scryfallName": "Ulvenwald Mysteries",
+    "oracleId": "6588ea9a-658f-40d9-a64b-3a418ab81183",
+    "scryfallId": "8a3997f1-5b02-4ca5-a390-fedb5874b575",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/476000BA1DA5CF9B57181D4041D6EE6917E795054A8151C448D91F85D9558C2F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/223/unnatural-growth",
+    "setCode": "INR",
+    "collectorNumber": "223",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "不自然な成長"
+    ],
+    "enNames": [
+      "Unnatural Growth"
+    ],
+    "scryfallName": "Unnatural Growth",
+    "oracleId": "7324abaa-48da-439d-9339-b0ea5eea612e",
+    "scryfallId": "08fa38c0-353c-4f6a-b87e-3f6366af44d8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/C95BB5A6185C0E3F6D1B80D2D3941AE8702C831F67837A0CA509F2C7FF0D1F5E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/224/villagers-of-estwald",
+    "setCode": "INR",
+    "collectorNumber": "224",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "エストワルドの村人 // エストワルドの吠え群れ"
+    ],
+    "enNames": [
+      "Villagers of Estwald",
+      "Howlpack of Estwald",
+      "Villagers of Estwald // Howlpack of Estwald"
+    ],
+    "scryfallName": "Villagers of Estwald // Howlpack of Estwald",
+    "oracleId": "dcf692f6-baec-4b60-a6e3-2a8b731d7816",
+    "scryfallId": "319b65f6-a6e6-45ea-9837-bc5831f54205",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/049EB1341CC68D94C9594F30F2833AC92BDC1F7FE30F3C130E2999C8B34478AF.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/5F4B92EB4FCEC7FE10D0C7F9830D8194D6D442C36EE4DAB44444D541222520B4.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/225/wild-hunger",
+    "setCode": "INR",
+    "collectorNumber": "225",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "野生の飢え"
+    ],
+    "enNames": [
+      "Wild Hunger"
+    ],
+    "scryfallName": "Wild Hunger",
+    "oracleId": "9d250088-d5f2-40ed-bdb7-a6decce0fb67",
+    "scryfallId": "5d42861d-4dff-41c6-83bb-d599230f7ed1",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FE7BC7644C82FEE99D6CF0104D22E74D718E2418C6318B81EC3D760F095E4CC9.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/226/wrenn-and-seven",
+    "setCode": "INR",
+    "collectorNumber": "226",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "レンと七番"
+    ],
+    "enNames": [
+      "Wrenn and Seven"
+    ],
+    "scryfallName": "Wrenn and Seven",
+    "oracleId": "63a509ea-cedc-40e9-b4e8-0ff4fc356485",
+    "scryfallId": "302f0dc1-88ab-4961-b78c-fbe7980dca18",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5E2FBB1703C636656A94FC4EF531F1EEAC8E388E6223584D5C1B98F0753CFD3E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/227/young-wolf",
+    "setCode": "INR",
+    "collectorNumber": "227",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "若き狼"
+    ],
+    "enNames": [
+      "Young Wolf"
+    ],
+    "scryfallName": "Young Wolf",
+    "oracleId": "8b492764-10b6-4506-be11-22daa9220a91",
+    "scryfallId": "ed2ca825-b029-495f-83fc-54366229d417",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/110A0DA50E69798A143D7801DB9AB95ED58D2ED2D7B65344D5DF5BEE9B7DD057.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/228/altered-ego",
+    "setCode": "INR",
+    "collectorNumber": "228",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "もう一人の自分"
+    ],
+    "enNames": [
+      "Altered Ego"
+    ],
+    "scryfallName": "Altered Ego",
+    "oracleId": "7c35f3fd-c64e-4944-a4d5-37ce916d23c3",
+    "scryfallId": "3b913b54-1a5c-4708-95c6-883c0f285d68",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3216B4D7587330A85F4CC6CE22FA1C13C978F4E6D020BBB548B16D6FEC5A80D6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/229/angelfire-ignition",
+    "setCode": "INR",
+    "collectorNumber": "229",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "天使火の覚醒"
+    ],
+    "enNames": [
+      "Angelfire Ignition"
+    ],
+    "scryfallName": "Angelfire Ignition",
+    "oracleId": "29e1c6e3-d76e-4388-b4e9-f732fdec4338",
+    "scryfallId": "84ec79d8-c8de-46be-9d82-5e6bd5de9cad",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/ABEB1268C4E7C7D5F2F250BFBBC793AA846A94A771B5DC4D05D467A329BD108E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/230/arlinn-kord",
+    "setCode": "INR",
+    "collectorNumber": "230",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "アーリン・コード // 月の抱擁、アーリン"
+    ],
+    "enNames": [
+      "Arlinn Kord",
+      "Arlinn, Embraced by the Moon",
+      "Arlinn Kord // Arlinn, Embraced by the Moon"
+    ],
+    "scryfallName": "Arlinn Kord // Arlinn, Embraced by the Moon",
+    "oracleId": "6bb7d0df-7a9f-4e17-8c31-7628c4b12356",
+    "scryfallId": "e72d7c11-2165-4c72-80f3-3c1a7b4b5572",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2BC5A76718A0E009E08923ECE4455313E130E2640C73B7A7C4F805095F83AA3D.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/F95C78B09C3CFF35C84A4AFDFA819D3360B0B268932C7C6771E097FE7FA7F5EB.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/231/bladestitched-skaab",
+    "setCode": "INR",
+    "collectorNumber": "231",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "縫込み刃のスカーブ"
+    ],
+    "enNames": [
+      "Bladestitched Skaab"
+    ],
+    "scryfallName": "Bladestitched Skaab",
+    "oracleId": "d72b8254-3df8-431b-955a-ec2aea493e2b",
+    "scryfallId": "af14d311-0fd5-4979-bc46-1421472c3b0a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/C4DA1A279D59B7D06068A11CA03E1E5D4A92103A72CF57870CA9EC6C7F46F963.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/232/bloodhall-priest",
+    "setCode": "INR",
+    "collectorNumber": "232",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血の間の僧侶"
+    ],
+    "enNames": [
+      "Bloodhall Priest"
+    ],
+    "scryfallName": "Bloodhall Priest",
+    "oracleId": "2eed5eb1-ab67-4f23-885d-922131364aba",
+    "scryfallId": "b4ea5e44-0487-4e72-983a-02d7db26d075",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5D294F60D7AA5AA2DE37993B61927BE2BD5B6F17354EA9D37B8FE2D4E159B407.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/233/bloodtithe-harvester",
+    "setCode": "INR",
+    "collectorNumber": "233",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "税血の収穫者"
+    ],
+    "enNames": [
+      "Bloodtithe Harvester"
+    ],
+    "scryfallName": "Bloodtithe Harvester",
+    "oracleId": "419a8ab2-cff6-4811-a559-8791c9bb3d8e",
+    "scryfallId": "ae4aec0d-c853-44e6-9f51-cbecf413ea14",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6543A87AFA4B672309930562445A126373C5306A2D4227B47DDBB98CD8015770.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/234/edgar-markov",
+    "setCode": "INR",
+    "collectorNumber": "234",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "エドガー・マルコフ"
+    ],
+    "enNames": [
+      "Edgar Markov"
+    ],
+    "scryfallName": "Edgar Markov",
+    "oracleId": "41e2790d-49f5-4e98-b8d9-04179f47f13a",
+    "scryfallId": "a577ba08-0aa8-45be-aa83-d5078770127c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3808421687F2E87ECC4564F83DB3CDE9E4A778B0D861152C6F81DFB6C6A33436.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/235/fleshtaker",
+    "setCode": "INR",
+    "collectorNumber": "235",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "肉削ぎ屋"
+    ],
+    "enNames": [
+      "Fleshtaker"
+    ],
+    "scryfallName": "Fleshtaker",
+    "oracleId": "14d5fdb3-14a3-461d-8515-a520c2c9e666",
+    "scryfallId": "4b9bf7a7-28f8-410e-86d3-5637e473a5a1",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D34AFA150DA09E8256EC3FE99D37164E9C0772C1CCC4B86659BC91EE49E28C36.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/236/galvanic-iteration",
+    "setCode": "INR",
+    "collectorNumber": "236",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "感電の反復"
+    ],
+    "enNames": [
+      "Galvanic Iteration"
+    ],
+    "scryfallName": "Galvanic Iteration",
+    "oracleId": "c51ed6e3-813b-49c4-b1de-7f92a77f8f6e",
+    "scryfallId": "72531705-82f4-4254-82b2-c0b6098f4dbe",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6ABCF90399CC21A89BDC1C264469D4365E587FBB881742D6E82BB34CF9CA2E40.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/237/gisa-and-geralf",
+    "setCode": "INR",
+    "collectorNumber": "237",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ギサとゲラルフ"
+    ],
+    "enNames": [
+      "Gisa and Geralf"
+    ],
+    "scryfallName": "Gisa and Geralf",
+    "oracleId": "20e94d0f-6887-45f8-a137-877011d786c6",
+    "scryfallId": "bce9bf8d-4d22-4967-bd9e-27fe444ef3f6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5762338299D6CB51ABCC71FFBECA26346EDF630765AA1F9BFED8EDAFEA7AFA35.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/238/the-gitrog-monster",
+    "setCode": "INR",
+    "collectorNumber": "238",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ギトラグの怪物"
+    ],
+    "enNames": [
+      "The Gitrog Monster"
+    ],
+    "scryfallName": "The Gitrog Monster",
+    "oracleId": "a5e54d2b-aad8-4ddd-af4b-13668913762b",
+    "scryfallId": "c65d38ac-91a3-4407-8517-d8edeefbc89b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/03B3C0FE7E4F8871AF75B2A35DEE345E38F523BE10419580B049EFA79885441E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/239/grimgrin-corpse-born",
+    "setCode": "INR",
+    "collectorNumber": "239",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "死体生まれのグリムグリン"
+    ],
+    "enNames": [
+      "Grimgrin, Corpse-Born"
+    ],
+    "scryfallName": "Grimgrin, Corpse-Born",
+    "oracleId": "a2aa2c8f-7058-4020-9881-663b104ea051",
+    "scryfallId": "3c257fe6-1038-4167-ae78-90309974b925",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/090349ADE5AA9D4BAC8C1C2E0A0A0FFB86E980377DC6D3379610AC06E39F054D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/240/grizzly-ghoul",
+    "setCode": "INR",
+    "collectorNumber": "240",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "灰色熊のグール"
+    ],
+    "enNames": [
+      "Grizzly Ghoul"
+    ],
+    "scryfallName": "Grizzly Ghoul",
+    "oracleId": "86783f8d-26c9-4b8c-a697-ab6facafeb67",
+    "scryfallId": "2581106f-13fc-4b47-8a91-aa74c4f46ecd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E311D03D89D722F7531156D752941BBFB5D66A77EB30D609D4DBF7468253101E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/241/huntmaster-of-the-fells",
+    "setCode": "INR",
+    "collectorNumber": "241",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "高原の狩りの達人 // 高原の荒廃者"
+    ],
+    "enNames": [
+      "Huntmaster of the Fells",
+      "Ravager of the Fells",
+      "Huntmaster of the Fells // Ravager of the Fells"
+    ],
+    "scryfallName": "Huntmaster of the Fells // Ravager of the Fells",
+    "oracleId": "582328cd-660d-47a4-bb23-e91e80b9a907",
+    "scryfallId": "b3819a11-2f3e-4304-a1b0-6abf893c89c5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/13CB8419E34784A891B9465D63AFAD1329B729F2FD3BF9CC9C2E68D947A41BEA.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/B4DD2FCE777327C55461656DD1C8894FF109F6C76B9F37926244132FE8FEB0F3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/242/join-the-dance",
+    "setCode": "INR",
+    "collectorNumber": "242",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "踊りへの参加"
+    ],
+    "enNames": [
+      "Join the Dance"
+    ],
+    "scryfallName": "Join the Dance",
+    "oracleId": "d8fc015c-7e6d-441d-bbeb-98ca74b21314",
+    "scryfallId": "4a2d360c-1fad-4425-a1ab-5f713c45c7b3",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/38BB5D5425B512BDBF085FD258AACBF8938F3442223CAA5AD68CB598ED089B3B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/243/liesa-forgotten-archangel",
+    "setCode": "INR",
+    "collectorNumber": "243",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "忘れられた大天使、リーサ"
+    ],
+    "enNames": [
+      "Liesa, Forgotten Archangel"
+    ],
+    "scryfallName": "Liesa, Forgotten Archangel",
+    "oracleId": "efcaadbe-24e3-4dfc-b08c-a910f003d427",
+    "scryfallId": "106b6b43-1881-417b-97f5-f5b050eb98fd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2A253FA31E547CA185EB287D8FAFFABAF0C76E1BE6D4E1A00DE68D6A894E260A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/244/maelstrom-pulse",
+    "setCode": "INR",
+    "collectorNumber": "244",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "大渦の脈動"
+    ],
+    "enNames": [
+      "Maelstrom Pulse"
+    ],
+    "scryfallName": "Maelstrom Pulse",
+    "oracleId": "95ce305f-34bc-4d6d-b7ba-ffd4b2a25336",
+    "scryfallId": "66f17263-b916-40f4-b175-fcfd5630103d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/02DFD703E6D1F06A191E783F91851E8FEB85FAEA613467DDDBFFAD9FE76187C1.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/245/markov-waltzer",
+    "setCode": "INR",
+    "collectorNumber": "245",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "マルコフの円舞手"
+    ],
+    "enNames": [
+      "Markov Waltzer"
+    ],
+    "scryfallName": "Markov Waltzer",
+    "oracleId": "bc9ac394-15b6-4d95-acca-5dc247235d2b",
+    "scryfallId": "231f4da2-8756-4f99-a46f-b8afe9adb80d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B61B5ED78D7E71CAB38E57547F020CB351B3B2F0D7FBCBAC704A4C86ACE0651E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/246/olivia-voldaren",
+    "setCode": "INR",
+    "collectorNumber": "246",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "オリヴィア・ヴォルダーレン"
+    ],
+    "enNames": [
+      "Olivia Voldaren"
+    ],
+    "scryfallName": "Olivia Voldaren",
+    "oracleId": "dd27d0f2-fe1e-4b63-9ba0-6264ca3c70f8",
+    "scryfallId": "561d616c-df11-4144-acec-f9fe47efa5c7",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/49B2C295393DF73182C2521B7F95FA56DE2C9D8C7567FCA52FF4FAE0075E15A6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/247/sigarda-host-of-herons",
+    "setCode": "INR",
+    "collectorNumber": "247",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "鷺群れのシガルダ"
+    ],
+    "enNames": [
+      "Sigarda, Host of Herons"
+    ],
+    "scryfallName": "Sigarda, Host of Herons",
+    "oracleId": "e55104e2-4900-48de-b288-d3e6abd5e09e",
+    "scryfallId": "8f7a6f6d-dfe3-40d3-90dc-58baa8924baf",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/C4D17856F478E070EB70524D3EBCDCDFD659E9F795136B96A5A00079BDB28437.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/248/spell-queller",
+    "setCode": "INR",
+    "collectorNumber": "248",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "呪文捕らえ"
+    ],
+    "enNames": [
+      "Spell Queller"
+    ],
+    "scryfallName": "Spell Queller",
+    "oracleId": "135135f2-1643-40db-91f2-bb7b956d212c",
+    "scryfallId": "a9364b43-ab2e-4433-91e8-88a0d5d5965c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/91BD773811592D0AB645FF3566679218C488BCC0DBBE43028C5A4FF4687BF1CF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/249/tamiyo-field-researcher",
+    "setCode": "INR",
+    "collectorNumber": "249",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "実地研究者、タミヨウ"
+    ],
+    "enNames": [
+      "Tamiyo, Field Researcher"
+    ],
+    "scryfallName": "Tamiyo, Field Researcher",
+    "oracleId": "9cf99129-f51a-4418-a8cc-8ca2992b17fa",
+    "scryfallId": "576ba8db-fad9-4c48-96be-a8a7e5f43039",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/88A9E2BD1AFC3A4BA698BF5D342DD1A1339B6D695CBC7A0A4D64A09AC60ABC55.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/250/torens-fist-of-the-angels",
+    "setCode": "INR",
+    "collectorNumber": "250",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "天使の拳、トーレンズ"
+    ],
+    "enNames": [
+      "Torens, Fist of the Angels"
+    ],
+    "scryfallName": "Torens, Fist of the Angels",
+    "oracleId": "2cb96408-9195-4e41-ad9a-f8c74fbad083",
+    "scryfallId": "f8566528-ba96-4425-8831-b5d6197da9ae",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/12E92576FCFC42761B67F29C5EFE7FF1B1BB4495E8927E635AF50A758BFD9A9D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/251/vilespawn-spider",
+    "setCode": "INR",
+    "collectorNumber": "251",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "堕落産みの蜘蛛"
+    ],
+    "enNames": [
+      "Vilespawn Spider"
+    ],
+    "scryfallName": "Vilespawn Spider",
+    "oracleId": "3e969073-76cc-4a2c-9abd-3a4094488fe5",
+    "scryfallId": "58901777-f8bf-450b-acf8-d60a73c3322f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/71335E301BCAD9D4043CF5DE6D2CE14A1C27850E699D24160FD573448713B8DC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/252/wandering-mind",
+    "setCode": "INR",
+    "collectorNumber": "252",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "さまよう心"
+    ],
+    "enNames": [
+      "Wandering Mind"
+    ],
+    "scryfallName": "Wandering Mind",
+    "oracleId": "0fa886c2-9b58-4368-b2d0-e619c62a554f",
+    "scryfallId": "b57491d9-ac52-4598-ac36-bed842f141a1",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/EF42CF182A6C6A36F0D5062DFC3C3459D6737EBEDB7DBC4298A5E250E55E5605.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/253/angels-tomb",
+    "setCode": "INR",
+    "collectorNumber": "253",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "天使の墳墓"
+    ],
+    "enNames": [
+      "Angel's Tomb"
+    ],
+    "scryfallName": "Angel's Tomb",
+    "oracleId": "de3ed52e-7cc2-49ea-96d9-4254aac46168",
+    "scryfallId": "b465d09e-efad-48b6-a89a-f7da0c572991",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/841338348B1B6C7A6F10B5C87B61DBA0F6083778FF130B468C151310DF229A6F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/254/blazing-torch",
+    "setCode": "INR",
+    "collectorNumber": "254",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "猛火の松明"
+    ],
+    "enNames": [
+      "Blazing Torch"
+    ],
+    "scryfallName": "Blazing Torch",
+    "oracleId": "cd3d1e5d-db12-4878-92a2-23eb8d23eaf3",
+    "scryfallId": "ea2d3a1c-287e-4b85-8f3d-25fdcf79f47b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/202C1FCF6DF9ABA004C51863C2FDAD7641321BE417BEC6BA8C06705F4C3DF3D1.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/255/boarded-window",
+    "setCode": "INR",
+    "collectorNumber": "255",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "板塞ぎの窓"
+    ],
+    "enNames": [
+      "Boarded Window"
+    ],
+    "scryfallName": "Boarded Window",
+    "oracleId": "3e159175-78e5-40df-8fe9-e694938e7222",
+    "scryfallId": "21827378-cd7b-4be7-9a1f-bbe82885496d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4297FF814338CA0BD4F64718E91DF67F89B0767E5B58F4C9AA812DB09FB649FD.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/256/butchers-cleaver",
+    "setCode": "INR",
+    "collectorNumber": "256",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "肉屋の包丁"
+    ],
+    "enNames": [
+      "Butcher's Cleaver"
+    ],
+    "scryfallName": "Butcher's Cleaver",
+    "oracleId": "5cc5be7a-cbe6-4853-bb95-0390e25b4f2b",
+    "scryfallId": "3c55bce1-8746-4554-9876-f443c37a125b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/EFD3C49EC0F8D1B02942D8A019C989F1A27316CD1928D0DDC4FF265DB878A6DA.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/257/chalice-of-life",
+    "setCode": "INR",
+    "collectorNumber": "257",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "生の杯 // 死の杯"
+    ],
+    "enNames": [
+      "Chalice of Life",
+      "Chalice of Death",
+      "Chalice of Life // Chalice of Death"
+    ],
+    "scryfallName": "Chalice of Life // Chalice of Death",
+    "oracleId": "28df85d6-e13a-4178-a361-7015afd316ca",
+    "scryfallId": "e432b156-baf0-48a1-b8fb-1aa18bfbf7de",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/48BB408B1B11941AB8F31061E0A34A6269B32DB6D22BB4BE515509E41800A4E1.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/36C59B26B0A118B080CFD8CA6E9D1F460D17810AB8CB83D4B6EF0CD6FA501D77.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/258/cobbled-wings",
+    "setCode": "INR",
+    "collectorNumber": "258",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "継ぎ当ての翼"
+    ],
+    "enNames": [
+      "Cobbled Wings"
+    ],
+    "scryfallName": "Cobbled Wings",
+    "oracleId": "8d8682f3-9ef3-4aa7-9ea6-8a2ce09bff6f",
+    "scryfallId": "e8bb16f6-71b2-4338-a546-27f37f50e811",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A82440284E062855EFEE4CFECB28B1992A4966DE206A6BCEB69730BACFAD7016.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/259/conjurers-closet",
+    "setCode": "INR",
+    "collectorNumber": "259",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "妖術師の衣装部屋"
+    ],
+    "enNames": [
+      "Conjurer's Closet"
+    ],
+    "scryfallName": "Conjurer's Closet",
+    "oracleId": "cd1eda60-53e4-44d0-9b2c-7a57395e291f",
+    "scryfallId": "af2115e4-009e-4432-99bb-05e844bc18b6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4AAB0E363F0B6DA7C0AA61DA0AD5B809688F76BFD43BCDA41578E1E20CD74E32.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/260/cryptolith-fragment",
+    "setCode": "INR",
+    "collectorNumber": "260",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "謎の石の断片 // エムラクールのオーロラ"
+    ],
+    "enNames": [
+      "Cryptolith Fragment",
+      "Aurora of Emrakul",
+      "Cryptolith Fragment // Aurora of Emrakul"
+    ],
+    "scryfallName": "Cryptolith Fragment // Aurora of Emrakul",
+    "oracleId": "60c8a1d4-8d0a-4906-bcaf-d3a09d57c452",
+    "scryfallId": "262b7b55-0b32-4c4f-a2ca-02f0b83fa7a2",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/C17C2DA972781B1E4FBE3B611135CCF79A8B4426DD5FCB8A91AD90C10E3CE02C.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/C1497B997E8CD96A05C7A5412DF462A52E017121394529AFBCEB39420CC6F649.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/261/demonmail-hauberk",
+    "setCode": "INR",
+    "collectorNumber": "261",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "悪魔の長帷子"
+    ],
+    "enNames": [
+      "Demonmail Hauberk"
+    ],
+    "scryfallName": "Demonmail Hauberk",
+    "oracleId": "dac85722-d741-4584-8b98-8ac220958a38",
+    "scryfallId": "3fcb057e-0a6f-4ed0-bdb6-1c1b93f5ad9c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/132B8AF2CAD2A5F881FAB627BEA357C346FC5C06617C267A40A97A863981FB45.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/262/epitaph-golem",
+    "setCode": "INR",
+    "collectorNumber": "262",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "墓碑のゴーレム"
+    ],
+    "enNames": [
+      "Epitaph Golem"
+    ],
+    "scryfallName": "Epitaph Golem",
+    "oracleId": "e3483dd4-0118-4143-9b55-51078a6f274a",
+    "scryfallId": "202125f5-9182-436f-86df-701cdc7e60ce",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/91598BA7A09C21F93668871D09AA3F9C03FF2730C939F8323C42EE06E418DEED.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/263/galvanic-juggernaut",
+    "setCode": "INR",
+    "collectorNumber": "263",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "電位式巨大戦車"
+    ],
+    "enNames": [
+      "Galvanic Juggernaut"
+    ],
+    "scryfallName": "Galvanic Juggernaut",
+    "oracleId": "a3d8c0f8-ebe8-4e28-bef1-e2a45c0d86d5",
+    "scryfallId": "9cc1c735-22ad-4714-84e7-253df00941fa",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A3560C86390FB6D5E2FBBFCE71B95D93E352D65CFC3B2BF476961E283B2FFE2F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/264/geistcatchers-rig",
+    "setCode": "INR",
+    "collectorNumber": "264",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "霊捕らえの装置"
+    ],
+    "enNames": [
+      "Geistcatcher's Rig"
+    ],
+    "scryfallName": "Geistcatcher's Rig",
+    "oracleId": "1bfdbb96-cc18-4609-ba17-d169967df8d0",
+    "scryfallId": "0b8f741c-919e-457d-8a02-c7282c1305ec",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4C6E2C980A04E6FCF0D3D6A4D2845FC5FC38CD2253A2F3B5A8662E584AF6F76C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/265/harvest-hand",
+    "setCode": "INR",
+    "collectorNumber": "265",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "収穫の手 // 拾った大鎌"
+    ],
+    "enNames": [
+      "Harvest Hand",
+      "Scrounged Scythe",
+      "Harvest Hand // Scrounged Scythe"
+    ],
+    "scryfallName": "Harvest Hand // Scrounged Scythe",
+    "oracleId": "ffd3c928-af42-4d69-8d22-a4c72f93b1c7",
+    "scryfallId": "6f29b655-f70f-4b30-9253-c7944bfee524",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/45F990C4638DB40492F530C2B37E11BD5E4284406CC501EE93F9D2C24D38A931.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/DF53B97F94F37C99445B3326FB98138B895EDF365A8A332727D49D1E797792EF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/266/helvault",
+    "setCode": "INR",
+    "collectorNumber": "266",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "獄庫"
+    ],
+    "enNames": [
+      "Helvault"
+    ],
+    "scryfallName": "Helvault",
+    "oracleId": "fa3d8a6f-dc5b-4890-a806-f785a41660c7",
+    "scryfallId": "c3aae385-4307-4574-9284-c52787dca5fe",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E3F3FB0CE9EE0FFDA7F7F2BD35342B39D7CD4ACF5A0A8615F10DAD33A4FA366F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/267/lupine-prototype",
+    "setCode": "INR",
+    "collectorNumber": "267",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "狼の試作機"
+    ],
+    "enNames": [
+      "Lupine Prototype"
+    ],
+    "scryfallName": "Lupine Prototype",
+    "oracleId": "303f91ae-1acb-4250-a4a5-71207c228dcc",
+    "scryfallId": "ae02ff5c-c667-4cb6-8bf4-8532d82c4fbf",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/14D09DACBFF9884549236FF9F5E16A048F5B6B9130C7082C1FC36195E90C1D07.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/268/metallic-mimic",
+    "setCode": "INR",
+    "collectorNumber": "268",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "金属ミミック"
+    ],
+    "enNames": [
+      "Metallic Mimic"
+    ],
+    "scryfallName": "Metallic Mimic",
+    "oracleId": "1f91297a-ec2b-4ea8-9198-aa1daac20ff8",
+    "scryfallId": "9ad98263-9fe6-4766-a9fb-4776e570c250",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/70DE268292F80A7A1A3E160B5354C2ADFA1D765D409A70370AA1488A8E4A787A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/269/neglected-heirloom",
+    "setCode": "INR",
+    "collectorNumber": "269",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "忘れられていた家宝 // 灰口の刃"
+    ],
+    "enNames": [
+      "Neglected Heirloom",
+      "Ashmouth Blade",
+      "Neglected Heirloom // Ashmouth Blade"
+    ],
+    "scryfallName": "Neglected Heirloom // Ashmouth Blade",
+    "oracleId": "1374498c-58fd-40b9-b63b-f87fedc42e58",
+    "scryfallId": "7813cd70-bb60-4953-a35d-9876f5230c42",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/CCCC244C5CE861A91A7B651FC1B2A8337991475D1467537A1B007D3AEA376BDD.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/256D7D5B33BAD8FF1AD1B2D320F260972A232869DBDECFD8D7C33976ACD60F43.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/270/soul-separator",
+    "setCode": "INR",
+    "collectorNumber": "270",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "魂分離機"
+    ],
+    "enNames": [
+      "Soul Separator"
+    ],
+    "scryfallName": "Soul Separator",
+    "oracleId": "f1da52a4-08a0-4427-a461-a1dc6627b98e",
+    "scryfallId": "d9357606-e192-47e8-b9cd-e1a567903754",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/977DF36F2AD03A2FF9009D2B0EC2675068B96C8E33586AA77A6F1AB107C14996.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/271/stitchers-graft",
+    "setCode": "INR",
+    "collectorNumber": "271",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "縫い師の移植"
+    ],
+    "enNames": [
+      "Stitcher's Graft"
+    ],
+    "scryfallName": "Stitcher's Graft",
+    "oracleId": "2b73a5ec-c52e-4074-a7cb-78d6eb2adef0",
+    "scryfallId": "a5dad4be-599b-4c4d-a957-3fe6b52b4141",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/CDD4D6340D709D84DC47C066CC77BE931908743FA3C9E70B753C1191DEA06A1E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/272/tamiyos-journal",
+    "setCode": "INR",
+    "collectorNumber": "272",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "タミヨウの日誌"
+    ],
+    "enNames": [
+      "Tamiyo's Journal"
+    ],
+    "scryfallName": "Tamiyo's Journal",
+    "oracleId": "20591a83-7138-4876-b088-035bd3788be3",
+    "scryfallId": "9602f893-38ad-4a24-be2a-c11c9b6aaf7f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FA5990229227990B2260E17668EB63B7C8627391AB30A9099EE7C973FDC52446.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/273/travelers-amulet",
+    "setCode": "INR",
+    "collectorNumber": "273",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "旅行者の護符"
+    ],
+    "enNames": [
+      "Traveler's Amulet"
+    ],
+    "scryfallName": "Traveler's Amulet",
+    "oracleId": "48b561dd-f23d-409a-87c8-e49902b2477b",
+    "scryfallId": "26a7e5f0-0d60-4118-ad10-b27c7382511a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/06ACF8EA2A9BCA1BB1D0CB60CD003CBE1C48A64327EC4F1A69D468C31B837B8E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/274/wild-field-scarecrow",
+    "setCode": "INR",
+    "collectorNumber": "274",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "荒原のカカシ"
+    ],
+    "enNames": [
+      "Wild-Field Scarecrow"
+    ],
+    "scryfallName": "Wild-Field Scarecrow",
+    "oracleId": "f6a07af3-e54b-4dcb-ae2a-3dfdac386bab",
+    "scryfallId": "13629238-f907-47b7-bdba-164e38c7b6d2",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/EACA421A16BBCA31AAC9104601C053DFEFD371DE83B810A60E1E635B8A0EBE89.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/275/deathcap-glade",
+    "setCode": "INR",
+    "collectorNumber": "275",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "死天狗茸の林間地"
+    ],
+    "enNames": [
+      "Deathcap Glade"
+    ],
+    "scryfallName": "Deathcap Glade",
+    "oracleId": "f6d24565-5b32-4eff-b2e0-6e2c25516ff0",
+    "scryfallId": "2f20e738-bab6-4000-afca-9fc9e4261c34",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/82E7668D78CAAF15E08AF3925B11BB655E8461251E1DA5ADA38C3144ACBB7283.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/276/deserted-beach",
+    "setCode": "INR",
+    "collectorNumber": "276",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "さびれた浜"
+    ],
+    "enNames": [
+      "Deserted Beach"
+    ],
+    "scryfallName": "Deserted Beach",
+    "oracleId": "f0ec8681-da50-466b-8cdd-1dc710deccd9",
+    "scryfallId": "c819de09-dac2-407a-98c8-775865e9bdf8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E2E98E69333B1939D193D2E7B55C251A82E48E3632E3FE39726C1B6A17522622.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/277/dreamroot-cascade",
+    "setCode": "INR",
+    "collectorNumber": "277",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "夢根の滝"
+    ],
+    "enNames": [
+      "Dreamroot Cascade"
+    ],
+    "scryfallName": "Dreamroot Cascade",
+    "oracleId": "dd8538e6-cd5f-4a88-aff5-eb5e76ce8ddb",
+    "scryfallId": "4d413c29-e7df-4943-8a38-92ad3de4f507",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/144E9D598D6F13FBC03E1C613A426313F8878D377B6D5DA93EEE54422745E891.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/278/evolving-wilds",
+    "setCode": "INR",
+    "collectorNumber": "278",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "進化する未開地"
+    ],
+    "enNames": [
+      "Evolving Wilds"
+    ],
+    "scryfallName": "Evolving Wilds",
+    "oracleId": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+    "scryfallId": "e3056678-4ef0-4847-af08-df218ef5fb2b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B2F04D2F8BC004D4A192DB0143FDC37F1BC28E68710BE99A995AFBE105A37F85.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/279/hanweir-battlements",
+    "setCode": "INR",
+    "collectorNumber": "279",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ハンウィアーの要塞"
+    ],
+    "enNames": [
+      "Hanweir Battlements"
+    ],
+    "scryfallName": "Hanweir Battlements",
+    "oracleId": "0e735ba6-7fd1-4d12-b20c-21525dc1e2b5",
+    "scryfallId": "8c0acb91-edfc-43a5-af77-6614327fce43",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FC4FA61C1465326574B68528EAC33F5A96472ECD90AF3A24A16D6DF09B9E2F6B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/280/haunted-ridge",
+    "setCode": "INR",
+    "collectorNumber": "280",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "憑依された峰"
+    ],
+    "enNames": [
+      "Haunted Ridge"
+    ],
+    "scryfallName": "Haunted Ridge",
+    "oracleId": "e2a37967-4212-4553-9f77-bcb613405807",
+    "scryfallId": "32f1e668-89b8-4f82-afc1-6c3efb1fef3b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/972629AB8D5948FBF0CE0181211F0655DA392552069E45D8C5391472E705FDE0.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/281/overgrown-farmland",
+    "setCode": "INR",
+    "collectorNumber": "281",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "草茂る農地"
+    ],
+    "enNames": [
+      "Overgrown Farmland"
+    ],
+    "scryfallName": "Overgrown Farmland",
+    "oracleId": "709d2f10-1585-48c3-9058-ddd5f62f0452",
+    "scryfallId": "66656795-a64d-4656-a9bf-050dd9a7b9bf",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/C2EA9C70107EA50428A627D3518F7A73AFF1BB2A29F68FC179B977473D4F1887.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/282/rockfall-vale",
+    "setCode": "INR",
+    "collectorNumber": "282",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "落石の谷間"
+    ],
+    "enNames": [
+      "Rockfall Vale"
+    ],
+    "scryfallName": "Rockfall Vale",
+    "oracleId": "185c70c1-8403-4ae5-b45d-3679d4ee092a",
+    "scryfallId": "d4ef22f2-7c4f-4198-982b-f0830fd769cc",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7DF2A33B2106BD86A92276A3DFBC8A39CA918749904684B831E0FB9E93174EE7.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/283/shattered-sanctum",
+    "setCode": "INR",
+    "collectorNumber": "283",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "砕かれた聖域"
+    ],
+    "enNames": [
+      "Shattered Sanctum"
+    ],
+    "scryfallName": "Shattered Sanctum",
+    "oracleId": "c854ecb0-cc60-4c48-a9aa-7f2348a7a8c6",
+    "scryfallId": "89bec47e-811d-4540-9834-8b9670e00c5c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/C0E275B7CC1D4604AB80781F2CB669009A66C985D315890B95F1784F3F7BF1E9.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/284/shipwreck-marsh",
+    "setCode": "INR",
+    "collectorNumber": "284",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "難破船の湿地"
+    ],
+    "enNames": [
+      "Shipwreck Marsh"
+    ],
+    "scryfallName": "Shipwreck Marsh",
+    "oracleId": "5f42b67f-87fd-4f98-a0e8-0c8313f4bbc8",
+    "scryfallId": "156df6eb-1ac9-4954-bf93-b1668096b8bd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8C9AA0DA0778DB069359390397983936BAEA06CD05684511DBE2E287377549D2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/285/stormcarved-coast",
+    "setCode": "INR",
+    "collectorNumber": "285",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "嵐削りの海岸"
+    ],
+    "enNames": [
+      "Stormcarved Coast"
+    ],
+    "scryfallName": "Stormcarved Coast",
+    "oracleId": "4722105b-0085-4bb8-bca1-9de0d3eb5600",
+    "scryfallId": "2a91991f-4340-45a7-ba04-0001de9581e0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/43D42E3050906879201BC12CD07A731F97C753452E3BFA73894998BAF2E362D9.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/286/sundown-pass",
+    "setCode": "INR",
+    "collectorNumber": "286",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "日没の道"
+    ],
+    "enNames": [
+      "Sundown Pass"
+    ],
+    "scryfallName": "Sundown Pass",
+    "oracleId": "5ad0b405-cca4-475e-985c-4d7e3599d87e",
+    "scryfallId": "12ca1b4f-3e98-4ad4-93fe-c4c2de09aa58",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8B054B576562689ECB1E0ECF1E452F0A518F4E636B5669B2228A71E879B3011B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/287/westvale-abbey",
+    "setCode": "INR",
+    "collectorNumber": "287",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ウェストヴェイルの修道院 // 不敬の皇子、オーメンダール"
+    ],
+    "enNames": [
+      "Westvale Abbey",
+      "Ormendahl, Profane Prince",
+      "Westvale Abbey // Ormendahl, Profane Prince"
+    ],
+    "scryfallName": "Westvale Abbey // Ormendahl, Profane Prince",
+    "oracleId": "04eeb9ad-5c59-411b-8809-db8349838588",
+    "scryfallId": "5fbc6091-a161-45b0-9932-543b569caaee",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E349378BFC06E902536982BFD97B9D166B3415FF8DCE23AB70B1ACF76429B262.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/8EF8F1AFF2724CB095B9362B9711E1BD248CE954A89F5C7D5A6DDBD341C45519.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/288/plains",
+    "setCode": "INR",
+    "collectorNumber": "288",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "平地"
+    ],
+    "enNames": [
+      "Plains"
+    ],
+    "scryfallName": "Plains",
+    "oracleId": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+    "scryfallId": "95347dba-09e9-47a3-a068-db78ba39714e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/39CBACB6BDAB9D0738FBE0B0D3833CE2BC353856540CFCC3BF36C4F78A860A71.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/289/plains",
+    "setCode": "INR",
+    "collectorNumber": "289",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "平地"
+    ],
+    "enNames": [
+      "Plains"
+    ],
+    "scryfallName": "Plains",
+    "oracleId": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+    "scryfallId": "c574549f-da6c-4080-8748-6ef146a7ae48",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1346CE5CBFB6D8140946E3B797E195C13CFEECC565924B8303420F2395E0A211.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/290/island",
+    "setCode": "INR",
+    "collectorNumber": "290",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "島"
+    ],
+    "enNames": [
+      "Island"
+    ],
+    "scryfallName": "Island",
+    "oracleId": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+    "scryfallId": "b6189c28-8d64-4d54-b399-7cf2cb6e3cd5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D2E454D7913F220F7EF8C45929A1CD23259BAF7065AB26987EE3708A1D338A00.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/291/island",
+    "setCode": "INR",
+    "collectorNumber": "291",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "島"
+    ],
+    "enNames": [
+      "Island"
+    ],
+    "scryfallName": "Island",
+    "oracleId": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+    "scryfallId": "4f8d16ec-cba6-43b7-be97-5ab184941e29",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E772FB3F6101BD9CFB2D55DE6FDD1E4CB63F00062E1B5F23AC1379A463CB24B6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/292/swamp",
+    "setCode": "INR",
+    "collectorNumber": "292",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "沼"
+    ],
+    "enNames": [
+      "Swamp"
+    ],
+    "scryfallName": "Swamp",
+    "oracleId": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+    "scryfallId": "806d26a2-2f2a-4a77-b5bc-a6c97ba5db42",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7D0B69C6200E27C11FA77B42A7E43E00792F535CA66672FFDCE41149D58FAD0D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/293/swamp",
+    "setCode": "INR",
+    "collectorNumber": "293",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "沼"
+    ],
+    "enNames": [
+      "Swamp"
+    ],
+    "scryfallName": "Swamp",
+    "oracleId": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+    "scryfallId": "4bc918af-527c-46d7-861d-32e9150ed3df",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/79A8FCC7802E030FBBF638744EA0D64AB3E2EFF63603DDEE5BE6D6B383A285D3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/294/mountain",
+    "setCode": "INR",
+    "collectorNumber": "294",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "山"
+    ],
+    "enNames": [
+      "Mountain"
+    ],
+    "scryfallName": "Mountain",
+    "oracleId": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+    "scryfallId": "f8739e90-a967-4e06-b966-1a15755a25bd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4087DC8CA0713B3B3D401D1DC5408959A032C8C767C5928F54BF78E188DB2FE5.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/295/mountain",
+    "setCode": "INR",
+    "collectorNumber": "295",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "山"
+    ],
+    "enNames": [
+      "Mountain"
+    ],
+    "scryfallName": "Mountain",
+    "oracleId": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+    "scryfallId": "787da7ce-527d-4abf-9e92-5de9db2250cd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7CF2BD72C9A477B17A34ED84934BEAFC47C3A834C46573B88DC762CB25EAC39B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/296/forest",
+    "setCode": "INR",
+    "collectorNumber": "296",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "森"
+    ],
+    "enNames": [
+      "Forest"
+    ],
+    "scryfallName": "Forest",
+    "oracleId": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+    "scryfallId": "a7cdabc9-39d6-4380-8e14-e7792d7463dd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/BD5625C2358929326F61E0FD035CC20506BD3DBCE20BC1056C82B1298F794002.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/297/forest",
+    "setCode": "INR",
+    "collectorNumber": "297",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "森"
+    ],
+    "enNames": [
+      "Forest"
+    ],
+    "scryfallName": "Forest",
+    "oracleId": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+    "scryfallId": "7afdc917-ec37-4e03-853f-36cfe90053d9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/76AAC21BA700517FFEA21E65E84BE21D3264977B14075757FEE6F2B005AE5BBD.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/298/odric-lunarch-marshal",
+    "setCode": "INR",
+    "collectorNumber": "298",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "月皇の司令官、オドリック"
+    ],
+    "enNames": [
+      "Odric, Lunarch Marshal"
+    ],
+    "scryfallName": "Odric, Lunarch Marshal",
+    "oracleId": "bad76170-c773-4be5-9457-20dc9f745cb4",
+    "scryfallId": "12e4f93c-6daf-458e-aa5a-26844c54bfdd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/ED85B96054A3DD09859E3A431501D7ADA10EAF91D28A3E526E9D7D49BE472BCE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/299/restoration-angel",
+    "setCode": "INR",
+    "collectorNumber": "299",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "修復の天使"
+    ],
+    "enNames": [
+      "Restoration Angel"
+    ],
+    "scryfallName": "Restoration Angel",
+    "oracleId": "dfbd3afc-9905-4cff-a4f4-df08a4d0a7fa",
+    "scryfallId": "6ebb5601-9ecd-4643-bcc7-e5663a471773",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B0B560F6985A58ACBC478CE4D9349A773987B86D8EF4761E590255D70EC58BF3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/300/thalia-heretic-cathar",
+    "setCode": "INR",
+    "collectorNumber": "300",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "異端聖戦士、サリア"
+    ],
+    "enNames": [
+      "Thalia, Heretic Cathar"
+    ],
+    "scryfallName": "Thalia, Heretic Cathar",
+    "oracleId": "13be47e4-9da2-4f9e-baf0-db96f7777ccb",
+    "scryfallId": "8521750a-95c1-4bed-817e-96dae01c2c38",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2D196F26BD0D054C4D010EB00F034F41E722B8FDE92A513A8338658C98D46251.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/301/thraben-inspector",
+    "setCode": "INR",
+    "collectorNumber": "301",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "スレイベンの検査官"
+    ],
+    "enNames": [
+      "Thraben Inspector"
+    ],
+    "scryfallName": "Thraben Inspector",
+    "oracleId": "caa02547-66e3-4e27-a2d3-5e94f3e7a069",
+    "scryfallId": "4b03e3d4-aa62-428b-9f99-3ed93506defa",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FA1A666F9AB07CFB0941AFC92F5E9616E254257EC547BD3576017A4DD79C1CC7.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/302/vanquish-the-horde",
+    "setCode": "INR",
+    "collectorNumber": "302",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "大群退治"
+    ],
+    "enNames": [
+      "Vanquish the Horde"
+    ],
+    "scryfallName": "Vanquish the Horde",
+    "oracleId": "a332e80a-dc51-4dc6-bc85-e114a1c6fdb8",
+    "scryfallId": "c325e79a-a80c-48e1-a6eb-dddd8b340bb1",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/ED0CF2A7A5EA653A7769E2DBE6EAB19137436D71144C98AAA31730EAEC43A6F3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/303/hullbreaker-horror",
+    "setCode": "INR",
+    "collectorNumber": "303",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "船砕きの怪物"
+    ],
+    "enNames": [
+      "Hullbreaker Horror"
+    ],
+    "scryfallName": "Hullbreaker Horror",
+    "oracleId": "d4a84e78-d9b9-4c67-8a4b-4329e65f0f15",
+    "scryfallId": "2d2a6bfd-8ab8-4f78-93d2-6249141ee27b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/78AA1BD656A9B7EECBDB3DEED963F46EDCD67DEADA15B93D5C02D948AD7DE4F8.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/304/laboratory-maniac",
+    "setCode": "INR",
+    "collectorNumber": "304",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "研究室の偏執狂"
+    ],
+    "enNames": [
+      "Laboratory Maniac"
+    ],
+    "scryfallName": "Laboratory Maniac",
+    "oracleId": "aa286dd5-aa19-446d-9003-684d81eb57ca",
+    "scryfallId": "27a15b64-ea6a-4234-b26c-9dd3bdc14b98",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7798D8BD3FDBC135082E37818A4565BFBF1BA1422EB0B0C0F70E555FF135D981.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/305/mausoleum-wanderer",
+    "setCode": "INR",
+    "collectorNumber": "305",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "霊廟の放浪者"
+    ],
+    "enNames": [
+      "Mausoleum Wanderer"
+    ],
+    "scryfallName": "Mausoleum Wanderer",
+    "oracleId": "1803850e-9499-4bf7-a4d9-6bf655cbe87d",
+    "scryfallId": "926a2447-84f6-4cb8-b840-a7433000a1f2",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/AD420AEA076CD131A86D4BFDACE05F803789B04866227A20BB5EC099BB0A9F99.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/306/rooftop-storm",
+    "setCode": "INR",
+    "collectorNumber": "306",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "屋根の上の嵐"
+    ],
+    "enNames": [
+      "Rooftop Storm"
+    ],
+    "scryfallName": "Rooftop Storm",
+    "oracleId": "6835bf6d-7197-481b-ac26-276ce363b4ad",
+    "scryfallId": "1a2b9c41-6bf7-4892-bef8-dec5f8a8df46",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/783ACA3B9A187F7EE60592987A941A9A09B9041B3B6207DC16D11D493A8F3EC9.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/307/temporal-mastery",
+    "setCode": "INR",
+    "collectorNumber": "307",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "時間の熟達"
+    ],
+    "enNames": [
+      "Temporal Mastery"
+    ],
+    "scryfallName": "Temporal Mastery",
+    "oracleId": "5c58b8e6-c572-461e-893e-a8c05f20ba17",
+    "scryfallId": "eb7a6fc7-f692-41c5-8d36-08fd3b076a34",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8386F77B30589295A52AD11CE853D1F56896BD8968C55E56DB461D0018A81EDA.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/308/collective-brutality",
+    "setCode": "INR",
+    "collectorNumber": "308",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "集団的蛮行"
+    ],
+    "enNames": [
+      "Collective Brutality"
+    ],
+    "scryfallName": "Collective Brutality",
+    "oracleId": "22a78443-db21-4656-b38a-e3e3186fd94b",
+    "scryfallId": "80b4fd13-710c-4fb3-a897-48e62aeb7cfb",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7AA5A3F44F8A787DE522258EC8EEC978A9327B9D3A9E47400BA6A17D2C819679.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/309/heartless-summoning",
+    "setCode": "INR",
+    "collectorNumber": "309",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "心なき召喚"
+    ],
+    "enNames": [
+      "Heartless Summoning"
+    ],
+    "scryfallName": "Heartless Summoning",
+    "oracleId": "fa1be67e-a07e-42ce-88be-446acd643dc6",
+    "scryfallId": "cc7aad0c-2143-47f6-b838-9ad1c27d2b33",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F2E3FF1B6C0915109109F7E18AC50138FAE8CF464009A0A17D3A6C7B8A630D5B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/310/infernal-grasp",
+    "setCode": "INR",
+    "collectorNumber": "310",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "冥府の掌握"
+    ],
+    "enNames": [
+      "Infernal Grasp"
+    ],
+    "scryfallName": "Infernal Grasp",
+    "oracleId": "94f0a572-e91c-4b56-a5d1-6cbbeabd210d",
+    "scryfallId": "f1168f11-759d-4125-800f-f18816da025c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7E90FFD68F596DEF127C08C8B9A63D8E246A4391C3779F0F6B25629529CAF2EF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/311/abrade",
+    "setCode": "INR",
+    "collectorNumber": "311",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "削剥"
+    ],
+    "enNames": [
+      "Abrade"
+    ],
+    "scryfallName": "Abrade",
+    "oracleId": "f9db72dc-9a5b-48a4-a86e-7464d9a2166a",
+    "scryfallId": "25a6e1bb-c751-447c-be69-e03692568678",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2F0F8145BB9189E88C7871420E8CBFCBFBC05A3E08A8C44A33808BBE8DB114D5.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/312/bedlam-reveler",
+    "setCode": "INR",
+    "collectorNumber": "312",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "騒乱の歓楽者"
+    ],
+    "enNames": [
+      "Bedlam Reveler"
+    ],
+    "scryfallName": "Bedlam Reveler",
+    "oracleId": "01a7e0ce-c98f-4cf2-aba3-360aa0a9b9a7",
+    "scryfallId": "ac1a0411-8feb-44e9-be5a-1a6be77f480b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/DF3176A4483DBC84E1E337D003D7F0DEE4D93374F4E75D5B364E0C9B7DC3339E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/313/vexing-devil",
+    "setCode": "INR",
+    "collectorNumber": "313",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "苛立たしい小悪魔"
+    ],
+    "enNames": [
+      "Vexing Devil"
+    ],
+    "scryfallName": "Vexing Devil",
+    "oracleId": "b582e485-c024-47f0-ad6f-b918d32288ba",
+    "scryfallId": "ed1b6be2-b0bf-4fc7-b0ab-1e49c4bec87f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B6CCB6FB014DB67430957A47DB375809997A64626F80860FCD0852E9AEA05EEB.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/314/zealous-conscripts",
+    "setCode": "INR",
+    "collectorNumber": "314",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "士気溢れる徴集兵"
+    ],
+    "enNames": [
+      "Zealous Conscripts"
+    ],
+    "scryfallName": "Zealous Conscripts",
+    "oracleId": "1dae6f39-2cbd-485c-b190-017a26401fd4",
+    "scryfallId": "78d6c026-c7ea-48e9-8125-19d55d407642",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D9EFCAC4437035AB76DB37BA985748F4C071703AD7AD749E8D588F78D95FE71A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/315/abundant-growth",
+    "setCode": "INR",
+    "collectorNumber": "315",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "豊かな成長"
+    ],
+    "enNames": [
+      "Abundant Growth"
+    ],
+    "scryfallName": "Abundant Growth",
+    "oracleId": "947a2665-2f4d-4193-8768-118f85334549",
+    "scryfallId": "f1e2c03d-8f20-4633-a166-d6dce57cd7a7",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D1BFF8DA52368FC65FEDB2BA722ED349D87129B67B7406597C952747F9E315BA.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/316/cryptolith-rite",
+    "setCode": "INR",
+    "collectorNumber": "316",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "謎の石の儀式"
+    ],
+    "enNames": [
+      "Cryptolith Rite"
+    ],
+    "scryfallName": "Cryptolith Rite",
+    "oracleId": "043f869d-b11c-4c0d-9591-2bf0df7bde55",
+    "scryfallId": "c9accff6-ed4c-484e-ad2c-f8056f0d35e3",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F9C450EDDB64764CE2766425A135301E44D8B20B1A28F970ED01C866F95B7A7C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/317/cultivator-colossus",
+    "setCode": "INR",
+    "collectorNumber": "317",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "耕作する巨躯"
+    ],
+    "enNames": [
+      "Cultivator Colossus"
+    ],
+    "scryfallName": "Cultivator Colossus",
+    "oracleId": "4d8505d3-c8a1-4850-95d4-5ddb8ad49770",
+    "scryfallId": "59b80d42-5d7c-4ca0-9d54-55430b15593e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/67844413456E881B676145612E860DC803BD9DA3373FB7495B7484C0C0C0D268.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/318/tireless-tracker",
+    "setCode": "INR",
+    "collectorNumber": "318",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "不屈の追跡者"
+    ],
+    "enNames": [
+      "Tireless Tracker"
+    ],
+    "scryfallName": "Tireless Tracker",
+    "oracleId": "e6555cca-e608-4c87-b835-9cd47fd1f543",
+    "scryfallId": "15e58f65-8f34-40b8-9bf9-529064f94d4b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E19E7C91F12908110B3AF7869C59370F38A9DF782363252E9620FDA474FB7380.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/319/young-wolf",
+    "setCode": "INR",
+    "collectorNumber": "319",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "若き狼"
+    ],
+    "enNames": [
+      "Young Wolf"
+    ],
+    "scryfallName": "Young Wolf",
+    "oracleId": "8b492764-10b6-4506-be11-22daa9220a91",
+    "scryfallId": "5e1108d8-6dd5-4275-956d-4a787af16d0f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/69918A423AB58F7716E201E1DBAFA30C36B255FC1615CCFEEA2C6F8E4E341544.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/320/spell-queller",
+    "setCode": "INR",
+    "collectorNumber": "320",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "呪文捕らえ"
+    ],
+    "enNames": [
+      "Spell Queller"
+    ],
+    "scryfallName": "Spell Queller",
+    "oracleId": "135135f2-1643-40db-91f2-bb7b956d212c",
+    "scryfallId": "c4b3ef86-4c05-4d31-b035-7bc172fe73a8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4C065E8CAA2E2FCB6EEDB9695650E9AE77158CAED5646D53B3CCA4A2BB5C5016.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/321/conjurers-closet",
+    "setCode": "INR",
+    "collectorNumber": "321",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "妖術師の衣装部屋"
+    ],
+    "enNames": [
+      "Conjurer's Closet"
+    ],
+    "scryfallName": "Conjurer's Closet",
+    "oracleId": "cd1eda60-53e4-44d0-9b2c-7a57395e291f",
+    "scryfallId": "83e4e358-d639-4581-8c31-597f6d7fa57f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/097C8C66C5D30FF4DFED7771E96270CC82FEE564CFE86D03170C805BABAB1F8A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/322/sorin-imperious-bloodlord",
+    "setCode": "INR",
+    "collectorNumber": "322",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "傲慢な血王、ソリン"
+    ],
+    "enNames": [
+      "Sorin, Imperious Bloodlord"
+    ],
+    "scryfallName": "Sorin, Imperious Bloodlord",
+    "oracleId": "fee680c6-afe2-4321-9d8a-8f81a612a53b",
+    "scryfallId": "8442dc20-68a2-4669-87da-076026bcff83",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/91A40CE092F5138C8C7B98DFF72BD42C317A93522EBC0C103137B7118A56ECC5.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/323/duskwatch-recruiter",
+    "setCode": "INR",
+    "collectorNumber": "323",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "薄暮見の徴募兵 // 爪の群れの咆哮者"
+    ],
+    "enNames": [
+      "Duskwatch Recruiter",
+      "Krallenhorde Howler",
+      "Duskwatch Recruiter // Krallenhorde Howler"
+    ],
+    "scryfallName": "Duskwatch Recruiter // Krallenhorde Howler",
+    "oracleId": "87c43776-dd98-4e12-9b95-82d2b8f4f1ab",
+    "scryfallId": "8fc0e32a-552a-4208-a8ca-2cd3bdd70989",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F46B2063D53530E08107BA62E240044A8921EFCDDEF7B417E83679C63EE56BB9.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/B8445A72A998E6B9279C998E2E5B73036DDF8FAE1A3306086C25BEC910C16E37.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/324/arlinn-kord",
+    "setCode": "INR",
+    "collectorNumber": "324",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "アーリン・コード // 月の抱擁、アーリン"
+    ],
+    "enNames": [
+      "Arlinn Kord",
+      "Arlinn, Embraced by the Moon",
+      "Arlinn Kord // Arlinn, Embraced by the Moon"
+    ],
+    "scryfallName": "Arlinn Kord // Arlinn, Embraced by the Moon",
+    "oracleId": "6bb7d0df-7a9f-4e17-8c31-7628c4b12356",
+    "scryfallId": "49825631-2498-41fe-a1df-f152ec05d1a8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/13272A3F6D6D11EC4523A06AE9C512A3E6ADAA6A9BCA0D574D0E7E8C1834B0F4.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/399A71813238516C88FE5F86A831315E8EEC853BF4464DC7CCCDF04930B9E64C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/325/huntmaster-of-the-fells",
+    "setCode": "INR",
+    "collectorNumber": "325",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "高原の狩りの達人 // 高原の荒廃者"
+    ],
+    "enNames": [
+      "Huntmaster of the Fells",
+      "Ravager of the Fells",
+      "Huntmaster of the Fells // Ravager of the Fells"
+    ],
+    "scryfallName": "Huntmaster of the Fells // Ravager of the Fells",
+    "oracleId": "582328cd-660d-47a4-bb23-e91e80b9a907",
+    "scryfallId": "86da891f-08d0-459c-9d20-358032c6411a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/45917ECEF9D4222EB32A3A16E76C0727828506D7822F1B921BD234FD6E1EBFBF.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/DFCA19E4938471F48B818688CCD4A0299907C8CB1594C99A8573620B67B1D474.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/326/blood-artist",
+    "setCode": "INR",
+    "collectorNumber": "326",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血の芸術家"
+    ],
+    "enNames": [
+      "Blood Artist"
+    ],
+    "scryfallName": "Blood Artist",
+    "oracleId": "310f141c-7f37-4729-aed6-dd9c09db448d",
+    "scryfallId": "1bcda0fd-0def-41ef-932a-85e83acce99d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/97FB9968713214A46FC1CFD332C3202C4EA26CD02DFC356DDB95D1A6A2A22B40.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/327/bloodline-keeper",
+    "setCode": "INR",
+    "collectorNumber": "327",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血統の守り手 // 系統の王"
+    ],
+    "enNames": [
+      "Bloodline Keeper",
+      "Lord of Lineage",
+      "Bloodline Keeper // Lord of Lineage"
+    ],
+    "scryfallName": "Bloodline Keeper // Lord of Lineage",
+    "oracleId": "434e82b5-abd4-41ac-a5b1-2dd01c667374",
+    "scryfallId": "b8a289a6-a310-48c2-8162-792d6d3c4fa9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7CA06DB92632C206F36B17F4E1BBD2FA0F8CDC493DB925037EF7AA59A2D12A6E.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/ACE2AB930CB65D6A80F7922CFF4E81CBC003ADDA7937BBAAC7F31237DA2F3495.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/328/edgar-markov",
+    "setCode": "INR",
+    "collectorNumber": "328",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "エドガー・マルコフ"
+    ],
+    "enNames": [
+      "Edgar Markov"
+    ],
+    "scryfallName": "Edgar Markov",
+    "oracleId": "41e2790d-49f5-4e98-b8d9-04179f47f13a",
+    "scryfallId": "089b6e6f-c178-4612-866f-da9cbc01b442",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/ECC25CA93137A8B331B3B1B0B73495252DE4431DCDFE84469D25C5502BF1868D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/329/abundant-maw",
+    "setCode": "INR",
+    "collectorNumber": "329",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "甚だしい大口"
+    ],
+    "enNames": [
+      "Abundant Maw"
+    ],
+    "scryfallName": "Abundant Maw",
+    "oracleId": "3676b745-001d-46e6-880f-2fe26476a38d",
+    "scryfallId": "1699cd85-37f2-4126-be07-bd11a8153c10",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/49C91E4F4EF0FD4A7B04BF051DBE32F44F5684A72241BDC7DE61095143B3BE26.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/330/emrakul-the-promised-end",
+    "setCode": "INR",
+    "collectorNumber": "330",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "約束された終末、エムラクール"
+    ],
+    "enNames": [
+      "Emrakul, the Promised End"
+    ],
+    "scryfallName": "Emrakul, the Promised End",
+    "oracleId": "4e7a8817-1a66-45c3-ade9-eac79b40b89f",
+    "scryfallId": "3183897e-4f86-4020-b149-cc4c2451a6c0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0C3E7AD8E4095B01E1F4DB5D0DD32B75B007B9780F8862829908A50FC1D291AC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/331/it-of-the-horrid-swarm",
+    "setCode": "INR",
+    "collectorNumber": "331",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "忌まわしい群れの存在"
+    ],
+    "enNames": [
+      "It of the Horrid Swarm"
+    ],
+    "scryfallName": "It of the Horrid Swarm",
+    "oracleId": "f4ad190a-6c82-4923-af54-b4cce8d6465f",
+    "scryfallId": "7058dadd-e2ca-4fef-9689-6cfa69e878c7",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3CCB5502635840E44468B5E372455393D1879F2763681A34DC342736B8AA85B2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/332/wretched-gryff",
+    "setCode": "INR",
+    "collectorNumber": "332",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "不憫なグリフ"
+    ],
+    "enNames": [
+      "Wretched Gryff"
+    ],
+    "scryfallName": "Wretched Gryff",
+    "oracleId": "83d0c4bc-aab9-4c14-a7dc-a344fcce4fea",
+    "scryfallId": "09505223-683b-4ce8-a907-f21d858e5b3d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E92A5D1A10E012E4003A5F4088AD240780D330C36932F73E29B05FF0FE45E1C7.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/333/angelic-purge",
+    "setCode": "INR",
+    "collectorNumber": "333",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "天使の粛清"
+    ],
+    "enNames": [
+      "Angelic Purge"
+    ],
+    "scryfallName": "Angelic Purge",
+    "oracleId": "b262a057-9ace-48b4-b418-1bb751ccb300",
+    "scryfallId": "d1218c2a-9b59-4e31-8eca-7557f15b41b7",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3A6F61CEC1C0452E0E8559C736137DF2D4F99BAA1EAE9A07C77D6530F529C0CF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/334/avacynian-priest",
+    "setCode": "INR",
+    "collectorNumber": "334",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "アヴァシン教の僧侶"
+    ],
+    "enNames": [
+      "Avacynian Priest"
+    ],
+    "scryfallName": "Avacynian Priest",
+    "oracleId": "df7e296d-96de-4280-a4d8-49189544b9e3",
+    "scryfallId": "92d8aba0-a327-4d78-94a3-0f79e27a3036",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/80732E4651BD2A5A07E2C5D3148853D6374B9BC155626706A77A9644B12FC2CD.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/335/bound-by-moonsilver",
+    "setCode": "INR",
+    "collectorNumber": "335",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "月銀の拘束"
+    ],
+    "enNames": [
+      "Bound by Moonsilver"
+    ],
+    "scryfallName": "Bound by Moonsilver",
+    "oracleId": "7a98a1d1-7366-4b38-9047-48269790d328",
+    "scryfallId": "8435da1b-b814-4335-8850-396a6fdf0a23",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/00F3C9CED445A6F8F943B64CD933E9482CB7028560250AE9903A45A56D712D33.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/336/cathar-commando",
+    "setCode": "INR",
+    "collectorNumber": "336",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "聖戦士の奇襲兵"
+    ],
+    "enNames": [
+      "Cathar Commando"
+    ],
+    "scryfallName": "Cathar Commando",
+    "oracleId": "774dce79-67e0-4820-8013-c7a7347993ce",
+    "scryfallId": "f1f374f7-5d0c-4965-97f0-cfc80f22b039",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/652A21D8305F89E51A7DB29138250521CAF16B2AB322EF6723EE6090340A9370.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/337/cathars-crusade",
+    "setCode": "INR",
+    "collectorNumber": "337",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "聖戦士の進軍"
+    ],
+    "enNames": [
+      "Cathars' Crusade"
+    ],
+    "scryfallName": "Cathars' Crusade",
+    "oracleId": "cc65ac73-5bef-4ecb-ad8e-39199084c027",
+    "scryfallId": "ee2f283f-e4ae-44d8-9f2b-d1c25c44705d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6DDEA2CBD6C64D345ADD3D7128411D43BBC506B009CC98621FDD9DA4C66B89CF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/338/crusader-of-odric",
+    "setCode": "INR",
+    "collectorNumber": "338",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "オドリックの十字軍"
+    ],
+    "enNames": [
+      "Crusader of Odric"
+    ],
+    "scryfallName": "Crusader of Odric",
+    "oracleId": "ea384b0d-3091-4d50-b15f-1f6763647b7c",
+    "scryfallId": "1c2129b9-b911-41b2-89f5-ac2bd838febb",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4AAC4D0A82E91FA33A98B5E3C8FF9E573C6B56AA4544E368B9F9DDFE8CC51F6D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/339/dauntless-cathar",
+    "setCode": "INR",
+    "collectorNumber": "339",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "不屈の聖戦士"
+    ],
+    "enNames": [
+      "Dauntless Cathar"
+    ],
+    "scryfallName": "Dauntless Cathar",
+    "oracleId": "c14bd133-ff17-48b3-a1c8-56c93d8c6e43",
+    "scryfallId": "35f8d43a-a62a-433a-afd3-a3b16ba7cb10",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/236AF445865BC0A1A55C3F5BBE4AFAEE51B6C6562291E1262155073EFFE6801D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/340/fiend-hunter",
+    "setCode": "INR",
+    "collectorNumber": "340",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "悪鬼の狩人"
+    ],
+    "enNames": [
+      "Fiend Hunter"
+    ],
+    "scryfallName": "Fiend Hunter",
+    "oracleId": "cb9d557a-fc06-428c-8be6-7d28add33028",
+    "scryfallId": "ea329d8b-b658-4a52-b86e-b47b1786fa3e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A5EFAEDFDD389A2F42699B5B06FD6C428B4FDF4FBD4267DC68E2D75C95B325F0.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/341/gather-the-townsfolk",
+    "setCode": "INR",
+    "collectorNumber": "341",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "町民の結集"
+    ],
+    "enNames": [
+      "Gather the Townsfolk"
+    ],
+    "scryfallName": "Gather the Townsfolk",
+    "oracleId": "ff45677d-977e-4ef5-859c-52393ed71a6c",
+    "scryfallId": "910f30f5-3800-4abd-b8c3-540b61f30746",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9092FD64923D7B1FAF29083483C1948B56BB72DA0670D2D2D9EEC1F955200B40.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/342/gryffs-boon",
+    "setCode": "INR",
+    "collectorNumber": "342",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "グリフの加護"
+    ],
+    "enNames": [
+      "Gryff's Boon"
+    ],
+    "scryfallName": "Gryff's Boon",
+    "oracleId": "f62f3f4e-d506-43a9-91d8-bbc86e0a9167",
+    "scryfallId": "35398a2d-398b-4100-aac0-d411e8f0f714",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/CDD5FB6276A1F40228085D3136824526AED3935A0E7285828EB0DDD8E3D296EF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/343/hopeful-initiate",
+    "setCode": "INR",
+    "collectorNumber": "343",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "有望な信徒"
+    ],
+    "enNames": [
+      "Hopeful Initiate"
+    ],
+    "scryfallName": "Hopeful Initiate",
+    "oracleId": "317169b8-9014-48e6-862b-ca21b706846e",
+    "scryfallId": "d68255cf-eb7c-4865-9a7e-b99dccc24e0c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4E3E3290975707284A6E0454060C729135BF4AEFA3F6296744FBE18D320BC9D2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/344/lunarch-mantle",
+    "setCode": "INR",
+    "collectorNumber": "344",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "月皇の外套"
+    ],
+    "enNames": [
+      "Lunarch Mantle"
+    ],
+    "scryfallName": "Lunarch Mantle",
+    "oracleId": "0da104ae-c46c-4106-919f-d975721d42d9",
+    "scryfallId": "cedede51-0a7e-4a91-84f6-b9b2a111ef06",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/34103CD1FDB39B6C6AA81BA7EDECDC23CC5E73B5856AE01F018C93AFD5DD7783.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/345/mentor-of-the-meek",
+    "setCode": "INR",
+    "collectorNumber": "345",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "弱者の師"
+    ],
+    "enNames": [
+      "Mentor of the Meek"
+    ],
+    "scryfallName": "Mentor of the Meek",
+    "oracleId": "b9f4f96b-6e54-4fe6-8df7-623e0fc72409",
+    "scryfallId": "9da27c4a-56d7-41ae-8007-05644b5fe062",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/C8BAFAAD2378185C0E472415B1D01BBB44AC52975299225B7174250BF9835171.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/346/niblis-of-the-urn",
+    "setCode": "INR",
+    "collectorNumber": "346",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "壺のニブリス"
+    ],
+    "enNames": [
+      "Niblis of the Urn"
+    ],
+    "scryfallName": "Niblis of the Urn",
+    "oracleId": "3ea7a555-d6fa-4cc9-9348-784e6f9a8cfc",
+    "scryfallId": "624237ef-a05b-4657-acb2-d75cea1e7920",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B3209EEC4949E0FFD1BE275316DEABC224207D34FA49EFE0217344FEA65F3DC6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/347/rally-the-peasants",
+    "setCode": "INR",
+    "collectorNumber": "347",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "農民の結集"
+    ],
+    "enNames": [
+      "Rally the Peasants"
+    ],
+    "scryfallName": "Rally the Peasants",
+    "oracleId": "3f0a0a15-613a-4864-9309-a340dc4cf94d",
+    "scryfallId": "dc5bf14c-e287-47aa-a5aa-1ac543bb922f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/46E49B753E6A0A1D224706F3BFFB6454932D32BDAE759159E29C8137BA9011DA.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/348/slayer-of-the-wicked",
+    "setCode": "INR",
+    "collectorNumber": "348",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "忌まわしきものの処刑者"
+    ],
+    "enNames": [
+      "Slayer of the Wicked"
+    ],
+    "scryfallName": "Slayer of the Wicked",
+    "oracleId": "d93299d4-3aaf-48fb-8227-26203963c8b9",
+    "scryfallId": "88c4c6bc-59e6-403a-b5f5-934b4bafb151",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/CBD26A047DD019A8ED9F1D6B8DF52306BE0405A49899B61C4893954139A6085E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/349/spectral-shepherd",
+    "setCode": "INR",
+    "collectorNumber": "349",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "霊体の羊飼い"
+    ],
+    "enNames": [
+      "Spectral Shepherd"
+    ],
+    "scryfallName": "Spectral Shepherd",
+    "oracleId": "d28b7c07-ef65-4187-a15e-2180bdc593d1",
+    "scryfallId": "89fd38be-8b2a-4ff4-8f51-e7d6971f7aef",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2EF791F3529CDD3E4B8D3FAA73151A3AE6AC188C4ACDBA2A4FEEB791AEEDCDFB.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/350/subjugator-angel",
+    "setCode": "INR",
+    "collectorNumber": "350",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "支配の天使"
+    ],
+    "enNames": [
+      "Subjugator Angel"
+    ],
+    "scryfallName": "Subjugator Angel",
+    "oracleId": "88b1e06c-5899-4e83-8204-e2c32c0c6aff",
+    "scryfallId": "2ac35049-5f6c-4a22-83e4-f5d7eb5dfbcd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B2F51D48B73625A23C9533506D63D1F621AC57111CF8F8D142F020291EE30813.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/351/thalia-heretic-cathar",
+    "setCode": "INR",
+    "collectorNumber": "351",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "異端聖戦士、サリア"
+    ],
+    "enNames": [
+      "Thalia, Heretic Cathar"
+    ],
+    "scryfallName": "Thalia, Heretic Cathar",
+    "oracleId": "13be47e4-9da2-4f9e-baf0-db96f7777ccb",
+    "scryfallId": "60b4478f-bef5-4678-ab6b-cbca8e5b1af6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6EF144BFBF2D135120D79218FDA071AFB21BC71EE4EA95FDCF61C1F7848997D8.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/352/valorous-stance",
+    "setCode": "INR",
+    "collectorNumber": "352",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "勇敢な姿勢"
+    ],
+    "enNames": [
+      "Valorous Stance"
+    ],
+    "scryfallName": "Valorous Stance",
+    "oracleId": "1f938353-9081-4dc1-b8e7-d18ece038bd4",
+    "scryfallId": "151ea301-62d8-45fd-b50f-9505af96ff5e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/02F2D67E9295282AC8452B17070E7DB9549825806A57150D3590191E24D92802.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/353/cackling-counterpart",
+    "setCode": "INR",
+    "collectorNumber": "353",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "大笑いの写し身"
+    ],
+    "enNames": [
+      "Cackling Counterpart"
+    ],
+    "scryfallName": "Cackling Counterpart",
+    "oracleId": "9e2adca5-f39c-4a09-bcce-8238ebac2c4a",
+    "scryfallId": "29306076-b48b-4dd5-959f-12e7a38b3800",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FD0CC19D16EE5FA18887F11D7904F3DCF879D77DD5A5F8DF052D575C52050673.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/354/essence-flux",
+    "setCode": "INR",
+    "collectorNumber": "354",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "本質の変転"
+    ],
+    "enNames": [
+      "Essence Flux"
+    ],
+    "scryfallName": "Essence Flux",
+    "oracleId": "64824ae5-efab-4b55-9d3c-b9c690bad857",
+    "scryfallId": "be9cb87e-d741-4f17-bbb7-f6d2292f820f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7DC479F8C34EF372D38B4518CD3B5DF8B6A745769007251E2050B854DCC172D6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/355/forbidden-alchemy",
+    "setCode": "INR",
+    "collectorNumber": "355",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "禁忌の錬金術"
+    ],
+    "enNames": [
+      "Forbidden Alchemy"
+    ],
+    "scryfallName": "Forbidden Alchemy",
+    "oracleId": "66d65cda-e3d1-4a00-8ff3-c6d5ef0ab0c1",
+    "scryfallId": "b49c5c76-3098-427b-87c1-b90d17a0909e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/31534329E460EE9CB2D5CEFB8CA7B02FDAE04E50D2F863B51EB3DCA585094BE8.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/356/geistlight-snare",
+    "setCode": "INR",
+    "collectorNumber": "356",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "霊灯の罠"
+    ],
+    "enNames": [
+      "Geistlight Snare"
+    ],
+    "scryfallName": "Geistlight Snare",
+    "oracleId": "45f159dc-a5f9-4335-896b-ad544c303801",
+    "scryfallId": "e788d4e1-4695-4acb-b3ae-5d235f296623",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/77DAF133813469484C948BC2EEDAC3685E034E8083973C0036C4DB5AC9758E78.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/357/hullbreaker-horror",
+    "setCode": "INR",
+    "collectorNumber": "357",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "船砕きの怪物"
+    ],
+    "enNames": [
+      "Hullbreaker Horror"
+    ],
+    "scryfallName": "Hullbreaker Horror",
+    "oracleId": "d4a84e78-d9b9-4c67-8a4b-4329e65f0f15",
+    "scryfallId": "ad3732f1-26b2-4448-87ea-56a1524ecb0f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F6EA22D390586A942BEF71C129A4E6DEBF1EF0E5E2A2AE786DDF83736C05D56E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/358/imprisoned-in-the-moon",
+    "setCode": "INR",
+    "collectorNumber": "358",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "月への封印"
+    ],
+    "enNames": [
+      "Imprisoned in the Moon"
+    ],
+    "scryfallName": "Imprisoned in the Moon",
+    "oracleId": "339a7418-9a29-4eae-a3c2-ea590d175936",
+    "scryfallId": "f21dc6da-b310-471b-b26a-e2806c03eaf0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/CB3087FB57FF33001AC85CC18B40F82FFA756237C7320DD8A385EBD759F11FA3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/359/laboratory-maniac",
+    "setCode": "INR",
+    "collectorNumber": "359",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "研究室の偏執狂"
+    ],
+    "enNames": [
+      "Laboratory Maniac"
+    ],
+    "scryfallName": "Laboratory Maniac",
+    "oracleId": "aa286dd5-aa19-446d-9003-684d81eb57ca",
+    "scryfallId": "39b475ec-e63c-4fb2-b83e-b1c858003137",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A04C2FEE83A0D6A5288FB756849D94FCB7547144B7D84414B974E14B1B07B5D9.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/360/mausoleum-wanderer",
+    "setCode": "INR",
+    "collectorNumber": "360",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "霊廟の放浪者"
+    ],
+    "enNames": [
+      "Mausoleum Wanderer"
+    ],
+    "scryfallName": "Mausoleum Wanderer",
+    "oracleId": "1803850e-9499-4bf7-a4d9-6bf655cbe87d",
+    "scryfallId": "32bb2738-3765-4576-9cfa-a527801c933a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3F9EBA2B3070476A1C0BDD983396360A306407ABF85C96ABADC7FF88EA43E901.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/361/memory-deluge",
+    "setCode": "INR",
+    "collectorNumber": "361",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "記憶の氾濫"
+    ],
+    "enNames": [
+      "Memory Deluge"
+    ],
+    "scryfallName": "Memory Deluge",
+    "oracleId": "e6fd55f2-7e26-469c-a44a-ea2eb90e19a9",
+    "scryfallId": "1ce12fd8-1977-4cae-aeb5-c56e68373228",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/82A59FF6A8165829A242FE0531AB8B028ABDED4E975F70519ED5F891AC4C8D6A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/362/mist-raven",
+    "setCode": "INR",
+    "collectorNumber": "362",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "霧鴉"
+    ],
+    "enNames": [
+      "Mist Raven"
+    ],
+    "scryfallName": "Mist Raven",
+    "oracleId": "12654457-3aae-4046-a976-8e41c3f78927",
+    "scryfallId": "1450e465-3380-465a-ac20-18ae64b04821",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F78429C4A38BC714444EC15EB5FE12D411CCD352417FC448B870B2489C9D23B1.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/363/mystic-retrieval",
+    "setCode": "INR",
+    "collectorNumber": "363",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "神秘の回復"
+    ],
+    "enNames": [
+      "Mystic Retrieval"
+    ],
+    "scryfallName": "Mystic Retrieval",
+    "oracleId": "b7cfbfa1-dd38-47ff-9138-fa6b247afc11",
+    "scryfallId": "83f8b420-d04d-44f7-baaa-b7298c4c073d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/35DAE00F20BFBF599B072346E8C51CFCA8EB5614B05157053A94C34548EE2B96.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/364/nebelgast-herald",
+    "setCode": "INR",
+    "collectorNumber": "364",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ネベルガストの伝令"
+    ],
+    "enNames": [
+      "Nebelgast Herald"
+    ],
+    "scryfallName": "Nebelgast Herald",
+    "oracleId": "cf336e4c-a0d3-43aa-ad23-b98effb2b751",
+    "scryfallId": "6e6c5981-aef7-4f30-85be-cc708233a3eb",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6AAA53EC7F936F805D5725768054043B51C020AE283B29F8CF6803C312885FFD.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/365/necroduality",
+    "setCode": "INR",
+    "collectorNumber": "365",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "二重屍"
+    ],
+    "enNames": [
+      "Necroduality"
+    ],
+    "scryfallName": "Necroduality",
+    "oracleId": "d36acdfe-2b1b-4c19-8b81-0b3127e480fe",
+    "scryfallId": "aa88f80f-7411-4f66-bb45-90fb7bd54667",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6D11C349D6CB91FFB0CFC58337B8FA94D49374E94CBA07E63223F27B7FF2EADB.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/366/rise-from-the-tides",
+    "setCode": "INR",
+    "collectorNumber": "366",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "潮からの蘇生"
+    ],
+    "enNames": [
+      "Rise from the Tides"
+    ],
+    "scryfallName": "Rise from the Tides",
+    "oracleId": "390b862a-2a85-44bd-832c-f5bbd3eb4ea0",
+    "scryfallId": "5bb13007-553d-420a-a26a-fc9522bba031",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8C45A977CBBE1CE45BDBB132E3C00A3F6A8AB7E7748CA85060BF24A7BC5437E0.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/367/silent-departure",
+    "setCode": "INR",
+    "collectorNumber": "367",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "静かな旅立ち"
+    ],
+    "enNames": [
+      "Silent Departure"
+    ],
+    "scryfallName": "Silent Departure",
+    "oracleId": "c41641f0-1abf-4776-9dec-1882f2d9badd",
+    "scryfallId": "39abced0-7c82-4db2-9ff2-92f7689e4055",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/14ACDFFDE848F73D311D13620F094FA1541350AEF2A108496F220D641894560E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/368/summary-dismissal",
+    "setCode": "INR",
+    "collectorNumber": "368",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "即時却下"
+    ],
+    "enNames": [
+      "Summary Dismissal"
+    ],
+    "scryfallName": "Summary Dismissal",
+    "oracleId": "f69d65e0-4d8a-4e27-b4dd-dd8c50acb8eb",
+    "scryfallId": "0832d006-638a-4047-94be-41ecd70fef22",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/EBB607C5046F7D8EBCD5AC0777AA6D20B3967B944D80C80203E76ADFDACD1603.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/369/think-twice",
+    "setCode": "INR",
+    "collectorNumber": "369",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "熟慮"
+    ],
+    "enNames": [
+      "Think Twice"
+    ],
+    "scryfallName": "Think Twice",
+    "oracleId": "fa85c5a2-8e83-4624-a35a-a0bbf17ecbb4",
+    "scryfallId": "bdeaa858-14b4-4f51-902f-c8d50b9c46fb",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3CDD6C4B5273CD73A18CE3AB05320166ADD690CDA4AE8CA038F7F197B859EEC3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/370/archghoul-of-thraben",
+    "setCode": "INR",
+    "collectorNumber": "370",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "スレイベンの大グール"
+    ],
+    "enNames": [
+      "Archghoul of Thraben"
+    ],
+    "scryfallName": "Archghoul of Thraben",
+    "oracleId": "575ffeb4-6d12-4f69-bcc9-15db325daac1",
+    "scryfallId": "88bbc8f7-02f8-45c3-b350-f1c63870106b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/C824ACBA7D6A9A3B5042EBEC849676023A8DF62A30B2BDE14AA0A39F496E3B4C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/371/asylum-visitor",
+    "setCode": "INR",
+    "collectorNumber": "371",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "精神病棟の訪問者"
+    ],
+    "enNames": [
+      "Asylum Visitor"
+    ],
+    "scryfallName": "Asylum Visitor",
+    "oracleId": "870deab4-8570-40e9-aeda-ac3726cebb84",
+    "scryfallId": "84c54ecc-7050-434c-8cbc-fb59d63c5d69",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/66C58E0336F80393AC109306EA72B25629B88320695CFC214B4F7F327FA96E0E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/372/blood-artist",
+    "setCode": "INR",
+    "collectorNumber": "372",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血の芸術家"
+    ],
+    "enNames": [
+      "Blood Artist"
+    ],
+    "scryfallName": "Blood Artist",
+    "oracleId": "310f141c-7f37-4729-aed6-dd9c09db448d",
+    "scryfallId": "7752646a-463d-4fdd-8754-e41ef8107108",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/44096DD4D1CF8907E8380BC9D9368171FE5C7177C93EBAE958E9A6B96184B807.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/373/butcher-ghoul",
+    "setCode": "INR",
+    "collectorNumber": "373",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "グールの解体人"
+    ],
+    "enNames": [
+      "Butcher Ghoul"
+    ],
+    "scryfallName": "Butcher Ghoul",
+    "oracleId": "28caeed4-c175-469f-8d8e-f45bc0a51a1c",
+    "scryfallId": "b674cbb2-6a45-4dcf-9e2e-db2b5222929e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/14C598DB3BCA5F339E5125AB603E9B63E15C4EF00DB86983991608A3D3A15A39.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/374/captivating-vampire",
+    "setCode": "INR",
+    "collectorNumber": "374",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "蠱惑的な吸血鬼"
+    ],
+    "enNames": [
+      "Captivating Vampire"
+    ],
+    "scryfallName": "Captivating Vampire",
+    "oracleId": "acd382ee-94fb-4a29-b14e-c2a3c6dde7e0",
+    "scryfallId": "ba5ba14e-e990-4d1b-a903-baa7a085d69c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/002984E037FFAC04C98162CD3429ED0F22875E9E6D714DE7B7EBB61464661E8A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/375/collective-brutality",
+    "setCode": "INR",
+    "collectorNumber": "375",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "集団的蛮行"
+    ],
+    "enNames": [
+      "Collective Brutality"
+    ],
+    "scryfallName": "Collective Brutality",
+    "oracleId": "22a78443-db21-4656-b38a-e3e3186fd94b",
+    "scryfallId": "1abbae29-b862-4129-bf1e-d2d218206e80",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B731CF32F73510793E6172FA61BB4960A6DB5458F6C0660945790D9D3EE3759F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/376/crawl-from-the-cellar",
+    "setCode": "INR",
+    "collectorNumber": "376",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "地下室からの這い上がり"
+    ],
+    "enNames": [
+      "Crawl from the Cellar"
+    ],
+    "scryfallName": "Crawl from the Cellar",
+    "oracleId": "16c99713-f19e-4b25-9b03-6a8d8203adfe",
+    "scryfallId": "723d39c7-a296-4c85-94b3-1f0b3aa20bf5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/75BEA3839E8C8C4E42BDB8BEE063DBB3A5FA70F864F57E802D69482D48AA1CF8.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/377/demonic-taskmaster",
+    "setCode": "INR",
+    "collectorNumber": "377",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "悪魔の監督官"
+    ],
+    "enNames": [
+      "Demonic Taskmaster"
+    ],
+    "scryfallName": "Demonic Taskmaster",
+    "oracleId": "162e45f5-edb8-4a13-acdc-8980ce5ba8ac",
+    "scryfallId": "2ebe50a3-0c79-4484-81fb-361a8a0041b9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2AB000A4B3F9273575EFD3E55C50F9DED9C4C9FDE66DDD18225C9DAFBED9592A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/378/ghoulish-procession",
+    "setCode": "INR",
+    "collectorNumber": "378",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "グールの行進"
+    ],
+    "enNames": [
+      "Ghoulish Procession"
+    ],
+    "scryfallName": "Ghoulish Procession",
+    "oracleId": "39e20898-cf01-48dc-8972-7ac500c3fa79",
+    "scryfallId": "387abaa4-88e5-4eff-802e-2f842127b94f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5A1D10F85B5EE610A578D27C850CB9A24A4F982F3D6C04D9259D4E297F824AF3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/379/gisas-bidding",
+    "setCode": "INR",
+    "collectorNumber": "379",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ギサの召集"
+    ],
+    "enNames": [
+      "Gisa's Bidding"
+    ],
+    "scryfallName": "Gisa's Bidding",
+    "oracleId": "0abc993b-18c7-4bb8-aa58-0d06a41cb48f",
+    "scryfallId": "6eda8787-8f57-4894-a911-a91f92812062",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1CA9599F28329A0A7EEB9FEDFD9DBB280E26A77505783324476BA6CE3279C9F6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/380/gravecrawler",
+    "setCode": "INR",
+    "collectorNumber": "380",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "墓所這い"
+    ],
+    "enNames": [
+      "Gravecrawler"
+    ],
+    "scryfallName": "Gravecrawler",
+    "oracleId": "09ff28b1-b6c9-48e6-b12e-2f0e644f709f",
+    "scryfallId": "af50a9a4-a03e-4217-abcc-07c0e5e0f5ef",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2FBA720553FB3174BA2D954BCB2562576AB1A966733D15EBA55D33BF9A2B313C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/381/griselbrand",
+    "setCode": "INR",
+    "collectorNumber": "381",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "グリセルブランド"
+    ],
+    "enNames": [
+      "Griselbrand"
+    ],
+    "scryfallName": "Griselbrand",
+    "oracleId": "f759d112-76db-4091-a22b-b9f19ab6fa5f",
+    "scryfallId": "d06b486e-14c5-4368-b4e6-7b942f400b25",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A7199C3504B4647B1B3AF7C5EE19CBA3E9A513721E8965F41C6AA7B21076A425.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/382/haunted-dead",
+    "setCode": "INR",
+    "collectorNumber": "382",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "憑依された死体"
+    ],
+    "enNames": [
+      "Haunted Dead"
+    ],
+    "scryfallName": "Haunted Dead",
+    "oracleId": "03259490-a789-4f96-8c5b-b410425bdd02",
+    "scryfallId": "db15f7e6-a4fa-4dd5-b072-37fc213c99d0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0C9E0B9C0C5F6FDB059CF8DBD563EC76883A2D82C91328954D3860019893B6B4.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/383/heartless-summoning",
+    "setCode": "INR",
+    "collectorNumber": "383",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "心なき召喚"
+    ],
+    "enNames": [
+      "Heartless Summoning"
+    ],
+    "scryfallName": "Heartless Summoning",
+    "oracleId": "fa1be67e-a07e-42ce-88be-446acd643dc6",
+    "scryfallId": "fbac3bc3-e4b7-4320-b7b9-eaebc9cf829e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5A445DEC342080AD991F383E5449C0D87AB3D2A428E7B513A0CADC0BF33BDF51.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/384/indulgent-aristocrat",
+    "setCode": "INR",
+    "collectorNumber": "384",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "甘やかす貴種"
+    ],
+    "enNames": [
+      "Indulgent Aristocrat"
+    ],
+    "scryfallName": "Indulgent Aristocrat",
+    "oracleId": "c7054a2d-2e7b-4487-8fc3-f6a47a716fd3",
+    "scryfallId": "fc9ea34e-0a89-42e7-a1b2-575c201a837b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A1FF112EF8E1EA91CC9180D01C6B81FC905B6BD994C945F7BD2DD141EAEAEDF2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/385/infernal-grasp",
+    "setCode": "INR",
+    "collectorNumber": "385",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "冥府の掌握"
+    ],
+    "enNames": [
+      "Infernal Grasp"
+    ],
+    "scryfallName": "Infernal Grasp",
+    "oracleId": "94f0a572-e91c-4b56-a5d1-6cbbeabd210d",
+    "scryfallId": "76f301d0-5b0f-469a-a2fc-2928da99b561",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2C56BA7F49E4D3A6C2B8A7622C3590ED5B5C17FE48F39453BE0E0A214E4EFC3A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/386/killing-wave",
+    "setCode": "INR",
+    "collectorNumber": "386",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "殺戮の波"
+    ],
+    "enNames": [
+      "Killing Wave"
+    ],
+    "scryfallName": "Killing Wave",
+    "oracleId": "69d6b906-5461-4eba-8667-dbb8c0ce3fcb",
+    "scryfallId": "b7395d55-9457-42b2-ae9b-858708f98db8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9F88D8C02839BF208393F3ECE743C2A6BACEEFE8B954613AAFC28DE81CA50EB5.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/387/the-meathook-massacre",
+    "setCode": "INR",
+    "collectorNumber": "387",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "食肉鉤虐殺事件"
+    ],
+    "enNames": [
+      "The Meathook Massacre"
+    ],
+    "scryfallName": "The Meathook Massacre",
+    "oracleId": "127de52b-df75-4342-95a0-20d84c5bf916",
+    "scryfallId": "09dbe391-a817-4347-986f-13849746db56",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8501DF8AF9099641EA504A86F4F730410CBCA384CD6939A42FC328951F0C2AFD.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/388/morbid-opportunist",
+    "setCode": "INR",
+    "collectorNumber": "388",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "病的な日和見主義者"
+    ],
+    "enNames": [
+      "Morbid Opportunist"
+    ],
+    "scryfallName": "Morbid Opportunist",
+    "oracleId": "322f44f0-e6da-4ee0-b474-e7d5e9a461c5",
+    "scryfallId": "71b59dbb-c9f9-4f28-9caf-fc836dfe67cd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/07D9FDFB27F0F9EE5F3EFBCF8E9B264A2183698E93DE5BC57758CFFD9877985A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/389/sever-the-bloodline",
+    "setCode": "INR",
+    "collectorNumber": "389",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血統の切断"
+    ],
+    "enNames": [
+      "Sever the Bloodline"
+    ],
+    "scryfallName": "Sever the Bloodline",
+    "oracleId": "b9019332-2f02-48d9-be0a-a2b41b79e136",
+    "scryfallId": "a4aeabdf-b429-465c-8858-91aa526cdf2b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/924F9AD0CC73251E5DF555EE0B588FCDB20E914F808465D017A0B9C1D4019266.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/390/tragic-slip",
+    "setCode": "INR",
+    "collectorNumber": "390",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "悲劇的な過ち"
+    ],
+    "enNames": [
+      "Tragic Slip"
+    ],
+    "scryfallName": "Tragic Slip",
+    "oracleId": "fa6e2a47-a8cb-4224-ae3e-f61c90477285",
+    "scryfallId": "208c30b7-d6aa-4219-87f1-9da14b6e1b5c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/56079BBA12DC09469EDB99D2758527B07260612A9961F904FDC7BAD583A05E59.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/391/triskaidekaphobia",
+    "setCode": "INR",
+    "collectorNumber": "391",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "十三恐怖症"
+    ],
+    "enNames": [
+      "Triskaidekaphobia"
+    ],
+    "scryfallName": "Triskaidekaphobia",
+    "oracleId": "d5b131c7-29d4-4745-95e3-70bdf9bf54b3",
+    "scryfallId": "09341ffa-f796-4810-8d46-6d2627e87bce",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6C94ECF7B2AB08AB0CE91CC33BF450745EA467BED2F0B24452C6C9B8834071D5.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/392/village-rites",
+    "setCode": "INR",
+    "collectorNumber": "392",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "村の儀式"
+    ],
+    "enNames": [
+      "Village Rites"
+    ],
+    "scryfallName": "Village Rites",
+    "oracleId": "365548fb-5acc-4a8a-b20b-26d28b7d029f",
+    "scryfallId": "58fc8aca-9408-4ea4-9360-042cfe5da1f9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/AC08DCFB69AA13FB49BE16E580EC046B23EF12CD4B12907338A18C78027708F7.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/393/alchemists-greeting",
+    "setCode": "INR",
+    "collectorNumber": "393",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "錬金術師の挨拶"
+    ],
+    "enNames": [
+      "Alchemist's Greeting"
+    ],
+    "scryfallName": "Alchemist's Greeting",
+    "oracleId": "9aaf0df7-5e2d-4f49-a8cb-66523be15ad6",
+    "scryfallId": "79ab381f-9392-4f39-8c63-a12eb60b00a5",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/40FEA5BE37D7B428F93F28B175D7B49A53C47094511709570AA5143B98E9C63F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/394/ancestral-anger",
+    "setCode": "INR",
+    "collectorNumber": "394",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "祖先の怒り"
+    ],
+    "enNames": [
+      "Ancestral Anger"
+    ],
+    "scryfallName": "Ancestral Anger",
+    "oracleId": "e0828e8d-f01f-4088-9123-6d923ddb3242",
+    "scryfallId": "b1133ebf-bded-4578-a1a4-9092d4546430",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9C4A17AFD53BB54207AC62580E48B6A7F9C9F0A5773F38B7D71E5B4DD5F439A1.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/395/blood-mist",
+    "setCode": "INR",
+    "collectorNumber": "395",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血の霧"
+    ],
+    "enNames": [
+      "Blood Mist"
+    ],
+    "scryfallName": "Blood Mist",
+    "oracleId": "22188333-69b6-4685-b96b-b8a102ad5531",
+    "scryfallId": "a37e66ce-6044-4a41-8e5b-eb5dbf42e9f4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E75124D75F76E482A427BA7F0510E015477D7D4E28C2B9520A8F0C0608E1855C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/396/borrowed-hostility",
+    "setCode": "INR",
+    "collectorNumber": "396",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "敵意借用"
+    ],
+    "enNames": [
+      "Borrowed Hostility"
+    ],
+    "scryfallName": "Borrowed Hostility",
+    "oracleId": "b45fc33b-0658-4fe1-89da-54a07a12ebd4",
+    "scryfallId": "a3684fcb-6fb0-40b0-ac43-11f664868a5c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/EBB9697DD34DE8DE101AB56B7094B0A8ABD5BE0EC8C714F0974606A37241FE91.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/397/burning-vengeance",
+    "setCode": "INR",
+    "collectorNumber": "397",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "燃え立つ復讐"
+    ],
+    "enNames": [
+      "Burning Vengeance"
+    ],
+    "scryfallName": "Burning Vengeance",
+    "oracleId": "ef1fb174-9a34-43d0-8caf-9c1938147a12",
+    "scryfallId": "43905646-bec5-4bff-b9b2-150817c5930b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1191581E95A8F392DD63C484BFB51BF0BB6D53600247A8258C179191BA46DEEF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/398/lightning-axe",
+    "setCode": "INR",
+    "collectorNumber": "398",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "稲妻の斧"
+    ],
+    "enNames": [
+      "Lightning Axe"
+    ],
+    "scryfallName": "Lightning Axe",
+    "oracleId": "81b90905-fbc0-426a-a084-c3300533abb4",
+    "scryfallId": "d2e9d9e1-8b4e-4e72-aa3a-05b81cce6c6c",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0E75841BF7FD3A591A59DF5231C1E5F05F4F1E76A7B6830BA51986F6825909EE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/399/lightning-mauler",
+    "setCode": "INR",
+    "collectorNumber": "399",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "稲妻のやっかいもの"
+    ],
+    "enNames": [
+      "Lightning Mauler"
+    ],
+    "scryfallName": "Lightning Mauler",
+    "oracleId": "6c5664b1-fbb5-477e-80fd-cf2285014a10",
+    "scryfallId": "959a0170-7949-4e4a-937d-0ae732c10062",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/86CFA4DEA2DB873B763D6A89AB52E0136CD1DBC85AFB0C5995FC5ABA4AC2EEAA.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/400/mass-hysteria",
+    "setCode": "INR",
+    "collectorNumber": "400",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "集団恐慌"
+    ],
+    "enNames": [
+      "Mass Hysteria"
+    ],
+    "scryfallName": "Mass Hysteria",
+    "oracleId": "4500131b-7417-4f30-a1b0-97d51b2e6458",
+    "scryfallId": "291760e5-569d-486d-ae5e-4096ec99b5cf",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/76E2BB547EBE2DAEC9AA704D7998745222B5EA9CBD5F17F99FDD0ED3DA86D363.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/401/seize-the-storm",
+    "setCode": "INR",
+    "collectorNumber": "401",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "嵐の捕縛"
+    ],
+    "enNames": [
+      "Seize the Storm"
+    ],
+    "scryfallName": "Seize the Storm",
+    "oracleId": "d3455e93-3a05-42db-945d-c4c85f4ac827",
+    "scryfallId": "217201eb-3340-4aa2-8d38-5d9ff2997b39",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E905104AD046682E4A7474AEDEA3C3C8F2B9CBB45C5F3AA01C5409AB8676616A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/402/stromkirk-occultist",
+    "setCode": "INR",
+    "collectorNumber": "402",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "流城の密教信者"
+    ],
+    "enNames": [
+      "Stromkirk Occultist"
+    ],
+    "scryfallName": "Stromkirk Occultist",
+    "oracleId": "3bdd140b-1406-4d07-8f35-78f2ba92de64",
+    "scryfallId": "844a4c16-b17c-48ed-a80a-782a3c119db9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1DE2E215F24C38AE88E080384C4142C2BAE9E5DE7A12CC8BA2E85D5478A82060.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/403/thermo-alchemist",
+    "setCode": "INR",
+    "collectorNumber": "403",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "熱錬金術師"
+    ],
+    "enNames": [
+      "Thermo-Alchemist"
+    ],
+    "scryfallName": "Thermo-Alchemist",
+    "oracleId": "228fbae1-423e-461d-b8c3-55786938a3cb",
+    "scryfallId": "550d4e71-2f3c-49bf-acb7-de833c319514",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/799DFCF29E35479E0920AEDEB798E389854200BB3DA0D0DF5B09338F5FD7A678.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/404/through-the-breach",
+    "setCode": "INR",
+    "collectorNumber": "404",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "裂け目の突破"
+    ],
+    "enNames": [
+      "Through the Breach"
+    ],
+    "scryfallName": "Through the Breach",
+    "oracleId": "c207aaee-0b67-4520-ad02-2c289228be2a",
+    "scryfallId": "353d4e98-56ef-4f83-98e6-6e63b35edcdc",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/19C9BF26A17F7C001833E8D67BD1D1986A0AEF67AEB79B74642B8E53000546D2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/405/voldaren-epicure",
+    "setCode": "INR",
+    "collectorNumber": "405",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ヴォルダーレンの美食家"
+    ],
+    "enNames": [
+      "Voldaren Epicure"
+    ],
+    "scryfallName": "Voldaren Epicure",
+    "oracleId": "cef82674-1f61-407b-801b-a76a3803e598",
+    "scryfallId": "1cd8c532-132d-4291-b111-8f1ff6064bf6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/871835C1A68955DFC1C256737596B49EE865C3D8A08372DE6FCBCDA45F70BB92.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/406/abundant-growth",
+    "setCode": "INR",
+    "collectorNumber": "406",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "豊かな成長"
+    ],
+    "enNames": [
+      "Abundant Growth"
+    ],
+    "scryfallName": "Abundant Growth",
+    "oracleId": "947a2665-2f4d-4193-8768-118f85334549",
+    "scryfallId": "c0c01b50-5b9b-4d53-ae74-ec1236a64b2b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/28F428827DE5350382E67A36AC3523CC33DCBDC353AAD9CD2C9B39CD5D33E422.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/407/bramble-wurm",
+    "setCode": "INR",
+    "collectorNumber": "407",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "棘茨のワーム"
+    ],
+    "enNames": [
+      "Bramble Wurm"
+    ],
+    "scryfallName": "Bramble Wurm",
+    "oracleId": "db4f67a9-6b47-4abe-9367-718da9e0609e",
+    "scryfallId": "d4b68ba9-a4e7-4de0-ae44-260f6c518033",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9A1D428BE8EC9794486EC22969A7B46F38E60532588218BE5613B31110BD8A43.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/408/cryptolith-rite",
+    "setCode": "INR",
+    "collectorNumber": "408",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "謎の石の儀式"
+    ],
+    "enNames": [
+      "Cryptolith Rite"
+    ],
+    "scryfallName": "Cryptolith Rite",
+    "oracleId": "043f869d-b11c-4c0d-9591-2bf0df7bde55",
+    "scryfallId": "3d6e6f2c-30ad-4d7f-ab47-1bcfcaf10da0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/29B177B2C3D84E178A6EDD21D568FE2ABAA1451B3131029741DCC307CDA98E66.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/409/cultivator-colossus",
+    "setCode": "INR",
+    "collectorNumber": "409",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "耕作する巨躯"
+    ],
+    "enNames": [
+      "Cultivator Colossus"
+    ],
+    "scryfallName": "Cultivator Colossus",
+    "oracleId": "4d8505d3-c8a1-4850-95d4-5ddb8ad49770",
+    "scryfallId": "dc53d8e1-e8c9-4b1f-8617-59f515508415",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/01E3C469DBCC208E7655EADA826AB56F4FD370927E51D4FE832603203E2038EC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/410/eldritch-evolution",
+    "setCode": "INR",
+    "collectorNumber": "410",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "異界の進化"
+    ],
+    "enNames": [
+      "Eldritch Evolution"
+    ],
+    "scryfallName": "Eldritch Evolution",
+    "oracleId": "0f77c0c9-4dc4-489a-b547-e93287c4d1a5",
+    "scryfallId": "b6ffb44b-20f0-4a08-9030-0160bd5ec544",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/20E91BF3AD91ECCA9F99AE83FC3C00A54F2C7FE466E2DAFE28E865B9517C359B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/411/ghoultree",
+    "setCode": "INR",
+    "collectorNumber": "411",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "グール樹"
+    ],
+    "enNames": [
+      "Ghoultree"
+    ],
+    "scryfallName": "Ghoultree",
+    "oracleId": "5f2628e3-e29a-4d77-bc27-6e1ce240d192",
+    "scryfallId": "d3d93765-3161-4a6b-8495-4fb6cb806310",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B710FF44864DCADE83C2A2A8A5CC2C96A1953CD7981771ED0D8067A79624DBE7.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/412/grapple-with-the-past",
+    "setCode": "INR",
+    "collectorNumber": "412",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "過去との取り組み"
+    ],
+    "enNames": [
+      "Grapple with the Past"
+    ],
+    "scryfallName": "Grapple with the Past",
+    "oracleId": "d14c633d-977a-4f78-85c2-88582b3c3670",
+    "scryfallId": "eee02fa9-10a2-4fed-b825-612c52bed9e6",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/09B8931723C37E3C878FA64FBEAA582D757D83E6D490F9CAC90148F2AD5B4D22.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/413/hamlet-captain",
+    "setCode": "INR",
+    "collectorNumber": "413",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "小村の隊長"
+    ],
+    "enNames": [
+      "Hamlet Captain"
+    ],
+    "scryfallName": "Hamlet Captain",
+    "oracleId": "1a60dc0f-e387-4d28-8ff0-c3f1883d0c5d",
+    "scryfallId": "a313e62d-a341-4c34-8e68-f7577527b846",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2B4FB430BB134D5D8D7F077701F1EC2ADE79CED74A200C6FA872A7612C870BC3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/414/lumberknot",
+    "setCode": "INR",
+    "collectorNumber": "414",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "もつれ樹"
+    ],
+    "enNames": [
+      "Lumberknot"
+    ],
+    "scryfallName": "Lumberknot",
+    "oracleId": "6a9d6f32-c4a6-41ea-8188-235ea064dc53",
+    "scryfallId": "05024abf-7528-4ae7-9df5-b2ab841e9912",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E6651C9E63F95E1B55C5A4566BDB0E9E974C6486C837E0FB7BC8A6B9D3E3538D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/415/noose-constrictor",
+    "setCode": "INR",
+    "collectorNumber": "415",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "首絞め"
+    ],
+    "enNames": [
+      "Noose Constrictor"
+    ],
+    "scryfallName": "Noose Constrictor",
+    "oracleId": "fb1d521f-cb64-4b87-b3f4-a74e91a60349",
+    "scryfallId": "cdaa4fb2-8239-42df-8424-fa67e66c275b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0020B004559E52E7103D1774661C64715D91E1D61865E77A361AC4B513F44220.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/416/pack-guardian",
+    "setCode": "INR",
+    "collectorNumber": "416",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "群れの守護獣"
+    ],
+    "enNames": [
+      "Pack Guardian"
+    ],
+    "scryfallName": "Pack Guardian",
+    "oracleId": "61ad6bd2-c079-44e7-a1d9-8089f086ec69",
+    "scryfallId": "7a40a06d-83ad-47d8-81ff-fbeafd92eafe",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A4CC6E896E79A2E173E8E08506B8A75F455487CC9118B463105FC91A3739C43D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/417/second-harvest",
+    "setCode": "INR",
+    "collectorNumber": "417",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "再度の収穫"
+    ],
+    "enNames": [
+      "Second Harvest"
+    ],
+    "scryfallName": "Second Harvest",
+    "oracleId": "61a6341e-0d36-44b6-8026-9c87c8ef61cb",
+    "scryfallId": "a1ed6d4f-9c1b-4007-899a-e2209996dd0d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E792713FC05EA2AA53F30BEEC5C7D76579DA17B190719F0FF6B72B2751637190.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/418/somberwald-sage",
+    "setCode": "INR",
+    "collectorNumber": "418",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ソンバーワルドの賢者"
+    ],
+    "enNames": [
+      "Somberwald Sage"
+    ],
+    "scryfallName": "Somberwald Sage",
+    "oracleId": "f249db15-09fa-4a1c-9461-9ae803c219b6",
+    "scryfallId": "76c27566-a1a0-4a45-a5ed-34da78388667",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1EF100D4AEA03B8F615E8525DFA9375E46A3CCA858D65CD489A88E3A4C602916.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/419/spider-spawning",
+    "setCode": "INR",
+    "collectorNumber": "419",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "蜘蛛の発生"
+    ],
+    "enNames": [
+      "Spider Spawning"
+    ],
+    "scryfallName": "Spider Spawning",
+    "oracleId": "da113cc9-bb2b-4af4-9c43-32c165b87363",
+    "scryfallId": "5ac28be3-d8a6-40ba-b84c-a3aa220446d8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/404B9C2ACC52BF9A58A94271A93EDADC74CDDC33524ECF46F6186A2E61835A6B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/420/splinterfright",
+    "setCode": "INR",
+    "collectorNumber": "420",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "裂け木の恐怖"
+    ],
+    "enNames": [
+      "Splinterfright"
+    ],
+    "scryfallName": "Splinterfright",
+    "oracleId": "e54c6fa9-59ca-47dc-9354-91681228371e",
+    "scryfallId": "5b37bc9f-7c7b-4d8a-8411-8440138cccea",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2C54FB722110305457A4633F75CF2953AC13C81255CB0697FE5850C9C3F4AF79.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/421/travel-preparations",
+    "setCode": "INR",
+    "collectorNumber": "421",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "旅の準備"
+    ],
+    "enNames": [
+      "Travel Preparations"
+    ],
+    "scryfallName": "Travel Preparations",
+    "oracleId": "8432729e-5fd4-4661-8b79-e41b1d03eb7b",
+    "scryfallId": "c50f4dd3-8f90-4402-be4e-a773aa472481",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/418FE0B3E6683B74D5C8C9BB2E4EDC655A026FFE57BF8DCC2603F4AA6F7024BD.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/422/traverse-the-ulvenwald",
+    "setCode": "INR",
+    "collectorNumber": "422",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ウルヴェンワルド横断"
+    ],
+    "enNames": [
+      "Traverse the Ulvenwald"
+    ],
+    "scryfallName": "Traverse the Ulvenwald",
+    "oracleId": "c9dd2bf5-32e0-47f7-9a49-501c262d745b",
+    "scryfallId": "19b788c4-3964-48c1-bf29-54058c9212ba",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7C113468F46296AA44D353E0E24D25F4034F538AD69357D046DEE3EDEC088D28.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/423/ulvenwald-mysteries",
+    "setCode": "INR",
+    "collectorNumber": "423",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ウルヴェンワルドの謎"
+    ],
+    "enNames": [
+      "Ulvenwald Mysteries"
+    ],
+    "scryfallName": "Ulvenwald Mysteries",
+    "oracleId": "6588ea9a-658f-40d9-a64b-3a418ab81183",
+    "scryfallId": "88a7bf3a-9c87-4937-a6e1-dfbc589c8e35",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/4D14703CC283F31D1A763DD5EF8482DA4624A46C9CFA8C548C9BE22937F33922.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/424/wild-hunger",
+    "setCode": "INR",
+    "collectorNumber": "424",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "野生の飢え"
+    ],
+    "enNames": [
+      "Wild Hunger"
+    ],
+    "scryfallName": "Wild Hunger",
+    "oracleId": "9d250088-d5f2-40ed-bdb7-a6decce0fb67",
+    "scryfallId": "08d0eae1-05c8-4fa7-a82e-8096119b7aab",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/03486B7AFF6D4E8AFBD2CE00A4BA17AB3FD0D1A51659C556F87DE78F621E87AD.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/425/young-wolf",
+    "setCode": "INR",
+    "collectorNumber": "425",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "若き狼"
+    ],
+    "enNames": [
+      "Young Wolf"
+    ],
+    "scryfallName": "Young Wolf",
+    "oracleId": "8b492764-10b6-4506-be11-22daa9220a91",
+    "scryfallId": "490bec65-fe8e-427c-a97b-c904bffbc637",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/44741FA62C230458D056D243126C844CEEB9386302BCBE0B4C5193F975D04C5A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/426/bladestitched-skaab",
+    "setCode": "INR",
+    "collectorNumber": "426",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "縫込み刃のスカーブ"
+    ],
+    "enNames": [
+      "Bladestitched Skaab"
+    ],
+    "scryfallName": "Bladestitched Skaab",
+    "oracleId": "d72b8254-3df8-431b-955a-ec2aea493e2b",
+    "scryfallId": "3bda5cf5-309c-480d-8fa3-75c66480304a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2A80E04A41532016498365434755CF45984428CF207C9D1FF30D06DC8827308B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/427/bloodtithe-harvester",
+    "setCode": "INR",
+    "collectorNumber": "427",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "税血の収穫者"
+    ],
+    "enNames": [
+      "Bloodtithe Harvester"
+    ],
+    "scryfallName": "Bloodtithe Harvester",
+    "oracleId": "419a8ab2-cff6-4811-a559-8791c9bb3d8e",
+    "scryfallId": "5d0fb1bd-5020-45b7-8046-c586e3056058",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/CB3A008F91586492DF98D1AB12B2532011B59552F2EC5DD20B4040C71634D2E6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/428/edgar-markov",
+    "setCode": "INR",
+    "collectorNumber": "428",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "エドガー・マルコフ"
+    ],
+    "enNames": [
+      "Edgar Markov"
+    ],
+    "scryfallName": "Edgar Markov",
+    "oracleId": "41e2790d-49f5-4e98-b8d9-04179f47f13a",
+    "scryfallId": "9a3c8eb0-7a55-4897-8324-f3d08c707c4d",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6FDF4C275ECC88190BC668C388CC8912712DAAD474CD24454440D9B91C999C64.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/429/fleshtaker",
+    "setCode": "INR",
+    "collectorNumber": "429",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "肉削ぎ屋"
+    ],
+    "enNames": [
+      "Fleshtaker"
+    ],
+    "scryfallName": "Fleshtaker",
+    "oracleId": "14d5fdb3-14a3-461d-8515-a520c2c9e666",
+    "scryfallId": "94c73e3f-00d5-4ed9-bb28-67ae5851528b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/B47147121EB1DCA784EACC4C204D22AA05F7D21A48867C62E7B4B2461D8AC6E5.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/430/galvanic-iteration",
+    "setCode": "INR",
+    "collectorNumber": "430",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "感電の反復"
+    ],
+    "enNames": [
+      "Galvanic Iteration"
+    ],
+    "scryfallName": "Galvanic Iteration",
+    "oracleId": "c51ed6e3-813b-49c4-b1de-7f92a77f8f6e",
+    "scryfallId": "572e5519-86df-4fba-951a-3c0616d20838",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D401274293212A3B5F73AEC35EC4A4287C01CDFF91243FB5546AB6BC764F6173.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/431/the-gitrog-monster",
+    "setCode": "INR",
+    "collectorNumber": "431",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ギトラグの怪物"
+    ],
+    "enNames": [
+      "The Gitrog Monster"
+    ],
+    "scryfallName": "The Gitrog Monster",
+    "oracleId": "a5e54d2b-aad8-4ddd-af4b-13668913762b",
+    "scryfallId": "8d096941-2de7-4654-bb00-e877b75b678f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D24DCB3E3ACC0D517D5D6BA612C8A2EE9364DE4469A79AD274BB1577F96189EF.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/432/join-the-dance",
+    "setCode": "INR",
+    "collectorNumber": "432",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "踊りへの参加"
+    ],
+    "enNames": [
+      "Join the Dance"
+    ],
+    "scryfallName": "Join the Dance",
+    "oracleId": "d8fc015c-7e6d-441d-bbeb-98ca74b21314",
+    "scryfallId": "7fed20c5-e325-4185-a7f1-ca27658201fa",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D1ED48BF3DE68DD37ECD2D774E7B9018D1E3A90F265338BB0C07944A7CD29AA2.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/433/liesa-forgotten-archangel",
+    "setCode": "INR",
+    "collectorNumber": "433",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "忘れられた大天使、リーサ"
+    ],
+    "enNames": [
+      "Liesa, Forgotten Archangel"
+    ],
+    "scryfallName": "Liesa, Forgotten Archangel",
+    "oracleId": "efcaadbe-24e3-4dfc-b08c-a910f003d427",
+    "scryfallId": "32efdf6a-ad05-479c-b0dd-ab326a51ed29",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3F6ED6EF75096E242A87BA9CC9F9AD17CD99BF61948CC01A3CEA1E203FA459F0.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/434/sigarda-host-of-herons",
+    "setCode": "INR",
+    "collectorNumber": "434",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "鷺群れのシガルダ"
+    ],
+    "enNames": [
+      "Sigarda, Host of Herons"
+    ],
+    "scryfallName": "Sigarda, Host of Herons",
+    "oracleId": "e55104e2-4900-48de-b288-d3e6abd5e09e",
+    "scryfallId": "6dc3b172-9724-4d8f-9aa0-b84524989db4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/17E5F88735F174430823ED56F296E8BF7332F58E9906F642878FCAE929D27B58.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/435/spell-queller",
+    "setCode": "INR",
+    "collectorNumber": "435",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "呪文捕らえ"
+    ],
+    "enNames": [
+      "Spell Queller"
+    ],
+    "scryfallName": "Spell Queller",
+    "oracleId": "135135f2-1643-40db-91f2-bb7b956d212c",
+    "scryfallId": "2b46a6c6-26d0-4ccb-84c9-2702f1a0f65b",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/60977CE1C3B3F9ACA16489460611EAB025E75467B62AA1D27B01540CAACD8853.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/436/vilespawn-spider",
+    "setCode": "INR",
+    "collectorNumber": "436",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "堕落産みの蜘蛛"
+    ],
+    "enNames": [
+      "Vilespawn Spider"
+    ],
+    "scryfallName": "Vilespawn Spider",
+    "oracleId": "3e969073-76cc-4a2c-9abd-3a4094488fe5",
+    "scryfallId": "6c107fd7-2e8b-4004-8064-f8d42e8dc7c0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/AE814EE1763CBBE717EEA821A745D51B81E382135EACD48366DA8D4E6C6B0F4D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/437/wandering-mind",
+    "setCode": "INR",
+    "collectorNumber": "437",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "さまよう心"
+    ],
+    "enNames": [
+      "Wandering Mind"
+    ],
+    "scryfallName": "Wandering Mind",
+    "oracleId": "0fa886c2-9b58-4368-b2d0-e619c62a554f",
+    "scryfallId": "40d455e3-0ba7-47b4-8809-c837e2f8bb86",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3D0F2F291CAC41EDB52AF83226039EE2F72C78C7BA343CB561C522F658001AAE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/438/angels-tomb",
+    "setCode": "INR",
+    "collectorNumber": "438",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "天使の墳墓"
+    ],
+    "enNames": [
+      "Angel's Tomb"
+    ],
+    "scryfallName": "Angel's Tomb",
+    "oracleId": "de3ed52e-7cc2-49ea-96d9-4254aac46168",
+    "scryfallId": "1cd1b38a-a549-4572-b848-0c4e5d6c3db8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FFC04CDF4F074DBC6CEC1527AFE4AEEAA0C9928D4B20DC80943E2235D77C4C40.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/439/boarded-window",
+    "setCode": "INR",
+    "collectorNumber": "439",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "板塞ぎの窓"
+    ],
+    "enNames": [
+      "Boarded Window"
+    ],
+    "scryfallName": "Boarded Window",
+    "oracleId": "3e159175-78e5-40df-8fe9-e694938e7222",
+    "scryfallId": "9527ae28-341a-402d-bbf2-96d9cdb7fcd4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/86A5059296C2CE97FC5C4EA95B58C806188E391785E7822D104EE867E4967FDE.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/440/butchers-cleaver",
+    "setCode": "INR",
+    "collectorNumber": "440",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "肉屋の包丁"
+    ],
+    "enNames": [
+      "Butcher's Cleaver"
+    ],
+    "scryfallName": "Butcher's Cleaver",
+    "oracleId": "5cc5be7a-cbe6-4853-bb95-0390e25b4f2b",
+    "scryfallId": "46ec4f83-5d64-4500-993f-732bbfb7ddf7",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/722BE44E887243A6192C63F6936EAC1D3935BD2F49F54AE3C402812324EB384C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/441/conjurers-closet",
+    "setCode": "INR",
+    "collectorNumber": "441",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "妖術師の衣装部屋"
+    ],
+    "enNames": [
+      "Conjurer's Closet"
+    ],
+    "scryfallName": "Conjurer's Closet",
+    "oracleId": "cd1eda60-53e4-44d0-9b2c-7a57395e291f",
+    "scryfallId": "9aca326e-ed55-4df2-a930-c9d0cf31d973",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FE5D03FCA2A7DFF6E8001AD85C5B7193BF65B461A50315AA98EDA470CBBA275B.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/442/demonmail-hauberk",
+    "setCode": "INR",
+    "collectorNumber": "442",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "悪魔の長帷子"
+    ],
+    "enNames": [
+      "Demonmail Hauberk"
+    ],
+    "scryfallName": "Demonmail Hauberk",
+    "oracleId": "dac85722-d741-4584-8b98-8ac220958a38",
+    "scryfallId": "d2045785-7a8c-4238-a081-a49908bfa844",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/79DCBD4801FB6BCFE02F5957C2FBF56A5D3EC35CD934CBBE4F77957053124943.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/443/galvanic-juggernaut",
+    "setCode": "INR",
+    "collectorNumber": "443",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "電位式巨大戦車"
+    ],
+    "enNames": [
+      "Galvanic Juggernaut"
+    ],
+    "scryfallName": "Galvanic Juggernaut",
+    "oracleId": "a3d8c0f8-ebe8-4e28-bef1-e2a45c0d86d5",
+    "scryfallId": "ee4c071b-1570-4724-8c9a-12177ecf42e9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E6FCAD75799CD1C540ED75E2D705354A0FE2800A41A757472ED346D8378BDF28.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/444/lupine-prototype",
+    "setCode": "INR",
+    "collectorNumber": "444",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "狼の試作機"
+    ],
+    "enNames": [
+      "Lupine Prototype"
+    ],
+    "scryfallName": "Lupine Prototype",
+    "oracleId": "303f91ae-1acb-4250-a4a5-71207c228dcc",
+    "scryfallId": "4e54294a-0189-4aff-bb06-3f18f9d6e032",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D2196660321B3FFCDDCD0C6E7CA042003466C96A36388D2C691747FC5F20580E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/445/metallic-mimic",
+    "setCode": "INR",
+    "collectorNumber": "445",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "金属ミミック"
+    ],
+    "enNames": [
+      "Metallic Mimic"
+    ],
+    "scryfallName": "Metallic Mimic",
+    "oracleId": "1f91297a-ec2b-4ea8-9198-aa1daac20ff8",
+    "scryfallId": "68c011c4-d61d-4fc1-acb4-65b6ac498fa9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/09C175FC1A99BDD83BA296D28A8AD4E4EE50759FBA4C32EC69B5218545EB82EC.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/446/soul-separator",
+    "setCode": "INR",
+    "collectorNumber": "446",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "魂分離機"
+    ],
+    "enNames": [
+      "Soul Separator"
+    ],
+    "scryfallName": "Soul Separator",
+    "oracleId": "f1da52a4-08a0-4427-a461-a1dc6627b98e",
+    "scryfallId": "9e1e52fe-bceb-416b-bd7f-2887f25c7b20",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/83ED0EB7203BAB8A230F472E1D4ED59F71968938A86B70E28B37C308620C4D21.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/447/wild-field-scarecrow",
+    "setCode": "INR",
+    "collectorNumber": "447",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "荒原のカカシ"
+    ],
+    "enNames": [
+      "Wild-Field Scarecrow"
+    ],
+    "scryfallName": "Wild-Field Scarecrow",
+    "oracleId": "f6a07af3-e54b-4dcb-ae2a-3dfdac386bab",
+    "scryfallId": "84a33693-16a2-41a9-9b7c-4e5deb020634",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6E91B609DAA20AD1608638A56D154166121407027903C0B69DBD3289DAD6585E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/448/ambitious-farmhand",
+    "setCode": "INR",
+    "collectorNumber": "448",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "野心的な農場労働者 // 歴戦の聖戦士"
+    ],
+    "enNames": [
+      "Ambitious Farmhand",
+      "Seasoned Cathar",
+      "Ambitious Farmhand // Seasoned Cathar"
+    ],
+    "scryfallName": "Ambitious Farmhand // Seasoned Cathar",
+    "oracleId": "b85e7ab2-6f57-4b65-8c16-034b342996f0",
+    "scryfallId": "7002f862-12fd-4038-9f89-5cbd70968737",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F680B7F737162DE9A4B8F93C3203C171166114803551A93F4CF39A7D9C9A4531.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/7A1820DE7EFB299747407F2536A596F3276B7478F5B8728764CF2814F766541C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/449/archangel-avacyn",
+    "setCode": "INR",
+    "collectorNumber": "449",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "大天使アヴァシン // 浄化の天使、アヴァシン"
+    ],
+    "enNames": [
+      "Archangel Avacyn",
+      "Avacyn, the Purifier",
+      "Archangel Avacyn // Avacyn, the Purifier"
+    ],
+    "scryfallName": "Archangel Avacyn // Avacyn, the Purifier",
+    "oracleId": "432b37a5-d32a-4b78-91ab-860aa026b7cc",
+    "scryfallId": "df325e2d-869d-49f1-bec2-630694d5ea7a",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E125C85051A01B45BF61EA76B879FD8695253EFBA64BA03CC27C50093C21D16C.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/47CDE66E8D9434EA4C6C112FD5D983637FFBD19DFCCC8547BA699F5AC80A6BE7.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/450/lunarch-veteran",
+    "setCode": "INR",
+    "collectorNumber": "450",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "月皇の古参兵 // 光明の幻影"
+    ],
+    "enNames": [
+      "Lunarch Veteran",
+      "Luminous Phantom",
+      "Lunarch Veteran // Luminous Phantom"
+    ],
+    "scryfallName": "Lunarch Veteran // Luminous Phantom",
+    "oracleId": "0761a0e7-d443-4bab-bb15-307c83d4a6a1",
+    "scryfallId": "dc2f8bd7-1cc7-4678-9ef7-58f14996bdf8",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/8EC97EED2D5A75711AF283BC5D0C9A66FFDE7AB05615E6834BAB733EE8719203.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/D3FD7C7F2C2D2CD2372DC5ACC1FA3B400F100E473BD778C05EAE0229C0528B0D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/451/town-gossipmonger",
+    "setCode": "INR",
+    "collectorNumber": "451",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "町のゴシップ屋 // 扇動された民衆"
+    ],
+    "enNames": [
+      "Town Gossipmonger",
+      "Incited Rabble",
+      "Town Gossipmonger // Incited Rabble"
+    ],
+    "scryfallName": "Town Gossipmonger // Incited Rabble",
+    "oracleId": "8a8e225b-14e4-464f-bebe-89b4c9be7fe1",
+    "scryfallId": "51d3da6f-5598-4795-8a27-91734c9fc688",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7DB6A93E0512F6DBB683EC1491245DB50F5F5E9BF1BA03F2033603536B6F5A66.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/F1A630703BD551BA1385916DFD93A0B3B3F88611903CC6803895AC78DF3BF0E3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/452/twinblade-geist",
+    "setCode": "INR",
+    "collectorNumber": "452",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "双刃の霊 // 双刃の召致"
+    ],
+    "enNames": [
+      "Twinblade Geist",
+      "Twinblade Invocation",
+      "Twinblade Geist // Twinblade Invocation"
+    ],
+    "scryfallName": "Twinblade Geist // Twinblade Invocation",
+    "oracleId": "4db96d32-b4c2-44e9-a73f-aca7dad279b6",
+    "scryfallId": "78b50d49-e507-4431-b932-5a1e65b50494",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9153BDBEBCAD0AFD2C7D89AA37D6E566B7E162290083EDF4279C2D599A16711C.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/6ED30F6347384270ABDAD7AEA345E086F900302EC3F97852BDF0197D23440171.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/453/wedding-announcement",
+    "setCode": "INR",
+    "collectorNumber": "453",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "婚礼の発表 // 婚礼の祭典"
+    ],
+    "enNames": [
+      "Wedding Announcement",
+      "Wedding Festivity",
+      "Wedding Announcement // Wedding Festivity"
+    ],
+    "scryfallName": "Wedding Announcement // Wedding Festivity",
+    "oracleId": "259ac30c-cc05-4c04-9b23-71283f84b808",
+    "scryfallId": "959a1a42-f9d4-4b06-92ea-f4e86c07a251",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/FC6EA4D35A4D390FFA7AECD543DCCBCC7B998AC7A02F8F5FA4C97D9DE59884FE.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/1F5A0A03365AEEF597D55B1A0ABE95391425A93BEE5214D9DE16758EA462CDE4.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/454/aberrant-researcher",
+    "setCode": "INR",
+    "collectorNumber": "454",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "逸脱した研究者 // 完成態"
+    ],
+    "enNames": [
+      "Aberrant Researcher",
+      "Perfected Form",
+      "Aberrant Researcher // Perfected Form"
+    ],
+    "scryfallName": "Aberrant Researcher // Perfected Form",
+    "oracleId": "722ee05f-6815-41b7-9813-5ec3902c1e9f",
+    "scryfallId": "10f0a7f3-35b4-44f3-b58f-8a0556a189c9",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/77289D1D350091423BC63755D6DB62B71EE04F8218FEF72CCDA9FB6DB1847E3B.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/AE57361BEDB9A09F368504BFF4748A69CC9038C74B0ACA514967F7ABC3D5957D.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/455/biolume-egg",
+    "setCode": "INR",
+    "collectorNumber": "455",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "生物光の卵 // 生物光の海蛇"
+    ],
+    "enNames": [
+      "Biolume Egg",
+      "Biolume Serpent",
+      "Biolume Egg // Biolume Serpent"
+    ],
+    "scryfallName": "Biolume Egg // Biolume Serpent",
+    "oracleId": "7af3876e-5297-46e6-936e-6c8344f4b6ac",
+    "scryfallId": "df902fec-2b36-4980-b529-f8dfa07ddfdd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/31E43C4142E72278C98D7EBEA38D372D4D23F94FE990964B90D80C3E60BE50DD.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/38783C5266D47D890FA59A608D6232EFF24B0B10EDA1DE8D578332527191541C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/456/covetous-castaway",
+    "setCode": "INR",
+    "collectorNumber": "456",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "欲深き逃散者 // 幽体の懲罰者"
+    ],
+    "enNames": [
+      "Covetous Castaway",
+      "Ghostly Castigator",
+      "Covetous Castaway // Ghostly Castigator"
+    ],
+    "scryfallName": "Covetous Castaway // Ghostly Castigator",
+    "oracleId": "8f3e6554-eb8a-4096-81a3-2411186d9cb4",
+    "scryfallId": "67c5003c-7ba8-4810-9134-af457c780a74",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/BE8D457D916F796A45B6EC0F9325D5B6C08A82E43583FEA65AFBFCA559FB7672.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/7FDBF73F32027656366638E5AF2D4B012DAA6A771CA5F6EC3A346441A6E2A7B6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/457/delver-of-secrets",
+    "setCode": "INR",
+    "collectorNumber": "457",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "秘密を掘り下げる者 // 昆虫の逸脱者"
+    ],
+    "enNames": [
+      "Delver of Secrets",
+      "Insectile Aberration",
+      "Delver of Secrets // Insectile Aberration"
+    ],
+    "scryfallName": "Delver of Secrets // Insectile Aberration",
+    "oracleId": "edd531b9-f615-4399-8c8c-1c5e18c4acbf",
+    "scryfallId": "871c4ccc-5a14-4583-b4c7-6f2d2aeb8253",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/D24817501F14390F67A8AC9DFAE2CBB57616E9138D713BD7F883607992E1656F.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/4D8DF586E119AADBD096DF5B9C8B695173072D53C582B9C80DA2BC95569E0021.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/458/grizzled-angler",
+    "setCode": "INR",
+    "collectorNumber": "458",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "白髪交じりの釣り人 // 不気味なアンコウ"
+    ],
+    "enNames": [
+      "Grizzled Angler",
+      "Grisly Anglerfish",
+      "Grizzled Angler // Grisly Anglerfish"
+    ],
+    "scryfallName": "Grizzled Angler // Grisly Anglerfish",
+    "oracleId": "d37effd3-d194-4609-9994-6d70038a68f9",
+    "scryfallId": "982c0f7b-d707-4fcd-8b5a-dc9bc92d8aa4",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A9EB53E03D4072E8A8AE6725DE6EDDF50BBDD2558B984ADCB3B8CEDCF0D37443.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/F1FD8E7CE169E5061CC5F2E0B950DC49F634913F92B1BB3E294C4A8A1DE12CF4.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/459/soulcipher-board",
+    "setCode": "INR",
+    "collectorNumber": "459",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "魂暗号の木盤 // 暗号縛りの霊"
+    ],
+    "enNames": [
+      "Soulcipher Board",
+      "Cipherbound Spirit",
+      "Soulcipher Board // Cipherbound Spirit"
+    ],
+    "scryfallName": "Soulcipher Board // Cipherbound Spirit",
+    "oracleId": "6469c7fd-6c0f-4233-8c38-4742ddcf3c3f",
+    "scryfallId": "15b326af-3ddd-4e34-9c83-77c11ea69101",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0CE758AE54747B15F6654F758EBB189FFD76FC7BBBA0615E94B3F6422BBE8F8C.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/3EED30C7686CD21B205771E06077AE28B4659BF789E0EF8D0E2D8B77BE3C8B13.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/460/thing-in-the-ice",
+    "setCode": "INR",
+    "collectorNumber": "460",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "氷の中の存在 // 目覚めた恐怖"
+    ],
+    "enNames": [
+      "Thing in the Ice",
+      "Awoken Horror",
+      "Thing in the Ice // Awoken Horror"
+    ],
+    "scryfallName": "Thing in the Ice // Awoken Horror",
+    "oracleId": "f2c10591-4c0c-4286-af91-e8d8d10a4c9d",
+    "scryfallId": "fba276b0-c646-441e-9e13-869bba2798fd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/17E6D1A3AF7FED76EAD888603CCFF4FE4629CEF2E1E684CECA4F38D50F1D62D2.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/94EF08A83186811A36EBD56A889A905EAA04EE484C9F645592116E625CC4476F.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/461/bloodline-keeper",
+    "setCode": "INR",
+    "collectorNumber": "461",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "血統の守り手 // 系統の王"
+    ],
+    "enNames": [
+      "Bloodline Keeper",
+      "Lord of Lineage",
+      "Bloodline Keeper // Lord of Lineage"
+    ],
+    "scryfallName": "Bloodline Keeper // Lord of Lineage",
+    "oracleId": "434e82b5-abd4-41ac-a5b1-2dd01c667374",
+    "scryfallId": "668e8344-e6a5-4e85-bd8d-033d995917ae",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/3C61A090FF7C7B1DD00D32528C1E3618238D13CF024B49DB2FCD4525B1B47725.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/EA33EDEE846A4E9A162950CE325A758E10CF3921FA0A6ABF1FE409ACEBAFE557.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/462/ecstatic-awakener",
+    "setCode": "INR",
+    "collectorNumber": "462",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "有頂天の呼び覚ます者 // 目覚めた悪魔"
+    ],
+    "enNames": [
+      "Ecstatic Awakener",
+      "Awoken Demon",
+      "Ecstatic Awakener // Awoken Demon"
+    ],
+    "scryfallName": "Ecstatic Awakener // Awoken Demon",
+    "oracleId": "26ff3da5-4e02-41d1-a52f-3f8e87b01a77",
+    "scryfallId": "f0495b2a-90cf-483c-97e7-b82845aaad63",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/0DCA483AF6A64A82EDC4308C4A634F0C864336AF95DE17D4D759AA1C03401BA7.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/AC30BEEBB057B77BF5A30F877D01ED5B1002C080B89057C3568A757477990A52.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/463/restless-bloodseeker",
+    "setCode": "INR",
+    "collectorNumber": "463",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "眠れぬ求血者 // 血に染まりし歓楽者"
+    ],
+    "enNames": [
+      "Restless Bloodseeker",
+      "Bloodsoaked Reveler",
+      "Restless Bloodseeker // Bloodsoaked Reveler"
+    ],
+    "scryfallName": "Restless Bloodseeker // Bloodsoaked Reveler",
+    "oracleId": "7aef5d2e-b66d-4822-b563-44d21d008272",
+    "scryfallId": "e9c352b0-e314-44bb-ba73-e8dbf2667126",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/A099E1B8FB332E8DA89D222EF153C6946698E6626DB0A43DC78F8D7B8219734B.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/BA440A2EAADF6F9FC4BCC86543CE3489E891C0E230CDC89973FDE3CA9A247C4A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/464/geier-reach-bandit",
+    "setCode": "INR",
+    "collectorNumber": "464",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ガイアー岬の山賊 // ヴィルディン群れの頭目"
+    ],
+    "enNames": [
+      "Geier Reach Bandit",
+      "Vildin-Pack Alpha",
+      "Geier Reach Bandit // Vildin-Pack Alpha"
+    ],
+    "scryfallName": "Geier Reach Bandit // Vildin-Pack Alpha",
+    "oracleId": "64720167-b88b-47f7-bfc1-d5e005c9fd68",
+    "scryfallId": "3ac71079-c87a-4597-b3ea-1f563f5481e7",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/90AD43C834D9EDF1F511B6A574F3C88A65010EA9C3555B50792B1BF94CD5F3E9.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/F69A4E68C12F6DD3DB69B9F99BA1826A1804348BB37BEC75058D5790B26D0E66.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/465/smoldering-werewolf",
+    "setCode": "INR",
+    "collectorNumber": "465",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "くすぶる狼男 // 噴出する戦慄狼"
+    ],
+    "enNames": [
+      "Smoldering Werewolf",
+      "Erupting Dreadwolf",
+      "Smoldering Werewolf // Erupting Dreadwolf"
+    ],
+    "scryfallName": "Smoldering Werewolf // Erupting Dreadwolf",
+    "oracleId": "372a01f7-6e58-4424-9405-0ee4acbb9346",
+    "scryfallId": "ca129694-150c-47c6-bdda-c3ba3d1fdc61",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/7980ABE41EDF9BD58FB9EEB61EF653B934CB0AA140671CE74AF18E0C9B1EBDD8.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/A41E68878D8F6C580DABED8596C932BD2ED921ECAC04C56E8AE6D7FD2B2518D6.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/466/village-messenger",
+    "setCode": "INR",
+    "collectorNumber": "466",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "村の伝書士 // 月の出の侵入者"
+    ],
+    "enNames": [
+      "Village Messenger",
+      "Moonrise Intruder",
+      "Village Messenger // Moonrise Intruder"
+    ],
+    "scryfallName": "Village Messenger // Moonrise Intruder",
+    "oracleId": "f6634a84-a9ce-4bbd-bc2c-3f9179b7f16a",
+    "scryfallId": "501f9a9f-659f-4867-afca-7b461c03d013",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/21BA88DB996E1A01FDAB87C64FBA2B113BD9A47BC6BE69170911E8E1579DFCD7.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/95CE17CC6A7D80520DFCBABF178B491B28E5ABADF9E4CCE62BE7B4D9194F0179.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/467/duskwatch-recruiter",
+    "setCode": "INR",
+    "collectorNumber": "467",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "薄暮見の徴募兵 // 爪の群れの咆哮者"
+    ],
+    "enNames": [
+      "Duskwatch Recruiter",
+      "Krallenhorde Howler",
+      "Duskwatch Recruiter // Krallenhorde Howler"
+    ],
+    "scryfallName": "Duskwatch Recruiter // Krallenhorde Howler",
+    "oracleId": "87c43776-dd98-4e12-9b95-82d2b8f4f1ab",
+    "scryfallId": "4bef0ee6-465a-4a42-b22b-7e6b91a0f9df",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/48F05714364F6092B4E9FE2E512E1D895150567B0D8D8AA309B5ECB970DFC7BA.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/54DD5DA04D249C771C0AADDCD3055F6CCD9EECD356F4B1842C73220DA835F2FA.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/468/scorned-villager",
+    "setCode": "INR",
+    "collectorNumber": "468",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "軽蔑された村人 // 月傷の狼男"
+    ],
+    "enNames": [
+      "Scorned Villager",
+      "Moonscarred Werewolf",
+      "Scorned Villager // Moonscarred Werewolf"
+    ],
+    "scryfallName": "Scorned Villager // Moonscarred Werewolf",
+    "oracleId": "52855f90-19c1-46c9-8eed-88b3c1722bb0",
+    "scryfallId": "9152b78f-bd35-4e6a-9bd3-d0a65d898e95",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/E1EAE6B33733E5BC6F2E6D4A282B51BA0E2B0DDECE067D7EF63EFE3B610604A9.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/E663A18C3B2054CF3388FC6EA7DA6DDEE08706C3971DAAB1D2549E0AA882055E.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/469/shrill-howler",
+    "setCode": "INR",
+    "collectorNumber": "469",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "けたたましく吠えるもの // 多重吠え"
+    ],
+    "enNames": [
+      "Shrill Howler",
+      "Howling Chorus",
+      "Shrill Howler // Howling Chorus"
+    ],
+    "scryfallName": "Shrill Howler // Howling Chorus",
+    "oracleId": "30c3f88f-11d3-4b5f-8936-bab1c65bd693",
+    "scryfallId": "246885ac-4e8e-4856-b796-5d72dfb7fb29",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1ACCC784F25093522EC47F5F70A294619AA4B87BFBEB16B80E690207F37E6608.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/7FE71E47C652CDE81E3124214A701D3E0B7741E1FE56453B7FBE8DADF9969735.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/470/huntmaster-of-the-fells",
+    "setCode": "INR",
+    "collectorNumber": "470",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "高原の狩りの達人 // 高原の荒廃者"
+    ],
+    "enNames": [
+      "Huntmaster of the Fells",
+      "Ravager of the Fells",
+      "Huntmaster of the Fells // Ravager of the Fells"
+    ],
+    "scryfallName": "Huntmaster of the Fells // Ravager of the Fells",
+    "oracleId": "582328cd-660d-47a4-bb23-e91e80b9a907",
+    "scryfallId": "2ec38d40-3f96-46d4-a0ec-0b98aa622ebc",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2AFC0F08023E24F96942DB18885978D474D2BADC42ABE5ED140D4B63ACE23F4B.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/843B80B3183360C3D9261854E58C0E91CF6D89A453541AEAB1D3E9EC93A075BD.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/471/chalice-of-life",
+    "setCode": "INR",
+    "collectorNumber": "471",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "生の杯 // 死の杯"
+    ],
+    "enNames": [
+      "Chalice of Life",
+      "Chalice of Death",
+      "Chalice of Life // Chalice of Death"
+    ],
+    "scryfallName": "Chalice of Life // Chalice of Death",
+    "oracleId": "28df85d6-e13a-4178-a361-7015afd316ca",
+    "scryfallId": "d2acf06d-3388-4777-a5a3-7864ec235606",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/1F8D77D3050A873DAB845796D047DD2C9F683131AF15158536BCF956EFC1C644.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/06508F896F6F384E57DDFCA6E3615A1302496DBCDEEF28001C85ADF73F3AC186.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/472/cryptolith-fragment",
+    "setCode": "INR",
+    "collectorNumber": "472",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "謎の石の断片 // エムラクールのオーロラ"
+    ],
+    "enNames": [
+      "Cryptolith Fragment",
+      "Aurora of Emrakul",
+      "Cryptolith Fragment // Aurora of Emrakul"
+    ],
+    "scryfallName": "Cryptolith Fragment // Aurora of Emrakul",
+    "oracleId": "60c8a1d4-8d0a-4906-bcaf-d3a09d57c452",
+    "scryfallId": "67e10819-c594-4f0a-9f5a-dbb29fd35f8e",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/5A2DB327D8B59AADD55DDE294B74B81962E1BE110774C356B86622D22152760C.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/404CD78E015F448361FE4C00C5CDD86B7B1DEE86E32AE7267D12FD394DC35521.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/473/neglected-heirloom",
+    "setCode": "INR",
+    "collectorNumber": "473",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "忘れられていた家宝 // 灰口の刃"
+    ],
+    "enNames": [
+      "Neglected Heirloom",
+      "Ashmouth Blade",
+      "Neglected Heirloom // Ashmouth Blade"
+    ],
+    "scryfallName": "Neglected Heirloom // Ashmouth Blade",
+    "oracleId": "1374498c-58fd-40b9-b63b-f87fedc42e58",
+    "scryfallId": "b2f7a3e4-de61-4766-88ce-2e8b5d4ec227",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/887B30C4CA3487F491B32C1E293F9CDD07021ED4ACB7C3BBC0BCC512402FAD5F.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/22625EBF4A1FE0DA2AB939666420E89D27E6F1D8D30A1D0173D75CF4A064FEFD.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/474/westvale-abbey",
+    "setCode": "INR",
+    "collectorNumber": "474",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ウェストヴェイルの修道院 // 不敬の皇子、オーメンダール"
+    ],
+    "enNames": [
+      "Westvale Abbey",
+      "Ormendahl, Profane Prince",
+      "Westvale Abbey // Ormendahl, Profane Prince"
+    ],
+    "scryfallName": "Westvale Abbey // Ormendahl, Profane Prince",
+    "oracleId": "04eeb9ad-5c59-411b-8809-db8349838588",
+    "scryfallId": "677b1405-a667-4a29-94ba-a821b10223b1",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/F3ACA3B85860D24627F2EF559355E2C2B56E5CF9ECBD249A8F4D05557F7FE02A.webp",
+      "back": "https://gatherer-static.wizards.com/Cards/medium/48DEFDD79FADFBBD5BCEBF6F029C351B78179A97D9946467DC9D03D168D1FD21.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/475/liliana-of-the-veil",
+    "setCode": "INR",
+    "collectorNumber": "475",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "ヴェールのリリアナ"
+    ],
+    "enNames": [
+      "Liliana of the Veil"
+    ],
+    "scryfallName": "Liliana of the Veil",
+    "oracleId": "0ba134d8-ee7d-48ec-8dc6-57942b8e9261",
+    "scryfallId": "efbb7256-9337-4183-8bda-a419f3f2c501",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/994BFA7BDE8F027628517BE8D87CE1F3C931BB83005534389FA9185E25B3B24A.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/476/sorin-imperious-bloodlord",
+    "setCode": "INR",
+    "collectorNumber": "476",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "傲慢な血王、ソリン"
+    ],
+    "enNames": [
+      "Sorin, Imperious Bloodlord"
+    ],
+    "scryfallName": "Sorin, Imperious Bloodlord",
+    "oracleId": "fee680c6-afe2-4321-9d8a-8f81a612a53b",
+    "scryfallId": "e0c955a9-e853-44f7-b137-39f15117bb84",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/9C99FC1E730E25565AFDD6329265304658F9D8197A7DE04F350891F642049919.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/477/avacyn-angel-of-hope",
+    "setCode": "INR",
+    "collectorNumber": "477",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "希望の天使アヴァシン"
+    ],
+    "enNames": [
+      "Avacyn, Angel of Hope"
+    ],
+    "scryfallName": "Avacyn, Angel of Hope",
+    "oracleId": "216cb26e-8da9-478b-bfbc-8030f7adee72",
+    "scryfallId": "74e5dcec-ef1d-4461-bb23-61d98ff082dd",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/92AB28BE70509212304E13FF01B98ECC4896375179BE028BD30828392AA6DF84.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/478/snapcaster-mage",
+    "setCode": "INR",
+    "collectorNumber": "478",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "瞬唱の魔道士"
+    ],
+    "enNames": [
+      "Snapcaster Mage"
+    ],
+    "scryfallName": "Snapcaster Mage",
+    "oracleId": "2bb2eda7-3b38-4c56-870f-c3218a1056f5",
+    "scryfallId": "22b36ad5-bf4d-436a-9c3c-fa4acd0052fe",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/69BE965739EF50915D26A983DF020F71DD67A5FC980BB765953E83D2F0D6E870.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/479/balefire-dragon",
+    "setCode": "INR",
+    "collectorNumber": "479",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "災火のドラゴン"
+    ],
+    "enNames": [
+      "Balefire Dragon"
+    ],
+    "scryfallName": "Balefire Dragon",
+    "oracleId": "3d783beb-9ca6-4681-9276-fc3ad13b993f",
+    "scryfallId": "e4510ee2-8a2e-4fe5-94af-df420a6a35a0",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/6E48817B657517181255335AD7DC5755F8BBAF388779106FB4A33392A3D8D4D3.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/480/craterhoof-behemoth",
+    "setCode": "INR",
+    "collectorNumber": "480",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "孔蹄のビヒモス"
+    ],
+    "enNames": [
+      "Craterhoof Behemoth"
+    ],
+    "scryfallName": "Craterhoof Behemoth",
+    "oracleId": "8c52bd39-0586-48ca-b263-17210cf9feb6",
+    "scryfallId": "777bb4ba-a821-4a83-a9e2-8827e7eff98f",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/66D941DD7450C861B184827B8CD27F2F726D2FD26054A84FF9AF4F76B90F1017.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
+  },
+  {
+    "source": "mtg-jp-card-gallery",
+    "sourceUrl": "https://gatherer.wizards.com/INR/ja-jp/492/deadeye-navigator",
+    "setCode": "INR",
+    "collectorNumber": "492",
+    "setNameJa": "イニストラード・リマスター",
+    "jaNames": [
+      "狙い澄ましの航海士"
+    ],
+    "enNames": [
+      "Deadeye Navigator"
+    ],
+    "scryfallName": "Deadeye Navigator",
+    "oracleId": "ebef6d84-b724-4a84-bcde-8eb6dc06717d",
+    "scryfallId": "21ebcdf1-20a3-4e6b-aa16-672333e4f969",
+    "images": {
+      "normal": "https://gatherer-static.wizards.com/Cards/medium/2BA76ED6DFFAE8C8190E783191D1AE1E568DE769B29C9C66C03044489E0E4F0C.webp"
+    },
+    "releasedAt": "2025-01-24",
+    "setName": "Innistrad Remastered"
   }
 ];
