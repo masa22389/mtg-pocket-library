@@ -15,7 +15,7 @@ const take = name => {
   vm.runInContext(code.slice(start, end), c);
 };
 ['normalizeDisplayName', 'normalizeCardName', 'stripJapaneseReadings', 'normalizeAliasKey', 'isJapanese', 'pushUniqueTarget', 'buildJpSearchIndexes', 'indexJpItem', 'addJpAliasTargets', 'betterJapaneseIndexItem', 'preferredIndexedJapaneseName', 'jpIndexCardTitles', 'jpIndexNames', 'jpIndexNormalizedNames', 'scoreJapaneseDisplayName', 'sortJapaneseDisplayNames', 'localizeJapaneseFaceNames', 'displayJaNamesForIndexItem', 'splitDisplayNamesForFaces', 'joinedDisplayNameForFaces',
-  'deckExportUsesFullName', 'deckExportJapaneseName', 'deckExportName', 'deckExportLines', 'xmageText', 'xmageDeckLines', 'buildXmageDeckText', 'buildDeckExportText', 'deckExportFileName', 'deckImportHeading', 'deckImportCardName', 'parseDeckImportText'].forEach(take);
+  'deckExportUsesFullName', 'deckExportJapaneseName', 'deckExportName', 'deckExportLines', 'xmageText', 'xmageDeckLines', 'buildXmageDeckText', 'buildDeckExportText', 'deckExportFileName', 'deckImportHeading', 'deckImportCardParts', 'parseDeckImportText'].forEach(take);
 vm.runInContext(code.slice(code.indexOf('const DECK_IMPORT_HEADINGS'), code.indexOf('function deckImportHeading(')), c);
 c.buildJpSearchIndexes();
 vm.runInContext('function cardForDeckEntry(entry) { return entry.card || null; }', c);

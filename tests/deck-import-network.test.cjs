@@ -11,7 +11,7 @@ const c = {
 };
 vm.createContext(c);
 vm.runInContext(pick('function readableErrorMessage(', 'async function fetchScryfallSearch(') + pick('class DeckImportSearchError', 'function pushImportedDeckEntry(') +
-  '\nthis.find=findCardForDeckImport;this.DeckImportSearchError=DeckImportSearchError;this.retry=findDeckImportCardWithRetry;this.pacer=deckImportPacer;this.readable=readableErrorMessage;', c);
+  '\nthis.find=findCardForDeckImport;this.DeckImportSearchError=DeckImportSearchError;this.retry=deckImportWithRetry;this.pacer=deckImportPacer;this.readable=readableErrorMessage;', c);
 (async () => {
   answer = { ok: true, data: { data: [{ name: 'Opt' }] } };
   assert.equal((await c.find('Opt')).name, 'Opt');
@@ -25,7 +25,7 @@ vm.runInContext(pick('function readableErrorMessage(', 'async function fetchScry
   const run = async (answers, reachable, canceled = () => false) => {
     const waits = []; let calls = 0;
     c.fetchScryfallSearch = async () => answers[Math.min(calls++, answers.length - 1)];
-    const result = await c.retry('Opt', { onWait: (left, busy) => waits.push([left, busy]), isCanceled: canceled, reachable: async () => reachable, wait: async () => {} }).catch(error => error);
+    const result = await c.retry(() => c.find('Opt'), { onWait: (left, busy) => waits.push([left, busy]), isCanceled: canceled, reachable: async () => reachable, wait: async () => {} }).catch(error => error);
     return { result, calls, waits };
   };
   const lost = { ok: false, error: { details: 'Scryfallへの通信に失敗しました。' } }, found = { ok: true, data: { data: [{ name: 'Opt' }] } };

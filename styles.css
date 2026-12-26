@@ -756,7 +756,8 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .deck-import-card>button:not(.dialog-close){width:100%;min-height:46px}
 .deck-import-card .ghost{border:1px solid var(--line)}
 .deck-import-card button:disabled{opacity:.45}
-.deck-import-card>button.deck-import-help-link:not(.dialog-close){width:auto;justify-self:start;min-height:44px;margin:-8px 0;padding:0 4px;background:none;border:0;box-shadow:none;color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.deck-import-links{display:flex;flex-wrap:wrap;gap:0 14px;margin:-8px 0}
+.deck-import-links button{width:auto;min-height:44px;padding:0 4px;background:none;border:0;box-shadow:none;color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .deck-import-help{display:grid;gap:12px}
 .deck-import-help h2,.deck-import-help h3,.deck-import-help p,.deck-import-help pre{margin:0}
 .deck-import-help h3{font-size:16px}

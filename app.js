@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v439";
+const APP_VERSION = "v440";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -6042,10 +6042,19 @@ function deckImportHeading(line) {
   return DECK_IMPORT_HEADINGS.find(([, pattern]) => pattern.test(text))?.[0];
 }
 
-// "Lightning Bolt (M10) 146 *F*" (Arena, Moxfield), "[M10:146] Lightning Bolt" (XMage) and 《稲妻》 -> the card name.
-function deckImportCardName(text) {
-  return text.trim().replace(/^\[[^\]:]+:[^\]:]+\]\s*/, "").replace(/(\s+\*[A-Z]+\*)+$/, "")
-    .replace(/\s+[(\[][A-Z0-9]{2,6}[)\]](\s+[\w★†*+-]+)?$/, "").replace(/^《(.+)》$/, "$1").trim();
+// "Lightning Bolt (M10) 146 *F*" (Arena, Moxfield), "[M10:146] Lightning Bolt" (XMage) and 《稲妻》
+// -> the card name, with the set code and collector number where the list gives them.
+function deckImportCardParts(text) {
+  let name = text.trim(), set = "", number = "";
+  const front = name.match(/^\[([^\]:]+):([^\]:]+)\]\s*(.*)$/);
+  if (front) [, set, number, name] = front;
+  name = name.replace(/(\s+\*[A-Z]+\*)+$/, "");
+  const back = name.match(/^(.+?)\s+[(\[]([A-Z0-9]{2,6})[)\]](?:\s+([\w★†*+-]+))?$/);
+  if (back) [, name, set, number = ""] = back;
+  set = set.trim().toLowerCase();
+  // XXX is this app's own XMage export for "unknown"; Arena writes Dominaria as DAR.
+  if (set === "xxx") set = number = "";
+  return { name: name.replace(/^《(.+)》$/, "$1").trim(), set: set === "dar" ? "dom" : set, number: number.trim() };
 }
 
 function parseDeckImportText(text) {
@@ -6085,12 +6094,12 @@ function parseDeckImportText(text) {
       return;
     }
     const quantity = Number(front ? front[1] : back[2]);
-    const cardName = deckImportCardName(front ? front[2] : back[1]);
-    if (!quantity || !cardName) {
+    const card = deckImportCardParts(front ? front[2] : back[1]);
+    if (!quantity || !card.name) {
       skipped.push({ line: index + 1, text: line, reason: "枚数またはカード名が不正です" });
       return;
     }
-    rows.push({ line: index + 1, quantity, name: cardName, section: single ? "side" : section });
+    rows.push({ line: index + 1, quantity, ...card, section: single ? "side" : section });
     sawCards = true;
   });
   return { rows, skipped, name };
@@ -6153,6 +6162,59 @@ async function findCardForDeckImport(name, beforeSearch = async () => {}) {
   return card ? applyJpIndexToCard(card) : null;
 }
 
+function deckImportEditionKey(set, number) {
+  return `${String(set || "").toLowerCase()}/${String(number || "").toLowerCase()}`;
+}
+// Rows naming a set and a number: many printings per request. A Japanese name asks for the Japanese printing first.
+// A printing whose name is not the row's (a wrong number) is left out; that row is then searched by name.
+async function findDeckImportPrintings(rows, found, search) {
+  const place = (list, cards) => list.forEach(row => {
+    const card = cards.find(card => deckImportEditionKey(card.set, card.collector_number) === deckImportEditionKey(row.set, row.number) && deckImportCardMatches(card, deckImportNames(row.name)));
+    if (card) found.set(row, applyJpIndexToCard(card));
+  });
+  const wanted = rows.filter(row => row.set && row.number);
+  const japanese = wanted.filter(row => isJapanese(row.name));
+  for (let index = 0; index < japanese.length; index += 20) {
+    const part = japanese.slice(index, index + 20);
+    const editions = part.map(row => `(set:"${escapeScryfallText(row.set)}" cn:"${escapeScryfallText(row.number)}")`).join(" or ");
+    place(part, await search(async () => {
+      const result = await fetchScryfallSearch(`(${editions}) lang:ja`, { unique: "prints", order: "name" });
+      throwIfSearchFailed(result);
+      return result.ok ? result.data.data || [] : [];
+    }) || []);
+  }
+  const rest = wanted.filter(row => !found.has(row));
+  for (let index = 0; index < rest.length; index += 75) {
+    const part = rest.slice(index, index + 75);
+    place(part, await search(async () => {
+      let response = null;
+      try { response = await fetchScryfallCollection(part.map(row => ({ set: row.set, collector_number: row.number }))); } catch {}
+      if (!response?.ok) throwIfSearchFailed({ ok: false, error: { status: response?.status } });
+      return (await response.json()).data || [];
+    }) || []);
+  }
+}
+// By name; when the list names a set, that set's printing of the card if there is one.
+async function findDeckImportRowCard(row, beforeSearch) {
+  const card = await findCardForDeckImport(row.name, beforeSearch);
+  if (!card || !row.set || String(card.set || "").toLowerCase() === row.set) return card;
+  await beforeSearch();
+  const result = await fetchScryfallSearch(`!"${escapeScryfallText(card.name)}" set:"${escapeScryfallText(row.set)}"`, { unique: "prints", order: "name" });
+  throwIfSearchFailed(result);
+  const prints = (result.ok && result.data.data || []).filter(print => print.name === card.name);
+  const print = prints.find(print => print.lang === (isJapanese(row.name) ? "ja" : "en")) || prints.find(print => print.lang === "en") || prints[0];
+  return print ? applyJpIndexToCard(print) : card;
+}
+// What differs from the edition the list asked for, for the deck's memo.
+function deckImportEditionNote(row, card) {
+  if (!row.set) return "";
+  const set = String(card.set || "").toLowerCase(), number = String(card.collector_number || "");
+  if (set !== row.set || (row.number && number.toLowerCase() !== row.number.toLowerCase())) {
+    return `指定の版（${[row.set.toUpperCase(), row.number].filter(Boolean).join(" ")}）が見つからず、${set.toUpperCase()} ${number} にしました`;
+  }
+  return isJapanese(row.name) && card.lang !== "ja" ? "この版の日本語版が見つからず、英語版にしました" : "";
+}
+
 const waitMs = ms => new Promise(resolve => setTimeout(resolve, ms));
 // Scryfall allows 2 searches a second.
 const DECK_IMPORT_SEARCH_GAP_MS = 500;
@@ -6172,9 +6234,9 @@ async function scryfallReachable() {
 }
 // A refused search is locked out for 30 seconds: wait and search the same card again, twice at most.
 // After that the error carries `stop`, so the other rows are not tried in vain.
-async function findDeckImportCardWithRetry(name, { beforeSearch, onWait, isCanceled, reachable = scryfallReachable, wait = waitMs }) {
+async function deckImportWithRetry(search, { onWait, isCanceled, reachable = scryfallReachable, wait = waitMs }) {
   for (let retries = 0; ; retries++) {
-    try { return await findCardForDeckImport(name, beforeSearch); }
+    try { return await search(); }
     catch (error) {
       if (!(error instanceof DeckImportSearchError) || !error.temporary) throw error;
       if (retries === 2) { error.stop = true; throw error; }
@@ -6195,7 +6257,7 @@ function pushImportedDeckEntry(entries, cardId, card, section, quantity) {
   else entries.push({ cardId, card, section, quantity });
 }
 
-function deckImportMemo(fileName, imported, skipped) {
+function deckImportMemo(fileName, imported, skipped, changed = []) {
   const lines = [
     `インポート元: ${fileName}`,
     `読み込み成功: ${imported.reduce((sum, item) => sum + item.quantity, 0)}枚 / ${imported.length}行`,
@@ -6206,6 +6268,7 @@ function deckImportMemo(fileName, imported, skipped) {
       lines.push(`- ${item.quantity ? `${item.quantity} ` : ""}${item.name || item.text || ""}${item.section ? `（${sectionLabel(item.section)}）` : ""}: ${item.reason}`);
     });
   }
+  if (changed.length) lines.push("", "リストと違う版で入れたカード:", ...changed.map(item => `- ${item.quantity} ${item.name}（${sectionLabel(item.section)}）: ${item.note}`));
   return lines.join("\n");
 }
 
@@ -6226,13 +6289,22 @@ async function importDeckFromText({ text, name, source }, { onProgress, onWait, 
   };
   const imported = [];
   const beforeSearch = deckImportPacer();
+  const changed = [], printings = new Map();
   let failedSearches = 0, stopped = false;
+  const retry = (search, index) => deckImportWithRetry(search, { isCanceled, onWait: (left, busy) => onWait(left, busy, index, rows.length) });
+  onProgress(0, rows.length);
+  try { await findDeckImportPrintings(rows, printings, search => retry(async () => { await beforeSearch(); return search(); }, 0)); }
+  catch (error) {
+    if (!(error instanceof DeckImportSearchError)) throw error;
+    stopped = Boolean(error.stop);
+  }
   for (const [index, row] of rows.entries()) {
+    if (isCanceled()) return "";
     onProgress(index, rows.length);
-    let card;
+    let card = printings.get(row);
     try {
-      if (stopped) throw new DeckImportSearchError("stopped");
-      card = await findDeckImportCardWithRetry(row.name, { beforeSearch, isCanceled, onWait: (left, busy) => onWait(left, busy, index, rows.length) });
+      if (!card && stopped) throw new DeckImportSearchError("stopped");
+      card ||= await retry(() => findDeckImportRowCard(row, beforeSearch), index);
     } catch (error) {
       if (!(error instanceof DeckImportSearchError)) throw error;
       stopped ||= Boolean(error.stop);
@@ -6248,13 +6320,15 @@ async function importDeckFromText({ text, name, source }, { onProgress, onWait, 
     const cardId = `scryfall-${card.id}`;
     pushImportedDeckEntry(deck.entries, cardId, deckCardSnapshot(card), row.section, row.quantity);
     imported.push(row);
+    const note = deckImportEditionNote(row, card);
+    if (note) changed.push({ ...row, note });
   }
   if (isCanceled()) return "";
   // Nothing was found at all (offline partway, Scryfall down, wrong names): make no empty deck.
   if (!imported.length) return failedSearches
     ? "通信エラーのため、カードを検索できませんでした。通信状態を確認して、もう一度インポートしてください。"
     : "リストのカードが見つかりませんでした。カード名を確認してください。";
-  deck.memo = deckImportMemo(source, imported, skipped);
+  deck.memo = deckImportMemo(source, imported, skipped, changed);
   state.decks.unshift(deck);
   state.editingDeck = structuredClone(deck);
   const saved = await persist();
@@ -6265,7 +6339,7 @@ async function importDeckFromText({ text, name, source }, { onProgress, onWait, 
   // On a conflict the imported deck stays open in the editor; 保存 adds it again.
   if (saved) showToast(failedSearches
     ? `デッキをインポートしました（${imported.length}/${rows.length}行）。通信エラーで${failedSearches}行を検索できませんでした。メモに一覧があります`
-    : `デッキをインポートしました（${imported.length}/${rows.length}行）`, { sticky: failedSearches > 0 });
+    : `デッキをインポートしました（${imported.length}/${rows.length}行）${changed.length ? `。${changed.length}行はリストと違う版です。メモに一覧があります` : ""}`, { sticky: failedSearches > 0 });
   return "";
 }
 
@@ -10049,6 +10123,8 @@ $("#closeDeckImport").addEventListener("click", () => $("#deckImportDialog").clo
 $("#deckImportDialog").addEventListener("close", cancelDeckImport);
 $("#openDeckImportHelp").addEventListener("click", () => { $("#deckImportHelpDialog").showModal(); $("#deckImportHelpDialog .dialog-card").scrollTop = 0; });
 $("#closeDeckImportHelp").addEventListener("click", () => $("#deckImportHelpDialog").close());
+$("#openDeckImportNotes").addEventListener("click", () => { $("#deckImportNotesDialog").showModal(); $("#deckImportNotesDialog .dialog-card").scrollTop = 0; });
+$("#closeDeckImportNotes").addEventListener("click", () => $("#deckImportNotesDialog").close());
 $("#chooseDeckImportFile").addEventListener("click", () => els.deckImportInput.click());
 $("#deckImportText").addEventListener("input", () => { $("#deckImportMessage").textContent = ""; renderDeckImportSummary(); });
 $("#deckImportName").addEventListener("keydown", event => { if (event.key === "Enter") event.preventDefault(); });

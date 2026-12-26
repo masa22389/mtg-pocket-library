@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=439">
-  <link rel="stylesheet" href="mobile-inputs.css?v=439">
+  <link rel="stylesheet" href="styles.css?v=440">
+  <link rel="stylesheet" href="mobile-inputs.css?v=440">
 </head>
 <body>
   <header class="app-header">
@@ -397,7 +397,7 @@ const BACKGROUND_THEME_CHROME = {
       <button id="closeDeckImport" class="dialog-close" type="button" aria-label="閉じる">×</button>
       <h2>デッキリストのインポート</h2>
       <label>デッキリスト<textarea id="deckImportText" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="ここに貼り付け&#10;&#10;4 稲妻&#10;4 Lightning Bolt&#10;&#10;サイドボード&#10;2 紅蓮破"></textarea></label>
-      <button id="openDeckImportHelp" type="button" class="deck-import-help-link">読み取れる書式</button>
+      <div class="deck-import-links"><button id="openDeckImportHelp" type="button">読み取れる書式</button><button id="openDeckImportNotes" type="button">インポート時の注意</button></div>
       <button id="chooseDeckImportFile" type="button" class="ghost">テキストファイルから読み込む</button>
       <input id="deckImportInput" type="file" accept=".txt,.dck,text/plain" hidden>
       <label>デッキ名（省略可）<input id="deckImportName" type="text" maxlength="80" placeholder="インポートデッキ" autocomplete="off"></label>
@@ -419,7 +419,7 @@ const BACKGROUND_THEME_CHROME = {
         <li><code>4 Lightning Bolt (M10) 146</code></li>
         <li><code>3 [FDN:280] Forest</code></li>
       </ul>
-      <p>セット名や番号は読み飛ばすので、その版が選ばれるとは限りません。</p>
+      <p>最後の2つのようにセットの略号と番号を書くと、その版で読み込みます。</p>
       <h3>サイドボード・統率者</h3>
       <p>「サイドボード」「統率者」「候補」と書いた行の下は、その区分に入ります。見出しがないときは、空行から後ろがサイドボードになります。</p>
       <pre id="deckImportSectionExample">統率者
@@ -430,6 +430,24 @@ const BACKGROUND_THEME_CHROME = {
 
 サイドボード
 2 紅蓮破</pre>
+    </form>
+  </dialog>
+  <dialog id="deckImportNotesDialog" aria-label="インポート時の注意">
+    <form method="dialog" class="dialog-card deck-import-help">
+      <button id="closeDeckImportNotes" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2>インポート時の注意</h2>
+      <h3>カードの版</h3>
+      <p>セットの略号と番号があれば、その版で読み込みます。略号だけなら、そのセットの中から1枚を選びます。どちらもなければ、版は自動で決まります。</p>
+      <p>指定の版が見つからないときは、同じカードの別の版で読み込みます。日本語名のリストで、その版の日本語版が見つからないときは英語版になります。どちらもデッキのメモに書き残します。</p>
+      <h3>サイドボード</h3>
+      <p>サイドボードだけのリストは、最初の行に「サイドボード」と書いてください。書かないとメインに入ります。</p>
+      <h3>読み込めなかったカード</h3>
+      <p>カード名が違うなどで見つからなかったカードは、デッキに入りません。デッキのメモに一覧が残ります。</p>
+      <h3>かかる時間</h3>
+      <p>検索できるのは1秒に2回までなので、カードの種類が多いほど時間がかかります。「検索が混み合っています」と出たときは、そのまま待つと続きから再開します。</p>
+      <p>読み込み中に画面を閉じると中止になり、デッキは作られません。通信できる場所で使ってください。</p>
+      <h3>フォーマット</h3>
+      <p>「統率者」の見出しがあれば統率者戦になります。なければ、デッキ一覧で選んでいるフォーマットになり、「すべて」のときはカジュアルになります。あとから編集画面で変えられます。</p>
     </form>
   </dialog>
   <dialog id="banListDialog" class="reserved-list-dialog" aria-label="禁止カードリスト">
@@ -735,14 +753,14 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=439" defer></script>
-  <script src="scanner-host.js?v=439" defer></script>
+  <script src="storage.js?v=440" defer></script>
+  <script src="scanner-host.js?v=440" defer></script>
   <script src="mtg-jp-card-index.js?h=ee9b771480d5" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
-  <script src="scanner/card-images.js?v=439" defer></script>
-  <script src="app.js?v=439" defer></script>
+  <script src="scanner/card-images.js?v=440" defer></script>
+  <script src="app.js?v=440" defer></script>
 </body>
 </html>
