@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=437">
-  <link rel="stylesheet" href="mobile-inputs.css?v=437">
+  <link rel="stylesheet" href="styles.css?v=438">
+  <link rel="stylesheet" href="mobile-inputs.css?v=438">
 </head>
 <body>
   <header class="app-header">
@@ -171,7 +171,7 @@ const BACKGROUND_THEME_CHROME = {
     <section id="decksView" class="view">
       <div class="hero-card">
         <div><span class="eyebrow">DECK BUILDER</span><h1>デッキ</h1></div>
-        <div class="hero-actions"><button id="newDeckButton">＋ 新規デッキ</button><label class="import-deck-button">TXTインポート<input id="deckImportInput" type="file" accept=".txt,text/plain"></label><button id="openBanList" type="button" class="import-deck-button">禁止カードリスト</button><button id="openGameChangers" type="button" class="import-deck-button">ゲームチェンジャーリスト</button></div>
+        <div class="hero-actions"><button id="newDeckButton">＋ 新規デッキ</button><button id="openDeckImport" type="button" class="import-deck-button">TXTインポート</button><button id="openBanList" type="button" class="import-deck-button" aria-label="禁止カードリスト"><span>禁止カード<span class="hero-list-word">リスト</span></span></button><button id="openGameChangers" type="button" class="import-deck-button" aria-label="ゲームチェンジャーリスト"><span>ゲームチェンジャー<span class="hero-list-word">リスト</span></span></button></div>
       </div>
       <div class="deck-view-switch" role="tablist" aria-label="デッキタブの表示">
         <button type="button" role="tab" data-deck-tab="list" class="active" aria-selected="true">デッキ一覧</button>
@@ -390,6 +390,46 @@ const BACKGROUND_THEME_CHROME = {
       <p id="reservedListStatus" class="muted" role="status"></p><p id="reservedListValue" class="reserved-list-value" hidden></p><button id="retryReservedList" type="button" class="ghost" hidden>再取得</button>
       <div id="reservedListSets" class="reserved-list-sets"></div>
       <button id="reservedListTop" class="reserved-list-top" type="button" hidden>↑ 上に戻る</button>
+    </form>
+  </dialog>
+  <dialog id="deckImportDialog" aria-label="デッキリストのインポート">
+    <form method="dialog" class="dialog-card deck-import-card">
+      <button id="closeDeckImport" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2>デッキリストのインポート</h2>
+      <label>デッキリスト<textarea id="deckImportText" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="ここに貼り付け&#10;&#10;4 稲妻&#10;4 Lightning Bolt&#10;&#10;サイドボード&#10;2 紅蓮破"></textarea></label>
+      <button id="openDeckImportHelp" type="button" class="deck-import-help-link">読み取れる書式</button>
+      <button id="chooseDeckImportFile" type="button" class="ghost">テキストファイルから読み込む</button>
+      <input id="deckImportInput" type="file" accept=".txt,.dck,text/plain" hidden>
+      <label>デッキ名（省略可）<input id="deckImportName" type="text" maxlength="80" placeholder="インポートデッキ" autocomplete="off"></label>
+      <p id="deckImportSummary" class="muted"></p>
+      <button id="runDeckImport" type="button">インポート</button>
+      <p id="deckImportMessage" class="muted" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+  <dialog id="deckImportHelpDialog" aria-label="読み取れる書式">
+    <form method="dialog" class="dialog-card deck-import-help">
+      <button id="closeDeckImportHelp" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2>読み取れる書式</h2>
+      <p>1行に1種類ずつ、枚数とカード名を書きます。日本語名でも英語名でも読み取れます。</p>
+      <ul id="deckImportExamples">
+        <li><code>4 稲妻</code></li>
+        <li><code>4x Lightning Bolt</code></li>
+        <li><code>2枚 《渦まく知識》</code></li>
+        <li><code>島 x10</code></li>
+        <li><code>4 Lightning Bolt (M10) 146</code></li>
+        <li><code>3 [FDN:280] Forest</code></li>
+      </ul>
+      <p>セット名や番号は読み飛ばすので、その版が選ばれるとは限りません。</p>
+      <h3>サイドボード・統率者</h3>
+      <p>「サイドボード」「統率者」「候補」と書いた行の下は、その区分に入ります。見出しがないときは、空行から後ろがサイドボードになります。</p>
+      <pre id="deckImportSectionExample">統率者
+1 法務官の声、アトラクサ
+
+デッキ
+1 太陽の指輪
+
+サイドボード
+2 紅蓮破</pre>
     </form>
   </dialog>
   <dialog id="banListDialog" class="reserved-list-dialog" aria-label="禁止カードリスト">
@@ -695,14 +735,14 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=437" defer></script>
-  <script src="scanner-host.js?v=437" defer></script>
+  <script src="storage.js?v=438" defer></script>
+  <script src="scanner-host.js?v=438" defer></script>
   <script src="mtg-jp-card-index.js?h=ee9b771480d5" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
-  <script src="scanner/card-images.js?v=437" defer></script>
-  <script src="app.js?v=437" defer></script>
+  <script src="scanner/card-images.js?v=438" defer></script>
+  <script src="app.js?v=438" defer></script>
 </body>
 </html>

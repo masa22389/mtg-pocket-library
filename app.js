@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v437";
+const APP_VERSION = "v438";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -6028,44 +6028,72 @@ function newDeck() {
   fillDeckDialog();
 }
 
+// Headings may carry a count: "Sideboard (15)", "クリーチャー：20".
+const DECK_IMPORT_HEADINGS = [
+  ["side", /^(sideboard|side board|side|サイド|サイドボード|companion|相棒)$/i],
+  ["main", /^(deck|main|maindeck|main deck|mainboard|main board|デッキ|メイン|メインデッキ|メインボード)$/i],
+  ["commander", /^(commander|commanders|統率者)$/i],
+  ["maybe", /^(maybeboard|maybe board|considering|候補|候補カード)$/i],
+  // Card type headings only group the list.
+  ["", /^(creatures?|instants?|sorcer(y|ies)|lands?|basic lands?|enchantments?|artifacts?|planeswalkers?|battles?|spells?|other spells|クリーチャー|インスタント|ソーサリー|土地|基本土地|エンチャント|アーティファクト|プレインズウォーカー|バトル|呪文)$/i],
+];
+function deckImportHeading(line) {
+  const text = line.replace(/\s*[:：]?\s*[(（]?\s*\d*\s*枚?\s*[)）]?$/, "").trim();
+  return DECK_IMPORT_HEADINGS.find(([, pattern]) => pattern.test(text))?.[0];
+}
+
+// "Lightning Bolt (M10) 146 *F*" (Arena, Moxfield), "[M10:146] Lightning Bolt" (XMage) and 《稲妻》 -> the card name.
+function deckImportCardName(text) {
+  return text.trim().replace(/^\[[^\]:]+:[^\]:]+\]\s*/, "").replace(/(\s+\*[A-Z]+\*)+$/, "")
+    .replace(/\s+[(\[][A-Z0-9]{2,6}[)\]](\s+[\w★†*+-]+)?$/, "").replace(/^《(.+)》$/, "$1").trim();
+}
+
 function parseDeckImportText(text) {
   const rows = [];
   const skipped = [];
-  let section = "main";
-  let sawCards = false;
-  String(text || "").replace(/\r/g, "").split("\n").forEach((rawLine, index) => {
-    const line = rawLine.trim();
+  let section = "main", sawCards = false, name = "", about = false;
+  const lines = String(text || "").replace(/^\ufeff/, "").replace(/\r\n?/g, "\n").split("\n")
+    .map(line => line.replace(/\u3000/g, " ").trim().replace(/^(SB:\s*)?[０-９]+/, digits => digits.normalize("NFKC")));
+  // Without headings a blank line starts the sideboard (Magic Online); with them it is only spacing.
+  const blankStartsSide = !lines.some(line => /^(SB:|\/\/\s*sideboard)/i.test(line) || ["side", ""].includes(deckImportHeading(line)));
+  lines.forEach((line, index) => {
     if (!line) {
-      if (sawCards) section = "side";
+      if (sawCards && section === "commander") section = "main";
+      else if (sawCards && blankStartsSide) section = "side";
       return;
     }
-    if (/^(sideboard|side board|サイド|サイドボード|companion|相棒)$/i.test(line)) {
-      section = "side";
+    if (/^(\/\/|#)/.test(line)) {
+      const heading = deckImportHeading(line.replace(/^(\/\/|#)+\s*/, ""));
+      if (heading) section = heading;
       return;
     }
-    if (/^(deck|main|maindeck|main deck|デッキ|メイン|メインデッキ)$/i.test(line)) {
-      section = "main";
+    const heading = deckImportHeading(line);
+    if (heading !== undefined) {
+      if (heading) section = heading;
       return;
     }
-    if (/^(commander|統率者)$/i.test(line)) {
-      section = "commander";
-      return;
-    }
-    const match = line.match(/^(\d+)\s*x?\s+(.+)$/i);
-    if (!match) {
+    if (/^about$/i.test(line)) { about = true; return; }
+    const title = line.match(/^NAME:\s*(.+)$/) || (about && !sawCards && line.match(/^Name\s+(.+)$/));
+    if (title) { name = title[1].trim(); return; }
+    if (/^(LAYOUT |AUTHOR:)/.test(line)) return;
+    const single = /^SB:/i.test(line);
+    const body = line.replace(/^SB:\s*/i, "");
+    const front = body.match(/^(\d+)\s*(?:[x×]|枚)?(?:\s+|(?=《))(.+)$/i);
+    const back = front ? null : body.match(/^(.+?)\s*[x×]\s*(\d+)$/i);
+    if (!front && !back) {
       skipped.push({ line: index + 1, text: line, reason: "形式を読み取れませんでした" });
       return;
     }
-    const quantity = Number(match[1]);
-    const name = match[2].trim();
-    if (!quantity || !name) {
+    const quantity = Number(front ? front[1] : back[2]);
+    const cardName = deckImportCardName(front ? front[2] : back[1]);
+    if (!quantity || !cardName) {
       skipped.push({ line: index + 1, text: line, reason: "枚数またはカード名が不正です" });
       return;
     }
-    rows.push({ line: index + 1, quantity, name, section });
+    rows.push({ line: index + 1, quantity, name: cardName, section: single ? "side" : section });
     sawCards = true;
   });
-  return { rows, skipped };
+  return { rows, skipped, name };
 }
 
 function escapeScryfallText(value) {
@@ -6138,23 +6166,15 @@ function deckImportMemo(fileName, imported, skipped) {
   return lines.join("\n");
 }
 
-async function importDeckFromTextFile(file) {
-  if (!file) return;
-  if (!navigator.onLine) {
-    showToast("オンライン時のみデッキをインポートできます");
-    return;
-  }
-  showToast("デッキをインポート中です");
-  const text = await file.text();
-  const { rows, skipped } = parseDeckImportText(text);
-  if (!rows.length) {
-    showToast("読み込めるカード行がありませんでした");
-    return;
-  }
+// Returns "" when the deck was made (or the import was canceled), or the message to show in the dialog.
+async function importDeckFromText({ text, name, source }, { onProgress, isCanceled }) {
+  if (!navigator.onLine) return "オンライン時のみデッキをインポートできます";
+  const { rows, skipped, name: listName } = parseDeckImportText(text);
+  if (!rows.length) return "読み込めるカード行がありませんでした。「4 稲妻」のように、枚数とカード名を1行ずつ入れてください。";
   const now = Date.now();
   const deck = {
     id: uid(),
-    name: file.name.replace(/\.[^.]+$/, "") || "インポートデッキ",
+    name: name || listName || "インポートデッキ",
     format: rows.some(row => row.section === "commander") ? "統率者戦" : (state.deckFormatFilter || "カジュアル"),
     memo: "",
     entries: [],
@@ -6163,7 +6183,8 @@ async function importDeckFromTextFile(file) {
   };
   const imported = [];
   let failedSearches = 0;
-  for (const row of rows) {
+  for (const [index, row] of rows.entries()) {
+    onProgress(index, rows.length);
     let card;
     try { card = await findCardForDeckImport(row.name); }
     catch (error) {
@@ -6172,6 +6193,7 @@ async function importDeckFromTextFile(file) {
       skipped.push({ ...row, reason: "通信エラーのため検索できませんでした" });
       continue;
     }
+    if (isCanceled()) return "";
     if (!card) {
       skipped.push({ ...row, reason: "カード検索で見つかりませんでした" });
       continue;
@@ -6181,22 +6203,73 @@ async function importDeckFromTextFile(file) {
     imported.push(row);
     await new Promise(resolve => setTimeout(resolve, 80));
   }
-  // Nothing could be looked up at all (offline partway, Scryfall down): make no empty deck.
-  if (!imported.length && failedSearches) {
-    showToast("通信エラーのため、カードを検索できませんでした。通信状態を確認して、もう一度インポートしてください。", { sticky: true });
-    return;
-  }
-  deck.memo = deckImportMemo(file.name, imported, skipped);
+  if (isCanceled()) return "";
+  // Nothing was found at all (offline partway, Scryfall down, wrong names): make no empty deck.
+  if (!imported.length) return failedSearches
+    ? "通信エラーのため、カードを検索できませんでした。通信状態を確認して、もう一度インポートしてください。"
+    : "リストのカードが見つかりませんでした。カード名を確認してください。";
+  deck.memo = deckImportMemo(source, imported, skipped);
   state.decks.unshift(deck);
   state.editingDeck = structuredClone(deck);
   const saved = await persist();
   renderDecks();
   els.deleteDeckButton.hidden = false;
+  $("#deckImportDialog").close();
   fillDeckDialog();
   // On a conflict the imported deck stays open in the editor; 保存 adds it again.
   if (saved) showToast(failedSearches
     ? `デッキをインポートしました（${imported.length}/${rows.length}行）。通信エラーで${failedSearches}行を検索できませんでした。メモに一覧があります`
     : `デッキをインポートしました（${imported.length}/${rows.length}行）`, { sticky: failedSearches > 0 });
+  return "";
+}
+
+// TXTインポート: paste a list, or choose a file, whose text goes into the same box to be checked first.
+let deckImportFileName = "", deckImportRun = 0;
+function openDeckImport() {
+  deckImportFileName = "";
+  $("#deckImportText").value = $("#deckImportName").value = "";
+  $("#deckImportMessage").textContent = "";
+  renderDeckImportSummary();
+  $("#deckImportDialog").showModal();
+  $("#deckImportDialog .dialog-card").scrollTop = 0;
+}
+function renderDeckImportSummary() {
+  const { rows, skipped } = parseDeckImportText($("#deckImportText").value);
+  const parts = ["commander", "main", "side", "maybe"].map(section => [section, rows.filter(row => row.section === section).reduce((sum, row) => sum + row.quantity, 0)]).filter(([, total]) => total).map(([section, total]) => `${sectionLabel(section)} ${total}枚`);
+  if (skipped.length) parts.push(`読み取れない行 ${skipped.length}行（${skipped.slice(0, 3).map(item => item.line + "行目").join("、")}${skipped.length > 3 ? "ほか" : ""}）`);
+  $("#deckImportSummary").textContent = parts.join("・");
+  $("#runDeckImport").disabled = !rows.length;
+}
+async function chooseDeckImportFile(file) {
+  if (!file) return;
+  $("#deckImportText").value = await file.text();
+  deckImportFileName = file.name;
+  $("#deckImportName").value = file.name.replace(/\.[^.]+$/, "");
+  $("#deckImportMessage").textContent = `「${file.name}」を読み込みました。内容を確認して「インポート」を押してください。`;
+  renderDeckImportSummary();
+}
+async function runDeckImport() {
+  const run = ++deckImportRun, controls = ["#deckImportText", "#deckImportName", "#chooseDeckImportFile", "#runDeckImport"].map(selector => $(selector));
+  const message = $("#deckImportMessage");
+  controls.forEach(control => { control.disabled = true; });
+  try {
+    const text = $("#deckImportText").value;
+    const result = await importDeckFromText({ text, name: $("#deckImportName").value.trim(), source: deckImportFileName || "貼り付けたリスト" }, {
+      onProgress: (done, total) => { if (run === deckImportRun) message.textContent = `カードを検索中… ${done + 1}/${total}行`; },
+      isCanceled: () => run !== deckImportRun,
+    });
+    if (run === deckImportRun) message.textContent = result;
+  } catch (error) {
+    console.error(error);
+    if (run === deckImportRun) message.textContent = "デッキのインポートに失敗しました";
+  } finally {
+    // Closing the dialog cancels the run and frees the controls itself.
+    if (run === deckImportRun) { controls.forEach(control => { control.disabled = false; }); renderDeckImportSummary(); }
+  }
+}
+function cancelDeckImport() {
+  deckImportRun++;
+  ["#deckImportText", "#deckImportName", "#chooseDeckImportFile", "#runDeckImport"].forEach(selector => { $(selector).disabled = false; });
 }
 
 function openDeck(id) {
@@ -9924,16 +9997,19 @@ els.deckExportFormat?.addEventListener("change", () => {
 });
 els.deckExportMethod?.addEventListener("change", renderDeckExportPreview);
 els.deckExportButton?.addEventListener("click", runDeckExport);
-els.deckImportInput?.addEventListener("change", async event => {
-  const file = event.target.files?.[0];
-  try {
-    await importDeckFromTextFile(file);
-  } catch (error) {
-    console.error(error);
-    showToast("デッキのインポートに失敗しました");
-  } finally {
-    event.target.value = "";
-  }
+$("#openDeckImport").addEventListener("click", openDeckImport);
+$("#closeDeckImport").addEventListener("click", () => $("#deckImportDialog").close());
+$("#deckImportDialog").addEventListener("close", cancelDeckImport);
+$("#openDeckImportHelp").addEventListener("click", () => { $("#deckImportHelpDialog").showModal(); $("#deckImportHelpDialog .dialog-card").scrollTop = 0; });
+$("#closeDeckImportHelp").addEventListener("click", () => $("#deckImportHelpDialog").close());
+$("#chooseDeckImportFile").addEventListener("click", () => els.deckImportInput.click());
+$("#deckImportText").addEventListener("input", () => { $("#deckImportMessage").textContent = ""; renderDeckImportSummary(); });
+$("#deckImportName").addEventListener("keydown", event => { if (event.key === "Enter") event.preventDefault(); });
+$("#runDeckImport").addEventListener("click", runDeckImport);
+els.deckImportInput.addEventListener("change", async event => {
+  try { await chooseDeckImportFile(event.target.files?.[0]); }
+  catch (error) { console.error(error); $("#deckImportMessage").textContent = "ファイルを読み込めませんでした"; }
+  finally { event.target.value = ""; }
 });
 document.querySelectorAll("[data-deck-tab]").forEach(button => button.addEventListener("click", () => setDeckTab(button.dataset.deckTab)));
 $("#inUseCardSearch").addEventListener("input", renderInUseCards);

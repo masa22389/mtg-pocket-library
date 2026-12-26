@@ -740,5 +740,26 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .variant-empty{grid-column:1/-1}
 #cardPreview .card-detail-image{cursor:pointer}
 #cardPreview .card-detail-image:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-/* 禁止カードリスト and ゲームチェンジャーリスト side by side on a phone */
-@media (max-width:430px){#decksView .hero-actions .import-deck-button{padding:0 10px;white-space:nowrap}}
+/* Deck tab buttons: an even 2x2 on phones. Japanese phone fonts are wider than the PC's, so the labels drop リスト there. */
+#newDeckButton{background:#fff;color:var(--green)}
+@media (max-width:600px){
+#decksView .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+#decksView .hero-actions>*{width:100%;min-width:0;min-height:48px;padding:4px;font-size:clamp(12px,3.6vw,15px);line-height:1.25;text-align:center}
+#decksView .hero-list-word{display:none}
+}
+/* TXTインポート dialog */
+.deck-import-card{display:grid;gap:12px}
+.deck-import-card h2,.deck-import-card p{margin:0}
+.deck-import-card p:empty{display:none}
+.deck-import-card textarea,.deck-import-card input{font-size:16px}
+.deck-import-card textarea{resize:vertical;line-height:1.5}
+.deck-import-card>button:not(.dialog-close){width:100%;min-height:46px}
+.deck-import-card .ghost{border:1px solid var(--line)}
+.deck-import-card button:disabled{opacity:.45}
+.deck-import-card>button.deck-import-help-link:not(.dialog-close){width:auto;justify-self:start;min-height:44px;margin:-8px 0;padding:0 4px;background:none;border:0;box-shadow:none;color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.deck-import-help{display:grid;gap:12px}
+.deck-import-help h2,.deck-import-help h3,.deck-import-help p,.deck-import-help pre{margin:0}
+.deck-import-help h3{font-size:16px}
+.deck-import-help p{font-size:14px;line-height:1.6}
+.deck-import-help ul{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.deck-import-help code,.deck-import-help pre{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#f7f7f2;font:15px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
