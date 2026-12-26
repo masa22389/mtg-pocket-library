@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v438";
+const APP_VERSION = "v439";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -6126,24 +6126,67 @@ function deckImportCardMatches(card, names) {
 // Scryfall answers 404 when nothing matches: that one is a normal "not found".
 class DeckImportSearchError extends Error {}
 function throwIfSearchFailed(result) {
-  if (!result.ok && Number(result.error?.status) !== 404) throw new DeckImportSearchError(result.error?.details || "search failed");
+  const status = Number(result.error?.status) || 0;
+  if (result.ok || status === 404) return;
+  const error = new DeckImportSearchError(result.error?.details || "search failed");
+  // Scryfall's "too many requests" answer cannot be read by a browser: it looks like a lost connection (no status).
+  error.temporary = !status || status === 429;
+  throw error;
 }
-async function findCardForDeckImport(name) {
+async function findCardForDeckImport(name, beforeSearch = async () => {}) {
   const preferredLang = isJapanese(name) ? "ja" : "en";
   const names = deckImportNames(name);
   for (const target of names) {
     const exactName = escapeScryfallText(target);
     for (const query of [`!"${exactName}" lang:${preferredLang}`, `!"${exactName}"`]) {
+      await beforeSearch();
       const result = await fetchScryfallSearch(query, { unique: "cards", order: "name" });
       throwIfSearchFailed(result);
       const card = result.ok && result.data.data?.find(card => deckImportCardMatches(card, names));
       if (card) return applyJpIndexToCard(card);
     }
   }
+  await beforeSearch();
   const exactCandidates = await fetchSearchCandidates(name, "", preferredLang, true, 30);
   if (!exactCandidates.cards.length && exactCandidates.error) throwIfSearchFailed({ ok: false, error: exactCandidates.error });
   const card = exactCandidates.cards.find(card => deckImportCardMatches(card, names));
   return card ? applyJpIndexToCard(card) : null;
+}
+
+const waitMs = ms => new Promise(resolve => setTimeout(resolve, ms));
+// Scryfall allows 2 searches a second.
+const DECK_IMPORT_SEARCH_GAP_MS = 500;
+function deckImportPacer(wait = waitMs, now = Date.now) {
+  let next = 0;
+  return async () => {
+    const delay = next - now();
+    if (delay > 0) await wait(delay);
+    next = now() + DECK_IMPORT_SEARCH_GAP_MS;
+  };
+}
+// The picture server has no rate limit: if it answers, the connection is fine and the search itself was refused.
+async function scryfallReachable() {
+  if (!navigator.onLine) return false;
+  try { await fetch("https://cards.scryfall.io/", { mode: "no-cors", cache: "no-store" }); return true; }
+  catch { return false; }
+}
+// A refused search is locked out for 30 seconds: wait and search the same card again, twice at most.
+// After that the error carries `stop`, so the other rows are not tried in vain.
+async function findDeckImportCardWithRetry(name, { beforeSearch, onWait, isCanceled, reachable = scryfallReachable, wait = waitMs }) {
+  for (let retries = 0; ; retries++) {
+    try { return await findCardForDeckImport(name, beforeSearch); }
+    catch (error) {
+      if (!(error instanceof DeckImportSearchError) || !error.temporary) throw error;
+      if (retries === 2) { error.stop = true; throw error; }
+      const busy = await reachable();
+      for (let left = busy ? 31 : 5; left > 0; left--) {
+        if (isCanceled()) return null;
+        onWait(left, busy);
+        await wait(1000);
+      }
+      if (isCanceled()) return null;
+    }
+  }
 }
 
 function pushImportedDeckEntry(entries, cardId, card, section, quantity) {
@@ -6167,7 +6210,7 @@ function deckImportMemo(fileName, imported, skipped) {
 }
 
 // Returns "" when the deck was made (or the import was canceled), or the message to show in the dialog.
-async function importDeckFromText({ text, name, source }, { onProgress, isCanceled }) {
+async function importDeckFromText({ text, name, source }, { onProgress, onWait, isCanceled }) {
   if (!navigator.onLine) return "オンライン時のみデッキをインポートできます";
   const { rows, skipped, name: listName } = parseDeckImportText(text);
   if (!rows.length) return "読み込めるカード行がありませんでした。「4 稲妻」のように、枚数とカード名を1行ずつ入れてください。";
@@ -6182,13 +6225,17 @@ async function importDeckFromText({ text, name, source }, { onProgress, isCancel
     updatedAt: now,
   };
   const imported = [];
-  let failedSearches = 0;
+  const beforeSearch = deckImportPacer();
+  let failedSearches = 0, stopped = false;
   for (const [index, row] of rows.entries()) {
     onProgress(index, rows.length);
     let card;
-    try { card = await findCardForDeckImport(row.name); }
-    catch (error) {
+    try {
+      if (stopped) throw new DeckImportSearchError("stopped");
+      card = await findDeckImportCardWithRetry(row.name, { beforeSearch, isCanceled, onWait: (left, busy) => onWait(left, busy, index, rows.length) });
+    } catch (error) {
       if (!(error instanceof DeckImportSearchError)) throw error;
+      stopped ||= Boolean(error.stop);
       failedSearches++;
       skipped.push({ ...row, reason: "通信エラーのため検索できませんでした" });
       continue;
@@ -6201,7 +6248,6 @@ async function importDeckFromText({ text, name, source }, { onProgress, isCancel
     const cardId = `scryfall-${card.id}`;
     pushImportedDeckEntry(deck.entries, cardId, deckCardSnapshot(card), row.section, row.quantity);
     imported.push(row);
-    await new Promise(resolve => setTimeout(resolve, 80));
   }
   if (isCanceled()) return "";
   // Nothing was found at all (offline partway, Scryfall down, wrong names): make no empty deck.
@@ -6256,6 +6302,7 @@ async function runDeckImport() {
     const text = $("#deckImportText").value;
     const result = await importDeckFromText({ text, name: $("#deckImportName").value.trim(), source: deckImportFileName || "貼り付けたリスト" }, {
       onProgress: (done, total) => { if (run === deckImportRun) message.textContent = `カードを検索中… ${done + 1}/${total}行`; },
+      onWait: (left, busy, done, total) => { if (run === deckImportRun) message.textContent = `${busy ? "検索が混み合っています。" : "通信が途切れました。"}あと${left}秒で続きから再開します（${done + 1}/${total}行）`; },
       isCanceled: () => run !== deckImportRun,
     });
     if (run === deckImportRun) message.textContent = result;

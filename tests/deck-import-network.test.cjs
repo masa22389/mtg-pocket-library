@@ -11,7 +11,7 @@ const c = {
 };
 vm.createContext(c);
 vm.runInContext(pick('function readableErrorMessage(', 'async function fetchScryfallSearch(') + pick('class DeckImportSearchError', 'function pushImportedDeckEntry(') +
-  '\nthis.find=findCardForDeckImport;this.DeckImportSearchError=DeckImportSearchError;this.readable=readableErrorMessage;', c);
+  '\nthis.find=findCardForDeckImport;this.DeckImportSearchError=DeckImportSearchError;this.retry=findDeckImportCardWithRetry;this.pacer=deckImportPacer;this.readable=readableErrorMessage;', c);
 (async () => {
   answer = { ok: true, data: { data: [{ name: 'Opt' }] } };
   assert.equal((await c.find('Opt')).name, 'Opt');
@@ -21,7 +21,30 @@ vm.runInContext(pick('function readableErrorMessage(', 'async function fetchScry
   await assert.rejects(c.find('Opt'), error => error instanceof c.DeckImportSearchError, 'a failed connection is reported as such');
   answer = { ok: false, error: { status: 429, details: 'Too many requests' } };
   await assert.rejects(c.find('Opt'), error => error instanceof c.DeckImportSearchError);
-  assert.match(code, /if \(!\(error instanceof DeckImportSearchError\)\) throw error;\n\s+failedSearches\+\+;\n\s+skipped\.push\(\{ \.\.\.row, reason: "通信エラーのため検索できませんでした" \}\);/);
+// Refused or cut off: wait, then search the same card again.
+  const run = async (answers, reachable, canceled = () => false) => {
+    const waits = []; let calls = 0;
+    c.fetchScryfallSearch = async () => answers[Math.min(calls++, answers.length - 1)];
+    const result = await c.retry('Opt', { onWait: (left, busy) => waits.push([left, busy]), isCanceled: canceled, reachable: async () => reachable, wait: async () => {} }).catch(error => error);
+    return { result, calls, waits };
+  };
+  const lost = { ok: false, error: { details: 'Scryfallへの通信に失敗しました。' } }, found = { ok: true, data: { data: [{ name: 'Opt' }] } };
+  let r = await run([lost, found], true);
+  assert.equal(r.result.name, 'Opt'); assert.equal(r.waits.length, 31, 'longer than the 30 second lockout'); assert.deepEqual(r.waits[0], [31, true]);
+  r = await run([lost, found], false);
+  assert.equal(r.result.name, 'Opt'); assert.equal(r.waits.length, 5, 'a lost connection waits briefly');
+  r = await run([lost], true);
+  assert.equal(r.result.stop, true, 'gives up after two waits'); assert.equal(r.calls, 3);
+  r = await run([{ ok: false, error: { status: 500 } }], true);
+  assert.ok(r.result instanceof c.DeckImportSearchError); assert.equal(r.waits.length, 0, 'a server error is not waited for'); assert.ok(!r.result.stop);
+  let checks = 0;
+  r = await run([lost, found], true, () => ++checks > 3);
+  assert.equal(r.result, null); assert.equal(r.calls, 1, 'closing the dialog ends the wait');
+  // At most 2 searches a second.
+  let clock = 1000; const starts = [], pace = c.pacer(async ms => { clock += ms; }, () => clock);
+  for (let n = 0; n < 4; n++) { await pace(); starts.push(clock); clock += n === 2 ? 700 : 100; }
+  assert.deepEqual(starts, [1000, 1500, 2000, 2700]);
+  assert.match(code, /skipped\.push\(\{ \.\.\.row, reason: "通信エラーのため検索できませんでした" \}\);/);
   // Error text: the app's Japanese messages pass, browser ones are replaced.
   assert.equal(c.readable(new Error('カードが見つかりませんでした')), 'カードが見つかりませんでした');
   assert.match(c.readable(new TypeError('Failed to fetch')), /通信状態を確認/);
