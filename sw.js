@@ -1,6 +1,6 @@
 importScripts('./scanner/card-image-cache.js');
-const CACHE = "mtg-pocket-v434";
-const OFFLINE_PAGE = "./index.html?v=434";
+const CACHE = "mtg-pocket-v435";
+const OFFLINE_PAGE = "./index.html?v=435";
 // The page asks for its files with the same ?v= as OFFLINE_PAGE: precache exactly those, so an update downloads
 // the files the page will use (they were stuck at ?v=402, fetched but never used, while the real ones were not saved).
 const VERSION_QUERY = OFFLINE_PAGE.slice(OFFLINE_PAGE.indexOf("?"));

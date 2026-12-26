@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v434";
+const APP_VERSION = "v435";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -111,7 +111,7 @@ const els = {
   resetCollectionSort: $("#resetCollectionSort"), collectionSortStatus: $("#collectionSortStatus"),
   clearCollectionFilters: $("#clearCollectionFilters"), collectionList: $("#collectionList"), deckFormatFilter: $("#deckFormatFilter"), deckList: $("#deckList"), deckImportInput: $("#deckImportInput"),
   cardDialog: $("#cardDialog"), cardPreview: $("#cardPreview"), cardQuantity: $("#cardQuantity"),
-  cardVariants: $("#cardVariants"), variantFilter: $("#variantFilter"), variantCount: $("#variantCount"),
+  cardVariants: $("#cardVariants"), variantFilter: $("#variantFilter"), variantSetQuery: $("#variantSetQuery"), variantCount: $("#variantCount"),
   decrementQuantity: $("#decrementQuantity"), incrementQuantity: $("#incrementQuantity"),
   cardCondition: $("#cardCondition"), cardFinish: $("#cardFinish"), cardLanguage: $("#cardLanguage"),
   cardLocation: $("#cardLocation"), addCardButton: $("#addCardButton"), addCardToDeckButton: $("#addCardToDeckButton"),
@@ -143,7 +143,7 @@ const els = {
 
   deckEntryDialog: $("#deckEntryDialog"), deckEntryVariantDialog: $("#deckEntryVariantDialog"), deckEntryImage: $("#deckEntryImage"), openDeckEntryVariants: $("#openDeckEntryVariants"), deckEntrySet: $("#deckEntrySet"),
   deckEntryName: $("#deckEntryName"), deckEntryOwned: $("#deckEntryOwned"), addDeckEntryToCollection: $("#addDeckEntryToCollection"), deckEntryCollectionStatus: $("#deckEntryCollectionStatus"), deckEntrySection: $("#deckEntrySection"),
-  deckEntryVariants: $("#deckEntryVariants"), deckEntryVariantFilter: $("#deckEntryVariantFilter"), deckEntryVariantCount: $("#deckEntryVariantCount"),
+  deckEntryVariants: $("#deckEntryVariants"), deckEntryVariantFilter: $("#deckEntryVariantFilter"), deckEntryVariantSetQuery: $("#deckEntryVariantSetQuery"), deckEntryVariantCount: $("#deckEntryVariantCount"),
   deckEntryQuantity: $("#deckEntryQuantity"), decrementDeckEntry: $("#decrementDeckEntry"),
   incrementDeckEntry: $("#incrementDeckEntry"), moveDeckEntryUp: $("#moveDeckEntryUp"), moveDeckEntryDown: $("#moveDeckEntryDown"), removeDeckEntry: $("#removeDeckEntry"),
   mainDeckEntryQuantity: $("#mainDeckEntryQuantity"), sideDeckEntryQuantity: $("#sideDeckEntryQuantity"), commanderDeckEntryQuantity: $("#commanderDeckEntryQuantity"), maybeDeckEntryQuantity: $("#maybeDeckEntryQuantity"),
@@ -2254,6 +2254,41 @@ function setMatchesPickerQuery(set, query) {
   return haystack.includes(normalizedQuery);
 }
 
+// 別イラスト・収録版 lists: narrow by expansion name (Japanese or English) or code. A code that is in the list wins, so
+// "ONE" does not also bring every set with "one" in its English name. ヴ and バ行, and hiragana, count as the same.
+function foldSetQueryText(value) {
+  return normalizeSetPickerText(value)
+    .replace(/[\u3041-\u3096]/g, letter => String.fromCharCode(letter.charCodeAt(0) + 0x60))
+    .replace(/ヴァ/g, "バ").replace(/ヴィ/g, "ビ").replace(/ヴェ/g, "ベ").replace(/ヴォ/g, "ボ").replace(/ヴ/g, "ブ");
+}
+
+// Search words for sets without a Japanese name in the app (guild kits, Duel Decks, promos), read from the English name.
+const SET_QUERY_WORDS = [
+  [/Ravnica|\b(GRN|RNA)\b/, "ラヴニカ"], [/Innistrad/, "イニストラード"], [/Zendikar/, "ゼンディカー"], [/Mirrodin/, "ミラディン"], [/Phyrexia/, "ファイレクシア"],
+  [/Eldrazi/, "エルドラージ"], [/Tempest/, "テンペスト"], [/Coldsnap/, "コールドスナップ"], [/Dragon's Maze/, "ドラゴンの迷路"], [/Baldur's Gate/, "バルダーズ・ゲート"],
+  [/Fourth Edition/, "第4版"], [/Portal/, "ポータル"], [/Second Age/, "セカンドエイジ"], [/Three Kingdoms/, "三国志"], [/Planechase/, "プレインチェイス"], [/Archenemy/, "アーチエネミー"],
+  [/Duel Decks/, "デュエルデッキ"], [/Premiere Shop/, "マジックプレミアショップ"], [/Game Night/, "ゲームナイト"], [/Secret Lair/, "シークレットレア"], [/Arena League/, "アリーナリーグ"],
+  [/Judge/, "ジャッジ"], [/MagicFest/, "マジックフェスト"], [/Grand Prix/, "グランプリ"], [/Assassin's Creed/, "アサシンクリード"], [/Jurassic World/, "ジュラシックワールド"], [/Avatar/, "アバター"],
+];
+
+function setQueryWords(card, code) {
+  const english = String(card?.set_name || "");
+  return [code, getSetJapaneseName(code), english, ...SET_QUERY_WORDS.filter(([pattern]) => pattern.test(english)).map(([, word]) => word)];
+}
+
+function filterPrintsBySetQuery(cards, query) {
+  const wanted = foldSetQueryText(query);
+  if (!wanted) return cards;
+  const codeOf = card => normalizeSetCode(card?.set);
+  if (cards.some(card => codeOf(card) === wanted)) return cards.filter(card => codeOf(card) === wanted);
+  const matches = new Map();
+  return cards.filter(card => {
+    const code = codeOf(card);
+    if (!matches.has(code)) matches.set(code, setQueryWords(card, code).some(text => foldSetQueryText(text).includes(wanted)));
+    return matches.get(code);
+  });
+}
+
 function renderSetPickerList(list, input, query = "") {
   const selected = normalizeSetCode(input?.value);
   const sets = getSetPickerSets().filter(set => setMatchesPickerQuery(set, query));
@@ -4041,6 +4076,7 @@ function showCardVariantPicker() {
 }
 
 async function openCardVariantPicker() {
+  els.variantSetQuery.value = "";
   els.variantFilter.value = state.selectedCard.lang === "ja" ? "ja" : "en";
   showCardVariantPicker();
   await loadCardVariantLanguage();
@@ -4459,7 +4495,8 @@ function isSpecialPrint(card) {
 
 function renderVariantGallery() {
   const lang = els.variantFilter.value;
-  const matching = state.cardVariants.filter(card => !lang || card.lang === lang || card._noLanguagePrint === lang);
+  const setQuery = els.variantSetQuery.value.trim();
+  const matching = filterPrintsBySetQuery(state.cardVariants.filter(card => !lang || card.lang === lang || card._noLanguagePrint === lang), setQuery);
   const localized = matching.filter(card => !card._noLanguagePrint || isSpecialPrint(card));
   const missing = matching.length - localized.length;
   const selectedId = state.selectedCard?.id;
@@ -4469,7 +4506,7 @@ function renderVariantGallery() {
   const jaCount = state.cardVariants.filter(card => card.lang === "ja").length;
   const enCount = state.cardVariants.filter(card => card.lang === "en").length;
   els.variantCount.textContent = lang ? `${localized.length}版${missing ? `（ほかに日本語版の画像なし ${missing}版）` : ""}` : `${state.cardVariants.length}版（日${jaCount}・英${enCount}）`;
-  if (!matching.length) { els.cardVariants.innerHTML = '<span class="muted">該当する収録版がありません</span>'; return; }
+  if (!matching.length) { els.cardVariants.innerHTML = `<span class="muted variant-empty">${setQuery ? `「${esc(setQuery)}」に一致する収録版がありません` : "該当する収録版がありません"}</span>`; return; }
   const missingToggle = missing && visibleVariants.length === variants.length && localized.length
     ? `<button type="button" class="variant-missing-toggle ghost" data-variant-missing="${showMissing ? "hide" : "show"}" aria-expanded="${showMissing}">${showMissing ? "日本語版の画像がない版を隠す" : `日本語版の画像がない版（英語版の画像）${missing}版を表示`}</button>`
     : "";
@@ -5723,6 +5760,71 @@ function deckCoverArtUrl(image) {
   return image || "";
 }
 
+// Scryfall has no scan of many older Japanese prints and serves a stand-in reading 「Localized Image Not Available」.
+// A cover shows only the art, so such a print uses the art of its English record (same set and number); a print with no
+// English record uses the known Japanese picture. Returns "" when the picture is fine or could not be checked.
+async function deckCoverReplacement(card) {
+  const language = cardLanguage(card);
+  const set = card?.set, number = card?.collectorNumber || card?.collector_number;
+  if (!window.MtgCardImages || !language || language === "en" || !set || !number || !imageOf(card).includes("cards.scryfall.io")) return "";
+  const request = { set, number, oracleId: card.oracleId || card.oracle_id || "" };
+  let japanese = null;
+  if (language === "ja") {
+    japanese = await window.MtgCardImages.resolve({ ...request, language: "ja" });
+    if (japanese.reason === "unavailable" || (japanese.url && japanese.source === "scryfall")) return "";
+  }
+  const english = await window.MtgCardImages.resolve({ ...request, language: "en" });
+  if (english.url && !english.fallback) return deckCoverArtUrl(english.url);
+  return japanese?.url && !japanese.fallback ? japanese.url : "";
+}
+
+function isCroppedDeckCover(image) {
+  return deckCoverArtUrl(image) === image && !image.includes("/art_crop/");
+}
+
+// Covers saved before v435 may still be the stand-in. They are corrected on screen only; the saved deck is not touched.
+const deckCoverReplacements = new Map();
+let deckCoverObserver = null;
+function repairDeckCovers() {
+  deckCoverObserver?.disconnect();
+  deckCoverObserver = null;
+  const path = value => String(value || "").split("?")[0];
+  const repair = async (image, cover, card) => {
+    const timer = setTimeout(() => { image.style.visibility = ""; }, 1500);
+    try {
+      const url = await deckCoverReplacement(card);
+      deckCoverReplacements.set(cover, url);
+      if (url) {
+        image.addEventListener("load", () => { image.style.visibility = ""; }, { once: true });
+        image.src = url;
+        image.classList.toggle("deck-cover-cropped", isCroppedDeckCover(url));
+        return;
+      }
+    } catch {}
+    clearTimeout(timer);
+    image.style.visibility = "";
+  };
+  const waiting = new Map();
+  for (const image of els.deckList.querySelectorAll(".deck-cover-image")) {
+    const deck = state.decks.find(item => item.id === image.closest(".deck-tile")?.dataset.id);
+    const cover = deck?.coverImage;
+    if (!cover || deckCoverReplacements.has(cover)) continue;
+    const card = [...deck.entries.map(entry => cardForDeckEntry(entry)), ...state.collection].find(item => item && path(item.image) === path(cover));
+    if (!card || ["", "en"].includes(cardLanguage(card))) continue;
+    image.style.visibility = "hidden";
+    waiting.set(image, () => repair(image, cover, card));
+  }
+  if (!waiting.size) return;
+  // Only covers in view are looked up.
+  deckCoverObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    deckCoverObserver?.unobserve(entry.target);
+    waiting.get(entry.target)?.();
+    waiting.delete(entry.target);
+  }), { rootMargin: "300px" });
+  waiting.forEach((_, image) => deckCoverObserver.observe(image));
+}
+
 // A 型崩れ deck has some copies lent to other decks for now. They stay in the deck's list (and its versions and
 // exports) but are shown as taken out, and 使用中カード does not count them so a lent card is not counted twice.
 // deck.lent maps "section\ncardId" to the number taken out; it only applies while deck.broken is on.
@@ -5900,17 +6002,19 @@ function renderDecks() {
     finishDeckListReorderMode();
   }
   els.deckList.innerHTML = visibleDecks.map(deck => {
+    const cover = deckCoverReplacements.get(deck.coverImage) || deck.coverImage;
     migrated = ensureDeckDates(deck) || migrated;
     const total = deck.entries.filter(entry => isDeckBuildSection(entry.section)).reduce((sum, entry) => sum + entry.quantity, 0);
     const missing = missingCount(deck);
     const selected = deckListReorderMode && deckListReorderSelection === deck.id;
-    return `<button type="button" class="deck-tile${deck.coverImage ? " has-cover" : ""}${selected ? " deck-list-reorder-selected" : ""}" data-id="${deck.id}">${deck.coverImage ? `<span class="deck-cover-art"><img class="deck-cover-image${deckCoverArtUrl(deck.coverImage) === deck.coverImage && !deck.coverImage.includes("/art_crop/") ? " deck-cover-cropped" : ""}" src="${esc(deckCoverArtUrl(deck.coverImage))}" alt="" loading="lazy" decoding="async"></span>` : ""}<div class="deck-tile-info"><span class="eyebrow">${esc(deck.format)}</span>${deckStatus(deck) === "inUse" ? '<span class="deck-in-use-badge">使用中</span>' : ""}${deckStatus(deck) === "broken" ? `<span class="deck-in-use-badge deck-broken-badge">型崩れ${deckLentTotal(deck) ? ` 抜き${deckLentTotal(deck)}` : ""}</span>` : ""}<h2>${esc(deck.name)}</h2><span class="deck-total">${total}</span> 枚<p>${deck.entries.length}種類${missing ? ` · <b>${missing}枚不足</b>` : " · 所持内で構築可能"}</p><small class="deck-date-line">作成 ${formatDeckDate(deck.createdAt)} · 更新 ${formatDeckDate(deck.updatedAt)}</small></div></button>`;
+    return `<button type="button" class="deck-tile${deck.coverImage ? " has-cover" : ""}${selected ? " deck-list-reorder-selected" : ""}" data-id="${deck.id}">${deck.coverImage ? `<span class="deck-cover-art"><img class="deck-cover-image${isCroppedDeckCover(cover) ? " deck-cover-cropped" : ""}" src="${esc(deckCoverArtUrl(cover))}" alt="" loading="lazy" decoding="async"></span>` : ""}<div class="deck-tile-info"><span class="eyebrow">${esc(deck.format)}</span>${deckStatus(deck) === "inUse" ? '<span class="deck-in-use-badge">使用中</span>' : ""}${deckStatus(deck) === "broken" ? `<span class="deck-in-use-badge deck-broken-badge">型崩れ${deckLentTotal(deck) ? ` 抜き${deckLentTotal(deck)}` : ""}</span>` : ""}<h2>${esc(deck.name)}</h2><span class="deck-total">${total}</span> 枚<p>${deck.entries.length}種類${missing ? ` · <b>${missing}枚不足</b>` : " · 所持内で構築可能"}</p><small class="deck-date-line">作成 ${formatDeckDate(deck.createdAt)} · 更新 ${formatDeckDate(deck.updatedAt)}</small></div></button>`;
   }).join("");
   if (migrated) persist();
   els.deckList.querySelectorAll(".deck-tile").forEach(button => {
     const deck = state.decks.find(item => item.id === button.dataset.id);
     attachDeckTileHandlers(button, deck);
   });
+  repairDeckCovers();
 }
 
 function newDeck() {
@@ -7957,6 +8061,15 @@ async function setDeckCover(clear = false) {
     showInlineStatus(els.deckEntryCollectionStatus, "代表画像を保存できませんでした");
   }
   $("#clearDeckCover").hidden = !deck.coverImage;
+  if (clear || deck.coverImage !== image) return;
+  // The choice is saved at once; a stand-in picture is then swapped for the real art. If the deck is closed before
+  // that, the deck list still corrects it on screen.
+  try {
+    const url = await deckCoverReplacement(card);
+    if (!url || state.editingDeck !== deck || deck.coverImage !== image) return;
+    deck.coverImage = url;
+    await autoSaveEditingDeck();
+  } catch {}
 }
 
 function deckEntryCurrentScryfallId() {
@@ -8009,6 +8122,7 @@ async function openDeckEntryVariantDialog() {
   const card = deckEntryCurrentCard();
   if (!state.editingDeckEntry || !card) return;
   const request = ++deckVariantRequestId;
+  els.deckEntryVariantSetQuery.value = "";
   els.deckEntryVariantDialog.showModal();
   els.deckEntryVariantDialog.querySelector(".dialog-card")?.focus({ preventScroll: true });
   state.deckEntryVariants = [];
@@ -8043,15 +8157,16 @@ function deckEntryVariantView(all, currentId, showMissing) {
 }
 
 function renderDeckEntryVariantGallery() {
+  const setQuery = els.deckEntryVariantSetQuery.value.trim();
   const currentId = deckEntryCurrentScryfallId();
-  const { variants, localized, missing, open } = deckEntryVariantView(state.deckEntryVariants, currentId, deckShowNoLanguagePrints);
+  const { variants, localized, missing, open } = deckEntryVariantView(filterPrintsBySetQuery(state.deckEntryVariants, setQuery), currentId, deckShowNoLanguagePrints);
   const visible = variants.slice(0, deckVariantRenderLimit);
   els.deckEntryVariantCount.textContent = `${localized.length}版${missing ? `（ほかに日本語版の画像なし ${missing}版）` : ""}`;
   const missingToggle = missing && visible.length === variants.length && localized.some(card => !card._noLanguagePrint)
     ? `<button type="button" class="variant-missing-toggle ghost" data-variant-missing="${open ? "hide" : "show"}" aria-expanded="${open}">${open ? "日本語版の画像がない版を隠す" : `日本語版の画像がない版（英語版の画像）${missing}版を表示`}</button>`
     : "";
   if (!variants.length) {
-    els.deckEntryVariants.innerHTML = '<span class="muted">該当する収録版がありません</span>';
+    els.deckEntryVariants.innerHTML = `<span class="muted variant-empty">${setQuery ? `「${esc(setQuery)}」に一致する収録版がありません` : "該当する収録版がありません"}</span>`;
     return;
   }
   els.deckEntryVariants.innerHTML = visible.map(card => `
@@ -9700,6 +9815,23 @@ els.incrementQuantity.addEventListener("pointerdown", event => { event.preventDe
 els.decrementQuantity.addEventListener("click", event => { if (event.detail === 0) stepSelectedCardQuantity(-1); });
 els.incrementQuantity.addEventListener("click", event => { if (event.detail === 0) stepSelectedCardQuantity(1); });
 els.variantFilter.addEventListener("change", loadCardVariantLanguage);
+els.variantSetQuery.addEventListener("input", () => {
+  // While the printings are still loading, the list picks the text up when it is drawn.
+  if (!state.cardVariants.length) return;
+  state.variantRenderLimit = VARIANT_RENDER_LIMIT;
+  renderVariantGallery();
+});
+els.deckEntryVariantSetQuery.addEventListener("input", () => {
+  if (!state.deckEntryVariants.length) return;
+  deckVariantRenderLimit = VARIANT_RENDER_LIMIT;
+  renderDeckEntryVariantGallery();
+});
+// Enter closes the phone keyboard; by default it would submit the form and close the dialog.
+[els.variantSetQuery, els.deckEntryVariantSetQuery].forEach(input => input.addEventListener("keydown", event => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  if (!event.isComposing) input.blur();
+}));
 $("#openCardVariants").addEventListener("click", openCardVariantPicker);
 els.cardLanguage.addEventListener("change", () => changeCardLanguage(els.cardLanguage.value));
 [els.cardFinish, els.cardCondition, els.cardLocation].forEach(field => field.addEventListener("change", followFormOwnedLot));

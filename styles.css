@@ -734,3 +734,7 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .missing-card .deck-legality-badge{bottom:33px}
 .deck-content-card.deck-banned-card>img,.deck-content-card.deck-unusable-card>img{filter:grayscale(.85) brightness(.82)}
 .deck-entry-legality{margin:0;padding:10px 12px;border-radius:12px;background:#f7f1fc;color:#4a1a73;font-size:14px;font-weight:700}
+/* Expansion search in the 別イラスト・収録版 dialogs */
+.variant-set-search{display:grid;gap:4px}
+.variant-set-search input{min-height:46px;font-size:16px}
+.variant-empty{grid-column:1/-1}
