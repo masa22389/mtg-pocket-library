@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=440">
-  <link rel="stylesheet" href="mobile-inputs.css?v=440">
+  <link rel="stylesheet" href="styles.css?v=441">
+  <link rel="stylesheet" href="mobile-inputs.css?v=441">
 </head>
 <body>
   <header class="app-header">
@@ -593,6 +593,7 @@ const BACKGROUND_THEME_CHROME = {
       <div class="deck-summary"><b id="deckCount">0枚</b><span id="deckMissing">不足なし</span></div>
       <button id="openSoloPlay" type="button" class="ghost solo-play-open">一人回しで試す</button>
       <details id="deckLegality" class="deck-legality" hidden><summary><b id="deckLegalityTitle"></b><span id="deckLegalityCount"></span></summary><ul id="deckLegalityList"></ul></details>
+      <details id="deckGameChangers" class="deck-legality deck-changers" hidden><summary><b>ゲームチェンジャー</b><span id="deckGameChangerCount"></span></summary><ul id="deckGameChangerList"></ul></details>
       <section id="deckStats" class="deck-stats" hidden></section>
       <section id="deckMissingList" class="deck-missing-list" hidden></section>
       <details id="deckTokenPanel" class="deck-stats deck-token-panel"><summary class="deck-stats-title"><span><b>トークン</b><small id="deckTokenCount"></small></span><em></em></summary>
@@ -695,8 +696,11 @@ const BACKGROUND_THEME_CHROME = {
   <dialog id="deckEntryDialog">
     <form method="dialog" class="dialog-card deck-entry-editor">
       <button class="dialog-close" value="cancel" aria-label="閉じる">×</button>
-      <div class="deck-entry-preview"><button id="openDeckEntryVariants" type="button" class="deck-entry-image-button" aria-label="イラストを変更"><img id="deckEntryImage" alt=""><span>イラスト変更</span></button><div><span id="deckEntrySet" class="eyebrow"></span><h2 id="deckEntryName"></h2><p id="deckEntryOwned" class="muted"></p><button id="addDeckEntryToCollection" type="button" class="ghost deck-entry-owned-add">所持カードに1枚追加</button></div></div>
+      <div class="deck-entry-preview"><button id="openDeckEntryVariants" type="button" class="deck-entry-image-button" aria-label="イラストを変更"><img id="deckEntryImage" alt=""><span>イラスト変更</span></button><div><span id="deckEntrySet" class="eyebrow"></span><h2 id="deckEntryName"></h2><p id="deckEntryOwned" class="muted"></p><div class="deck-entry-owned-actions"><button id="addDeckEntryToCollection" type="button" class="ghost deck-entry-owned-add">所持カードに1枚追加</button><button id="removeDeckEntryFromCollection" type="button" class="ghost deck-entry-owned-add">所持カードから1枚削除</button></div></div></div>
+      <div id="deckEntryRemoveChoices" class="deck-entry-remove-choices" hidden></div>
+      <p id="deckEntryRemoveStatus" class="deck-add-status" aria-live="polite"></p>
       <p id="deckEntryLegality" class="deck-entry-legality" role="status" hidden></p>
+      <p id="deckEntryGameChanger" class="deck-entry-legality deck-entry-changer" hidden></p>
       <div class="deck-cover-actions"><button id="openCopyDeckCard" type="button" class="ghost">別デッキに追加</button><button id="setDeckCover" type="button" class="ghost">デッキの代表画像に設定</button><button id="clearDeckCover" type="button" class="ghost" hidden>代表画像を解除</button></div>
       <p id="deckEntryCollectionStatus" class="deck-add-status" aria-live="polite"></p>
       <label hidden>追加先<select id="deckEntrySection"><option value="main">メイン</option><option value="side">サイド</option><option value="commander">統率者</option><option value="maybe">候補</option></select></label>
@@ -753,14 +757,14 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=440" defer></script>
-  <script src="scanner-host.js?v=440" defer></script>
+  <script src="storage.js?v=441" defer></script>
+  <script src="scanner-host.js?v=441" defer></script>
   <script src="mtg-jp-card-index.js?h=ee9b771480d5" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
-  <script src="scanner/card-images.js?v=440" defer></script>
-  <script src="app.js?v=440" defer></script>
+  <script src="scanner/card-images.js?v=441" defer></script>
+  <script src="app.js?v=441" defer></script>
 </body>
 </html>

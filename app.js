@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v440";
+const APP_VERSION = "v441";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -7333,6 +7333,18 @@ function gameChangerGroups(rows) {
     { label: "カテゴリー未登録", rows: rows.filter(row => !known.has(front(row))) }].filter(group => group.rows.length);
 }
 
+const GAME_CHANGER_FAST_MANA = "パーマネント・ファストマナ";
+// The category of a Game Changer, or "" for any other card. rows: Scryfall's current list, null until it is loaded;
+// until then the official table alone decides.
+function gameChangerCategory(card, rows) {
+  const front = value => String(value || "").split(" // ")[0];
+  const oracleId = card?.oracleId || card?.oracle_id || "";
+  const row = rows?.find(row => (oracleId && row.oracleId === oracleId) || (card?.name && front(row.name) === front(card.name)));
+  const name = front(row?.name || card?.name);
+  const category = GAME_CHANGER_CATEGORIES.find(([, names]) => names.includes(name))?.[0] || "";
+  return rows ? (row ? category || "カテゴリー未登録" : "") : category;
+}
+
 const GAME_CHANGER_CACHE_KEY = "mtg-pocket.gameChangerCache.v1";
 let gameChangerList = null, gameChangersLoading = false;
 function renderGameChangers(message = "") {
@@ -7342,11 +7354,24 @@ function renderGameChangers(message = "") {
   $("#gameChangerStatus").textContent = message || (gameChangerList ? `統率者戦のゲームチェンジャー ${rows.length}種${query ? `・該当 ${matches.length}種` : ""}` : "");
   $("#gameChangerGroups").innerHTML = gameChangerGroups(matches).map(group => `<details class="reserved-list-set ban-list-group" open><summary><span>${esc(group.label)}</span><small>${group.rows.length}種</small></summary><div class="set-card-grid reserved-list-grid">${group.rows.map(banListTile).join("")}</div></details>`).join("") || (gameChangerList && query ? '<p class="muted">該当するカードはありません。</p>' : "");
 }
-async function loadGameChangers(force = false) {
+function savedGameChangers() {
   if (!gameChangerList) {
     try { gameChangerList = JSON.parse(appStorage.getItem(GAME_CHANGER_CACHE_KEY) || "null"); } catch {}
     if (!Array.isArray(gameChangerList?.rows)) gameChangerList = null;
   }
+  return gameChangerList;
+}
+// For the marks in a Commander deck: a day-old list is fetched again, at most once a minute when that fails.
+let gameChangersAskedAt = 0;
+async function refreshDeckGameChangers() {
+  const now = Date.now();
+  if (now - (savedGameChangers()?.fetchedAt || 0) < BAN_LIST_CACHE_MS || now - gameChangersAskedAt < DECK_LEGALITY_RETRY_MS) return;
+  gameChangersAskedAt = now;
+  await loadGameChangers();
+  if (state.editingDeck) paintDeckLegality();
+}
+async function loadGameChangers(force = false) {
+  savedGameChangers();
   $("#retryGameChangers").hidden = true;
   if (gameChangerList && !force && Date.now() - gameChangerList.fetchedAt < BAN_LIST_CACHE_MS) { renderGameChangers(); return; }
   renderGameChangers(gameChangerList ? "" : "Scryfallからゲームチェンジャーを取得中…");
@@ -7404,7 +7429,7 @@ function deckLegalityName(card) {
 function paintDeckLegality() {
   const deck = state.editingDeck, panel = $("#deckLegality");
   if (!deck) return;
-  const found = new Map();
+  const found = new Map(), changers = new Map(), commander = isCommanderDeck(deck), changerRows = commander ? savedGameChangers()?.rows || null : null;
   els.deckCards.querySelectorAll(".deck-content-card").forEach(tile => {
     const entry = deck.entries.find(item => item.cardId === tile.dataset.cardId && item.section === tile.dataset.section);
     const card = entry && cardForDeckEntry(entry), status = card ? deckCardStatus(card, deck.format) : "";
@@ -7413,12 +7438,23 @@ function paintDeckLegality() {
     tile.classList.toggle("deck-unusable-card", off && !banned);
     tile.querySelector(".deck-legality-badge")?.remove();
     tile.dataset.label ||= tile.getAttribute("aria-label") || "";
-    tile.setAttribute("aria-label", `${tile.dataset.label}${off ? `、${deck.format}で${banned ? "禁止" : "使用不可"}` : ""}`);
+    const category = commander && card && !off ? gameChangerCategory({ ...card, name: deckLegalityName(card) }, changerRows) : "", fastMana = category === GAME_CHANGER_FAST_MANA;
+    tile.querySelector(".deck-changer-badge")?.remove();
+    tile.setAttribute("aria-label", `${tile.dataset.label}${off ? `、${deck.format}で${banned ? "禁止" : "使用不可"}` : ""}${category ? `、ゲームチェンジャー（${category}）` : ""}`);
+    if (category) {
+      tile.insertAdjacentHTML("beforeend", `<span class="deck-changer-badge" aria-hidden="true"><b>ゲーム<wbr>チェンジャー</b>${fastMana ? "<i>ファストマナ</i>" : ""}</span>`);
+      if (isDeckBuildSection(entry.section)) changers.set(card.oracleId || card.name || entry.cardId, { label: nameOf(card), category, fastMana });
+    }
     if (!off) return;
     tile.insertAdjacentHTML("beforeend", `<span class="deck-legality-badge" aria-hidden="true">${banned ? "禁止" : "使用不可"}</span>`);
     const name = deckLegalityName(card) || entry.cardId;
     if (!found.has(name)) found.set(name, { label: nameOf(card), banned, since: banned ? banSinceText(FORMAT_LEGALITY_KEYS[deck.format], name) : "" });
   });
+  const changerList = [...changers.values()], fastCount = changerList.filter(row => row.fastMana).length;
+  $("#deckGameChangers").hidden = !changerList.length;
+  $("#deckGameChangerCount").textContent = `${changerList.length}種${fastCount ? `（うちファストマナ ${fastCount}種）` : ""}`;
+  $("#deckGameChangerList").innerHTML = GAME_CHANGER_CATEGORIES.map(([label]) => label).concat("カテゴリー未登録").map(label => [label, changerList.filter(row => row.category === label)]).filter(([, list]) => list.length)
+    .map(([label, list]) => `<li class="${label === GAME_CHANGER_FAST_MANA ? "fast-mana" : ""}"><b>${esc(label)}</b><span>${list.map(row => esc(row.label)).join("<br>")}</span></li>`).join("");
   const rows = [...found.values()].sort((a, b) => b.banned - a.banned), bannedCount = rows.filter(row => row.banned).length;
   panel.hidden = !rows.length;
   $("#deckLegalityTitle").textContent = `${deck.format}で使えないカード`;
@@ -7427,6 +7463,7 @@ function paintDeckLegality() {
 }
 function refreshDeckLegality() {
   paintDeckLegality();
+  if (isCommanderDeck()) refreshDeckGameChangers();
   clearTimeout(deckLegalityTimer);
   if (!FORMAT_LEGALITY_KEYS[state.editingDeck?.format]) return;
   deckLegalityTimer = setTimeout(loadDeckLegality, 300);
@@ -8496,6 +8533,9 @@ function renderDeckEntryEditor() {
   const bannedSince = banSinceText(FORMAT_LEGALITY_KEYS[state.editingDeck?.format], deckLegalityName(card));
   legalityNote.hidden = !["banned", "not_legal"].includes(legality);
   legalityNote.textContent = legality === "banned" ? `${state.editingDeck.format}で禁止されています${bannedSince ? `（${bannedSince}から）` : ""}` : `${state.editingDeck?.format || ""}では使えないカードです（使用可能なセットに収録なし）`;
+  const changer = isCommanderDeck() && legalityNote.hidden ? gameChangerCategory({ ...card, name: deckLegalityName(card) }, savedGameChangers()?.rows || null) : "";
+  $("#deckEntryGameChanger").hidden = !changer;
+  $("#deckEntryGameChanger").textContent = `ゲームチェンジャーです（${changer}）`;
   syncCommanderOptions();
   els.deckEntrySection.value = entry?.section || state.editingDeckEntry?.section || "main";
   els.deckEntryQuantity.value = entry?.quantity || 1;
@@ -8509,6 +8549,7 @@ function renderDeckEntryEditor() {
   const sectionIndex = entry ? sectionEntries.findIndex(item => item === entry) : -1;
   els.moveDeckEntryUp.disabled = sectionIndex <= 0;
   els.moveDeckEntryDown.disabled = sectionIndex < 0 || sectionIndex >= sectionEntries.length - 1;
+  renderDeckEntryRemoveChoices();
   renderDeckEntryOwnedVariants(entry, card);
   renderDeckEntryLentRows();
 }
@@ -8644,6 +8685,96 @@ function addCurrentDeckEntryToCollection() {
   hydrateEnglishPriceFallbacks();
   showInlineStatus(els.deckEntryCollectionStatus, `${nameOf(card)}を所持カードに1枚追加しました`);
   showToast("所持カードに1枚追加しました");
+}
+
+// 所持カードから1枚削除: only owned lots of the very printing shown. Lots that differ in finish, language or condition
+// are separate; with more than one, the user picks which to reduce.
+function deckEntryOwnedLots(entry, collection) {
+  const card = collection.find(item => item.id === entry?.cardId) || entry?.card;
+  return entry ? collection.filter(item => Number(item.quantity || 0) > 0 && (item.id === entry.cardId || (card?.scryfallId && item.scryfallId === card.scryfallId))) : [];
+}
+function takeOneOwnedCopy(collection, lotId) {
+  const index = collection.findIndex(item => item.id === lotId);
+  if (index < 0) return null;
+  const lot = structuredClone(collection[index]);
+  const left = Math.max(0, Number(lot.quantity || 0) - 1);
+  if (left) collection[index].quantity = left; else collection.splice(index, 1);
+  return { lot, index, left };
+}
+function putBackOwnedCopy(collection, { lot, index }) {
+  const current = collection.find(item => item.id === lot.id);
+  if (current) current.quantity = Number(current.quantity || 0) + 1;
+  else collection.splice(Math.min(index, collection.length), 0, { ...structuredClone(lot), quantity: 1 });
+}
+// A deck entry shows its owned lot while there is one. Once the last copy goes, the entry (in every deck, saved version
+// and merge backup) keeps the same card through its own copy of the card's data.
+function keepDeckEntriesOfRemovedLot(decks, lot) {
+  const visit = deck => {
+    if (!deck) return;
+    for (const entry of deck.entries || []) {
+      if (entry.cardId === lot.id && (!entry.card || entry.card.scryfallId !== lot.scryfallId)) entry.card = deckCardSnapshot(lot);
+    }
+    for (const version of deck.versions || []) { visit(version); visit(version.draft); }
+    visit(deck.mergeUndo?.target);
+    visit(deck.mergeUndo?.source);
+  };
+  decks.forEach(visit);
+}
+function ownedLotLabel(lot) {
+  const finish = cardFinishKind(lot);
+  return [`${String(lot.set || "").toUpperCase()} #${lot.collectorNumber || ""}`, cardLanguageLabel(lot.language), finish === "foil" ? "Foil" : finish === "etched" ? "Etched" : "", normalizeCardCondition(lot.condition), lot.location || ""].filter(Boolean).join("・");
+}
+let removedOwnedCopy = null;
+function currentDeckEntryOwnedLots() {
+  const template = currentDeckCardTemplate();
+  return deckEntryOwnedLots(currentDeckEntry() || deckEntriesForCurrentCard()[0] || template, state.collection);
+}
+function renderDeckEntryRemoveChoices(open = false) {
+  const lots = currentDeckEntryOwnedLots(), box = $("#deckEntryRemoveChoices");
+  $("#removeDeckEntryFromCollection").disabled = !lots.length;
+  $("#removeDeckEntryFromCollection").setAttribute("aria-expanded", String(open && lots.length > 1));
+  box.hidden = !open || lots.length < 2;
+  box.innerHTML = box.hidden ? "" : `<p>どれを1枚減らしますか？</p>${lots.map(lot => `<button type="button" class="ghost" data-remove-lot="${esc(lot.id)}">${esc(ownedLotLabel(lot))}<small>所持${Number(lot.quantity || 0)}枚</small></button>`).join("")}`;
+}
+function removeCurrentDeckEntryFromCollection() {
+  const lots = currentDeckEntryOwnedLots();
+  if (lots.length === 1) removeOwnedCopyFromDeckEntry(lots[0].id);
+  else {
+    renderDeckEntryRemoveChoices($("#deckEntryRemoveChoices").hidden);
+    $("#deckEntryRemoveChoices").scrollIntoView({ block: "nearest" });
+  }
+}
+async function saveOwnedCopyChange() {
+  try { await persist(["collection", "decks"]); }
+  catch (error) { console.error(error); showToast("保存できませんでした。空き容量を確認してください。"); }
+  renderCollection();
+  renderDecks();
+  if (!state.editingDeck) return;
+  renderDeckEditor();
+  if (state.editingDeckEntry && els.deckEntryDialog.open) renderDeckEntryEditor();
+}
+async function removeOwnedCopyFromDeckEntry(lotId) {
+  const taken = takeOneOwnedCopy(state.collection, lotId);
+  if (!taken) return;
+  if (!taken.left) keepDeckEntriesOfRemovedLot([...state.decks, state.editingDeck], taken.lot);
+  removedOwnedCopy = taken;
+  const status = $("#deckEntryRemoveStatus");
+  showInlineStatus(status, `${nameOf(taken.lot)}（${ownedLotLabel(taken.lot)}）を所持カードから1枚削除しました。残り${taken.left}枚`, { sticky: true });
+  const undo = document.createElement("button");
+  undo.type = "button";
+  undo.className = "ghost deck-entry-undo-remove";
+  undo.textContent = "元に戻す";
+  undo.addEventListener("click", undoOwnedCopyRemoval);
+  status.querySelector(".inline-status-close").before(undo);
+  await saveOwnedCopyChange();
+  status.scrollIntoView({ block: "nearest" });
+}
+async function undoOwnedCopyRemoval() {
+  if (!removedOwnedCopy) return;
+  putBackOwnedCopy(state.collection, removedOwnedCopy);
+  removedOwnedCopy = null;
+  showInlineStatus($("#deckEntryRemoveStatus"), "所持カードを元に戻しました");
+  await saveOwnedCopyChange();
 }
 
 function setDeckEntrySectionQuantity(section, quantity) {
@@ -10281,6 +10412,11 @@ $("#deckEntryOwnedVariantList").addEventListener("click", event => {
   if (lot) replaceDeckEntryVariant(lot, lot.id);
 });
 els.addDeckEntryToCollection?.addEventListener("click", addCurrentDeckEntryToCollection);
+$("#removeDeckEntryFromCollection").addEventListener("click", removeCurrentDeckEntryFromCollection);
+$("#deckEntryRemoveChoices").addEventListener("click", event => {
+  const button = event.target.closest("[data-remove-lot]");
+  if (button) removeOwnedCopyFromDeckEntry(button.dataset.removeLot);
+});
 els.removeDeckEntry.addEventListener("click", removeCurrentDeckEntry);
 els.deckEntryDialog.querySelector(".dialog-close")?.addEventListener("click", event => {
   event.preventDefault();
@@ -10290,6 +10426,8 @@ els.deckEntryDialog.querySelector(".dialog-close")?.addEventListener("click", ev
 els.deckEntryDialog.addEventListener("close", () => {
   flushDeckTextSave();
   state.editingDeckEntry = null;
+  removedOwnedCopy = null;
+  hideInlineStatus($("#deckEntryRemoveStatus"));
   if (state.editingDeck && els.deckDialog.open) renderDeckEditor();
 });
 $("#saveDeckButton").addEventListener("click", saveDeck);

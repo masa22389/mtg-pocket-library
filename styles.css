@@ -59,7 +59,8 @@ body.deck-dragging{user-select:none;-webkit-user-select:none}.deck-content-card{
 .deck-editor-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 .deck-editor-actions button{white-space:normal}
 @media(max-width:420px){.deck-editor-actions{grid-template-columns:1fr}}
-.deck-entry-owned-add{margin-top:10px;min-height:38px;padding:0 12px;font-size:12px}
+.deck-entry-owned-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:8px}
+.deck-entry-owned-add{min-height:44px;padding:4px 6px;line-height:1.3;border:1px solid var(--line);font-size:12px}
 
 #deckOwnedAddDialog{overflow:hidden}
 #deckOwnedAddDialog .deck-owned-add-dialog{height:auto!important;max-height:88dvh!important;overflow-y:auto!important;overflow-x:hidden!important;display:block!important;align-content:normal!important;padding-top:15px;padding-bottom:15px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -764,3 +765,22 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .deck-import-help p{font-size:14px;line-height:1.6}
 .deck-import-help ul{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .deck-import-help code,.deck-import-help pre{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#f7f7f2;font:15px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+/* 所持カードから1枚削除 */
+.deck-entry-owned-add:disabled{opacity:.45}
+.deck-entry-remove-choices{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px}
+.deck-entry-remove-choices[hidden]{display:none}
+.deck-entry-remove-choices p{margin:0;font-size:14px;font-weight:700}
+.deck-entry-remove-choices button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 12px;border:1px solid var(--line);font-size:13px;text-align:left}
+.deck-entry-remove-choices small{flex:none;font-size:12px}
+.deck-entry-undo-remove{flex:none;min-height:44px;padding:0 12px;background:#fff;color:var(--green);font-size:12px}
+/* ゲームチェンジャー marks in Commander decks */
+.deck-changer-badge{position:absolute;left:5px;right:5px;bottom:5px;z-index:2;overflow:hidden;border:1px solid #ffffffcc;border-radius:9px;background:#0b4f7df2;color:#fff;font-size:10px;font-weight:900;line-height:1.15;text-align:center;word-break:keep-all;box-shadow:0 3px 8px #0005}
+.deck-changer-badge b,.deck-changer-badge i{display:block;padding:4px 1px;font-weight:900;font-style:normal}
+.deck-changer-badge i{padding:3px 1px;background:#ffd45c;color:#3d2a00}
+.missing-card .deck-changer-badge{bottom:33px}
+.deck-changers{border-color:#a9c9de;background:#eef6fb;color:#0b4f7d}
+.deck-changers li{grid-template-columns:112px minmax(0,1fr)}
+.deck-changers li b{padding:4px 3px;background:#0b4f7d;line-height:1.25}
+.deck-changers li.fast-mana b{background:#ffd45c;color:#3d2a00}
+.deck-entry-changer{background:#eef6fb;color:#0b4f7d}
+#deckEntryRemoveStatus:not(.show){display:none}
