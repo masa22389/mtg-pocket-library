@@ -774,12 +774,13 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .deck-variant-use-cards img{display:block;width:100%;aspect-ratio:488/680;border-radius:8px;background:#ddd;object-fit:cover}
 .deck-variant-use-cards small{display:block;color:var(--muted);font-weight:400}
 .deck-variant-use>button:not(.dialog-close){display:block;width:100%;min-height:50px;padding:8px 12px}
-.deck-variant-keep{min-width:0;margin:0;padding:10px 12px 12px;border:1px solid var(--line);border-radius:12px}
-.deck-variant-keep legend{padding:0 4px;font-size:14px;font-weight:700;color:var(--green)}
-.deck-variant-keep>div{display:flex;gap:8px}
-.deck-variant-keep select{flex:1;min-width:0}
-.deck-variant-keep :is(select,button){min-height:46px;font-size:16px}
-.deck-variant-keep button{flex:none;padding:0 16px}
+.deck-variant-use>button small{display:block;margin-top:2px;font-size:12px;font-weight:400}
+.deck-variant-some{min-width:0;margin:0;padding:10px 12px 12px;border:1px solid var(--line);border-radius:12px}
+.deck-variant-some legend{padding:0 4px;font-size:14px;font-weight:700;color:var(--green)}
+.deck-variant-some>div{display:flex;gap:8px}
+.deck-variant-some select{flex:1;min-width:0}
+.deck-variant-some :is(select,button){min-height:46px;font-size:16px}
+.deck-variant-some button{flex:none;padding:0 16px}
 /* コレクションのインポート・エクスポート */
 .collection-transfer .import-deck-button{box-shadow:none}
 @media (max-width:600px){.collection-transfer{display:grid;grid-template-columns:1fr 1fr;width:100%}}

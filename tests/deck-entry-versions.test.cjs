@@ -32,9 +32,12 @@ c.replaceDeckEntryVariant({id:'x',set:'SOA',collector_number:'9'});assert.equal(
 // Picking a version asks first: the copies there can stay, with the new version beside them.
 const pickNew=()=>{load();c.state.editingDeckEntry={cardId:'scryfall-new',section:'side'};c.chooseDeckEntryVariant({id:'x',set:'SOA',collector_number:'9'});};
 pickNew();assert.equal(now(),'side:newx4 side:oldx1','nothing changes until answered');assert.equal(nodes['#deckVariantUseDialog'].open,true);
-Object.assign(nodes['#deckVariantKeepSection'],{value:'main'});Object.assign(nodes['#deckVariantKeepAmount'],{value:'3'});c.finishDeckVariantChoice('keep');assert.equal(now(),'side:newx4 side:oldx1 main:xx3','only the chosen section gets copies');
-pickNew();nodes['#deckVariantKeepSection'].value='side';nodes['#deckVariantKeepAmount'].value='1';c.finishDeckVariantChoice('keep');assert.equal(now(),'side:newx4 side:xx1 side:oldx1');
-c.adjustDeckEntrySectionQuantity('side',1);assert.equal(now(),'side:newx4 side:xx2 side:oldx1','＋ then raises the added version');
+c.finishDeckVariantChoice('keep');assert.equal(now(),'side:newx4 side:oldx1','keeping the old copies adds nothing by itself');
+assert.deepEqual(['main','side','maybe'].map(s=>c.deckEntryForCurrentCardSection(s)),[null,null,null],'the picked version starts at 0 everywhere');
+for(let i=0;i<3;i++)c.adjustDeckEntrySectionQuantity('side',1);assert.equal(now(),'side:newx4 side:xx3 side:oldx1','only the side deck gets it, beside the old one');
+pickNew();c.finishDeckVariantChoice('keep');c.adjustDeckEntrySectionQuantity('main',2);assert.equal(now(),'side:newx4 side:oldx1 main:xx2');
+pickNew();c.finishDeckVariantChoice('keep');c.chooseDeckEntryVariant({id:'y',set:'2X2',collector_number:'3'});assert.equal(now(),'side:newx4 side:oldx1');c.adjustDeckEntrySectionQuantity('side',1);assert.equal(now(),'side:newx4 side:yx1 side:oldx1','another pick while still at 0 just swaps the picture');
+load();c.state.editingDeckEntry={cardId:'scryfall-new',section:'side'};c.chooseDeckEntryVariant({id:'old',set:'NPH',collector_number:'1'});c.finishDeckVariantChoice('keep');assert.equal(c.deckEntryForCurrentCardSection('side').quantity,1,'a version already there keeps its count');
 load();c.state.editingDeck.entries.push({cardId:'scryfall-new',section:'main',quantity:2,card:print('new','OTP')});c.state.editingDeckEntry={cardId:'scryfall-new',section:'side'};c.chooseDeckEntryVariant({id:'x',set:'SOA',collector_number:'9'});assert.match(nodes['#deckVariantAll'].textContent,/6枚とも/);
 pickNew();c.finishDeckVariantChoice('all');assert.equal(now(),'side:xx4 side:oldx1');
 pickNew();nodes['#deckVariantSomeAmount'].value='3';c.finishDeckVariantChoice('some');assert.equal(now(),'side:newx1 side:xx3 side:oldx1');
