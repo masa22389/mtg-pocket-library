@@ -30,7 +30,7 @@ assert.equal(c.defaultCardFinish({ finishes: ['nonfoil', 'foil'] }), 'normal');
 assert.equal(c.defaultCardFinish({ finishes: ['nonfoil'] }), 'normal');
 assert.equal(c.defaultCardFinish(null), 'normal');
 assert(code.includes('els.cardFinish.value = owned?.finish || defaultCardFinish(card);'));
-assert(code.includes('    finish: defaultCardFinish(card),'));
+assert(code.includes('    finish: card.look ? card.finish : defaultCardFinish(card),'));
 
 assert.equal(c.cardFinishBadge({ finish: 'foil' }), '<span class="finish-badge finish-foil">Foil</span>');
 assert.equal(c.cardFinishBadge({ finish: 'etched' }), '<span class="finish-badge finish-etched">Etched</span>');

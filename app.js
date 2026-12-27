@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v453";
+const APP_VERSION = "v454";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -6514,9 +6514,10 @@ function collectionCsvCondition(value) {
   const manaBox = { mint: "NM", near_mint: "NM", excellent: "SP", good: "MP", light_played: "MP", played: "HP", poor: "Poor" }[text];
   if (manaBox) return manaBox;
   const word = text.replace(/[_-]/g, " ");
-  if (/damaged|^dmg$|^d$|^poor$|^pr$/.test(word)) return "Poor";
-  if (/heav|^hp$/.test(word)) return "HP";
-  if (/moderate|^mp$/.test(word)) return "MP";
+  // Mythic Tools writes M, NM, EX, G, LP, PL and P.
+  if (/damaged|^dmg$|^d$|^poor$|^pr$|^po$|^p$/.test(word)) return "Poor";
+  if (/heav|^hp$|^pl$/.test(word)) return "HP";
+  if (/moderate|^mp$|^gd?$/.test(word)) return "MP";
   if (/light|slight|^lp$|^sp$|^ex$/.test(word)) return "SP";
   return "NM";
 }
@@ -7103,6 +7104,8 @@ function deckCardSnapshot(card) {
     image: imageOf(card), typeLine: card.typeLine || card.type_line || "",
     manaValue: Number(card.manaValue ?? card.cmc ?? 0), colorIdentity: card.colorIdentity || card.color_identity || card.colors || [],
     layout: card.layout || "",
+    // The 仕様 and 状態 chosen for the deck's copies ("foil|SP"); without a look the owned copies decide.
+    ...(card.look ? { look: card.look, finish: card.finish, condition: card.condition } : {}),
   };
 }
 
@@ -7499,6 +7502,13 @@ function unitReferencePriceOf(card) {
 // Price them like the deck's ownership check does: from an owned copy of the same printing (same language first).
 function priceCardForDeckEntry(entry) {
   const card = cardForDeckEntry(entry);
+  if (card?.look && card.scryfallId) {
+    // A chosen 仕様 is priced as that 仕様: the owned copy like it, else the snapshot, else an owned copy in another 状態.
+    const same = state.collection.filter(item => item.scryfallId === card.scryfallId && (cardFinishKind(item) || "normal") === card.finish);
+    const copy = same.find(item => normalizeCardCondition(item.condition) === card.condition);
+    const own = { ...card, language: card.language || card.lang || state.defaultCardLanguage };
+    return copy || (same.length && unitReferencePriceOf(own) == null ? same[0] : own);
+  }
   if (!card?.scryfallId || state.collection.some(item => item.id === entry.cardId)) return card;
   const copies = state.collection.filter(item => item.scryfallId === card.scryfallId);
   if (copies.length) return copies.find(item => !card.language || item.language === card.language) || copies[0];
@@ -7511,7 +7521,7 @@ function deckReferencePrice(entries) {
   for (const entry of entries) {
     if (!isDeckBuildSection(entry.section)) continue;
     const card = priceCardForDeckEntry(entry), unit = unitReferencePriceOf(card), quantity = Number(entry.quantity || 0);
-    if (unit == null) { price.unpriced += quantity; price.unpricedCards.push({ card, quantity, section: entry.section, owned: Boolean(card?.scryfallId) && state.collection.some(item => item.scryfallId === card.scryfallId) }); continue; }
+    if (unit == null) { price.unpriced += quantity; price.unpricedCards.push({ card, quantity, section: entry.section, owned: !card?.look && Boolean(card?.scryfallId) && state.collection.some(item => item.scryfallId === card.scryfallId) }); continue; }
     price.bySection[entry.section] += unit * quantity;
     price.total += unit * quantity;
   }
@@ -8398,35 +8408,51 @@ function deckEntryDisplayParts(entries, mode = state.deckDisplayMode) {
   const order = { commander: 0, main: 1, side: 2, maybe: 3 };
   const pools = new Map();
   const result = new Map();
-  for (const entry of [...entries].sort((a, b) => (order[a.section] ?? 1) - (order[b.section] ?? 1))) {
+  const sorted = [...entries].sort((a, b) => (order[a.section] ?? 1) - (order[b.section] ?? 1));
+  const lotsOf = id => id ? state.collection.filter(item => item.scryfallId === id && Number(item.quantity || 0) > 0) : [];
+  const poolOf = id => { if (!pools.has(id)) pools.set(id, new Map(lotsOf(id).map(lot => [lot.id, Number(lot.quantity || 0)]))); return pools.get(id); };
+  // Copies with a chosen 仕様・状態 take the owned copies like them first, so the others do not use those up.
+  const reserved = new Map();
+  if (mode !== "merged") for (const entry of sorted) {
+    const card = cardForDeckEntry(entry);
+    if (!card?.look || entry.section === "maybe") continue;
+    const pool = poolOf(card.scryfallId || "");
+    let left = Number(entry.quantity || 0);
+    const like = lotsOf(card.scryfallId).filter(lot => (cardFinishKind(lot) || "normal") === card.finish)
+      .sort((a, b) => (normalizeCardCondition(b.condition) === card.condition) - (normalizeCardCondition(a.condition) === card.condition));
+    for (const lot of like) { const take = Math.min(left, pool.get(lot.id)); pool.set(lot.id, pool.get(lot.id) - take); left -= take; }
+    reserved.set(entry, Number(entry.quantity || 0) - left);
+  }
+  for (const entry of sorted) {
     const card = cardForDeckEntry(entry);
     const quantity = Number(entry.quantity || 0);
     const id = card?.scryfallId || "";
-    const lots = id ? state.collection.filter(item => item.scryfallId === id && Number(item.quantity || 0) > 0) : [];
+    const lots = lotsOf(id);
     const key = `${entry.section}\n${entry.cardId}`;
     if (!lots.length) { result.set(key, [{ card, quantity, missing: null }]); continue; }
     if (mode === "merged" || entry.section === "maybe") {
       const plain = lots.find(lot => !cardFinishKind(lot) && lot.language === card.language) || lots.find(lot => !cardFinishKind(lot));
-      const look = mode === "merged" && cardFinishKind(card) && plain ? plain : card;
+      const look = mode === "merged" && !card.look && cardFinishKind(card) && plain ? plain : card;
       result.set(key, [{ card: look, quantity, missing: null }]);
       continue;
     }
-    if (!pools.has(id)) pools.set(id, new Map(lots.map(lot => [lot.id, Number(lot.quantity || 0)])));
-    const pool = pools.get(id);
+    const pool = poolOf(id);
     const ordered = [...lots].sort((a, b) => (b.id === entry.cardId) - (a.id === entry.cardId) ||
       Boolean(cardFinishKind(a)) - Boolean(cardFinishKind(b)) || (b.language === card.language) - (a.language === card.language));
     const parts = [];
-    let left = quantity;
+    let left = quantity - (reserved.get(entry) || 0);
     for (const lot of ordered) {
       const take = Math.min(left, pool.get(lot.id) || 0);
       if (!take) continue;
       pool.set(lot.id, pool.get(lot.id) - take);
       left -= take;
+      if (card.look) continue;
       const look = `${cardFinishKind(lot)}|${lot.language || ""}`;
       const same = parts.find(part => part.look === look);
       if (same) same.quantity += take; else parts.push({ card: lot, look, quantity: take, missing: 0 });
     }
-    if (left > 0) {
+    if (card.look) parts.push({ card, quantity, missing: left });
+    else if (left > 0) {
       if (parts.length) { parts[0].quantity += left; parts[0].missing = left; }
       else parts.push({ card, quantity: left, missing: left });
     }
@@ -8534,7 +8560,7 @@ function deckContentTile(entry, part, section, group = null) {
   const shown = part.quantity - part.lent;
   const classes = ["deck-content-card", cardFinishClass(card), missing ? "missing-card" : "", part.lent ? "deck-lent-card" : "", part.lent && !shown ? "deck-lent-all" : "", dragging ? "deck-dragging-card" : "", deckReorderMode ? "deck-reorder-mode-card" : "", selected ? "deck-reorder-selected" : "", group?.open ? "deck-group-member" : ""].filter(Boolean).join(" ");
   const cardName = card ? nameOf(card) : "削除済みカード";
-  return `<button type="button" class="${classes}" draggable="false" data-card-id="${esc(entry.cardId)}" data-section="${esc(entry.section)}"${closed ? ` data-deck-group="${esc(group.id)}" aria-expanded="false"` : group ? ` data-open-group="${esc(group.id)}"` : ""} aria-label="${esc(`${cardName}${!closed && cardFinishKind(card) ? `（${cardFinishKind(card) === "foil" ? "Foil" : "Etched"}）` : ""} ${label} ${part.quantity}枚${closed ? `、${group.count}種類をまとめて表示中。タップで広げる` : "を編集"}${part.lent ? `、${part.lent}枚を一時的に抜いている` : ""}${missing ? `、${missing}枚不足` : ""}`)}">${deckStackBacks(card, shown)}<img ${card ? localizedImageAttrs(card) : ""} src="${esc(card?.image || "")}" alt="" loading="lazy" draggable="false"><span class="deck-card-quantity" aria-hidden="true">${shown}</span>${closed ? `<span class="deck-group-badge" aria-hidden="true">${group.count}種</span>` : cardFinishBadge(card)}${closed ? "" : stampBadge(card)}${part.lent ? `<span class="deck-lent-badge" aria-hidden="true">抜き ${part.lent}</span>` : ""}${missing ? `<span class="deck-missing-badge">不足 ${missing}</span>` : ""}</button>`;
+  return `<button type="button" class="${classes}" draggable="false" data-card-id="${esc(entry.cardId)}" data-section="${esc(entry.section)}"${closed ? ` data-deck-group="${esc(group.id)}" aria-expanded="false"` : group ? ` data-open-group="${esc(group.id)}"` : ""} aria-label="${esc(`${cardName}${!closed && cardFinishKind(card) ? `（${cardFinishKind(card) === "foil" ? "Foil" : "Etched"}）` : ""}${!closed && card?.look ? ` 状態${card.condition}` : ""} ${label} ${part.quantity}枚${closed ? `、${group.count}種類をまとめて表示中。タップで広げる` : "を編集"}${part.lent ? `、${part.lent}枚を一時的に抜いている` : ""}${missing ? `、${missing}枚不足` : ""}`)}">${deckStackBacks(card, shown)}<img ${card ? localizedImageAttrs(card) : ""} src="${esc(card?.image || "")}" alt="" loading="lazy" draggable="false"><span class="deck-card-quantity" aria-hidden="true">${shown}</span>${closed ? `<span class="deck-group-badge" aria-hidden="true">${group.count}種</span>` : cardFinishBadge(card)}${!closed && card?.look && card.condition !== "NM" ? `<span class="deck-condition-badge" aria-hidden="true">${esc(card.condition)}</span>` : ""}${closed ? "" : stampBadge(card)}${part.lent ? `<span class="deck-lent-badge" aria-hidden="true">抜き ${part.lent}</span>` : ""}${missing ? `<span class="deck-missing-badge">不足 ${missing}</span>` : ""}</button>`;
 }
 function deckBlockTiles(block, section, displayParts) {
   const tiles = block.flatMap(entry => deckSectionPartsWithLent(entry, displayParts).map(part => ({ entry, part })));
@@ -8950,13 +8976,18 @@ function currentDeckEntry() {
   const exact = state.editingDeck.entries.find(entry => entry.cardId === state.editingDeckEntry.cardId && entry.section === state.editingDeckEntry.section);
   if (exact) return exact;
   const reference = deckEntryReferenceCard();
-  return state.editingDeck.entries.find(entry => entry.section === state.editingDeckEntry.section && deckEntryIsPrint(entry, reference)) || null;
+  return state.editingDeck.entries.find(entry => entry.section === state.editingDeckEntry.section && deckEntryHasLook(entry, reference) && deckEntryIsPrint(entry, reference)) || null;
+}
+
+// Copies with another chosen 仕様・状態 are counted apart, like another version.
+function deckEntryHasLook(entry, card) {
+  return (cardForDeckEntry(entry)?.look || "") === (card?.look || "");
 }
 
 function deckEntriesForCurrentCard() {
   if (!state.editingDeckEntry) return [];
   const reference = deckEntryReferenceCard();
-  return state.editingDeck.entries.filter(entry => entry.cardId === state.editingDeckEntry.cardId || deckEntryIsPrint(entry, reference));
+  return state.editingDeck.entries.filter(entry => entry.cardId === state.editingDeckEntry.cardId || deckEntryHasLook(entry, reference) && deckEntryIsPrint(entry, reference));
 }
 
 function deckEntryReferenceCard() {
@@ -9040,7 +9071,7 @@ function copyCardIntoDeck(target, card, quantity, section) {
   const deck = structuredClone(target);
   selectLatestDeckVersion(deck);
   if (!["main", "side", "maybe", "commander"].includes(section) || (section === "commander" && deck.format !== "統率者戦")) throw new Error("追加先を選び直してください");
-  const existing = deck.entries.find(entry => entry.section === section && card.scryfallId && cardForDeckEntry(entry)?.scryfallId === card.scryfallId);
+  const existing = deck.entries.find(entry => entry.section === section && card.scryfallId && cardForDeckEntry(entry)?.scryfallId === card.scryfallId && (cardForDeckEntry(entry).look || "") === (card.look || ""));
   if (existing) existing.quantity = Number(existing.quantity || 0) + quantity;
   else deck.entries.push({ cardId: uid(), card: structuredClone(card), section, quantity });
   deck.updatedAt = Date.now();
@@ -9204,6 +9235,13 @@ function renderDeckEntryVariantGallery() {
 let deckVariantChoice = null;
 function chooseDeckEntryVariant(card, newCardId = `scryfall-${card?.id}`) {
   const entry = currentDeckEntry(), quantity = Number(entry?.quantity || 0);
+  // A chosen 仕様・状態 stays with the copies, unless the new version was not printed in that 仕様.
+  const look = card && newCardId === `scryfall-${card.id}` ? deckEntryReferenceCard()?.look || "" : "";
+  if (look) {
+    const [finish, condition] = look.split("|"), made = Array.isArray(card.finishes) && card.finishes.length ? card.finishes : null;
+    card = withDeckLook(card, `${!made || made.includes(finish === "normal" ? "nonfoil" : finish) ? finish : defaultCardFinish(card)}|${condition}`);
+    newCardId = deckLookCardId(newCardId, card.look);
+  }
   if (!card || entry?.cardId === newCardId) return;
   if (!quantity) { openDeckEntryVariantDraft(card, newCardId); return; }
   if (quantity === 1 && isCommanderDeck()) { replaceDeckEntryVariant(card, newCardId); return; }
@@ -9280,6 +9318,122 @@ function replaceDeckEntryVariant(card, newCardId = `scryfall-${card?.id}`, amoun
   showToast("デッキ内カードのイラストを変更しました");
 }
 
+// 仕様 and 状態 of a deck's copies. Until the user picks them, the owned copies decide what is shown. A choice is kept in
+// the entry's own copy of the card as its look ("foil|SP") and in its ID, so copies of one print that differ are
+// separate entries, as different versions are.
+const DECK_FINISH_LABELS = { normal: "通常", foil: "Foil", etched: "Etched" };
+function deckLookLabel(look) {
+  const [finish, condition] = look.split("|");
+  return look ? `${DECK_FINISH_LABELS[finish]}・${condition}` : "所持カードに合わせた表示";
+}
+function deckLookCardId(cardId, look) {
+  return String(cardId).split("~")[0] + (look ? `~${look}` : "");
+}
+function withDeckLook(card, look) {
+  const { look: _look, finish: _finish, condition: _condition, ...plain } = card;
+  const [finish, condition] = look.split("|");
+  return look ? { ...plain, look, finish, condition } : plain;
+}
+// What the open copies look like now: the chosen look, else the one their tile takes from the owned copies.
+function shownDeckLook() {
+  const card = deckEntryCurrentCard();
+  if (card?.look) return card.look;
+  const entry = currentDeckEntry() || deckEntriesForCurrentCard()[0];
+  const shown = (entry && deckEntryDisplayParts(state.editingDeck.entries, "split").get(`${entry.section}\n${entry.cardId}`)?.[0].card) || card;
+  return `${cardFinishKind(shown) || "normal"}|${normalizeCardCondition(shown?.condition || "NM")}`;
+}
+// Gives the open copies a look: all of them, or `amount` of one section. Copies that already look so are joined.
+function applyDeckLook(look, section = "", amount = 0) {
+  const deck = state.editingDeck, active = state.editingDeckEntry, template = currentDeckCardTemplate();
+  if (!active || !template) return;
+  const moved = section ? [deckEntryForCurrentCardSection(section)].filter(Boolean) : deckEntriesForCurrentCard();
+  if (!moved.length) {
+    // Still at 0 copies: only what ＋ will add changes.
+    state.editingDeckEntry = { ...active, cardId: deckLookCardId(template.cardId, look), draftCard: withDeckLook(template.card, look) };
+    renderDeckEntryEditor();
+    return;
+  }
+  let shown = null;
+  for (const entry of moved) {
+    const quantity = Number(entry.quantity || 0), take = amount > 0 && amount < quantity ? amount : quantity;
+    const lot = state.collection.find(item => item.id === entry.cardId);
+    const card = withDeckLook(lot || !entry.card ? deckCardSnapshot(lot || {}) : entry.card, look), cardId = deckLookCardId(entry.cardId, look);
+    const target = deck.entries.find(item => item !== entry && item.section === entry.section && (item.cardId === cardId || deckEntryHasLook(item, card) && deckEntryIsPrint(item, card)));
+    const oldKey = deckLentKey(entry.section, entry.cardId), lent = Number(deck.lent?.[oldKey] || 0);
+    let result = target;
+    if (target) {
+      target.quantity = Number(target.quantity || 0) + take;
+      if (take === quantity) {
+        if (entry.front) target.front = true;
+        deck.entries = deck.entries.filter(item => item !== entry);
+      }
+    } else if (take === quantity) {
+      entry.cardId = cardId; entry.card = card;
+      result = entry;
+    } else {
+      result = { cardId, card, section: entry.section, quantity: take };
+      deck.entries.splice(deck.entries.indexOf(entry) + 1, 0, result);
+    }
+    if (take < quantity) entry.quantity = quantity - take;
+    else if (lent) {
+      // The copies taken out of a 型崩れ deck go with the entry.
+      const key = deckLentKey(result.section, result.cardId);
+      delete deck.lent[oldKey];
+      deck.lent[key] = Number(deck.lent[key] || 0) + lent;
+    }
+    if (!shown || result.section === active.section) shown = result;
+  }
+  state.editingDeckEntry = { cardId: shown.cardId, section: shown.section };
+  autoSaveEditingDeck();
+  renderDeckEditor(); renderDeckEntryEditor();
+  showToast(`${amount ? `${amount}枚だけ` : ""}${look ? `${deckLookLabel(look)}に変更しました` : "所持カードに合わせた表示に戻しました"}`);
+}
+// With two or more copies, ask whether all of them change.
+let deckLookChoice = null;
+function chooseDeckLook(field, value) {
+  let look = "";
+  if (value) {
+    const [finish, condition] = shownDeckLook().split("|");
+    look = field === "finish" ? `${value}|${condition}` : `${finish}|${value}`;
+  }
+  if (look === (deckEntryReferenceCard()?.look || "")) return;
+  const entries = deckEntriesForCurrentCard(), total = entries.reduce((sum, entry) => sum + Number(entry.quantity || 0), 0);
+  if (total < 2) { applyDeckLook(look); return; }
+  deckLookChoice = look;
+  $("#deckLookUseTitle").textContent = look ? `${deckLookLabel(look)}にする枚数` : "所持カードに合わせる枚数";
+  $("#deckLookUseNow").textContent = entries.map(entry => `${sectionLabel(entry.section)}に${entry.quantity}枚`).join("・") + "入っています";
+  $("#deckLookAll").textContent = `${total}枚とも変える`;
+  $("#deckLookSomeAmount").innerHTML = entries.flatMap(entry => Array.from({ length: Math.min(Number(entry.quantity || 0), 100) }, (_, index) => index + 1)
+    .filter(amount => amount < total).map(amount => `<option value="${esc(entry.section)}|${amount}">${esc(sectionLabel(entry.section))}の${amount}枚だけ</option>`)).join("");
+  $("#deckLookUseDialog").showModal();
+}
+function finishDeckLookChoice(some) {
+  const look = deckLookChoice;
+  $("#deckLookUseDialog").close();
+  if (look == null) return;
+  const [section, amount] = $("#deckLookSomeAmount").value.split("|");
+  if (some) applyDeckLook(look, section, Number(amount)); else applyDeckLook(look);
+}
+function renderDeckEntryLook(card) {
+  const look = card?.look || "", [finish, condition] = look.split("|");
+  $("#deckEntryFinish").value = look ? finish : "";
+  $("#deckEntryCondition").value = look ? condition : "";
+  const same = entry => isDeckBuildSection(entry.section) && deckEntryIsPrint(entry, card);
+  const others = card ? state.editingDeck.entries.filter(entry => same(entry) && !deckEntryHasLook(entry, card)) : [];
+  const note = $("#deckEntryLookNote"), lines = [];
+  if (look && card.scryfallId) {
+    const owned = state.collection.filter(item => item.scryfallId === card.scryfallId && (cardFinishKind(item) || "normal") === finish && normalizeCardCondition(item.condition) === condition).reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+    lines.push(`${deckLookLabel(look)}の所持は${owned}枚です`);
+  }
+  if (others.length) {
+    const counts = new Map();
+    others.forEach(entry => { const other = cardForDeckEntry(entry).look, label = other ? deckLookLabel(other) : "指定なし"; counts.set(label, (counts.get(label) || 0) + Number(entry.quantity || 0)); });
+    lines.push(`同じ版の別の仕様・状態：${[...counts].map(([label, count]) => `${label} ${count}枚`).join("、")}`);
+  }
+  note.hidden = !lines.length;
+  note.textContent = lines.join("。");
+}
+
 // The Japanese image swap runs only when data-japanese-image changes, so the picture is reset only when the card
 // itself changes; resetting src on every redraw (count change, reopening the same card) left the English placeholder.
 function setDeckEntryImage(card) {
@@ -9337,6 +9491,7 @@ function renderDeckEntryEditor() {
   $("#setDeckGroupFront").hidden = block.length < 2;
   $("#setDeckGroupFront").disabled = inBlock === 0;
   $("#setDeckGroupFront").textContent = inBlock === 0 ? "まとめ表示の代表です" : "まとめ表示の代表にする";
+  renderDeckEntryLook(card);
   renderDeckEntryRemoveChoices();
   renderDeckEntryOwnedVariants(entry, card);
   renderDeckEntryLentRows();
@@ -9432,8 +9587,8 @@ function collectionCardFromDeckCard(card) {
     priceUsdEtchedFromEnglish: Boolean(card.priceUsdEtchedFromEnglish),
     priceUpdatedAt: card.priceUpdatedAt || Date.now(),
     quantity: 1,
-    condition: "NM",
-    finish: defaultCardFinish(card),
+    condition: card.look ? card.condition : "NM",
+    finish: card.look ? card.finish : defaultCardFinish(card),
     language,
     location: "",
     favorite: false,
@@ -9460,7 +9615,7 @@ function addCurrentDeckEntryToCollection() {
   } else {
     state.collection.unshift(incoming);
   }
-  if (!incoming.scryfallId && entry.cardId !== lot.id) {
+  if (!incoming.scryfallId && !card.look && entry.cardId !== lot.id) {
     state.editingDeck.entries.forEach(item => {
       if (item.cardId === entry.cardId) item.cardId = lot.id;
     });
@@ -11264,6 +11419,13 @@ $("#deckVariantKeep").addEventListener("click", () => finishDeckVariantChoice("k
 $("#deckVariantAll").addEventListener("click", () => finishDeckVariantChoice("all"));
 $("#deckVariantSomeRun").addEventListener("click", () => finishDeckVariantChoice("some"));
 $("#closeDeckVariantUse").addEventListener("click", () => $("#deckVariantUseDialog").close());
+$("#deckEntryFinish").addEventListener("change", event => chooseDeckLook("finish", event.target.value));
+$("#deckEntryCondition").addEventListener("change", event => chooseDeckLook("condition", event.target.value));
+// Closed without an answer, the selects go back to what the copies are.
+$("#deckLookUseDialog").addEventListener("close", () => { deckLookChoice = null; if (state.editingDeckEntry) renderDeckEntryLook(deckEntryCurrentCard()); });
+$("#deckLookAll").addEventListener("click", () => finishDeckLookChoice(false));
+$("#deckLookSomeRun").addEventListener("click", () => finishDeckLookChoice(true));
+$("#closeDeckLookUse").addEventListener("click", () => $("#deckLookUseDialog").close());
 $("#deckVariantBackToEntry").addEventListener("click", () => els.deckEntryVariantDialog.close());
 $("#closeDeckVariantAndEntry").addEventListener("click", () => { els.deckEntryVariantDialog.close(); els.deckEntryDialog.close(); });
 $("#deckEntryOwnedVariantList").addEventListener("click", event => {

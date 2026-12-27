@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=453">
-  <link rel="stylesheet" href="mobile-inputs.css?v=453">
+  <link rel="stylesheet" href="styles.css?v=454">
+  <link rel="stylesheet" href="mobile-inputs.css?v=454">
 </head>
 <body>
   <header class="app-header">
@@ -775,6 +775,7 @@ const BACKGROUND_THEME_CHROME = {
       <p id="deckEntryCollectionStatus" class="deck-add-status" aria-live="polite"></p>
       <label hidden>追加先<select id="deckEntrySection"><option value="main">メイン</option><option value="side">サイド</option><option value="commander">統率者</option><option value="maybe">候補</option></select></label>
       <div class="deck-order-actions"><button id="moveDeckEntryUp" type="button" class="ghost">↑ 前へ</button><button id="moveDeckEntryDown" type="button" class="ghost">↓ 後へ</button></div>
+      <div class="deck-entry-look"><label>仕様<select id="deckEntryFinish"><option value="">所持に合わせる</option><option value="normal">通常</option><option value="foil">Foil</option><option value="etched">Etched</option></select></label><label>状態<select id="deckEntryCondition"><option value="">所持に合わせる</option><option>NM</option><option>SP</option><option>MP</option><option>HP</option><option>Poor</option></select></label><p id="deckEntryLookNote" class="muted" hidden></p></div>
       <div class="deck-section-quantities" aria-label="メインとサイドの枚数">
         <div class="deck-section-quantity-row" data-section-row="main"><b>メイン</b><button id="decrementMainDeckEntry" type="button">−</button><input id="mainDeckEntryQuantity" type="number" min="0" value="0" inputmode="numeric"><button id="incrementMainDeckEntry" type="button">＋</button></div>
         <div class="deck-section-quantity-row" data-section-row="side"><b>サイド</b><button id="decrementSideDeckEntry" type="button">−</button><input id="sideDeckEntryQuantity" type="number" min="0" value="0" inputmode="numeric"><button id="incrementSideDeckEntry" type="button">＋</button></div>
@@ -800,6 +801,16 @@ const BACKGROUND_THEME_CHROME = {
       <div class="variant-head"><span id="deckEntryVariantCount" class="variant-count"></span><label>言語<select id="deckEntryVariantFilter"><option value="en">英語</option><option value="ja">日本語</option></select></label></div>
       <label class="variant-set-search">エキスパンション<input id="deckEntryVariantSetQuery" type="search" placeholder="例：イニストラード / ISD" autocomplete="off" enterkeyhint="search"></label>
       <div id="deckEntryVariants" class="variant-list deck-entry-variant-list"><span class="muted">収録版を読み込み中…</span></div>
+    </form>
+  </dialog>
+
+  <dialog id="deckLookUseDialog" aria-labelledby="deckLookUseTitle">
+    <form method="dialog" class="dialog-card deck-variant-use">
+      <button id="closeDeckLookUse" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2 id="deckLookUseTitle"></h2>
+      <p id="deckLookUseNow" class="muted"></p>
+      <button id="deckLookAll" type="button"></button>
+      <fieldset class="deck-variant-some"><legend>一部だけ変える</legend><div><select id="deckLookSomeAmount" aria-label="変える枚数"></select><button id="deckLookSomeRun" type="button">変える</button></div></fieldset>
     </form>
   </dialog>
 
@@ -838,15 +849,15 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=453" defer></script>
-  <script src="scanner-host.js?v=453" defer></script>
+  <script src="storage.js?v=454" defer></script>
+  <script src="scanner-host.js?v=454" defer></script>
   <script src="mtg-jp-card-index.js?h=04749e8c3db7" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
   <script src="mtg-bracket.js?h=c654b60ebea7" defer></script>
-  <script src="scanner/card-images.js?v=453" defer></script>
-  <script src="app.js?v=453" defer></script>
+  <script src="scanner/card-images.js?v=454" defer></script>
+  <script src="app.js?v=454" defer></script>
 </body>
 </html>
