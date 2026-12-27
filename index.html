@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=442">
-  <link rel="stylesheet" href="mobile-inputs.css?v=442">
+  <link rel="stylesheet" href="styles.css?v=443">
+  <link rel="stylesheet" href="mobile-inputs.css?v=443">
 </head>
 <body>
   <header class="app-header">
@@ -473,6 +473,18 @@ const BACKGROUND_THEME_CHROME = {
       <button id="gameChangerTop" class="reserved-list-top" type="button" hidden>↑ 上に戻る</button>
     </form>
   </dialog>
+  <dialog id="bracketListDialog" class="reserved-list-dialog" aria-label="2枚コンボ一覧">
+    <form method="dialog" class="dialog-card">
+      <button id="closeBracketList" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2 id="bracketListTitle"></h2>
+      <p id="bracketListNote" class="muted ban-list-source"></p>
+      <label class="reserved-list-search">カード名<input id="bracketListQuery" type="search" placeholder="例：タッサの神託者 / Armageddon"></label>
+      <p id="bracketListStatus" class="muted" role="status"></p>
+      <div id="bracketListGroups" class="reserved-list-sets"></div>
+      <p id="bracketListSource" class="muted ban-list-source"></p>
+      <button id="bracketListTop" class="reserved-list-top" type="button" hidden>↑ 上に戻る</button>
+    </form>
+  </dialog>
   <dialog id="scheduleDialog" class="schedule-dialog" aria-label="今後の予定">
     <form method="dialog" class="dialog-card">
       <button id="closeSchedule" class="dialog-close" type="button" aria-label="閉じる">×</button>
@@ -593,6 +605,15 @@ const BACKGROUND_THEME_CHROME = {
       <div class="deck-summary"><b id="deckCount">0枚</b><span id="deckMissing">不足なし</span></div>
       <button id="openSoloPlay" type="button" class="ghost solo-play-open">一人回しで試す</button>
       <details id="deckLegality" class="deck-legality" hidden><summary><b id="deckLegalityTitle"></b><span id="deckLegalityCount"></span></summary><ul id="deckLegalityList"></ul></details>
+      <details id="deckBracket" class="deck-legality deck-bracket" hidden><summary><b id="deckBracketTitle"></b><span id="deckBracketMore"></span></summary>
+        <ul id="deckBracketReasons"></ul>
+        <p id="deckBracketNone">3以上になる条件は見つかりませんでした。1と2はカードだけでは区別できません（テーマや雰囲気を最優先するデッキなら1）。</p>
+        <h4 id="deckBracketCheckTitle">カードだけでは決められない点</h4>
+        <ul id="deckBracketChecks"></ul>
+        <div class="deck-bracket-note"><b>ご注意</b><p>カードの組み合わせから推測した目安で、公式の判定ではありません。実際の強さや遊び方までは分からないため、対戦前に相手と話し合って決めてください。</p><p>基準は2026年12月14日の公式発表によります。</p></div>
+        <h4>対象カードの一覧</h4>
+        <div class="deck-bracket-links"><button type="button" class="ghost" data-bracket-list="combos">2枚コンボ</button><button type="button" class="ghost" data-bracket-list="landDenial">大量土地破壊</button><button type="button" class="ghost" data-bracket-list="extraTurns">追加ターン</button><button type="button" class="ghost" data-bracket-list="gameChangers">ゲームチェンジャー</button></div>
+      </details>
       <details id="deckGameChangers" class="deck-legality deck-changers" hidden><summary><b>ゲームチェンジャー</b><span id="deckGameChangerCount"></span></summary><ul id="deckGameChangerList"></ul></details>
       <section id="deckStats" class="deck-stats" hidden></section>
       <section id="deckMissingList" class="deck-missing-list" hidden></section>
@@ -757,14 +778,15 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=442" defer></script>
-  <script src="scanner-host.js?v=442" defer></script>
+  <script src="storage.js?v=443" defer></script>
+  <script src="scanner-host.js?v=443" defer></script>
   <script src="mtg-jp-card-index.js?h=0bf0ac7e0e56" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
-  <script src="scanner/card-images.js?v=442" defer></script>
-  <script src="app.js?v=442" defer></script>
+  <script src="mtg-bracket.js?h=c654b60ebea7" defer></script>
+  <script src="scanner/card-images.js?v=443" defer></script>
+  <script src="app.js?v=443" defer></script>
 </body>
 </html>
