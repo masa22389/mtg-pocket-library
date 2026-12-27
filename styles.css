@@ -867,3 +867,22 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .deck-editor .deck-groups-close{position:sticky;bottom:8px;z-index:6;display:block;width:fit-content;min-height:46px;margin:12px auto 0;padding:0 20px;border:2px solid #fff;border-radius:23px;background:var(--green);color:#fff;font-size:14px;font-weight:900;box-shadow:0 6px 18px #0006}
 .deck-editor .deck-groups-close[hidden]{display:none}
 .stamp-badge{position:absolute;top:45%;right:5px;z-index:2;padding:3px 6px;border:1px solid #102c24;border-radius:6px;background:#fffffff0;color:#102c24;font-size:11px;font-weight:900;line-height:1;pointer-events:none;box-shadow:0 2px 6px #0006}
+
+/* デッキ編集：カードタイプごとのリスト表示 */
+.deck-type-group{display:grid;gap:6px;margin-bottom:14px}
+.deck-type-title{display:flex;justify-content:space-between;margin:4px 0 0;padding:0 4px 4px;border-bottom:2px solid var(--line);color:var(--green);font-size:14px}
+.deck-content-card.deck-list-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:48px;padding:6px 10px;border:1px solid var(--line);aspect-ratio:auto;background:#fff;color:var(--ink);text-align:left;box-shadow:none}
+.deck-content-card.deck-list-row.missing-card{border-color:#d79a94;background:#fff5f3}
+.deck-content-card.deck-list-row:after{content:none}
+.deck-list-row .deck-card-quantity{position:static;flex:none;border:0;box-shadow:none}
+.deck-list-name{flex:1 1 0;min-width:118px}
+.deck-list-name strong{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.deck-list-name small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.deck-list-mana{display:flex;flex:none;order:2;margin-left:auto;align-items:center;gap:3px;font-size:14px}
+.deck-list-mana i{width:11px;height:11px;border:1px solid #0005;border-radius:50%}
+.deck-list-mana b{min-width:20px;text-align:right}
+.deck-list-color-W{background:#f8f3d0}.deck-list-color-U{background:#3b8fd0}.deck-list-color-B{background:#2f2a2d}.deck-list-color-R{background:#d8503a}.deck-list-color-G{background:#3f8f55}
+.deck-content-card.deck-list-row>span:not(.deck-card-quantity,.deck-list-name,.deck-list-mana){position:static;order:1;inset:auto;min-height:22px;padding:3px 8px;transform:none;box-shadow:none}
+.deck-sort-dialog label{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;font-weight:700}
+.deck-sort-dialog select{min-height:46px;font-size:16px}
+.deck-editor .deck-sort-buttons button{flex:1 1 auto}

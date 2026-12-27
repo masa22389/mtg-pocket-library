@@ -43,7 +43,7 @@ assert.equal(c.cardFinishText({ finish: 'foil' }), '<b class="finish-text finish
 // All three places draw the marker: collection images, collection list thumbnails and the deck editor.
 assert(code.includes('class="collection-image-card ${cardFinishClass(card)}"'));
 assert(code.includes('<span class="collection-thumb-wrap ${cardFinishClass(card)}">'));
-assert(code.includes('const classes = ["deck-content-card", cardFinishClass(card),'));
+assert(code.includes('const classes = ["deck-content-card", list ? "deck-list-row" : "", cardFinishClass(card),'));
 assert.equal(code.split('${cardFinishBadge(card)}').length - 1, 2);
 assert(code.includes('</span>` : cardFinishBadge(card)}'), 'a deck tile draws the marker unless it stands for several cards');
 // The deck's owned-card picker spells the finish out, since lots of one print differ only by it.

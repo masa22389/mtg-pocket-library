@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=456">
-  <link rel="stylesheet" href="mobile-inputs.css?v=456">
+  <link rel="stylesheet" href="styles.css?v=457">
+  <link rel="stylesheet" href="mobile-inputs.css?v=457">
 </head>
 <body>
   <header class="app-header">
@@ -698,11 +698,12 @@ const BACKGROUND_THEME_CHROME = {
       <div class="deck-content-head">
         <h3>デッキ内容</h3>
         <div class="deck-sort-buttons" aria-label="デッキ内容の並び替え">
-          <label>並び替え<select id="deckSortMenu"><option value="">選択してください</option><option value="name">名前順</option><option value="color">色</option><option value="mana">マナ</option><option value="type">タイプ</option><option value="manual">手動で入れ替える</option></select></label>
+          <button id="openDeckSort" type="button" class="ghost">並び替え</button>
+          <button id="startDeckReorder" type="button" class="ghost">手動で入れ替える</button>
           <button id="reorderDeckCards" type="button" hidden>入れ替えを終了</button>
         </div>
       </div>
-      <div class="deck-view-switch deck-layout-switch" role="group" aria-label="カードの並べ方"><button type="button" data-deck-layout="tile">通常</button><button type="button" data-deck-layout="stack">重ねる</button></div>
+      <div class="deck-view-switch deck-layout-switch" role="group" aria-label="カードの並べ方"><button type="button" data-deck-layout="tile">通常</button><button type="button" data-deck-layout="stack">重ねる</button><button type="button" data-deck-layout="list">リスト</button></div>
       <div class="deck-cards-area"><div id="deckCards" class="item-list compact-list"></div><button id="closeDeckGroups" type="button" class="deck-groups-close" hidden>開いたカードを閉じる</button></div>
       <div class="button-row deck-editor-actions"><button id="saveDeckButton" type="button">保存</button><button id="saveNewDeckVersion" type="button" class="ghost">新バージョンとして保存</button><button id="duplicateDeckButton" type="button" class="ghost">コピー</button><button id="deleteDeckButton" type="button" class="danger">削除</button></div>
       <section class="deck-comparison" aria-labelledby="deckComparisonTitle">
@@ -816,6 +817,18 @@ const BACKGROUND_THEME_CHROME = {
     </form>
   </dialog>
 
+  <dialog id="deckSortDialog" aria-labelledby="deckSortTitle">
+    <form method="dialog" class="dialog-card deck-variant-use deck-sort-dialog">
+      <button id="closeDeckSort" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2 id="deckSortTitle">並び替え</h2>
+      <p class="muted">上の条件から順に並べ、同じになったカードを次の条件で並べます。</p>
+      <label>1番目<select></select></label>
+      <label>2番目<select></select></label>
+      <label>3番目<select></select></label>
+      <label>4番目<select></select></label>
+      <button id="runDeckSort" type="button">この順に並び替える</button>
+    </form>
+  </dialog>
   <dialog id="deckVariantUseDialog" aria-label="選んだ版の入れ方">
     <form method="dialog" class="dialog-card deck-variant-use">
       <button id="closeDeckVariantUse" class="dialog-close" type="button" aria-label="閉じる">×</button>
@@ -851,15 +864,15 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=456" defer></script>
-  <script src="scanner-host.js?v=456" defer></script>
+  <script src="storage.js?v=457" defer></script>
+  <script src="scanner-host.js?v=457" defer></script>
   <script src="mtg-jp-card-index.js?h=04458d74a3ec" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
   <script src="mtg-bracket.js?h=c654b60ebea7" defer></script>
-  <script src="scanner/card-images.js?v=456" defer></script>
-  <script src="app.js?v=456" defer></script>
+  <script src="scanner/card-images.js?v=457" defer></script>
+  <script src="app.js?v=457" defer></script>
 </body>
 </html>
