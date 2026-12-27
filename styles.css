@@ -819,3 +819,4 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .deck-group-close{display:grid;place-content:center;gap:6px;width:100%;min-height:0;padding:0;aspect-ratio:488/680;border:2px dashed var(--gold);border-radius:10px;background:transparent;color:var(--ink);font-size:13px;font-weight:900;text-align:center}
 .deck-group-close b{font-size:26px;line-height:1}
 .deck-stack-grid .deck-group-close{width:calc(100% - 22px)}
+.stamp-badge{position:absolute;top:45%;right:5px;z-index:2;padding:3px 6px;border:1px solid #102c24;border-radius:6px;background:#fffffff0;color:#102c24;font-size:11px;font-weight:900;line-height:1;pointer-events:none;box-shadow:0 2px 6px #0006}

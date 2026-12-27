@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v445";
+const APP_VERSION = "v446";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -562,11 +562,22 @@ function imageOf(card) {
 }
 function localizedImageAttrs(card, face = 0) {
   if (!prefersJapaneseDisplay(card)) return '';
+  const base = stampedBasePrint(card);
   // An index-only Japanese print already carries its Japanese picture (BRO #163 from Hareruya). Scryfall has no
   // Japanese record to look up, so the check would only add 「日本語画像は未取得です」 under the right picture.
-  if (!face && card._supplementalJpVariant && card._jpImageExact && card.jpImage) return '';
-  const request={set:card.set || card.setCode,number:card.collector_number || card.collectorNumber,oracleId:card.oracle_id || card.oracleId || jpIndexForCard(card)?.oracleId || '',illustrationId:card.illustration_id || card.illustrationId || '',language:'ja',face,fallbackUrl:face?backImageOf(card):imageOf(card)};
+  if (!face && !base && card._supplementalJpVariant && card._jpImageExact && card.jpImage) return '';
+  const request={set:base?.set || card.set || card.setCode,number:base?.number || card.collector_number || card.collectorNumber,oracleId:card.oracle_id || card.oracleId || jpIndexForCard(card)?.oracleId || '',illustrationId:card.illustration_id || card.illustrationId || '',language:'ja',face,fallbackUrl:face?backImageOf(card):imageOf(card)};
   return `data-japanese-image="${esc(JSON.stringify(request))}"`;
+}
+// プロモスタンプ版: a card from a promo pack with the Planeswalker symbol stamped on the art. Scryfall files it apart from
+// the regular card, as "p" + set and number + "p" (PEOE #201p for EOE #201), and in English only. All 2,597 stamped
+// promo pack cards follow that pattern and no other promo does (checked 2026-12-27).
+function stampedBasePrint(card) {
+  const set = String(card?.set || card?.setCode || "").toLowerCase(), number = String(card?.collector_number || card?.collectorNumber || "");
+  return /^p[a-z0-9]{3,}$/.test(set) && /^\d+p$/.test(number) ? { set: set.slice(1), number: number.slice(0, -1) } : null;
+}
+function stampBadge(card) {
+  return stampedBasePrint(card) ? '<span class="stamp-badge">プロモ</span>' : "";
 }
 function backImageOf(card) {
   if (window.MtgCardImages) return window.MtgCardImages.displayImage(card, 1);
@@ -607,6 +618,7 @@ function setCardLanguageSelect(value) {
 function displayLanguageLabel(card) {
   // A language chosen without its own printing on Scryfall is registered with the image of the printing shown.
   if (card?._chosenLanguage && !card._supplementalJpVariant && !card._reviewedJpImage && card.lang && card._chosenLanguage !== card.lang) return `${cardLanguageLabel(card._chosenLanguage)}（画像は${cardLanguageLabel(card.lang)}版）`;
+  if (isJapaneseCard(card) && stampedBasePrint(card)) return "日本語";
   if (card?._supplementalJpVariant) return card?._jpImageExact ? "日本語名 / 日本語画像" : "日本語名 / 英語版画像";
   if (isJapaneseCard(card)) return "日本語";
   if (prefersJapaneseDisplay(card) && card?._jpImageExact) return "日本語名 / 日本語画像";
@@ -614,7 +626,7 @@ function displayLanguageLabel(card) {
   return cardLanguageLabel(card?.lang);
 }
 function actualLanguageLabel(card) {
-  if (card?._supplementalJpVariant) return "日名";
+  if (card?._supplementalJpVariant && !stampedBasePrint(card)) return "日名";
   if (isJapaneseCard(card)) return "日";
   return cardLanguageMark(card?.lang);
 }
@@ -3395,6 +3407,33 @@ function reviewedJpVariantForCard(card, item) {
   };
   return withReviewedJpImage({ ...base, _reviewedJpImage: item.url });
 }
+// The Japanese プロモスタンプ版: the stamped English print's own data (number, price) with the name and picture of the
+// regular Japanese card, which it matches but for the stamp. Nothing is offered when the regular card has no Japanese print.
+function stampedJpVariant(print, regular) {
+  const sourceId = cardScryfallId(print), image = imageOf(regular), back = backImageOf(regular);
+  return {
+    ...print, id: `${sourceId}-jp-name`, lang: "ja", _preferJpDisplay: true, _supplementalJpVariant: true, _sourceScryfallId: sourceId,
+    printed_name: nameOf(regular), printed_type_line: regular.printed_type_line || print.printed_type_line, printed_text: regular.printed_text,
+    card_faces: regular.card_faces || print.card_faces, image_uris: regular.image_uris || (image ? { normal: image } : print.image_uris),
+    jpName: regular.jpName || nameOf(regular), jpAltName: regular.jpAltName || "", jpImage: image, jpImages: { normal: image, back }, _jpImageExact: Boolean(image),
+  };
+}
+function isRegularPrintOf(regular, print) {
+  const base = stampedBasePrint(print);
+  return Boolean(base) && regular.oracle_id === print.oracle_id && String(regular.set || "").toLowerCase() === base.set && String(regular.collector_number) === base.number;
+}
+async function stampedJpVariantFor(print) {
+  const base = stampedBasePrint(print);
+  if (!base || !print.oracle_id) return null;
+  const result = await fetchScryfallSearch(`oracleid:${print.oracle_id} set:${base.set} cn:${JSON.stringify(base.number)} lang:ja`);
+  let regular = result.ok ? result.data.data.find(item => item.lang === "ja" && isRegularPrintOf(item, print)) : null;
+  if (regular) regular = applyJpIndexToCards([{ ...regular, _preferJpDisplay: true }])[0];
+  else {
+    const english = { ...print, id: "", scryfallId: "", set: base.set, collector_number: base.number }, indexed = jpIndexForCard(english);
+    if (jpIndexAddsJapanesePrint(indexed) && indexed.images?.normal && jpIndexImageMatchesCard(indexed, english)) regular = supplementalJpVariantForCard(english);
+  }
+  return regular ? stampedJpVariant(print, regular) : null;
+}
 function withReviewedJpImage(card) {
   if (!card?._reviewedJpImage) return card;
   const url = card._reviewedJpImage;
@@ -4040,6 +4079,7 @@ async function changeCardLanguage(lang, { automatic = false } = {}) {
     const reviewed = (await reviewedJapanesePrintsFor(card)).find(item => reviewedPrintMatches(item, card));
     if (reviewed) peer = reviewedJpVariantForCard(card, reviewed);
   }
+  if (!peer && lang === "ja") peer = await stampedJpVariantFor(card).catch(() => null);
   if (request !== cardLanguageRequestId || dialogRequest !== cardDialogRequestId || !els.cardDialog.open || state.selectedCard !== card) return;
   if (!peer && lang === "ja" && automatic) {
     status.textContent = "日本語版が見つかりませんでした。この収録版の表示言語を維持します。";
@@ -4118,7 +4158,7 @@ async function fetchPrintsForLanguage(card, lang) {
     const query = card.oracle_id ? `oracleid:${card.oracle_id}` : `!${JSON.stringify(card.name)}`;
     const result = await fetchAllScryfallSearch(`${query} lang:${lang}`, { order: "released", dir: "desc" });
     if (!result.ok && result.error?.status !== 404) throw new Error("収録版を取得できませんでした。言語を選び直すか、もう一度開いてください。");
-    let variants = result.ok ? result.data.data : [];
+    let variants = result.ok ? [...result.data.data] : [];
     // Official Japanese gallery records can precede Scryfall's Japanese prints.
     if (lang === "ja" && MTG_JP_CARD_INDEX.some(row => row.oracleId === card.oracle_id && jpIndexAddsJapanesePrint(row))) {
       const english = await fetchAllScryfallSearch(`${query} lang:en`, { order: "released", dir: "desc" });
@@ -4146,8 +4186,18 @@ async function fetchPrintsForLanguage(card, lang) {
     // Printings without a Japanese record (Dragon's Maze split cards, English-only Secret Lairs) follow with their
     // English pictures, so every printing can be picked here; 言語 can then be set to 日本語 by hand.
     const english = await fetchAllScryfallSearch(`${query} lang:en`, { order: "released", dir: "desc" });
-    const others = (english.ok ? english.data.data : []).filter(print => !unique.has(`${print.set}:${print.collector_number}`));
-    return [...localized, ...sortUnifiedPrints(others).map(print => ({ ...print, _noLanguagePrint: lang }))];
+    const englishPrints = english.ok ? english.data.data : [];
+    // Each stamped promo follows its regular Japanese card. An own Japanese record on Scryfall would win.
+    const printKey = print => `${print.set}:${print.collector_number}`, stamped = new Map();
+    for (const print of englishPrints) {
+      if (!stampedBasePrint(print) || result.data?.data?.some(item => printKey(item) === printKey(print))) continue;
+      const regular = localized.find(item => isRegularPrintOf(item, print));
+      if (regular) stamped.set(printKey(print), { regular, card: stampedJpVariant(print, regular) });
+    }
+    const japanese = localized.filter(item => !stamped.has(printKey(item)))
+      .flatMap(item => [item, ...[...stamped.values()].filter(entry => entry.regular === item).map(entry => entry.card)]);
+    const others = englishPrints.filter(print => !unique.has(printKey(print)) && !stamped.has(printKey(print)));
+    return [...japanese, ...sortUnifiedPrints(others).map(print => ({ ...print, _noLanguagePrint: lang }))];
 }
 
 function ownedCardForVariant(card, preferredId = state.selectedOwnedId) {
@@ -4473,7 +4523,7 @@ function renderSelectedVariant() {
   const card = state.selectedCard;
   const owned = selectedOwnedCard();
   const backImage = backImageOf(card);
-  els.cardPreview.innerHTML = `<div class="card-detail-preview"><div class="card-detail-images${backImage ? " two-faces" : ""}"><img class="card-detail-image" role="button" tabindex="0" title="別イラスト・収録版を選ぶ" ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="${esc(nameOf(card))}">${backImage ? `<img class="card-detail-image card-detail-back" role="button" tabindex="0" title="別イラスト・収録版を選ぶ" ${localizedImageAttrs(card, 1)} src="${esc(backImage)}" alt="${esc(altNameOf(card) || nameOf(card))} 裏面">` : ""}</div><div><span class="eyebrow">${esc((card.set || "").toUpperCase())} #${esc(card.collector_number)} · ${displayLanguageLabel(card)}</span>${reservedBadge(card)}<h2>${esc(nameOf(card))}</h2><p class="muted">${printedNameOf(card) ? `カード上の名前：${esc(printedNameOf(card))}<br>` : ""}${altNameOf(card) ? `${esc(altNameOf(card))}<br>` : ""}${esc(typeOf(card))}</p></div></div>`;
+  els.cardPreview.innerHTML = `<div class="card-detail-preview"><div class="card-detail-images${backImage ? " two-faces" : ""}"><img class="card-detail-image" role="button" tabindex="0" title="別イラスト・収録版を選ぶ" ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="${esc(nameOf(card))}">${backImage ? `<img class="card-detail-image card-detail-back" role="button" tabindex="0" title="別イラスト・収録版を選ぶ" ${localizedImageAttrs(card, 1)} src="${esc(backImage)}" alt="${esc(altNameOf(card) || nameOf(card))} 裏面">` : ""}</div><div><span class="eyebrow">${esc((card.set || "").toUpperCase())} #${esc(card.collector_number)}${stampedBasePrint(card) ? " · プロモスタンプ版" : ""} · ${displayLanguageLabel(card)}</span>${reservedBadge(card)}<h2>${esc(nameOf(card))}</h2><p class="muted">${printedNameOf(card) ? `カード上の名前：${esc(printedNameOf(card))}<br>` : ""}${altNameOf(card) ? `${esc(altNameOf(card))}<br>` : ""}${esc(typeOf(card))}</p></div></div>`;
   els.cardQuantity.value = initialCardOwnedQuantity(state.cardDialogMode, selectedOwnedQuantity());
   els.cardCondition.value = normalizeCardCondition(owned?.condition || "NM");
   els.cardFinish.value = owned?.finish || defaultCardFinish(card);
@@ -4516,7 +4566,7 @@ function renderVariantGallery() {
   const emptyText = variants.length ? "" : `<span class="muted variant-empty">${esc(emptyPrintListText(setQuery, missing))}</span>`;
   els.cardVariants.innerHTML = `${emptyText}${visibleVariants.map(card => `
     <button type="button" class="variant-option ${card.id === state.selectedCard.id ? "selected" : ""}" data-id="${card.id}" aria-label="${esc(nameOf(card))} ${(card.set || "").toUpperCase()} ${card.collector_number || ""} ${displayLanguageLabel(card)}">
-      <img ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="" loading="lazy" decoding="async"><span>${actualLanguageLabel(card)} · ${esc((card.set || "").toUpperCase())} #${esc(card.collector_number || "")}${card._noLanguagePrint ? "<small>日本語版の画像なし</small>" : ""}</span>
+      <img ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="" loading="lazy" decoding="async"><span>${actualLanguageLabel(card)} · ${esc((card.set || "").toUpperCase())} #${esc(card.collector_number || "")}${stampedBasePrint(card) ? "<small>プロモスタンプ版</small>" : ""}${card._noLanguagePrint ? "<small>日本語版の画像なし</small>" : ""}</span>
     </button>`).join("")}${visibleVariants.length < variants.length ? `<button type="button" class="variant-option variant-more" data-variant-more="1"><span>さらに表示<br>${variants.length - visibleVariants.length}版</span></button>` : ""}${missingToggle}`;
   els.cardVariants.querySelector("[data-variant-missing]")?.addEventListener("click", event => {
     state.showNoLanguagePrints = event.currentTarget.dataset.variantMissing === "show";
@@ -4861,7 +4911,7 @@ function renderCollection() {
     els.collectionList.innerHTML = visibleCards.map(card => `${groupHeading(card)}
       <button type="button" class="collection-image-card ${cardFinishClass(card)}" data-id="${card.id}" aria-label="${esc(nameOf(card))}${cardFinishKind(card) ? `（${cardFinishKind(card) === "foil" ? "Foil" : "Etched"}）` : ""}の詳細を開く">
         <img ${localizedImageAttrs(card)} src="${esc(card.image)}" alt="" loading="lazy">
-        <span class="collection-qty-badge">×${Number(card.quantity || 0)}</span>${cardFinishBadge(card)}${reservedBadge(card)}
+        <span class="collection-qty-badge">×${Number(card.quantity || 0)}</span>${stampBadge(card)}${cardFinishBadge(card)}${reservedBadge(card)}
         ${collectionPriceDisplayValue(card) != null ? `<span class="collection-price-badge">${esc(collectionPriceLabel(card, true))}</span>` : ""}
       </button>`).join("") + loadMoreButton + collapseButton;
   els.collectionList.querySelectorAll(".collection-image-card").forEach(button => {
@@ -4879,7 +4929,7 @@ function renderCollection() {
     ${groupHeading(card)}<article class="list-item" data-id="${card.id}">
       <button class="collection-card-open" type="button" aria-label="${esc(nameOf(card))}の詳細を開く">
         <span class="collection-thumb-wrap ${cardFinishClass(card)}"><img class="thumb" ${localizedImageAttrs(card)} src="${esc(card.image)}" alt="" loading="lazy"><span class="collection-qty-badge">×${Number(card.quantity || 0)}</span>${cardFinishBadge(card)}</span>
-        <span class="item-main"><strong>${esc(nameOf(card))}${reservedBadge(card)}</strong><small>${esc(card.set)} #${esc(card.collectorNumber)} · ${esc(normalizeCardCondition(card.condition))} · ${cardFinishText(card)}${card.metadataVersion ? ` · MV ${esc(card.manaValue)}` : ""}</small><span class="asset-value">${esc(collectionPriceLabel(card))}</span>${favoriteGroupNames(card).map(name => `<span class="chip">★ ${esc(name)}</span>`).join("")}${card.location ? `<span class="chip">${esc(card.location)}</span>` : ""}</span>
+        <span class="item-main"><strong>${esc(nameOf(card))}${reservedBadge(card)}</strong><small>${esc(card.set)} #${esc(card.collectorNumber)}${stampedBasePrint(card) ? " · プロモスタンプ" : ""} · ${esc(normalizeCardCondition(card.condition))} · ${cardFinishText(card)}${card.metadataVersion ? ` · MV ${esc(card.manaValue)}` : ""}</small><span class="asset-value">${esc(collectionPriceLabel(card))}</span>${favoriteGroupNames(card).map(name => `<span class="chip">★ ${esc(name)}</span>`).join("")}${card.location ? `<span class="chip">${esc(card.location)}</span>` : ""}</span>
       </button>
       <div class="item-actions"><button class="tiny move-owned-up" aria-label="${esc(nameOf(card))}を前へ移動" ${groupBySet || index === 0 ? "disabled" : ""}>↑</button><button class="tiny move-owned-down" aria-label="${esc(nameOf(card))}を後へ移動" ${groupBySet || index === cards.length - 1 ? "disabled" : ""}>↓</button><button class="tiny minus" aria-label="1枚減らす">−</button><span class="qty-pill">×${card.quantity}</span><button class="tiny plus" aria-label="1枚増やす">＋</button><button class="tiny favorite-owned ${card.favorite ? "active" : ""}" aria-label="${esc(nameOf(card))}を${card.favorite ? "お気に入りから外す" : "お気に入りに追加"}" aria-pressed="${card.favorite ? "true" : "false"}">${card.favorite ? "★" : "☆"}</button><button class="tiny delete-owned" aria-label="${esc(nameOf(card))}をコレクションから削除">削除</button></div>
     </article>`;
@@ -5427,6 +5477,7 @@ async function openOwnedCard(ownedCard) {
   if (ownedCard.language === "ja" && card.lang !== "ja") {
     const reviewed = (await reviewedJapanesePrintsFor(card)).find(item => reviewedPrintMatches(item, card));
     if (reviewed) card = withReviewedJpImage(applyJpIndexToCards([{ ...reviewedJpVariantForCard(card, reviewed), _preferJpDisplay: true }])[0]);
+    else if (stampedBasePrint(card)) card = await stampedJpVariantFor(card).catch(() => null) || card;
   }
   openCardDialog(card, "collection", ownedCard.id);
 }
@@ -7993,7 +8044,7 @@ function deckContentTile(entry, part, section, group = null) {
   const shown = part.quantity - part.lent;
   const classes = ["deck-content-card", cardFinishClass(card), missing ? "missing-card" : "", part.lent ? "deck-lent-card" : "", part.lent && !shown ? "deck-lent-all" : "", dragging ? "deck-dragging-card" : "", deckReorderMode ? "deck-reorder-mode-card" : "", selected ? "deck-reorder-selected" : "", group?.open ? "deck-group-member" : ""].filter(Boolean).join(" ");
   const cardName = card ? nameOf(card) : "削除済みカード";
-  return `<button type="button" class="${classes}" draggable="false" data-card-id="${esc(entry.cardId)}" data-section="${esc(entry.section)}"${closed ? ` data-deck-group="${esc(group.id)}" aria-expanded="false"` : ""} aria-label="${esc(`${cardName}${!closed && cardFinishKind(card) ? `（${cardFinishKind(card) === "foil" ? "Foil" : "Etched"}）` : ""} ${label} ${part.quantity}枚${closed ? `、${group.count}種類をまとめて表示中。タップで広げる` : "を編集"}${part.lent ? `、${part.lent}枚を一時的に抜いている` : ""}${missing ? `、${missing}枚不足` : ""}`)}">${deckStackBacks(card, shown)}<img ${card ? localizedImageAttrs(card) : ""} src="${esc(card?.image || "")}" alt="" loading="lazy" draggable="false"><span class="deck-card-quantity" aria-hidden="true">${shown}</span>${closed ? `<span class="deck-group-badge" aria-hidden="true">${group.count}種</span>` : cardFinishBadge(card)}${part.lent ? `<span class="deck-lent-badge" aria-hidden="true">抜き ${part.lent}</span>` : ""}${missing ? `<span class="deck-missing-badge">不足 ${missing}</span>` : ""}</button>`;
+  return `<button type="button" class="${classes}" draggable="false" data-card-id="${esc(entry.cardId)}" data-section="${esc(entry.section)}"${closed ? ` data-deck-group="${esc(group.id)}" aria-expanded="false"` : ""} aria-label="${esc(`${cardName}${!closed && cardFinishKind(card) ? `（${cardFinishKind(card) === "foil" ? "Foil" : "Etched"}）` : ""} ${label} ${part.quantity}枚${closed ? `、${group.count}種類をまとめて表示中。タップで広げる` : "を編集"}${part.lent ? `、${part.lent}枚を一時的に抜いている` : ""}${missing ? `、${missing}枚不足` : ""}`)}">${deckStackBacks(card, shown)}<img ${card ? localizedImageAttrs(card) : ""} src="${esc(card?.image || "")}" alt="" loading="lazy" draggable="false"><span class="deck-card-quantity" aria-hidden="true">${shown}</span>${closed ? `<span class="deck-group-badge" aria-hidden="true">${group.count}種</span>` : cardFinishBadge(card)}${closed ? "" : stampBadge(card)}${part.lent ? `<span class="deck-lent-badge" aria-hidden="true">抜き ${part.lent}</span>` : ""}${missing ? `<span class="deck-missing-badge">不足 ${missing}</span>` : ""}</button>`;
 }
 function deckBlockTiles(block, section, displayParts) {
   const tiles = block.flatMap(entry => deckSectionPartsWithLent(entry, displayParts).map(part => ({ entry, part })));
@@ -8641,8 +8692,8 @@ function renderDeckEntryVariantGallery() {
   const missingToggle = missing && visible.length === variants.length ? missingPrintToggle(missing, deckShowNoLanguagePrints) : "";
   const emptyText = variants.length ? "" : `<span class="muted variant-empty">${esc(emptyPrintListText(setQuery, missing))}</span>`;
   els.deckEntryVariants.innerHTML = emptyText + visible.map(card => `
-    <button type="button" class="variant-option ${card.id === currentId ? "selected" : ""}" data-id="${esc(card.id)}" aria-label="${esc(nameOf(card))} ${(card.set || "").toUpperCase()} ${card.collector_number || ""}">
-      <img ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="" loading="lazy" decoding="async"><span>${cardLanguageMark(card.lang)} · ${esc((card.set || "").toUpperCase())} #${esc(card.collector_number || "")}${card._noLanguagePrint ? "<small>日本語版の画像なし</small>" : ""}</span>
+    <button type="button" class="variant-option ${cardScryfallId(card) === currentId ? "selected" : ""}" data-id="${esc(card.id)}" aria-label="${esc(nameOf(card))} ${(card.set || "").toUpperCase()} ${card.collector_number || ""}">
+      <img ${localizedImageAttrs(card)} src="${esc(imageOf(card))}" alt="" loading="lazy" decoding="async"><span>${cardLanguageMark(card.lang)} · ${esc((card.set || "").toUpperCase())} #${esc(card.collector_number || "")}${stampedBasePrint(card) ? "<small>プロモスタンプ版</small>" : ""}${card._noLanguagePrint ? "<small>日本語版の画像なし</small>" : ""}</span>
     </button>`).join("") + (visible.length < variants.length ? '<button type="button" class="variant-option" data-more>さらに表示</button>' : "") + missingToggle;
   els.deckEntryVariants.querySelector("[data-variant-missing]")?.addEventListener("click", event => {
     deckShowNoLanguagePrints = event.currentTarget.dataset.variantMissing === "show";
@@ -8717,7 +8768,7 @@ function renderDeckEntryEditor() {
   $("#setDeckCover").disabled = !card?.image;
   $("#clearDeckCover").hidden = !state.editingDeck?.coverImage;
   els.deckEntryImage.alt = card ? nameOf(card) : "削除済みカード";
-  els.deckEntrySet.textContent = `${card?.set || ""} #${card?.collectorNumber || ""}`;
+  els.deckEntrySet.textContent = `${card?.set || ""} #${card?.collectorNumber || ""}${stampedBasePrint(card) ? " · プロモスタンプ版" : ""}`;
   els.deckEntryName.textContent = card ? nameOf(card) : "削除済みカード";
   els.deckEntryOwned.textContent = `所持 ${owned}枚・デッキ ${deckTotalForCard}枚${deckTotalForCard > owned ? `・${deckTotalForCard - owned}枚不足` : "・不足なし"}`;
   const legality = deckCardStatus(card, state.editingDeck?.format), legalityNote = $("#deckEntryLegality");
@@ -8793,7 +8844,7 @@ function renderDeckEntryOwnedVariants(entry, card) {
     const finish = cardFinishKind(lot) ? (cardFinishKind(lot) === "foil" ? " · Foil" : " · Etched") : "";
     const language = cardLanguageMark(lot.language);
     return `<button type="button" class="variant-option" data-owned-variant="${esc(lot.id)}" aria-label="${esc(`${nameOf(lot)} ${lot.set || ""} ${lot.collectorNumber || ""}${finish} 所持${Number(lot.quantity || 0)}枚に変更`)}">
-      <img ${localizedImageAttrs(lot)} src="${esc(lot.image || "")}" alt="" loading="lazy" decoding="async"><span>${language} · ${esc(lot.set || "")} #${esc(lot.collectorNumber || "")}${finish}<br>所持${Number(lot.quantity || 0)}枚</span>
+      <img ${localizedImageAttrs(lot)} src="${esc(lot.image || "")}" alt="" loading="lazy" decoding="async"><span>${language} · ${esc(lot.set || "")} #${esc(lot.collectorNumber || "")}${finish}${stampedBasePrint(lot) ? "・プロモ" : ""}<br>所持${Number(lot.quantity || 0)}枚</span>
     </button>`;
   }).join("");
 }
