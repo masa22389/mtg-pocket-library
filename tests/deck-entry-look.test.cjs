@@ -16,15 +16,21 @@ const now=()=>c.state.editingDeck.entries.map(e=>`${e.section}:${e.card.look||'-
 const parts=(mode='split')=>[...c.deckEntryDisplayParts(c.state.editingDeck.entries,mode).values()].flat().map(p=>`${c.cardFinishKind(p.card)||'normal'}x${p.quantity}/${p.missing}`).join(' ');
 // One copy changes at once; the other field takes what is shown.
 load([['main',1]]);c.chooseDeckLook('finish','foil');assert.equal(now(),'main:foil|NMx1');assert.equal(c.state.editingDeck.entries[0].card.finish,'foil');
-c.chooseDeckLook('condition','SP');assert.equal(now(),'main:foil|SPx1');assert.equal(c.currentDeckEntry().quantity,1);
+c.chooseDeckLook('condition','SP');assert.equal(now(),'main:foil|NMx1','a chosen look is not overwritten without asking');c.finishDeckLookChoice('all');assert.equal(now(),'main:foil|SPx1');assert.equal(c.currentDeckEntry().quantity,1);
 c.chooseDeckLook('condition','');assert.equal(now(),'main:-x1');assert.equal(c.state.editingDeck.entries[0].cardId,'scryfall-p');assert.equal('finish' in c.state.editingDeck.entries[0].card,false);
 // Several copies ask; some of one section, then all of the rest join it.
 load([['main',4],['side',2]]);c.chooseDeckLook('finish','foil');assert.equal(now(),'main:-x4 side:-x2','nothing changes until answered');assert.equal(nodes['#deckLookUseDialog'].open,true);
-nodes['#deckLookSomeAmount'].value='main|1';c.finishDeckLookChoice(true);assert.equal(now(),'main:-x3 main:foil|NMx1 side:-x2');
+nodes['#deckLookSomeAmount'].value='main|1';c.finishDeckLookChoice('some');assert.equal(now(),'main:-x3 main:foil|NMx1 side:-x2');
 assert.equal(c.deckEntryForCurrentCardSection('side'),null,'the other copies are counted apart');
 c.adjustDeckEntrySectionQuantity('main',1);assert.equal(now(),'main:-x3 main:foil|NMx2 side:-x2');
 c.state.editingDeckEntry={cardId:'scryfall-p',section:'main'};assert.equal(c.deckEntryForCurrentCardSection('main').quantity,3);
-nodes['#deckLookSomeAmount'].value='';c.chooseDeckLook('finish','foil');c.finishDeckLookChoice(false);assert.equal(now(),'main:foil|NMx5 side:foil|NMx2');
+nodes['#deckLookSomeAmount'].value='';c.chooseDeckLook('finish','foil');c.finishDeckLookChoice('all');assert.equal(now(),'main:foil|NMx5 side:foil|NMx2');
+// Foil first, then Etched beside it: both stay, one each; the same look again joins its entry.
+load([['main',1]]);c.chooseDeckLook('finish','foil');c.chooseDeckLook('finish','etched');assert.equal(nodes['#deckLookUseDialog'].open,true);
+nodes['#deckLookAddAmount'].value='main|1';c.finishDeckLookChoice('add');assert.equal(now(),'main:foil|NMx1 main:etched|NMx1');assert.equal(parts(),'foilx1/null etchedx1/null');
+assert.equal(c.shownDeckLook(),'etched|NM','the new copies are the open ones');
+c.chooseDeckLook('finish','foil');nodes['#deckLookAddAmount'].value='side|2';c.finishDeckLookChoice('add');assert.equal(now(),'main:foil|NMx1 main:etched|NMx1 side:foil|NMx2');
+c.state.editingDeckEntry={cardId:c.state.editingDeck.entries[1].cardId,section:'main'};c.chooseDeckLook('finish','foil');nodes['#deckLookAddAmount'].value='main|1';c.finishDeckLookChoice('add');assert.equal(now(),'main:foil|NMx2 main:etched|NMx1 side:foil|NMx2');
 // Closing the question changes nothing.
 load([['main',2]]);c.chooseDeckLook('finish','etched');nodes['#deckLookUseDialog'].open=false;assert.equal(now(),'main:-x2');
 // An entry tied to an owned lot, and lent copies of a 型崩れ deck.

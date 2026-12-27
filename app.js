@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v454";
+const APP_VERSION = "v455";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -9388,7 +9388,26 @@ function applyDeckLook(look, section = "", amount = 0) {
   renderDeckEditor(); renderDeckEntryEditor();
   showToast(`${amount ? `${amount}枚だけ` : ""}${look ? `${deckLookLabel(look)}に変更しました` : "所持カードに合わせた表示に戻しました"}`);
 }
-// With two or more copies, ask whether all of them change.
+// Puts more copies with this look into a section; the copies already in the deck stay as they are.
+function addDeckLookCopies(look, section, amount) {
+  const template = currentDeckCardTemplate(), entries = state.editingDeck.entries;
+  if (!template || !(amount > 0)) return;
+  const lot = state.collection.find(item => item.id === template.cardId);
+  const card = withDeckLook(lot ? deckCardSnapshot(lot) : template.card, look), cardId = deckLookCardId(template.cardId, look);
+  let entry = entries.find(item => item.section === section && (item.cardId === cardId || deckEntryHasLook(item, card) && deckEntryIsPrint(item, card)));
+  if (entry) entry.quantity = Number(entry.quantity || 0) + amount;
+  else {
+    entry = { cardId, card, section, quantity: amount };
+    const beside = deckEntryForCurrentCardSection(section);
+    entries.splice(beside ? entries.indexOf(beside) + 1 : entries.length, 0, entry);
+  }
+  state.editingDeckEntry = { cardId: entry.cardId, section };
+  autoSaveEditingDeck();
+  renderDeckEditor(); renderDeckEntryEditor();
+  showToast(`${sectionLabel(section)}に${look ? deckLookLabel(look) : "指定なし"}を${amount}枚入れました`);
+}
+// Copies that already have a chosen look are never changed without asking, even a single one: the user may want the new
+// look beside them. A first choice for one copy, going back to the owned look, and a Commander deck's one copy just change.
 let deckLookChoice = null;
 function chooseDeckLook(field, value) {
   let look = "";
@@ -9396,23 +9415,31 @@ function chooseDeckLook(field, value) {
     const [finish, condition] = shownDeckLook().split("|");
     look = field === "finish" ? `${value}|${condition}` : `${finish}|${value}`;
   }
-  if (look === (deckEntryReferenceCard()?.look || "")) return;
+  const current = deckEntryReferenceCard()?.look || "";
+  if (look === current) return;
   const entries = deckEntriesForCurrentCard(), total = entries.reduce((sum, entry) => sum + Number(entry.quantity || 0), 0);
-  if (total < 2) { applyDeckLook(look); return; }
+  if (!total || total === 1 && (!current || !look || isCommanderDeck())) { applyDeckLook(look); return; }
   deckLookChoice = look;
-  $("#deckLookUseTitle").textContent = look ? `${deckLookLabel(look)}にする枚数` : "所持カードに合わせる枚数";
-  $("#deckLookUseNow").textContent = entries.map(entry => `${sectionLabel(entry.section)}に${entry.quantity}枚`).join("・") + "入っています";
-  $("#deckLookAll").textContent = `${total}枚とも変える`;
+  $("#deckLookUseTitle").textContent = look ? `${deckLookLabel(look)}をどうしますか？` : "所持カードに合わせる枚数";
+  $("#deckLookUseNow").textContent = `${current ? `${deckLookLabel(current)}が` : ""}${entries.map(entry => `${sectionLabel(entry.section)}に${entry.quantity}枚`).join("・")}入っています`;
+  $("#deckLookAll").textContent = total === 1 ? "今の1枚を変える" : `${total}枚とも変える`;
+  $("#deckLookSome").hidden = total < 2;
+  $("#deckLookAdd").hidden = !look;
+  const section = state.editingDeckEntry.section;
+  $("#deckLookAddAmount").innerHTML = [section, ...["main", "side", "maybe"].filter(item => item !== section)]
+    .flatMap(item => (item === "commander" ? [1] : [1, 2, 3, 4]).map(amount => `<option value="${item}|${amount}">${esc(sectionLabel(item))}に${amount}枚</option>`)).join("");
   $("#deckLookSomeAmount").innerHTML = entries.flatMap(entry => Array.from({ length: Math.min(Number(entry.quantity || 0), 100) }, (_, index) => index + 1)
     .filter(amount => amount < total).map(amount => `<option value="${esc(entry.section)}|${amount}">${esc(sectionLabel(entry.section))}の${amount}枚だけ</option>`)).join("");
   $("#deckLookUseDialog").showModal();
 }
-function finishDeckLookChoice(some) {
+function finishDeckLookChoice(use) {
   const look = deckLookChoice;
   $("#deckLookUseDialog").close();
   if (look == null) return;
-  const [section, amount] = $("#deckLookSomeAmount").value.split("|");
-  if (some) applyDeckLook(look, section, Number(amount)); else applyDeckLook(look);
+  const [section, amount] = $(use === "add" ? "#deckLookAddAmount" : "#deckLookSomeAmount").value?.split("|") || [];
+  if (use === "add") addDeckLookCopies(look, section, Number(amount));
+  else if (use === "some") applyDeckLook(look, section, Number(amount));
+  else applyDeckLook(look);
 }
 function renderDeckEntryLook(card) {
   const look = card?.look || "", [finish, condition] = look.split("|");
@@ -9598,9 +9625,10 @@ function collectionCardFromDeckCard(card) {
 }
 
 function addCurrentDeckEntryToCollection() {
-  const entry = currentDeckEntry() || deckEntriesForCurrentCard()[0];
+  // A version still at 0 copies in the deck can be added to the owned cards too.
+  const inDeck = currentDeckEntry() || deckEntriesForCurrentCard()[0], entry = inDeck || currentDeckCardTemplate();
   if (!entry) return;
-  const card = cardForDeckEntry(entry);
+  const card = inDeck ? cardForDeckEntry(entry) : entry.card;
   if (!card) return;
   const incoming = collectionCardFromDeckCard(card);
   const exactEntryLot = state.collection.find(item => item.id === entry.cardId);
@@ -9615,7 +9643,7 @@ function addCurrentDeckEntryToCollection() {
   } else {
     state.collection.unshift(incoming);
   }
-  if (!incoming.scryfallId && !card.look && entry.cardId !== lot.id) {
+  if (inDeck && !incoming.scryfallId && !card.look && entry.cardId !== lot.id) {
     state.editingDeck.entries.forEach(item => {
       if (item.cardId === entry.cardId) item.cardId = lot.id;
     });
@@ -9626,8 +9654,9 @@ function addCurrentDeckEntryToCollection() {
   renderDeckEditor();
   renderDeckEntryEditor();
   hydrateEnglishPriceFallbacks();
-  showInlineStatus(els.deckEntryCollectionStatus, `${nameOf(card)}を所持カードに1枚追加しました`);
-  showToast("所持カードに1枚追加しました");
+  const note = inDeck ? "" : "。デッキには0枚です。入れるときは＋を押してください";
+  showInlineStatus(els.deckEntryCollectionStatus, `${nameOf(card)}を所持カードに1枚追加しました${note}`);
+  showToast(`所持カードに1枚追加しました${note}`);
 }
 
 // 所持カードから1枚削除: only owned lots of the very printing shown. Lots that differ in finish, language or condition
@@ -11423,8 +11452,9 @@ $("#deckEntryFinish").addEventListener("change", event => chooseDeckLook("finish
 $("#deckEntryCondition").addEventListener("change", event => chooseDeckLook("condition", event.target.value));
 // Closed without an answer, the selects go back to what the copies are.
 $("#deckLookUseDialog").addEventListener("close", () => { deckLookChoice = null; if (state.editingDeckEntry) renderDeckEntryLook(deckEntryCurrentCard()); });
-$("#deckLookAll").addEventListener("click", () => finishDeckLookChoice(false));
-$("#deckLookSomeRun").addEventListener("click", () => finishDeckLookChoice(true));
+$("#deckLookAll").addEventListener("click", () => finishDeckLookChoice("all"));
+$("#deckLookSomeRun").addEventListener("click", () => finishDeckLookChoice("some"));
+$("#deckLookAddRun").addEventListener("click", () => finishDeckLookChoice("add"));
 $("#closeDeckLookUse").addEventListener("click", () => $("#deckLookUseDialog").close());
 $("#deckVariantBackToEntry").addEventListener("click", () => els.deckEntryVariantDialog.close());
 $("#closeDeckVariantAndEntry").addEventListener("click", () => { els.deckEntryVariantDialog.close(); els.deckEntryDialog.close(); });

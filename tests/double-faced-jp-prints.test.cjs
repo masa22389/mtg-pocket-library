@@ -1,11 +1,11 @@
 // Scryfall has no Japanese record of the special versions (showcase, borderless, extended art) of many double-faced cards,
-// so the index carries them: Gatherer's pictures, and Hareruya's for the MID showcase werewolves Gatherer lacks.
+// so the index carries them: Gatherer's pictures, and Hareruya's for those Gatherer lacks.
 const fs = require('node:fs'), assert = require('node:assert/strict'), path = require('node:path');
 const root = path.join(__dirname, '..');
 global.window = {};
 require(path.join(root, 'mtg-jp-card-index.js'));
 const images = JSON.parse(fs.readFileSync(path.join(root, 'scanner/data/japanese-images.json'), 'utf8'));
-const expected = { KHM: 17, LCI: 19, MH3: 3, MID: 39, MOM: 8, NEO: 18, STX: 16, VOW: 26, ZNR: 16 };
+const expected = { ECL: 7, KHM: 17, LCC: 9, LCI: 19, MH3: 8, MID: 39, MOM: 8, NEO: 18, STX: 16, TLA: 10, VOW: 26, ZNR: 16 };
 const rows = window.MTG_JP_CARD_INDEX.filter(row => expected[row.setCode] && row.images?.back && row.jaNames[0].includes(' // '));
 const count = {};
 for (const row of rows) {

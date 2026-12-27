@@ -57650,5 +57650,780 @@ window.MTG_JP_CARD_INDEX = [
     },
     "releasedAt": "2020-09-25",
     "setName": "Zendikar Rising"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/148499",
+    "setCode": "LCC",
+    "collectorNumber": "11",
+    "noScryfallJapanese": true,
+    "setNameJa": "イクサラン：失われし洞窟 統率者デッキ",
+    "jaNames": [
+      "富鉱体の鍾乳石 // コズミュームの触媒"
+    ],
+    "enNames": [
+      "Ore-Rich Stalactite",
+      "Cosmium Catalyst",
+      "Ore-Rich Stalactite // Cosmium Catalyst"
+    ],
+    "scryfallName": "Ore-Rich Stalactite // Cosmium Catalyst",
+    "oracleId": "e17d8c0e-16e7-477b-830d-0818cedcb354",
+    "scryfallId": "c5f2f5e5-e408-4db1-87c3-b667f21ad509",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_fdab3a9703.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_5cac82e8e2.jpg"
+    },
+    "releasedAt": "2023-11-17",
+    "setName": "The Lost Caverns of Ixalan Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/148501",
+    "setCode": "LCC",
+    "collectorNumber": "13",
+    "noScryfallJapanese": true,
+    "setNameJa": "イクサラン：失われし洞窟 統率者デッキ",
+    "jaNames": [
+      "ノームの勇者、テジン // 黄金歯車の巨像"
+    ],
+    "enNames": [
+      "Tetzin, Gnome Champion",
+      "The Golden-Gear Colossus",
+      "Tetzin, Gnome Champion // The Golden-Gear Colossus"
+    ],
+    "scryfallName": "Tetzin, Gnome Champion // The Golden-Gear Colossus",
+    "oracleId": "e12b38e5-621b-4b2c-8c04-c15c41d4fc70",
+    "scryfallId": "0502deea-95ad-4b6d-a3ac-d3adcd607624",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_e0e149a8ae.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_83c9a82292.jpg"
+    },
+    "releasedAt": "2023-11-17",
+    "setName": "The Lost Caverns of Ixalan Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/148503",
+    "setCode": "LCC",
+    "collectorNumber": "15",
+    "noScryfallJapanese": true,
+    "setNameJa": "イクサラン：失われし洞窟 統率者デッキ",
+    "jaNames": [
+      "オヘル・タクの眼 // 天頂観測所"
+    ],
+    "enNames": [
+      "Eye of Ojer Taq",
+      "Apex Observatory",
+      "Eye of Ojer Taq // Apex Observatory"
+    ],
+    "scryfallName": "Eye of Ojer Taq // Apex Observatory",
+    "oracleId": "0b1557e8-3dd6-4276-8b8e-505e7ea944ec",
+    "scryfallId": "15304957-dbb5-4010-a0a6-27343d4c20a3",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_503ebb34c4.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_a6f872bb12.jpg"
+    },
+    "releasedAt": "2023-11-17",
+    "setName": "The Lost Caverns of Ixalan Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/148504",
+    "setCode": "LCC",
+    "collectorNumber": "16",
+    "noScryfallJapanese": true,
+    "setNameJa": "イクサラン：失われし洞窟 統率者デッキ",
+    "jaNames": [
+      "古生物学者のツルハシ // 恐竜の頭飾り"
+    ],
+    "enNames": [
+      "Paleontologist's Pick-Axe",
+      "Dinosaur Headdress",
+      "Paleontologist's Pick-Axe // Dinosaur Headdress"
+    ],
+    "scryfallName": "Paleontologist's Pick-Axe // Dinosaur Headdress",
+    "oracleId": "9b0c6b77-69df-4330-86a7-8dc4666abd38",
+    "scryfallId": "e08c0cf4-3669-4a9a-aa12-7e8fe0f063ad",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_4af10759af.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_7acd5e1e82.jpg"
+    },
+    "releasedAt": "2023-11-17",
+    "setName": "The Lost Caverns of Ixalan Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/148510",
+    "setCode": "LCC",
+    "collectorNumber": "22",
+    "noScryfallJapanese": true,
+    "setNameJa": "イクサラン：失われし洞窟 統率者デッキ",
+    "jaNames": [
+      "おぞましきものの祭壇 // おぞましき骨塊"
+    ],
+    "enNames": [
+      "Altar of the Wretched",
+      "Wretched Bonemass",
+      "Altar of the Wretched // Wretched Bonemass"
+    ],
+    "scryfallName": "Altar of the Wretched // Wretched Bonemass",
+    "oracleId": "c551f007-9740-4a2a-8ef5-7be1a7afe14b",
+    "scryfallId": "5842332a-b27b-49ac-948d-f88a21deb1de",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_76d38edeba.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_51587c7643.jpg"
+    },
+    "releasedAt": "2023-11-17",
+    "setName": "The Lost Caverns of Ixalan Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/148511",
+    "setCode": "LCC",
+    "collectorNumber": "23",
+    "noScryfallJapanese": true,
+    "setNameJa": "イクサラン：失われし洞窟 統率者デッキ",
+    "jaNames": [
+      "富鉱体の鍾乳石 // コズミュームの触媒"
+    ],
+    "enNames": [
+      "Ore-Rich Stalactite",
+      "Cosmium Catalyst",
+      "Ore-Rich Stalactite // Cosmium Catalyst"
+    ],
+    "scryfallName": "Ore-Rich Stalactite // Cosmium Catalyst",
+    "oracleId": "e17d8c0e-16e7-477b-830d-0818cedcb354",
+    "scryfallId": "8fb0fe36-ae6f-4ebf-badf-9b2fd5047c54",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_d5d34791f0.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_6627a35233.jpg"
+    },
+    "releasedAt": "2023-11-17",
+    "setName": "The Lost Caverns of Ixalan Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/148881",
+    "setCode": "LCC",
+    "collectorNumber": "31",
+    "noScryfallJapanese": true,
+    "setNameJa": "イクサラン：失われし洞窟 統率者デッキ",
+    "jaNames": [
+      "ノームの勇者、テジン // 黄金歯車の巨像"
+    ],
+    "enNames": [
+      "Tetzin, Gnome Champion",
+      "The Golden-Gear Colossus",
+      "Tetzin, Gnome Champion // The Golden-Gear Colossus"
+    ],
+    "scryfallName": "Tetzin, Gnome Champion // The Golden-Gear Colossus",
+    "oracleId": "e12b38e5-621b-4b2c-8c04-c15c41d4fc70",
+    "scryfallId": "53b2e955-0106-4c28-8897-bcdafd96195f",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_c77a2706b6.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_77d0a4c0f0.jpg"
+    },
+    "releasedAt": "2023-11-17",
+    "setName": "The Lost Caverns of Ixalan Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/148523",
+    "setCode": "LCC",
+    "collectorNumber": "35",
+    "noScryfallJapanese": true,
+    "setNameJa": "イクサラン：失われし洞窟 統率者デッキ",
+    "jaNames": [
+      "オヘル・タクの眼 // 天頂観測所"
+    ],
+    "enNames": [
+      "Eye of Ojer Taq",
+      "Apex Observatory",
+      "Eye of Ojer Taq // Apex Observatory"
+    ],
+    "scryfallName": "Eye of Ojer Taq // Apex Observatory",
+    "oracleId": "0b1557e8-3dd6-4276-8b8e-505e7ea944ec",
+    "scryfallId": "b5f9954b-6bfc-43fc-849f-bb6b0ac0c4f3",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_47972124c6.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_cf65c20e82.jpg"
+    },
+    "releasedAt": "2023-11-17",
+    "setName": "The Lost Caverns of Ixalan Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/148524",
+    "setCode": "LCC",
+    "collectorNumber": "36",
+    "noScryfallJapanese": true,
+    "setNameJa": "イクサラン：失われし洞窟 統率者デッキ",
+    "jaNames": [
+      "古生物学者のツルハシ // 恐竜の頭飾り"
+    ],
+    "enNames": [
+      "Paleontologist's Pick-Axe",
+      "Dinosaur Headdress",
+      "Paleontologist's Pick-Axe // Dinosaur Headdress"
+    ],
+    "scryfallName": "Paleontologist's Pick-Axe // Dinosaur Headdress",
+    "oracleId": "9b0c6b77-69df-4330-86a7-8dc4666abd38",
+    "scryfallId": "34fad975-8b45-41c7-bee3-7cf0573ee299",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_3cae5b9f0a.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/LCC/JP/jp_6822625ad4.jpg"
+    },
+    "releasedAt": "2023-11-17",
+    "setName": "The Lost Caverns of Ixalan Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/159809",
+    "setCode": "MH3",
+    "collectorNumber": "468",
+    "noScryfallJapanese": true,
+    "setNameJa": "モダンホライゾン3",
+    "jaNames": [
+      "ナカティルの最下層民、アジャニ // ナカティルの報復者、アジャニ"
+    ],
+    "enNames": [
+      "Ajani, Nacatl Pariah",
+      "Ajani, Nacatl Avenger",
+      "Ajani, Nacatl Pariah // Ajani, Nacatl Avenger"
+    ],
+    "scryfallName": "Ajani, Nacatl Pariah // Ajani, Nacatl Avenger",
+    "oracleId": "2588f348-d7a3-46c8-9ace-dca53ed5ef99",
+    "scryfallId": "f897d650-f1a2-4366-a025-f12c10310d96",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/MH3/JP/jp_ab061de59b.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/MH3/JP/jp_172ff89eff.jpg"
+    },
+    "releasedAt": "2024-06-14",
+    "setName": "Modern Horizons 3"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/159810",
+    "setCode": "MH3",
+    "collectorNumber": "469",
+    "noScryfallJapanese": true,
+    "setNameJa": "モダンホライゾン3",
+    "jaNames": [
+      "知りたがりの学徒、タミヨウ // 老練の学匠、タミヨウ"
+    ],
+    "enNames": [
+      "Tamiyo, Inquisitive Student",
+      "Tamiyo, Seasoned Scholar",
+      "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar"
+    ],
+    "scryfallName": "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar",
+    "oracleId": "1ed9e351-0000-4b75-8ecb-d15bd88df68a",
+    "scryfallId": "f3c4fb55-5b01-4013-b7f3-d8ec3585cde2",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/MH3/JP/jp_4f51ae8dff.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/MH3/JP/jp_b133426a9a.jpg"
+    },
+    "releasedAt": "2024-06-14",
+    "setName": "Modern Horizons 3"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/159811",
+    "setCode": "MH3",
+    "collectorNumber": "470",
+    "noScryfallJapanese": true,
+    "setNameJa": "モダンホライゾン3",
+    "jaNames": [
+      "マルコフ家のソリン // 貪欲なる新生子、ソリン"
+    ],
+    "enNames": [
+      "Sorin of House Markov",
+      "Sorin, Ravenous Neonate",
+      "Sorin of House Markov // Sorin, Ravenous Neonate"
+    ],
+    "scryfallName": "Sorin of House Markov // Sorin, Ravenous Neonate",
+    "oracleId": "84e84532-498b-40ea-9510-46fb2403939b",
+    "scryfallId": "4018dda4-c78b-4e8e-ab8b-391e16c4e0f7",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/MH3/JP/jp_bd24171a8c.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/MH3/JP/jp_004552a247.jpg"
+    },
+    "releasedAt": "2024-06-14",
+    "setName": "Modern Horizons 3"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/159812",
+    "setCode": "MH3",
+    "collectorNumber": "471",
+    "noScryfallJapanese": true,
+    "setNameJa": "モダンホライゾン3",
+    "jaNames": [
+      "モンスーンの魔道士、ラル // 力線の神童、ラル"
+    ],
+    "enNames": [
+      "Ral, Monsoon Mage",
+      "Ral, Leyline Prodigy",
+      "Ral, Monsoon Mage // Ral, Leyline Prodigy"
+    ],
+    "scryfallName": "Ral, Monsoon Mage // Ral, Leyline Prodigy",
+    "oracleId": "16d40f56-691b-42a7-a5ab-157568921e03",
+    "scryfallId": "f5befad9-00b4-4589-a11c-951d2f5cb9cd",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/MH3/JP/jp_550eb44a2a.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/MH3/JP/jp_51dee841b9.jpg"
+    },
+    "releasedAt": "2024-06-14",
+    "setName": "Modern Horizons 3"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/159813",
+    "setCode": "MH3",
+    "collectorNumber": "472",
+    "noScryfallJapanese": true,
+    "setNameJa": "モダンホライゾン3",
+    "jaNames": [
+      "大食の幼生、グリスト // 疫病の群れ、グリスト"
+    ],
+    "enNames": [
+      "Grist, Voracious Larva",
+      "Grist, the Plague Swarm",
+      "Grist, Voracious Larva // Grist, the Plague Swarm"
+    ],
+    "scryfallName": "Grist, Voracious Larva // Grist, the Plague Swarm",
+    "oracleId": "196f8f13-d4df-4740-8746-8fed3bc71840",
+    "scryfallId": "964ba7c1-96ba-43e3-b11b-e0c4ec78d61b",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/MH3/JP/jp_3c6fccd5d8.jpg",
+      "back": "https://files.hareruyamtg.com/img/goods/L/MH3/JP/jp_11f65c937a.jpg"
+    },
+    "releasedAt": "2024-06-14",
+    "setName": "Modern Horizons 3"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/184382",
+    "setCode": "TLA",
+    "collectorNumber": "298",
+    "noScryfallJapanese": true,
+    "setNameJa": "マジック：ザ・ギャザリング | アバター 伝説の少年アン",
+    "jaNames": [
+      "素早き救済者、アン // 大海の憤怒、アンとラー"
+    ],
+    "enNames": [
+      "Aang, Swift Savior",
+      "Aang and La, Ocean's Fury",
+      "Aang, Swift Savior // Aang and La, Ocean's Fury"
+    ],
+    "scryfallName": "Aang, Swift Savior // Aang and La, Ocean's Fury",
+    "oracleId": "cbf09050-39d0-463b-96db-9e22011ae0d8",
+    "scryfallId": "de89fec4-f5c8-4513-8504-ac9bafb44054",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_81744f71ef.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_cb5e410c22.webp"
+    },
+    "releasedAt": "2025-11-21",
+    "setName": "Avatar: The Last Airbender"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/184388",
+    "setCode": "TLA",
+    "collectorNumber": "304",
+    "noScryfallJapanese": true,
+    "setNameJa": "マジック：ザ・ギャザリング | アバター 伝説の少年アン",
+    "jaNames": [
+      "岐路に立つアン // 定められし救済者、アン"
+    ],
+    "enNames": [
+      "Aang, at the Crossroads",
+      "Aang, Destined Savior",
+      "Aang, at the Crossroads // Aang, Destined Savior"
+    ],
+    "scryfallName": "Aang, at the Crossroads // Aang, Destined Savior",
+    "oracleId": "96e5d4a1-e59f-4140-823f-a17e15ee5d8d",
+    "scryfallId": "ea886239-c58f-4291-bd32-ed306ae1d6de",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_d62616d891.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_7120ae10e3.webp"
+    },
+    "releasedAt": "2025-11-21",
+    "setName": "Avatar: The Last Airbender"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/184392",
+    "setCode": "TLA",
+    "collectorNumber": "308",
+    "noScryfallJapanese": true,
+    "setNameJa": "マジック：ザ・ギャザリング | アバター 伝説の少年アン",
+    "jaNames": [
+      "アバター・アン // 根源の達人、アン"
+    ],
+    "enNames": [
+      "Avatar Aang",
+      "Aang, Master of Elements",
+      "Avatar Aang // Aang, Master of Elements"
+    ],
+    "scryfallName": "Avatar Aang // Aang, Master of Elements",
+    "oracleId": "b4872bac-5822-4c35-9b73-38c4e3ffa477",
+    "scryfallId": "257928ba-27ae-4a11-ae41-76dfcd626ed4",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_c16ddcbfcd.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_8301ab5d74.webp"
+    },
+    "releasedAt": "2025-11-21",
+    "setName": "Avatar: The Last Airbender"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/184430",
+    "setCode": "TLA",
+    "collectorNumber": "346",
+    "noScryfallJapanese": true,
+    "setNameJa": "マジック：ザ・ギャザリング | アバター 伝説の少年アン",
+    "jaNames": [
+      "岐路に立つアン // 定められし救済者、アン"
+    ],
+    "enNames": [
+      "Aang, at the Crossroads",
+      "Aang, Destined Savior",
+      "Aang, at the Crossroads // Aang, Destined Savior"
+    ],
+    "scryfallName": "Aang, at the Crossroads // Aang, Destined Savior",
+    "oracleId": "96e5d4a1-e59f-4140-823f-a17e15ee5d8d",
+    "scryfallId": "d7f35cd9-71ac-4191-8604-1a653b56c42d",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_a9358527be.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_92d8f76a68.webp"
+    },
+    "releasedAt": "2025-11-21",
+    "setName": "Avatar: The Last Airbender"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/184431",
+    "setCode": "TLA",
+    "collectorNumber": "347",
+    "noScryfallJapanese": true,
+    "setNameJa": "マジック：ザ・ギャザリング | アバター 伝説の少年アン",
+    "jaNames": [
+      "素早き救済者、アン // 大海の憤怒、アンとラー"
+    ],
+    "enNames": [
+      "Aang, Swift Savior",
+      "Aang and La, Ocean's Fury",
+      "Aang, Swift Savior // Aang and La, Ocean's Fury"
+    ],
+    "scryfallName": "Aang, Swift Savior // Aang and La, Ocean's Fury",
+    "oracleId": "cbf09050-39d0-463b-96db-9e22011ae0d8",
+    "scryfallId": "077a1ad2-6317-4271-b86c-cc999776251d",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_77e6c24a30.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_d4463d0f4d.webp"
+    },
+    "releasedAt": "2025-11-21",
+    "setName": "Avatar: The Last Airbender"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/184438",
+    "setCode": "TLA",
+    "collectorNumber": "354",
+    "noScryfallJapanese": true,
+    "setNameJa": "マジック：ザ・ギャザリング | アバター 伝説の少年アン",
+    "jaNames": [
+      "ヤンチェンの伝説 // アバター・ヤンチェン"
+    ],
+    "enNames": [
+      "The Legend of Yangchen",
+      "Avatar Yangchen",
+      "The Legend of Yangchen // Avatar Yangchen"
+    ],
+    "scryfallName": "The Legend of Yangchen // Avatar Yangchen",
+    "oracleId": "521a63cf-5e83-4649-9800-c62b2fc474d6",
+    "scryfallId": "944ddbe5-45bf-44c3-aad5-b051ec79ae8b",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_7fb32225ab.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_03b93e14af.webp"
+    },
+    "releasedAt": "2025-11-21",
+    "setName": "Avatar: The Last Airbender"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/184439",
+    "setCode": "TLA",
+    "collectorNumber": "355",
+    "noScryfallJapanese": true,
+    "setNameJa": "マジック：ザ・ギャザリング | アバター 伝説の少年アン",
+    "jaNames": [
+      "クルクの伝説 // アバター・クルク"
+    ],
+    "enNames": [
+      "The Legend of Kuruk",
+      "Avatar Kuruk",
+      "The Legend of Kuruk // Avatar Kuruk"
+    ],
+    "scryfallName": "The Legend of Kuruk // Avatar Kuruk",
+    "oracleId": "201b8936-18f4-4881-a1d4-c308cf3832bf",
+    "scryfallId": "f487686d-2b8a-440f-b2f3-8a07dd95ad93",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_d8818f744c.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_1d52cccde8.webp"
+    },
+    "releasedAt": "2025-11-21",
+    "setName": "Avatar: The Last Airbender"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/184440",
+    "setCode": "TLA",
+    "collectorNumber": "356",
+    "noScryfallJapanese": true,
+    "setNameJa": "マジック：ザ・ギャザリング | アバター 伝説の少年アン",
+    "jaNames": [
+      "ソジンの台頭 // 火の王ソジン"
+    ],
+    "enNames": [
+      "The Rise of Sozin",
+      "Fire Lord Sozin",
+      "The Rise of Sozin // Fire Lord Sozin"
+    ],
+    "scryfallName": "The Rise of Sozin // Fire Lord Sozin",
+    "oracleId": "9b0b217d-cc9d-4187-89cb-f13160ed2983",
+    "scryfallId": "75fcadb9-2573-4c10-8e61-ecdf72120c53",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_8efaaa12e4.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_f6400630f9.webp"
+    },
+    "releasedAt": "2025-11-21",
+    "setName": "Avatar: The Last Airbender"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/184441",
+    "setCode": "TLA",
+    "collectorNumber": "357",
+    "noScryfallJapanese": true,
+    "setNameJa": "マジック：ザ・ギャザリング | アバター 伝説の少年アン",
+    "jaNames": [
+      "ロクの伝説 // アバター・ロク"
+    ],
+    "enNames": [
+      "The Legend of Roku",
+      "Avatar Roku",
+      "The Legend of Roku // Avatar Roku"
+    ],
+    "scryfallName": "The Legend of Roku // Avatar Roku",
+    "oracleId": "2f26f270-26d9-46d3-957f-19f52d51eb03",
+    "scryfallId": "4a8bdef0-c50c-4a30-81bc-507a8289a81b",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_61788d6888.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_b703f12f31.webp"
+    },
+    "releasedAt": "2025-11-21",
+    "setName": "Avatar: The Last Airbender"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/184442",
+    "setCode": "TLA",
+    "collectorNumber": "358",
+    "noScryfallJapanese": true,
+    "setNameJa": "マジック：ザ・ギャザリング | アバター 伝説の少年アン",
+    "jaNames": [
+      "キヨシの伝説 // アバター・キヨシ"
+    ],
+    "enNames": [
+      "The Legend of Kyoshi",
+      "Avatar Kyoshi",
+      "The Legend of Kyoshi // Avatar Kyoshi"
+    ],
+    "scryfallName": "The Legend of Kyoshi // Avatar Kyoshi",
+    "oracleId": "e41e8754-028c-4399-b530-de9e134d04b0",
+    "scryfallId": "83731884-cd1a-4c12-8b1c-9a1c7b34ef12",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_bfe3cfc1a9.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/TLA/jp_4506449d4f.webp"
+    },
+    "releasedAt": "2025-11-21",
+    "setName": "Avatar: The Last Airbender"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/187171",
+    "setCode": "ECL",
+    "collectorNumber": "285",
+    "noScryfallJapanese": true,
+    "setNameJa": "ローウィンの昏明",
+    "jaNames": [
+      "小村の心、ブリジッド // 矮村の理性、ブリジッド"
+    ],
+    "enNames": [
+      "Brigid, Clachan's Heart",
+      "Brigid, Doun's Mind",
+      "Brigid, Clachan's Heart // Brigid, Doun's Mind"
+    ],
+    "scryfallName": "Brigid, Clachan's Heart // Brigid, Doun's Mind",
+    "oracleId": "60fc89a1-cc6f-4a32-84c3-09abf7a4a1df",
+    "scryfallId": "887002ae-794b-427c-9f98-e909b22313d9",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_95cd6dff8a.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_814c63d0bd.webp"
+    },
+    "releasedAt": "2026-01-23",
+    "setName": "Lorwyn Eclipsed"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/187172",
+    "setCode": "ECL",
+    "collectorNumber": "286",
+    "noScryfallJapanese": true,
+    "setNameJa": "ローウィンの昏明",
+    "jaNames": [
+      "払暁をもたらすもの、エイルドゥ // 黄昏をもたらすもの、イシルー"
+    ],
+    "enNames": [
+      "Eirdu, Carrier of Dawn",
+      "Isilu, Carrier of Twilight",
+      "Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight"
+    ],
+    "scryfallName": "Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight",
+    "oracleId": "36af3c2c-49d7-46ea-ab02-c254b332448e",
+    "scryfallId": "ec3c80c4-4935-455c-a14f-a0532b6a41a8",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_ec4848c022_1.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_48a00c48c0_1.webp"
+    },
+    "releasedAt": "2026-01-23",
+    "setName": "Lorwyn Eclipsed"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/187173",
+    "setCode": "ECL",
+    "collectorNumber": "287",
+    "noScryfallJapanese": true,
+    "setNameJa": "ローウィンの昏明",
+    "jaNames": [
+      "ローウィンの主、オーコ // シャドウムーアの末裔、オーコ"
+    ],
+    "enNames": [
+      "Oko, Lorwyn Liege",
+      "Oko, Shadowmoor Scion",
+      "Oko, Lorwyn Liege // Oko, Shadowmoor Scion"
+    ],
+    "scryfallName": "Oko, Lorwyn Liege // Oko, Shadowmoor Scion",
+    "oracleId": "a0c956dc-d7de-4f11-b76f-7537fbee1731",
+    "scryfallId": "48d43194-cbcb-472f-b1c8-b97e347b654c",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_c8d546392c.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_0dbcddac3b.webp"
+    },
+    "releasedAt": "2026-01-23",
+    "setName": "Lorwyn Eclipsed"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/186766",
+    "setCode": "ECL",
+    "collectorNumber": "288",
+    "noScryfallJapanese": true,
+    "setNameJa": "ローウィンの昏明",
+    "jaNames": [
+      "ワンダーワインの知恵者、シグ // ワンダーブラインの盾、シグ"
+    ],
+    "enNames": [
+      "Sygg, Wanderwine Wisdom",
+      "Sygg, Wanderbrine Shield",
+      "Sygg, Wanderwine Wisdom // Sygg, Wanderbrine Shield"
+    ],
+    "scryfallName": "Sygg, Wanderwine Wisdom // Sygg, Wanderbrine Shield",
+    "oracleId": "9cc91ac5-6f2b-4fc0-b810-cdc92eebe6de",
+    "scryfallId": "62b5ab41-7a85-49aa-8669-8a09a09d02fa",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_4f57db2a45_1.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_b7ba831c85_1.webp"
+    },
+    "releasedAt": "2026-01-23",
+    "setName": "Lorwyn Eclipsed"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/187175",
+    "setCode": "ECL",
+    "collectorNumber": "289",
+    "noScryfallJapanese": true,
+    "setNameJa": "ローウィンの昏明",
+    "jaNames": [
+      "名高き女族長、グラブ // 悪名高き婆、グラブ"
+    ],
+    "enNames": [
+      "Grub, Storied Matriarch",
+      "Grub, Notorious Auntie",
+      "Grub, Storied Matriarch // Grub, Notorious Auntie"
+    ],
+    "scryfallName": "Grub, Storied Matriarch // Grub, Notorious Auntie",
+    "oracleId": "180286e4-67fa-44d5-9e90-4a4e99c016a7",
+    "scryfallId": "0f836c3b-d1fb-4b3b-9c14-cc9052be3a94",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_9f3677597b.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_ea8c4417a2.webp"
+    },
+    "releasedAt": "2026-01-23",
+    "setName": "Lorwyn Eclipsed"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/187176",
+    "setCode": "ECL",
+    "collectorNumber": "290",
+    "noScryfallJapanese": true,
+    "setNameJa": "ローウィンの昏明",
+    "jaNames": [
+      "再点火、アシュリング // 凍炎縛り、アシュリング"
+    ],
+    "enNames": [
+      "Ashling, Rekindled",
+      "Ashling, Rimebound",
+      "Ashling, Rekindled // Ashling, Rimebound"
+    ],
+    "scryfallName": "Ashling, Rekindled // Ashling, Rimebound",
+    "oracleId": "31fc5d8b-94bc-4688-8a84-f15800e717a8",
+    "scryfallId": "7110cae6-b0ed-4495-9f36-751ce25c9538",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_b5cab86656_1.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_b0edca13bd_1.webp"
+    },
+    "releasedAt": "2026-01-23",
+    "setName": "Lorwyn Eclipsed"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/187177",
+    "setCode": "ECL",
+    "collectorNumber": "291",
+    "noScryfallJapanese": true,
+    "setNameJa": "ローウィンの昏明",
+    "jaNames": [
+      "無感情の栽培者、トリスタン // 改悛の淘汰者、トリスタン"
+    ],
+    "enNames": [
+      "Trystan, Callous Cultivator",
+      "Trystan, Penitent Culler",
+      "Trystan, Callous Cultivator // Trystan, Penitent Culler"
+    ],
+    "scryfallName": "Trystan, Callous Cultivator // Trystan, Penitent Culler",
+    "oracleId": "961d1128-a022-480c-918e-16ba0abf844b",
+    "scryfallId": "4086c9a8-f9bf-4359-a67a-9f7b45528ccf",
+    "images": {
+      "normal": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_93fd132000.webp",
+      "back": "https://files.hareruyamtg.com/img/goods/L/ECL/jp_cd98ada234.webp"
+    },
+    "releasedAt": "2026-01-23",
+    "setName": "Lorwyn Eclipsed"
   }
 ];
