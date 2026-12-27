@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v446";
+const APP_VERSION = "v447";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -8030,9 +8030,24 @@ function setDeckGroupFront() {
   renderDeckEditor(); renderDeckEntryEditor();
   showToast("まとめて表示するときの代表にしました");
 }
-function toggleDeckGroup(id) {
-  if (!deckOpenGroups.delete(id)) deckOpenGroups.add(id);
+function openDeckGroup(id) {
+  deckOpenGroups.add(id);
   renderDeckEditor();
+}
+// One button closes every open group. Closing takes tiles away above the screen too, so the first card in view stays put.
+function closeDeckGroups() {
+  const scroller = els.deckDialog.querySelector(".deck-editor"), edge = scroller.getBoundingClientRect().top;
+  const anchor = [...els.deckCards.querySelectorAll(".deck-content-card")].find(tile => tile.getBoundingClientRect().bottom > edge + 40);
+  const top = anchor?.getBoundingClientRect().top;
+  deckOpenGroups.clear();
+  renderDeckEditor();
+  const same = anchor && [...els.deckCards.querySelectorAll(".deck-content-card")].find(tile => anchor.dataset.openGroup ? tile.dataset.deckGroup === anchor.dataset.openGroup : tile.dataset.cardId === anchor.dataset.cardId && tile.dataset.section === anchor.dataset.section);
+  if (same) scroller.scrollTop += same.getBoundingClientRect().top - top;
+}
+function updateDeckGroupsClose() {
+  const count = new Set([...els.deckCards.querySelectorAll("[data-open-group]")].map(tile => tile.dataset.openGroup)).size;
+  $("#closeDeckGroups").hidden = !count;
+  $("#closeDeckGroups").textContent = count > 1 ? `開いたカードを閉じる（${count}組）` : "開いたカードを閉じる";
 }
 
 // `group`: { id, count, open }. A closed group's part holds the totals of its cards.
@@ -8044,14 +8059,13 @@ function deckContentTile(entry, part, section, group = null) {
   const shown = part.quantity - part.lent;
   const classes = ["deck-content-card", cardFinishClass(card), missing ? "missing-card" : "", part.lent ? "deck-lent-card" : "", part.lent && !shown ? "deck-lent-all" : "", dragging ? "deck-dragging-card" : "", deckReorderMode ? "deck-reorder-mode-card" : "", selected ? "deck-reorder-selected" : "", group?.open ? "deck-group-member" : ""].filter(Boolean).join(" ");
   const cardName = card ? nameOf(card) : "削除済みカード";
-  return `<button type="button" class="${classes}" draggable="false" data-card-id="${esc(entry.cardId)}" data-section="${esc(entry.section)}"${closed ? ` data-deck-group="${esc(group.id)}" aria-expanded="false"` : ""} aria-label="${esc(`${cardName}${!closed && cardFinishKind(card) ? `（${cardFinishKind(card) === "foil" ? "Foil" : "Etched"}）` : ""} ${label} ${part.quantity}枚${closed ? `、${group.count}種類をまとめて表示中。タップで広げる` : "を編集"}${part.lent ? `、${part.lent}枚を一時的に抜いている` : ""}${missing ? `、${missing}枚不足` : ""}`)}">${deckStackBacks(card, shown)}<img ${card ? localizedImageAttrs(card) : ""} src="${esc(card?.image || "")}" alt="" loading="lazy" draggable="false"><span class="deck-card-quantity" aria-hidden="true">${shown}</span>${closed ? `<span class="deck-group-badge" aria-hidden="true">${group.count}種</span>` : cardFinishBadge(card)}${closed ? "" : stampBadge(card)}${part.lent ? `<span class="deck-lent-badge" aria-hidden="true">抜き ${part.lent}</span>` : ""}${missing ? `<span class="deck-missing-badge">不足 ${missing}</span>` : ""}</button>`;
+  return `<button type="button" class="${classes}" draggable="false" data-card-id="${esc(entry.cardId)}" data-section="${esc(entry.section)}"${closed ? ` data-deck-group="${esc(group.id)}" aria-expanded="false"` : group ? ` data-open-group="${esc(group.id)}"` : ""} aria-label="${esc(`${cardName}${!closed && cardFinishKind(card) ? `（${cardFinishKind(card) === "foil" ? "Foil" : "Etched"}）` : ""} ${label} ${part.quantity}枚${closed ? `、${group.count}種類をまとめて表示中。タップで広げる` : "を編集"}${part.lent ? `、${part.lent}枚を一時的に抜いている` : ""}${missing ? `、${missing}枚不足` : ""}`)}">${deckStackBacks(card, shown)}<img ${card ? localizedImageAttrs(card) : ""} src="${esc(card?.image || "")}" alt="" loading="lazy" draggable="false"><span class="deck-card-quantity" aria-hidden="true">${shown}</span>${closed ? `<span class="deck-group-badge" aria-hidden="true">${group.count}種</span>` : cardFinishBadge(card)}${closed ? "" : stampBadge(card)}${part.lent ? `<span class="deck-lent-badge" aria-hidden="true">抜き ${part.lent}</span>` : ""}${missing ? `<span class="deck-missing-badge">不足 ${missing}</span>` : ""}</button>`;
 }
 function deckBlockTiles(block, section, displayParts) {
   const tiles = block.flatMap(entry => deckSectionPartsWithLent(entry, displayParts).map(part => ({ entry, part })));
   if (state.deckSameName !== "grouped" || tiles.length < 2) return tiles.map(({ entry, part }) => deckContentTile(entry, part, section)).join("");
   const id = `${section}|${deckEntryGroupKey(block[0])}`, open = deckOpenGroups.has(id), group = { id, count: tiles.length, open };
-  if (open) return tiles.map(({ entry, part }) => deckContentTile(entry, part, section, group)).join("") +
-    `<button type="button" class="deck-group-close" data-deck-group="${esc(id)}" aria-expanded="true" aria-label="${esc(nameOf(cardForDeckEntry(block[0]) || {}) || "カード")}をまとめて表示に戻す"><b aria-hidden="true">‹</b>まとめる</button>`;
+  if (open) return tiles.map(({ entry, part }) => deckContentTile(entry, part, section, group)).join("");
   const sum = value => tiles.reduce((total, tile) => total + Number(value(tile) || 0), 0);
   return deckContentTile(block[0], { ...tiles[0].part, quantity: sum(tile => tile.part.quantity), lent: sum(tile => tile.part.lent), missing: sum(tile => Math.min(tile.part.quantity, tile.part.missing ?? missingQuantityForEntry(tile.entry))) }, section, group);
 }
@@ -8274,7 +8288,7 @@ function attachDeckContentCardHandlers(button) {
       suppressNextDeckCardClick = false;
       return;
     }
-    if (button.dataset.deckGroup) { toggleDeckGroup(button.dataset.deckGroup); return; }
+    if (button.dataset.deckGroup) { openDeckGroup(button.dataset.deckGroup); return; }
     openDeckEntryEditor(button.dataset.cardId, button.dataset.section);
   });
   button.addEventListener("pointerdown", event => {
@@ -8384,7 +8398,7 @@ function renderDeckEditor() {
   els.deckCards.querySelectorAll(".deck-content-card").forEach(button => {
     attachDeckContentCardHandlers(button);
   });
-  els.deckCards.querySelectorAll(".deck-group-close").forEach(button => button.addEventListener("click", () => toggleDeckGroup(button.dataset.deckGroup)));
+  updateDeckGroupsClose();
   refreshDeckLegality();
 }
 
@@ -10706,6 +10720,7 @@ $("#deckEntryRemoveChoices").addEventListener("click", event => {
   if (button) removeOwnedCopyFromDeckEntry(button.dataset.removeLot);
 });
 els.removeDeckEntry.addEventListener("click", removeCurrentDeckEntry);
+$("#closeDeckGroups").addEventListener("click", closeDeckGroups);
 els.deckEntryDialog.querySelector(".dialog-close")?.addEventListener("click", event => {
   event.preventDefault();
   state.editingDeckEntry = null;

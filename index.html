@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=446">
-  <link rel="stylesheet" href="mobile-inputs.css?v=446">
+  <link rel="stylesheet" href="styles.css?v=447">
+  <link rel="stylesheet" href="mobile-inputs.css?v=447">
 </head>
 <body>
   <header class="app-header">
@@ -239,7 +239,7 @@ const BACKGROUND_THEME_CHROME = {
           <p class="muted">分けて表示：デッキの枚数を所持カードに割り当て、FoilとFoilでないもの、日本語版と英語版を別々に表示します。まとめて表示：1種類につき1枚で表示し、Foilでないものを持っていればそちらの見た目にします。</p>
           <p id="deckDisplayModeStatus" class="muted" role="status"></p>
           <label>デッキ内の同名カード<select id="deckSameName"><option value="separate">イラスト・収録版ごとに並べる</option><option value="grouped">1枚にまとめる</option></select></label>
-          <p class="muted">まとめると、同じ名前のカードを代表の1枚で表示します。タップすると横に広がり、広がったカードをタップすると編集できます。代表にするカードは、編集画面の「まとめ表示の代表にする」で選べます。</p>
+          <p class="muted">まとめると、同じ名前のカードを代表の1枚で表示します。タップすると横に広がり、広がったカードをタップすると編集できます。画面下の「開いたカードを閉じる」で、広げたカードを全部まとめて戻せます。代表にするカードは、編集画面の「まとめ表示の代表にする」で選べます。</p>
           <p id="deckSameNameStatus" class="muted" role="status"></p>
           <label>購入予定の参考価格<select id="purchasePriceDisplay"><option value="shown">表示する</option><option value="hidden">表示しない</option></select></label>
           <p class="muted">購入予定タブの各カードに1枚あたりの参考価格と、予定枚数分の合計を表示します。取得元の優先順位は「価格取得設定」と同じです（多くはScryfallの米国相場を円にした参考値。日本語版は英語版の価格）。表示中は1日1回Scryfallの価格を更新します。</p>
@@ -659,7 +659,7 @@ const BACKGROUND_THEME_CHROME = {
         </div>
       </div>
       <div class="deck-view-switch deck-layout-switch" role="group" aria-label="カードの並べ方"><button type="button" data-deck-layout="tile">通常</button><button type="button" data-deck-layout="stack">重ねる</button></div>
-      <div id="deckCards" class="item-list compact-list"></div>
+      <div class="deck-cards-area"><div id="deckCards" class="item-list compact-list"></div><button id="closeDeckGroups" type="button" class="deck-groups-close" hidden>開いたカードを閉じる</button></div>
       <div class="button-row deck-editor-actions"><button id="saveDeckButton" type="button">保存</button><button id="saveNewDeckVersion" type="button" class="ghost">新バージョンとして保存</button><button id="duplicateDeckButton" type="button" class="ghost">コピー</button><button id="deleteDeckButton" type="button" class="danger">削除</button></div>
       <section class="deck-comparison" aria-labelledby="deckComparisonTitle">
         <h3 id="deckComparisonTitle">デッキ内容比較</h3>
@@ -783,15 +783,15 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=446" defer></script>
-  <script src="scanner-host.js?v=446" defer></script>
+  <script src="storage.js?v=447" defer></script>
+  <script src="scanner-host.js?v=447" defer></script>
   <script src="mtg-jp-card-index.js?h=0bf0ac7e0e56" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
   <script src="mtg-bracket.js?h=c654b60ebea7" defer></script>
-  <script src="scanner/card-images.js?v=446" defer></script>
-  <script src="app.js?v=446" defer></script>
+  <script src="scanner/card-images.js?v=447" defer></script>
+  <script src="app.js?v=447" defer></script>
 </body>
 </html>

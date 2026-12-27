@@ -816,7 +816,7 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .deck-group-badge{position:absolute;top:5px;right:5px;z-index:3;display:grid;place-items:center;min-height:24px;padding:0 7px;border:1px solid #ffffffcc;border-radius:9px;background:#102c24e8;color:#fff;font-size:12px;font-weight:900;line-height:1;box-shadow:0 3px 8px #0005}
 .deck-group-badge~.deck-lent-badge{top:33px}
 .deck-content-card.deck-group-member{outline:3px solid var(--gold);outline-offset:1px}
-.deck-group-close{display:grid;place-content:center;gap:6px;width:100%;min-height:0;padding:0;aspect-ratio:488/680;border:2px dashed var(--gold);border-radius:10px;background:transparent;color:var(--ink);font-size:13px;font-weight:900;text-align:center}
-.deck-group-close b{font-size:26px;line-height:1}
-.deck-stack-grid .deck-group-close{width:calc(100% - 22px)}
+.deck-cards-area{min-width:0}
+.deck-editor .deck-groups-close{position:sticky;bottom:8px;z-index:6;display:block;width:fit-content;min-height:46px;margin:12px auto 0;padding:0 20px;border:2px solid #fff;border-radius:23px;background:var(--green);color:#fff;font-size:14px;font-weight:900;box-shadow:0 6px 18px #0006}
+.deck-editor .deck-groups-close[hidden]{display:none}
 .stamp-badge{position:absolute;top:45%;right:5px;z-index:2;padding:3px 6px;border:1px solid #102c24;border-radius:6px;background:#fffffff0;color:#102c24;font-size:11px;font-weight:900;line-height:1;pointer-events:none;box-shadow:0 2px 6px #0006}

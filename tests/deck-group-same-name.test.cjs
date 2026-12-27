@@ -17,10 +17,16 @@ load();
 assert.equal(tiles('main'),'a f1 b');
 assert.equal(tiles('side'),'s','sections are grouped apart');
 assert.match(html('main'),/f1\.jpg.*?deck-card-quantity[^>]*>6<.*?>3種<.*?不足 6/s,'the tile holds the totals, and is never short of more cards than it has');
-c.toggleDeckGroup('main|F');
+c.openDeckGroup('main|F');
 assert.equal(tiles('main'),'a f1 f2 f3 b');
-assert.match(html('main'),/deck-group-close/);
-c.toggleDeckGroup('main|F');
+assert.equal(html('main').match(/data-open-group="main\|F"/g).length,3);
+assert.equal(html('main').match(/<button/g).length,5,'only cards stand among the cards');
+// One button outside the cards closes every open group, and shows only while one is open.
+const closer={},area=()=>({querySelectorAll:q=>q==='[data-open-group]'?[...(html('main')+html('side')).matchAll(/data-open-group="([^"]+)"/g)].map(m=>({dataset:{openGroup:m[1]}})):[]});
+c.$=()=>closer;c.els={get deckCards(){return area();},deckDialog:{querySelector:()=>({getBoundingClientRect:()=>({top:0})})}};
+c.updateDeckGroupsClose();assert.equal(closer.hidden,false);
+c.closeDeckGroups();c.updateDeckGroupsClose();assert.equal(closer.hidden,true);
+assert.equal(tiles('main'),'a f1 b');
 // The front card can be chosen, and stays first.
 c.now=c.state.editingDeck.entries[4];c.setDeckGroupFront();
 assert.equal(tiles('main'),'a f3 b');
