@@ -5,7 +5,7 @@ const pick=(from,to)=>code.slice(code.indexOf(from),code.indexOf(to,code.indexOf
 const none=()=>'';
 const c={state:{deckDisplayMode:'split',deckSameName:'grouped',deckCardLayout:'tile',collection:[],editingDeck:null},deckDragState:null,deckReorderSelection:null,deckReorderMode:false,
   esc:String,nameOf:x=>x.name,normalizeCardName:x=>String(x).toLowerCase(),cardFinishKind:none,cardFinishClass:none,cardFinishBadge:none,stampBadge:none,localizedImageAttrs:none,sectionLabel:x=>x,
-  cardForDeckEntry:e=>e.card,missingQuantityForEntry:e=>e.quantity+(e.cardId==='f1'?2:0),deckLentQuantity:()=>0,deckLentTotal:()=>0,autoSaveEditingDeck:none,renderDeckEditor:none,renderDeckEntryEditor:none,showToast:none,currentDeckEntry:()=>c.now};
+  cardForDeckEntry:e=>e.card,deckEntryShortage:e=>e.quantity,deckLentQuantity:()=>0,deckLentTotal:()=>0,autoSaveEditingDeck:none,renderDeckEditor:none,renderDeckEntryEditor:none,showToast:none,currentDeckEntry:()=>c.now};
 vm.createContext(c);
 vm.runInContext(pick('function deckEntryDisplayParts(','function updateDeckLayoutSwitch(')+pick('// 同名カードをまとめる','function endDeckDrag()')+pick('function moveCurrentDeckEntry(','function addDeckEntry('),c);
 const e=(cardId,oracleId,quantity=1,section='main')=>({cardId,section,quantity,card:{oracleId,name:oracleId,image:`${cardId}.jpg`}});
@@ -16,7 +16,7 @@ const tiles=section=>[...html(section).matchAll(/deck-content-card[^>]*data-card
 load();
 assert.equal(tiles('main'),'a f1 b');
 assert.equal(tiles('side'),'s','sections are grouped apart');
-assert.match(html('main'),/f1\.jpg.*?deck-card-quantity[^>]*>6<.*?>3種<.*?不足 6/s,'the tile holds the totals, and is never short of more cards than it has');
+assert.match(html('main'),/f1\.jpg.*?deck-card-quantity[^>]*>6<.*?>3種<.*?不足 6/s,'the tile holds the totals');
 c.openDeckGroup('main|F');
 assert.equal(tiles('main'),'a f1 f2 f3 b');
 assert.equal(html('main').match(/data-open-group="main\|F"/g).length,3);

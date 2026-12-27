@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v450";
+const APP_VERSION = "v451";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -7348,6 +7348,16 @@ function missingQuantityForEntry(entry, deck = state.editingDeck) {
   return Math.max(0, deckQuantityForEntry(entry, deck) - ownedQuantityForEntry(entry));
 }
 
+// What one entry itself lacks: owned copies go to the commander, main deck and side in that order, so a card in both
+// main and side does not show the shortage of the two together on each.
+function deckEntryShortage(entry, deck = state.editingDeck) {
+  if (!isDeckBuildSection(entry.section)) return 0;
+  const order = { commander: 0, main: 1, side: 2 }, quantity = Number(entry.quantity || 0);
+  const same = (deck?.entries || []).filter(item => isDeckBuildSection(item.section) && isSameDeckCard(item, entry)).sort((a, b) => order[a.section] - order[b.section]);
+  const before = same.slice(0, Math.max(0, same.indexOf(entry))).reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+  return Math.max(0, quantity - Math.max(0, ownedQuantityForEntry(entry) - before));
+}
+
 function deckMissingGroups(deck = state.editingDeck) {
   const groups = new Map();
   (deck?.entries || []).filter(entry => isDeckBuildSection(entry.section)).forEach(entry => {
@@ -8501,7 +8511,7 @@ function updateDeckGroupsClose() {
 // `group`: { id, count, open }. A closed group's part holds the totals of its cards.
 function deckContentTile(entry, part, section, group = null) {
   const label = sectionLabel(section), card = part.card, closed = group && !group.open;
-  const missing = section === "maybe" ? 0 : part.missing ?? missingQuantityForEntry(entry);
+  const missing = section === "maybe" ? 0 : part.missing ?? deckEntryShortage(entry);
   const dragging = deckDragState?.dragging && deckDragState.cardId === entry.cardId && deckDragState.section === entry.section;
   const selected = deckReorderSelection?.cardId === entry.cardId && deckReorderSelection?.section === entry.section;
   const shown = part.quantity - part.lent;
@@ -8515,7 +8525,7 @@ function deckBlockTiles(block, section, displayParts) {
   const id = `${section}|${deckEntryGroupKey(block[0])}`, open = deckOpenGroups.has(id), group = { id, count: tiles.length, open };
   if (open) return tiles.map(({ entry, part }) => deckContentTile(entry, part, section, group)).join("");
   const sum = value => tiles.reduce((total, tile) => total + Number(value(tile) || 0), 0);
-  return deckContentTile(block[0], { ...tiles[0].part, quantity: sum(tile => tile.part.quantity), lent: sum(tile => tile.part.lent), missing: sum(tile => Math.min(tile.part.quantity, tile.part.missing ?? missingQuantityForEntry(tile.entry))) }, section, group);
+  return deckContentTile(block[0], { ...tiles[0].part, quantity: sum(tile => tile.part.quantity), lent: sum(tile => tile.part.lent), missing: sum(tile => tile.part.missing ?? deckEntryShortage(tile.entry)) }, section, group);
 }
 
 function renderDeckSection(section, entries, emptyText = "", displayParts = null) {
@@ -9183,7 +9193,9 @@ function chooseDeckEntryVariant(card, newCardId = `scryfall-${card?.id}`) {
   const edition = item => `${String(item?.set || "").toUpperCase()} #${item?.collectorNumber || item?.collector_number || ""}`, old = cardForDeckEntry(entry);
   $("#deckVariantUseCards").innerHTML = [["今", old], ["選んだ版", card]].map(([label, item]) => `<figure><img ${localizedImageAttrs(item)} src="${esc(imageOf(item) || item?.image || "")}" alt=""><figcaption>${label}<small>${esc(edition(item))}</small></figcaption></figure>`).join('<b aria-hidden="true">→</b>');
   $("#deckVariantUseNow").textContent = `${sectionLabel(entry.section)}に${quantity}枚入っています`;
-  $("#deckVariantKeep").innerHTML = `元の${quantity}枚は残して追加する<small>選んだ版が1枚入ります。枚数は次の画面の＋で増やせます</small>`;
+  $("#deckVariantKeepTitle").textContent = `元の${quantity}枚は残して、選んだ版を追加する`;
+  $("#deckVariantKeepSection").innerHTML = deckDisplaySections().map(section => `<option value="${section}"${section === entry.section ? " selected" : ""}>${esc(sectionLabel(section))}</option>`).join("");
+  $("#deckVariantKeepAmount").innerHTML = Array.from({ length: 20 }, (_, index) => `<option value="${index + 1}">${index + 1}枚</option>`).join("");
   // 全部変える also changes the same version in the other sections, as it always has.
   const total = state.editingDeck.entries.filter(item => item.cardId === entry.cardId).reduce((sum, item) => sum + Number(item.quantity || 0), 0);
   $("#deckVariantAll").textContent = total > quantity ? `ほかの区分も含めて${total}枚とも変える` : quantity === 1 ? "イラストを変える" : `${quantity}枚とも変える`;
@@ -9195,21 +9207,21 @@ function finishDeckVariantChoice(use) {
   const choice = deckVariantChoice;
   $("#deckVariantUseDialog").close();
   if (!choice) return;
-  if (use === "keep") addDeckEntryVariant(choice.card, choice.newCardId);
+  if (use === "keep") addDeckEntryVariant(choice.card, choice.newCardId, $("#deckVariantKeepSection").value, Number($("#deckVariantKeepAmount").value));
   else replaceDeckEntryVariant(choice.card, choice.newCardId, use === "some" ? Number($("#deckVariantSomeAmount").value) : 0);
 }
-// Puts one copy of another version beside the open entry and opens that version.
-function addDeckEntryVariant(card, newCardId) {
+// Puts copies of another version into a section (beside the open entry in its own) and opens that version.
+function addDeckEntryVariant(card, newCardId, section, amount) {
   const entry = currentDeckEntry();
   if (!entry) return;
-  const entries = state.editingDeck.entries, target = entries.find(item => item.cardId === newCardId && item.section === entry.section);
-  if (target) target.quantity = Number(target.quantity || 0) + 1;
-  else entries.splice(entries.indexOf(entry) + 1, 0, { cardId: newCardId, card: deckCardSnapshot(card), section: entry.section, quantity: 1 });
-  state.editingDeckEntry = { cardId: newCardId, section: entry.section };
+  const entries = state.editingDeck.entries, target = entries.find(item => item.cardId === newCardId && item.section === section);
+  if (target) target.quantity = Number(target.quantity || 0) + amount;
+  else entries.splice(section === entry.section ? entries.indexOf(entry) + 1 : entries.length, 0, { cardId: newCardId, card: deckCardSnapshot(card), section, quantity: amount });
+  state.editingDeckEntry = { cardId: newCardId, section };
   autoSaveEditingDeck();
   renderDeckEditor(); renderDeckEntryEditor();
   if (els.deckEntryVariantDialog.open) els.deckEntryVariantDialog.close();
-  showToast("元のカードを残して、選んだ版を1枚追加しました");
+  showToast(`元のカードを残して、選んだ版を${sectionLabel(section)}に${amount}枚追加しました`);
 }
 // Moves some copies of the open entry to another version; the rest stay as they are.
 function splitDeckEntryVariant(card, newCardId, amount) {
