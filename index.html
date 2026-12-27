@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=443">
-  <link rel="stylesheet" href="mobile-inputs.css?v=443">
+  <link rel="stylesheet" href="styles.css?v=444">
+  <link rel="stylesheet" href="mobile-inputs.css?v=444">
 </head>
 <body>
   <header class="app-header">
@@ -467,6 +467,7 @@ const BACKGROUND_THEME_CHROME = {
       <button id="closeGameChangers" class="dialog-close" type="button" aria-label="閉じる">×</button>
       <h2>ゲームチェンジャーリスト</h2>
       <label class="reserved-list-search">カード名<input id="gameChangerQuery" type="search" placeholder="例：意志の力 / Mana Vault"></label>
+      <div class="collection-price-toggle card-list-view" role="group" aria-label="表示の切り替え"><button type="button" data-card-list-view="image">画像</button><button type="button" data-card-list-view="name">カード名</button></div>
       <p id="gameChangerStatus" class="muted" role="status"></p><button id="retryGameChangers" type="button" class="ghost" hidden>再取得</button>
       <div id="gameChangerGroups" class="reserved-list-sets"></div>
       <p id="gameChangerSource" class="muted ban-list-source"></p>
@@ -479,6 +480,7 @@ const BACKGROUND_THEME_CHROME = {
       <h2 id="bracketListTitle"></h2>
       <p id="bracketListNote" class="muted ban-list-source"></p>
       <label class="reserved-list-search">カード名<input id="bracketListQuery" type="search" placeholder="例：タッサの神託者 / Armageddon"></label>
+      <div id="bracketListView" class="collection-price-toggle card-list-view" role="group" aria-label="表示の切り替え"><button type="button" data-card-list-view="image">画像</button><button type="button" data-card-list-view="name">カード名</button></div>
       <p id="bracketListStatus" class="muted" role="status"></p>
       <div id="bracketListGroups" class="reserved-list-sets"></div>
       <p id="bracketListSource" class="muted ban-list-source"></p>
@@ -649,8 +651,8 @@ const BACKGROUND_THEME_CHROME = {
       <div class="deck-content-head">
         <h3>デッキ内容</h3>
         <div class="deck-sort-buttons" aria-label="デッキ内容の並び替え">
-          <button id="reorderDeckCards" type="button" class="compact ghost">並び替え</button>
-          <label>並び替え<select id="deckSortMenu"><option value="">選択してください</option><option value="name">名前順</option><option value="color">色</option><option value="mana">マナ</option><option value="type">タイプ</option></select></label>
+          <label>並び替え<select id="deckSortMenu"><option value="">選択してください</option><option value="name">名前順</option><option value="color">色</option><option value="mana">マナ</option><option value="type">タイプ</option><option value="manual">手動で入れ替える</option></select></label>
+          <button id="reorderDeckCards" type="button" hidden>入れ替えを終了</button>
         </div>
       </div>
       <div class="deck-view-switch deck-layout-switch" role="group" aria-label="カードの並べ方"><button type="button" data-deck-layout="tile">通常</button><button type="button" data-deck-layout="stack">重ねる</button></div>
@@ -778,15 +780,15 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=443" defer></script>
-  <script src="scanner-host.js?v=443" defer></script>
+  <script src="storage.js?v=444" defer></script>
+  <script src="scanner-host.js?v=444" defer></script>
   <script src="mtg-jp-card-index.js?h=0bf0ac7e0e56" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
   <script src="mtg-bracket.js?h=c654b60ebea7" defer></script>
-  <script src="scanner/card-images.js?v=443" defer></script>
-  <script src="app.js?v=443" defer></script>
+  <script src="scanner/card-images.js?v=444" defer></script>
+  <script src="app.js?v=444" defer></script>
 </body>
 </html>

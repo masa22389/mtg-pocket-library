@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v443";
+const APP_VERSION = "v444";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -7316,6 +7316,21 @@ function openBanList() {
   loadBanList(select.value);
 }
 
+// 画像 or カード名 for the Game Changer, land denial and extra turn lists; one choice for all three, kept on this device.
+const CARD_LIST_VIEW_KEY = "mtg-pocket.cardListView.v1";
+let cardListView = appStorage.getItem(CARD_LIST_VIEW_KEY) === "name" ? "name" : "image";
+function cardListTiles(rows) {
+  if (cardListView === "image") return `<div class="set-card-grid reserved-list-grid">${rows.map(banListTile).join("")}</div>`;
+  return `<div class="card-name-list">${rows.map(row => { const name = banListName(row); return `<button type="button" data-ban-card="${esc(row.jaId || row.id)}" aria-label="${esc(name)}の詳細を開く"><span>${esc(name)}</span>${name === row.name ? "" : `<small>${esc(row.name)}</small>`}</button>`; }).join("")}</div>`;
+}
+function paintCardListView() {
+  document.querySelectorAll("[data-card-list-view]").forEach(button => {
+    const active = button.dataset.cardListView === cardListView;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}
+
 // ゲームチェンジャーリスト (統率者戦). Scryfall says which cards are on the list now; the categories are the official
 // table of 2026-12-14. A card added later shows under 「カテゴリー未登録」 until it is entered here.
 const GAME_CHANGER_DATE = "2026年12月14日";
@@ -7352,7 +7367,7 @@ function renderGameChangers(message = "") {
   const query = normalizeCardName($("#gameChangerQuery").value || "");
   const matches = query ? rows.filter(row => [row.name, banListName(row)].some(name => normalizeCardName(name).includes(query))) : rows;
   $("#gameChangerStatus").textContent = message || (gameChangerList ? `統率者戦のゲームチェンジャー ${rows.length}種${query ? `・該当 ${matches.length}種` : ""}` : "");
-  $("#gameChangerGroups").innerHTML = gameChangerGroups(matches).map(group => `<details class="reserved-list-set ban-list-group" open><summary><span>${esc(group.label)}</span><small>${group.rows.length}種</small></summary><div class="set-card-grid reserved-list-grid">${group.rows.map(banListTile).join("")}</div></details>`).join("") || (gameChangerList && query ? '<p class="muted">該当するカードはありません。</p>' : "");
+  $("#gameChangerGroups").innerHTML = gameChangerGroups(matches).map(group => `<details class="reserved-list-set ban-list-group" open><summary><span>${esc(group.label)}</span><small>${group.rows.length}種</small></summary>${cardListTiles(group.rows)}</details>`).join("") || (gameChangerList && query ? '<p class="muted">該当するカードはありません。</p>' : "");
 }
 function savedGameChangers() {
   if (!gameChangerList) {
@@ -7448,8 +7463,10 @@ function paintDeckBracket(deck, changerRows) {
     cards.push({ oracleId: card.oracleId || card.oracle_id || "", name, label: nameOf(card), commander: entry.section === "commander", category: usable ? gameChangerCategory({ ...card, name }, changerRows) : "" });
   }
   panel.hidden = !cards.length;
+  bracketListView.deckCombos = new Set();
   if (!cards.length) return;
   const result = bracketEstimate(cards);
+  bracketListView.deckCombos = new Set([...result.reasons, ...result.checks].map(item => item.combo).filter(Boolean));
   $("#deckBracketTitle").textContent = `ブラケット目安：${result.label}`;
   $("#deckBracketMore").textContent = result.possible ? `${result.possible}以上の可能性あり` : "理由";
   const row = (item, badge) => {
@@ -7468,8 +7485,14 @@ const BRACKET_LISTS = {
   landDenial: { title: "大量土地破壊のカード一覧", note: "土地をまとめて破壊・追放する、アンタップさせない、出るマナを変えるなどのカードです。" },
   extraTurns: { title: "追加ターンのカード一覧", note: "追加ターンに関わるカードです。相手が追加ターンを得るカードも含みます。" },
 };
+const sourceLink = (url, label) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+const BRACKET_OFFICIAL_LINK = sourceLink("https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026", "公式のブラケット基準（2026年12月14日・英語）");
+const BRACKET_WALKER_NOTE = "<span>このアプリ独自の扱い：プレインズウォーカーは使い方しだいのため、目安の数字は上げずに「要確認」としています。</span>";
+Object.assign(BRACKET_LISTS.combos, { example: "例：タッサの神託者 / Twinflame", source: `<span>コンボのデータ：${sourceLink("https://commanderspellbook.com/", "Commander Spellbook")}（有志が運営するコンボ集）</span><span>「2枚だけで成立」と「条件付き」の区別は、Commander Spellbookのデータをもとに、このアプリで分けています。</span>` });
+Object.assign(BRACKET_LISTS.landDenial, { example: "例：ハルマゲドン / Blood Moon", source: `<span>カードの分類：${sourceLink("https://scryfall.com/search?q=otag%3Amass-land-denial+legal%3Acommander", "Scryfallのタグ「mass-land-denial」")}（有志による分類）</span><span>考え方：${sourceLink("https://magic.wizards.com/en/news/announcements/introducing-commander-brackets-beta", "公式の説明（英語）")}。プレイヤー1人につき4つ以上の土地を破壊・追放・手札に戻す、タップしたままにする、出るマナを変えるなどのカード</span><span>公式は例を挙げているだけで、全カードの一覧は公開していません。</span>${BRACKET_WALKER_NOTE}` });
+Object.assign(BRACKET_LISTS.extraTurns, { example: "例：時間のねじれ / Nexus of Fate", source: `<span>カードの分類：${sourceLink("https://scryfall.com/search?q=otag%3Aextra-turn+legal%3Acommander", "Scryfallのタグ「extra-turn」")}（有志による分類）</span><span>条件：${BRACKET_OFFICIAL_LINK}。1枚だけなら問題なく、2枚以上は4以上と判定しています。</span>${BRACKET_WALKER_NOTE}` });
 const BRACKET_COMBO_PAGE = 60;
-const bracketListView = { kind: "combos", names: null, shown: {} };
+const bracketListView = { kind: "combos", names: null, shown: {}, deckCombos: new Set() };
 function bracketComboNames() {
   return bracketListView.names ||= BRACKET_DATA.cards.map(([oracleId, name]) => preferredIndexedJapaneseName({ oracle_id: oracleId, name }) || name);
 }
@@ -7480,15 +7503,18 @@ function renderBracketList() {
   if (kind === "combos") {
     const names = bracketComboNames(), found = BRACKET_DATA.combos.filter(([a, b]) => hit([names[a], names[b], BRACKET_DATA.cards[a][1], BRACKET_DATA.cards[b][1]]));
     total = BRACKET_DATA.combos.length; count = found.length;
-    html = [["sure", "2枚だけで成立", found.filter(row => row[2])], ["conditional", "条件付き（別のきっかけなどが必要）", found.filter(row => !row[2])]].filter(([, , rows]) => rows.length).map(([key, label, rows]) => {
+    const comboRow = ([a, b, , effects, id], note = "") => `<a href="https://commanderspellbook.com/combo/${encodeURIComponent(id)}/" target="_blank" rel="noopener noreferrer"><span>${esc(names[a])} ＋ ${esc(names[b])}</span><small>${esc(bracketEffectText(effects))}${note}</small></a>`;
+    // The combos the open deck has: closed at first, and kept as it was while searching.
+    const used = found.filter(row => bracketListView.deckCombos.has(row[4])), usedOpen = $("#bracketListGroups [data-bracket-group=used]")?.open;
+    const usedGroup = used.length ? `<details class="reserved-list-set bracket-used" data-bracket-group="used"${usedOpen ? " open" : ""}><summary><span>採用されている2枚コンボ</span><small>${used.length}組</small></summary><div class="bracket-combos">${used.map(row => comboRow(row, row[2] ? "" : "（条件付き）")).join("")}</div></details>` : "";
+    html = usedGroup + [["sure", "2枚だけで成立", found.filter(row => row[2])], ["conditional", "条件付き（別のきっかけなどが必要）", found.filter(row => !row[2])]].filter(([, , rows]) => rows.length).map(([key, label, rows]) => {
       const limit = shown[key] || BRACKET_COMBO_PAGE;
-      return `<details class="reserved-list-set" data-bracket-group="${key}" ${key === "sure" || query || shown[key] ? "open" : ""}><summary><span>${label}</span><small>${rows.length}組</small></summary><div class="bracket-combos">${rows.slice(0, limit).map(([a, b, , effects, id]) =>
-        `<a href="https://commanderspellbook.com/combo/${encodeURIComponent(id)}/" target="_blank" rel="noopener noreferrer"><span>${esc(names[a])} ＋ ${esc(names[b])}</span><small>${esc(bracketEffectText(effects))}</small></a>`).join("")}${rows.length > limit ? `<button type="button" class="ghost" data-bracket-more="${key}">さらに表示（残り ${rows.length - limit}組）</button>` : ""}</div></details>`;
+      return `<details class="reserved-list-set" data-bracket-group="${key}" ${key === "sure" || query || shown[key] ? "open" : ""}><summary><span>${label}</span><small>${rows.length}組</small></summary><div class="bracket-combos">${rows.slice(0, limit).map(row => comboRow(row)).join("")}${rows.length > limit ? `<button type="button" class="ghost" data-bracket-more="${key}">さらに表示（残り ${rows.length - limit}組）</button>` : ""}</div></details>`;
     }).join("");
   } else {
     const rows = BRACKET_DATA[kind], found = rows.filter(row => hit([row.name, banListName(row)]));
     total = rows.length; count = found.length;
-    html = found.length ? `<div class="set-card-grid reserved-list-grid">${found.map(banListTile).join("")}</div>` : "";
+    html = found.length ? cardListTiles(found) : "";
   }
   const unit = kind === "combos" ? "組" : "種";
   $("#bracketListStatus").textContent = total ? `全${total}${unit}${query ? `・該当 ${count}${unit}` : ""}` : "一覧を読み込めませんでした。通信できる場所でアプリを開き直してください。";
@@ -7501,7 +7527,9 @@ async function openBracketList(kind) {
   $("#bracketListTitle").textContent = BRACKET_LISTS[kind].title;
   $("#bracketListDialog").setAttribute("aria-label", BRACKET_LISTS[kind].title);
   $("#bracketListNote").textContent = BRACKET_LISTS[kind].note;
-  $("#bracketListSource").textContent = `${kind === "combos" ? "コンボのデータはCommander Spellbook" : "カードの分類はScryfall"}によります（${BRACKET_DATA.checkedAt}時点）。`;
+  $("#bracketListView").hidden = kind === "combos";
+  $("#bracketListQuery").placeholder = BRACKET_LISTS[kind].example;
+  $("#bracketListSource").innerHTML = `<b>出典</b>${BRACKET_LISTS[kind].source}<span>データは${BRACKET_DATA.checkedAt}時点のものです。</span>`;
   $("#bracketListGroups").innerHTML = "";
   $("#bracketListStatus").textContent = "読み込み中…";
   $("#bracketListDialog").showModal();
@@ -8072,8 +8100,8 @@ function attachDeckContentCardHandlers(button) {
 
 function updateDeckReorderButton() {
   if (!els.reorderDeckCards) return;
-  els.reorderDeckCards.classList.toggle("active", deckReorderMode);
-  els.reorderDeckCards.textContent = deckReorderMode ? "並び替え中" : "並び替え";
+  els.reorderDeckCards.hidden = !deckReorderMode;
+  $("#deckSortMenu").closest("label").hidden = deckReorderMode;
 }
 
 function endDeckDrag() {
@@ -8099,7 +8127,7 @@ function setDeckReorderMode(enabled, selection = null) {
   deckReorderSelection = selection;
   updateDeckReorderButton();
   renderDeckEditor();
-  showToast(enabled ? (selection ? "移動先のカードを選んでください" : "並び替えモードです") : "並び替えモードを終了しました");
+  showToast(enabled ? (selection ? "移動先のカードを選んでください" : "動かすカード、移動先のカードの順にタップしてください") : "入れ替えを終了しました");
 }
 
 function handleDeckReorderClick(button) {
@@ -10200,6 +10228,16 @@ $("#bracketListGroups").addEventListener("click", event => {
   if (more) { const key = more.dataset.bracketMore; bracketListView.shown[key] = (bracketListView.shown[key] || BRACKET_COMBO_PAGE) + BRACKET_COMBO_PAGE * 2; renderBracketList(); }
   if (card) openReservedListCard(card.dataset.banCard, $("#bracketListStatus"));
 });
+document.querySelectorAll(".card-list-view").forEach(group => group.addEventListener("click", event => {
+  const view = event.target.closest("[data-card-list-view]")?.dataset.cardListView;
+  if (!view || view === cardListView) return;
+  cardListView = view;
+  appStorage.setItem(CARD_LIST_VIEW_KEY, view);
+  paintCardListView();
+  if ($("#bracketListDialog").open) renderBracketList();
+  if ($("#gameChangerDialog").open) renderGameChangers();
+}));
+paintCardListView();
 $("#openGameChangers").addEventListener("click", openGameChangers);
 $("#closeGameChangers").addEventListener("click", () => $("#gameChangerDialog").close());
 $("#gameChangerQuery").addEventListener("input", () => renderGameChangers());
@@ -10627,7 +10665,7 @@ $("#collectionPageSize").addEventListener("change", event => {
   resetCollectionRenderLimit(); renderCollection();
 });
 $("#collectionSortMenu").addEventListener("change", event => { if (event.target.value) applyCollectionSort(event.target.value); event.target.value = ""; });
-$("#deckSortMenu").addEventListener("change", event => { if (event.target.value) sortDeckEntries(event.target.value); event.target.value = ""; });
+$("#deckSortMenu").addEventListener("change", event => { const mode = event.target.value; event.target.value = ""; if (mode === "manual") setDeckReorderMode(true); else if (mode) sortDeckEntries(mode); });
 $("#openCollectionGroupManager").addEventListener("click", openFavoriteGroupManager);
 $("#openSettingsGroupManager").addEventListener("click", openFavoriteGroupManager);
 
