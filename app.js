@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v447";
+const APP_VERSION = "v448";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -4862,6 +4862,7 @@ function renderCollection() {
     return (!foilOnly || cardFinishKind(card)) && (!reservedOnly || isReservedCard(card)) && (!underFour || (artworkQuantity >= 1 && artworkQuantity < 4 && Number(card.quantity) > 0)) && (!state.sameNameCollectionCard || isSameOwnedCardName(state.sameNameCollectionCard, card)) && textMatch && cardMatch && priceMatch && favoriteMatch;
   });
   cards = sortedCollectionCards(cards);
+  collectionShownCards = cards;
   let expansionGroups = groupBySet ? collectionExpansionGroups(cards, knownSets, grouping === "set-oldest") : [];
   if (groupBySet && !state.collectionSortStack?.length) expansionGroups = sortExpansionGroupsByNumber(expansionGroups);
   if (groupBySet) cards = expansionGroups.flatMap(group => group.cards);
@@ -6443,6 +6444,442 @@ async function runDeckImport() {
 function cancelDeckImport() {
   deckImportRun++;
   ["#deckImportText", "#deckImportName", "#chooseDeckImportFile", "#runDeckImport"].forEach(selector => { $(selector).disabled = false; });
+}
+
+// Collection import and export. A CSV is read by its column names, so Mythic Tools, ManaBox, Moxfield and this app's own
+// files all work; anything else is read as a plain list, like a deck's.
+const COLLECTION_CSV_COLUMNS = {
+  quantity: ["quantity", "count", "qty", "枚数"],
+  name: ["card name", "name", "card", "カード名"],
+  japaneseName: ["japanese name", "日本語名"],
+  set: ["set code", "edition code", "set", "edition", "セット"],
+  number: ["collector number", "card number", "collector #", "number", "番号"],
+  language: ["language", "lang", "言語"],
+  finish: ["finish", "foil", "printing", "仕様"],
+  condition: ["condition", "状態"],
+  scryfallId: ["scryfall id"],
+  location: ["container name", "binder name", "folder name", "location", "保管場所"],
+};
+function parseDelimitedText(text, delimiter) {
+  const rows = [];
+  let cells = [], cell = "", quoted = false, line = 1, start = 1;
+  const endCell = () => { cells.push(cell); cell = ""; };
+  const endRow = () => { endCell(); rows.push({ line: start, cells }); cells = []; };
+  for (let index = 0; index < text.length; index++) {
+    const char = text[index];
+    if (char === "\n") line++;
+    if (quoted) {
+      if (char !== '"') cell += char;
+      else if (text[index + 1] === '"') { cell += '"'; index++; }
+      else quoted = false;
+    } else if (char === '"' && !cell) quoted = true;
+    else if (char === delimiter) endCell();
+    else if (char === "\n") { endRow(); start = line; }
+    else cell += char;
+  }
+  if (cell || cells.length) endRow();
+  return rows.filter(row => row.cells.some(value => value.trim()));
+}
+function collectionCsvLanguage(value) {
+  const text = String(value || "").trim().toLowerCase().replace(/[_-]/g, " ");
+  const names = { jp: "ja", japanese: "ja", 日本語: "ja", english: "en", 英語: "en", german: "de", french: "fr", italian: "it", spanish: "es", portuguese: "pt", russian: "ru", korean: "ko",
+    "chinese simplified": "zhs", "simplified chinese": "zhs", "chinese traditional": "zht", "traditional chinese": "zht" };
+  return names[text] || (CARD_LANGUAGE_LABELS.has(text) ? text : "");
+}
+function collectionCsvFinish(value) {
+  const text = String(value || "").trim().toLowerCase();
+  if (/etched/.test(text)) return "etched";
+  return /^(foil|true|yes|1|premium|surge foil)$/.test(text) ? "foil" : "normal";
+}
+function collectionCsvCondition(value) {
+  const text = String(value || "").trim().toLowerCase();
+  // ManaBox grades as Cardmarket does, where "light played" is below "good".
+  const manaBox = { mint: "NM", near_mint: "NM", excellent: "SP", good: "MP", light_played: "MP", played: "HP", poor: "Poor" }[text];
+  if (manaBox) return manaBox;
+  const word = text.replace(/[_-]/g, " ");
+  if (/damaged|^dmg$|^d$|^poor$|^pr$/.test(word)) return "Poor";
+  if (/heav|^hp$/.test(word)) return "HP";
+  if (/moderate|^mp$/.test(word)) return "MP";
+  if (/light|slight|^lp$|^sp$|^ex$/.test(word)) return "SP";
+  return "NM";
+}
+// null when the text is not a CSV with a card column.
+function parseCollectionCsv(text) {
+  const lines = text.split("\n");
+  let skippedLines = 0;
+  while (lines.length && (!lines[0].trim() || /^"?sep=/i.test(lines[0].trim()))) { lines.shift(); skippedLines++; }
+  const head = lines[0] || "";
+  const delimiter = [",", ";", "\t"].map(value => [head.split(value).length, value]).sort((a, b) => b[0] - a[0])[0];
+  if (delimiter[0] < 2) return null;
+  const [header, ...body] = parseDelimitedText(lines.join("\n"), delimiter[1]);
+  const titles = header.cells.map(value => value.trim().toLowerCase().replace(/_/g, " ").replace(/^scryfallid$/, "scryfall id"));
+  const columns = Object.fromEntries(Object.entries(COLLECTION_CSV_COLUMNS).map(([field, names]) => [field, names.map(name => titles.indexOf(name)).find(index => index >= 0) ?? -1]));
+  if ((columns.name < 0 && columns.scryfallId < 0) || Object.values(columns).filter(index => index >= 0).length < 2) return null;
+  const rows = [], skipped = [];
+  for (const { line, cells } of body) {
+    const read = field => columns[field] < 0 ? "" : String(cells[columns[field]] ?? "").trim();
+    const count = columns.quantity < 0 ? "1" : read("quantity"), quantity = Number(count);
+    const name = read("name") || read("japaneseName"), set = read("set").toLowerCase(), scryfallId = read("scryfallId").toLowerCase();
+    const at = line + skippedLines;
+    if (count === "0") continue;
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99999) { skipped.push({ line: at, name: name || cells.join(","), reason: "枚数を読み取れませんでした" }); continue; }
+    if (!name && !scryfallId) { skipped.push({ line: at, name: cells.join(","), reason: "カード名がありません" }); continue; }
+    rows.push({ line: at, quantity, name,
+      // A column named "Edition" may hold the set's full name, which is no code.
+      set: /^[a-z0-9]{2,6}$/.test(set) ? set : "", number: read("number"),
+      scryfallId: /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(scryfallId) ? scryfallId : "",
+      language: collectionCsvLanguage(read("language")), finish: columns.finish < 0 ? "" : collectionCsvFinish(read("finish")),
+      condition: collectionCsvCondition(read("condition")), location: read("location") });
+  }
+  return { csv: true, rows, skipped };
+}
+function parseCollectionImportText(value) {
+  const text = String(value || "").replace(/^\ufeff/, "").replace(/\r\n?/g, "\n");
+  const csv = parseCollectionCsv(text);
+  if (csv) return csv;
+  const list = parseDeckImportText(text), lines = text.split("\n");
+  return { csv: false, skipped: list.skipped.map(item => ({ line: item.line, name: item.text, reason: item.reason })),
+    rows: list.rows.map(row => ({ line: row.line, quantity: row.quantity, name: row.name, set: row.set, number: row.number, scryfallId: "",
+      language: isJapanese(row.name) ? "ja" : "", finish: /\*E\*/.test(lines[row.line - 1]) ? "etched" : /\*F\*/.test(lines[row.line - 1]) ? "foil" : "", condition: "NM", location: "" })) };
+}
+// Excel in Japanese saves a CSV as Shift_JIS.
+function decodeImportFile(buffer) {
+  const bytes = new Uint8Array(buffer);
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+  catch { return new TextDecoder("shift_jis").decode(bytes); }
+}
+
+// Finds each row's card: by Scryfall ID, then by set and number (both many per request), then by name.
+// Returns { items: [{ row, card, note }], failed: [{ ...row, reason }] }; null when canceled.
+async function findCollectionImportCards(rows, { onProgress, onWait, isCanceled }) {
+  const found = new Map(), named = new Set(), pace = deckImportPacer();
+  const retry = search => deckImportWithRetry(search, { isCanceled, onWait: (left, busy) => onWait(left, busy, found.size, rows.length) });
+  const report = () => onProgress(found.size, rows.length);
+  const fetchMany = async (list, keyOf, identifierOf, cardKeys, accepts = () => true) => {
+    const keys = [...new Map(list.map(row => [keyOf(row), row])).values()];
+    for (let index = 0; index < keys.length && !isCanceled(); index += 75) {
+      const part = keys.slice(index, index + 75);
+      const cards = await retry(async () => {
+        await pace();
+        let response = null;
+        try { response = await fetchScryfallCollection(part.map(identifierOf)); } catch {}
+        if (!response?.ok) throwIfSearchFailed({ ok: false, error: { status: response?.status } });
+        return (await response.json()).data || [];
+      }) || [];
+      const byKey = new Map(cards.map(card => [cardKeys(card), card])), wanted = new Set(part.map(keyOf));
+      for (const row of list) {
+        const card = wanted.has(keyOf(row)) && byKey.get(keyOf(row));
+        if (card && accepts(row, card)) found.set(row, card);
+      }
+      report();
+    }
+  };
+  report();
+  let broken = null;
+  const missing = [];
+  try {
+    await fetchMany(rows.filter(row => row.scryfallId), row => row.scryfallId, row => ({ id: row.scryfallId }), card => card.id);
+    // A name in another language cannot be compared; an English or unknown one must be the card's, or the number is wrong.
+    await fetchMany(rows.filter(row => !found.has(row) && row.set && row.number), row => deckImportEditionKey(row.set, row.number), row => ({ set: row.set, collector_number: row.number }),
+      card => deckImportEditionKey(card.set, card.collector_number), (row, card) => !row.name || !["", "en"].includes(row.language) || deckImportCardMatches(card, deckImportNames(row.name)));
+    for (const row of rows) {
+      if (isCanceled()) return null;
+      if (found.has(row)) continue;
+      const card = row.name ? await retry(() => findDeckImportRowCard(row, pace)) : null;
+      if (card) { found.set(row, card); named.add(row); } else missing.push(row);
+      report();
+    }
+    // Set and number give the English card: a Japanese row then needs its Japanese printing.
+    const wantsJapanese = [...found].filter(([row, card]) => (row.language || card.lang) === "ja" && card.lang !== "ja");
+    const baseOf = card => stampedBasePrint(card) || { set: String(card.set).toLowerCase(), number: String(card.collector_number) };
+    const editions = [...new Map(wantsJapanese.map(([, card]) => { const base = baseOf(card); return [deckImportEditionKey(base.set, base.number), base]; })).values()], japanese = new Map();
+    for (let index = 0; index < editions.length && !isCanceled(); index += 20) {
+      const query = editions.slice(index, index + 20).map(base => `(set:"${escapeScryfallText(base.set)}" cn:"${escapeScryfallText(base.number)}")`).join(" or ");
+      const cards = await retry(async () => {
+        await pace();
+        const result = await fetchScryfallSearch(`(${query}) lang:ja`, { unique: "prints", order: "name" });
+        throwIfSearchFailed(result);
+        return result.ok ? result.data.data || [] : [];
+      }) || [];
+      cards.forEach(card => japanese.set(deckImportEditionKey(card.set, card.collector_number), card));
+    }
+    for (const [row, card] of wantsJapanese) {
+      const base = baseOf(card), match = japanese.get(deckImportEditionKey(base.set, base.number));
+      found.set(row, await japaneseImportCard(card, match?.oracle_id === card.oracle_id ? match : null));
+    }
+  } catch (error) {
+    if (!(error instanceof DeckImportSearchError)) throw error;
+    broken = error;
+  }
+  if (isCanceled()) return null;
+  const items = [], failed = missing.map(row => ({ ...row, reason: "カードが見つかりませんでした" })), notFound = new Set(missing);
+  for (const row of rows) {
+    if (notFound.has(row)) continue;
+    const raw = found.get(row), language = row.language || raw?.lang;
+    // After a lost connection a Japanese row may still hold the English card: leave it for the next try.
+    if (!raw || (broken && language === "ja" && raw.lang !== "ja")) { failed.push({ ...row, reason: "通信エラーのため検索できませんでした" }); continue; }
+    const card = withReviewedJpImage(applyJpIndexToCards([{ ...raw, _preferJpDisplay: language === "ja" }])[0]);
+    items.push({ row, card, note: collectionImportNote(row, card, named.has(row)) });
+  }
+  return { items, failed: failed.sort((a, b) => a.line - b.line) };
+}
+// The Japanese version of an English print, from the same sources as the version picker; else the English card itself.
+async function japaneseImportCard(card, japanese) {
+  const stamped = stampedBasePrint(card);
+  if (japanese) return stamped ? stampedJpVariant(card, applyJpIndexToCards([{ ...japanese, _preferJpDisplay: true }])[0]) : japanese;
+  const reviewed = (await reviewedJapanesePrintsFor(card)).find(item => reviewedPrintMatches(item, card));
+  if (reviewed) return reviewedJpVariantForCard(card, reviewed);
+  const english = stamped ? { ...card, id: "", scryfallId: "", set: stamped.set, collector_number: stamped.number } : card, indexed = jpIndexForCard(english);
+  const variant = jpIndexAddsJapanesePrint(indexed) && indexed.images?.normal && jpIndexImageMatchesCard(indexed, english) ? supplementalJpVariantForCard(english) : null;
+  if (variant) return stamped ? stampedJpVariant(card, variant) : variant;
+  return card;
+}
+function collectionImportNote(row, card, byName) {
+  const edition = `${String(card.set || "").toUpperCase()} #${card.collector_number || ""}`;
+  if (byName && row.set) return String(card.set).toLowerCase() !== row.set || row.number ? `書かれた版（${[row.set.toUpperCase(), row.number].filter(Boolean).join(" #")}）が見つからず、${edition}になります` : "";
+  if (byName) return `版が書かれていないため、${edition}になります`;
+  return row.language === "ja" && card.lang !== "ja" ? "日本語版の画像がなく、英語版の画像になります（言語は日本語で登録）" : "";
+}
+
+// What the import does to the collection, without changing it. Lots are told apart by print, language, 仕様, 状態 and
+// (when places are used) 保管場所. "fill" only tops up to the file's count, so reading one file twice adds nothing.
+function planCollectionImport(items, collection, { mode, useLocation }) {
+  const keyOf = lot => [String(lot.set || "").toLowerCase(), String(lot.collectorNumber || "").toLowerCase(), lot.language || "", lot.finish || "normal", normalizeCardCondition(lot.condition), useLocation ? String(lot.location || "").trim() : ""].join("|");
+  const wanted = new Map();
+  for (const { row, card } of items) {
+    const lot = { ...compactCard(card), quantity: row.quantity, language: row.language || card.lang || "en", finish: row.finish || defaultCardFinish(card), condition: row.condition, location: useLocation ? row.location : "" };
+    const key = keyOf(lot), same = wanted.get(key);
+    if (same) same.quantity += row.quantity; else wanted.set(key, lot);
+  }
+  const owned = new Map();
+  collection.forEach(lot => { const key = keyOf(lot); if (owned.has(key)) owned.get(key).push(lot); else owned.set(key, [lot]); });
+  const added = [], raised = new Map();
+  let addedCards = 0, raisedCards = 0, unchanged = 0;
+  for (const [key, lot] of wanted) {
+    const lots = owned.get(key);
+    if (!lots) { added.push(lot); addedCards += lot.quantity; continue; }
+    const have = lots.reduce((sum, item) => sum + Math.max(0, Number(item.quantity) || 0), 0);
+    const more = mode === "add" ? lot.quantity : Math.max(0, lot.quantity - have);
+    if (!more) { unchanged++; continue; }
+    raised.set(lots[0], more); raisedCards += more;
+  }
+  return { added, addedCards, raised: raised.size, raisedCards, unchanged,
+    collection: [...added, ...collection.map(lot => raised.has(lot) ? { ...lot, quantity: Math.max(0, Number(lot.quantity) || 0) + raised.get(lot) } : lot)] };
+}
+
+let collectionImportRun = 0, collectionImportFound = null, collectionImportBefore = null;
+const collectionImportOptions = () => ({ mode: $("#collectionImportMode").value, useLocation: !$("#collectionImportLocationRow").hidden && $("#collectionImportLocation").checked });
+function openCollectionImport() {
+  $("#collectionImportText").value = "";
+  $("#collectionImportMode").value = "fill";
+  $("#collectionImportLocation").checked = true;
+  resetCollectionImport();
+  $("#collectionImportDialog").showModal();
+  $("#collectionImportDialog .dialog-card").scrollTop = 0;
+}
+function resetCollectionImport(message = "") {
+  collectionImportFound = collectionImportBefore = null;
+  $("#collectionImportMessage").textContent = message;
+  $("#collectionImportResult").hidden = true;
+  $("#undoCollectionImport").hidden = true;
+  $("#checkCollectionImport").hidden = false;
+  const { csv, rows, skipped } = parseCollectionImportText($("#collectionImportText").value);
+  const places = [...new Set(rows.map(row => row.location).filter(Boolean))];
+  $("#collectionImportLocationRow").hidden = !places.length;
+  $("#collectionImportLocationNames").textContent = places.length ? `（${places.slice(0, 3).join("、")}${places.length > 3 ? ` ほか${places.length - 3}件` : ""}）` : "";
+  $("#collectionImportSummary").textContent = rows.length || skipped.length ? [csv ? "CSVとして読み取り" : "リストとして読み取り", `${rows.length}行・${rows.reduce((sum, row) => sum + row.quantity, 0)}枚`, skipped.length ? `読み取れない行 ${skipped.length}行` : ""].filter(Boolean).join("・") : "";
+  $("#checkCollectionImport").disabled = !rows.length;
+}
+async function chooseCollectionImportFile(file) {
+  if (!file) return;
+  $("#collectionImportText").value = decodeImportFile(await file.arrayBuffer());
+  resetCollectionImport(`「${file.name}」を読み込みました。「内容を確認」を押してください。`);
+}
+function setCollectionImportBusy(busy) {
+  ["#collectionImportText", "#chooseCollectionImportFile", "#checkCollectionImport", "#runCollectionImport", "#undoCollectionImport", "#collectionImportMode", "#collectionImportLocation"].forEach(selector => { $(selector).disabled = busy; });
+}
+// Step 1: look the cards up and show what would change. Nothing is saved yet.
+async function checkCollectionImport() {
+  const message = $("#collectionImportMessage");
+  if (!navigator.onLine) { message.textContent = "カードの検索に通信が必要です。オンラインで試してください。"; return; }
+  const run = ++collectionImportRun, current = () => run === collectionImportRun;
+  const { rows, skipped } = parseCollectionImportText($("#collectionImportText").value);
+  setCollectionImportBusy(true);
+  try {
+    const result = await findCollectionImportCards(rows, {
+      onProgress: (done, total) => { if (current()) message.textContent = `カードを検索中… ${done}/${total}行`; },
+      onWait: (left, busy, done, total) => { if (current()) message.textContent = `${busy ? "検索が混み合っています。" : "通信が途切れました。"}あと${left}秒で続きから再開します（${done}/${total}行）`; },
+      isCanceled: () => !current(),
+    });
+    if (!current() || !result) return;
+    message.textContent = "";
+    collectionImportFound = { items: result.items, failed: [...skipped, ...result.failed].sort((a, b) => a.line - b.line) };
+    $("#checkCollectionImport").hidden = true;
+    renderCollectionImportPlan();
+    $("#collectionImportResult").scrollIntoView({ block: "nearest" });
+  } catch (error) {
+    console.error(error);
+    if (current()) message.textContent = "カードの検索に失敗しました。もう一度試してください。";
+  } finally {
+    if (current()) { setCollectionImportBusy(false); $("#runCollectionImport").disabled = !collectionImportChanges(); }
+  }
+}
+function collectionImportChanges() {
+  if (!collectionImportFound) return 0;
+  const plan = planCollectionImport(collectionImportFound.items, state.collection, collectionImportOptions());
+  return plan.addedCards + plan.raisedCards;
+}
+function renderCollectionImportPlan() {
+  if (!collectionImportFound || collectionImportBefore) return;
+  const { items, failed } = collectionImportFound, plan = planCollectionImport(items, state.collection, collectionImportOptions());
+  const notes = items.filter(item => item.note), total = plan.addedCards + plan.raisedCards;
+  $("#collectionImportResult").hidden = false;
+  $("#collectionImportCounts").innerHTML = [
+    ["新しく登録", `${plan.added.length}種類・${plan.addedCards}枚`],
+    ["枚数を増やす", `${plan.raised}種類・＋${plan.raisedCards}枚`],
+    ["そのまま", `${plan.unchanged}種類`],
+    ...(failed.length ? [["登録できない行", `${failed.length}行`]] : []),
+  ].map(([label, value]) => `<li><span>${label}</span><b>${value}</b></li>`).join("");
+  const list = (selector, title, rows) => {
+    $(selector).hidden = !rows.length;
+    $(`${selector} summary`).textContent = `${title}（${rows.length}行）`;
+    $(`${selector} ul`).innerHTML = rows.slice(0, 200).map(row => `<li><b>${row.line}行目 ${esc(row.name)}</b><span>${esc(row.text)}</span></li>`).join("") + (rows.length > 200 ? `<li>ほか${rows.length - 200}行</li>` : "");
+  };
+  list("#collectionImportFailed", "登録できない行", failed.map(item => ({ line: item.line, name: item.name || item.scryfallId, text: item.reason })));
+  list("#collectionImportNotes", "確認してほしい行", notes.map(({ row, card, note }) => ({ line: row.line, name: nameOf(card), text: note })));
+  $("#runCollectionImport").hidden = false;
+  $("#runCollectionImport").disabled = !total;
+  $("#runCollectionImport").textContent = total ? `コレクションに${total}枚を登録` : "登録するカードはありません";
+}
+// Step 2: planned again on the collection as it is now, saved in one write, and undoable until the dialog closes.
+async function runCollectionImport() {
+  if (!collectionImportFound) return;
+  const before = state.collection, plan = planCollectionImport(collectionImportFound.items, before, collectionImportOptions());
+  const message = $("#collectionImportMessage"), total = plan.addedCards + plan.raisedCards;
+  if (!total) return;
+  setCollectionImportBusy(true);
+  try {
+    state.collection = plan.collection;
+    if (!(await persist(["collection"]))) {
+      message.textContent = "別の画面で保存された内容があったため、登録していません。最新の内容で枚数を出し直しました。確認して、もう一度押してください。";
+      renderCollectionImportPlan();
+      return;
+    }
+    collectionImportBefore = { collection: before, saved: plan.collection };
+    $("#runCollectionImport").hidden = true;
+    $("#undoCollectionImport").hidden = false;
+    message.textContent = `${total}枚をコレクションに登録しました。`;
+    showToast(`${total}枚をコレクションに登録しました`);
+  } catch (error) {
+    console.error(error);
+    state.collection = before;
+    message.textContent = error?.name === "QuotaExceededError" ? "端末の保存領域が不足しているため、登録できませんでした。" : "保存できませんでした。コレクションは変わっていません。";
+  } finally {
+    setCollectionImportBusy(false);
+    renderCollection(); renderBackupSummary();
+  }
+}
+async function undoCollectionImport() {
+  // Only while the collection is still the one this import saved.
+  const undo = collectionImportBefore;
+  if (!undo) return;
+  if (state.collection !== undo.saved) { resetCollectionImport("登録のあとにコレクションが変わったため、取り消せませんでした。"); return; }
+  setCollectionImportBusy(true);
+  try {
+    state.collection = undo.collection;
+    const saved = await persist(["collection"]);
+    resetCollectionImport(saved ? "登録を取り消しました。" : "別の画面で保存された内容があったため、取り消せませんでした。");
+  } catch (error) {
+    console.error(error);
+    state.collection = undo.saved;
+    $("#collectionImportMessage").textContent = "取り消しを保存できませんでした。";
+  } finally {
+    setCollectionImportBusy(false);
+    $("#checkCollectionImport").disabled = !parseCollectionImportText($("#collectionImportText").value).rows.length;
+    renderCollection(); renderBackupSummary();
+  }
+}
+function closeCollectionImport() {
+  collectionImportRun++;
+  const imported = Boolean(collectionImportBefore);
+  collectionImportFound = collectionImportBefore = null;
+  setCollectionImportBusy(false);
+  // Japanese lots get the English card's price as usual, once the import can no longer be undone.
+  if (imported) { hydrateEnglishPriceFallbacks(); if (state.editingDeck && els.deckDialog.open) renderDeckEditor(); }
+}
+
+// The cards 絞り込み leaves in the list, for exporting only those.
+let collectionShownCards = [];
+function csvLine(values) {
+  return values.map(value => /[",\r\n]/.test(String(value ?? "")) ? `"${String(value).replaceAll('"', '""')}"` : String(value ?? "")).join(",");
+}
+// "csv" uses Mythic Tools' column names plus the Japanese name; "manabox" is the layout most other apps read.
+function buildCollectionExportText(cards, format) {
+  const lots = cards.filter(card => Number(card.quantity) > 0);
+  if (!lots.length) return "";
+  const finish = card => cardFinishKind(card) || "";
+  if (format === "csv") return [
+    csvLine(["Card Name", "Japanese Name", "Set Code", "Set Name", "Collector Number", "Language", "Quantity", "Condition", "Finish", "Scryfall ID", "Container Type", "Container Name"]),
+    ...lots.map(card => csvLine([card.name || nameOf(card), deckExportJapaneseName(card), String(card.set || "").toLowerCase(), card.setName, card.collectorNumber, card.language, card.quantity, normalizeCardCondition(card.condition), finish(card) || "nonfoil", card.scryfallId, card.location ? "binder" : "", card.location])),
+  ].join("\r\n");
+  if (format === "manabox") {
+    const conditions = { NM: "near_mint", SP: "excellent", MP: "good", HP: "played", Poor: "poor" };
+    return [
+      csvLine(["Name", "Set code", "Set name", "Collector number", "Foil", "Rarity", "Quantity", "ManaBox ID", "Scryfall ID", "Purchase price", "Misprint", "Altered", "Condition", "Language", "Purchase price currency"]),
+      ...lots.map(card => csvLine([card.name || nameOf(card), String(card.set || "").toUpperCase(), card.setName, card.collectorNumber, finish(card) || "normal", "", card.quantity, "", card.scryfallId, "", "false", "false", conditions[normalizeCardCondition(card.condition)] || "near_mint", card.language, ""])),
+    ].join("\r\n");
+  }
+  const rows = new Map();
+  for (const card of lots) {
+    const mark = { foil: " *F*", etched: " *E*" }[finish(card)] || "";
+    const line = format === "text-ja" ? deckExportName(card, "arena-ja") : `${deckExportName(card, "arena")}${card.set ? ` (${String(card.set).toUpperCase()})${card.collectorNumber ? ` ${card.collectorNumber}` : ""}` : ""}${mark}`;
+    if (line) rows.set(line, (rows.get(line) || 0) + Number(card.quantity));
+  }
+  return [...rows].map(([line, quantity]) => `${quantity} ${line}`).join("\n");
+}
+const collectionExportText = () => buildCollectionExportText($("#collectionExportScope").value === "shown" ? collectionShownCards : state.collection, $("#collectionExportFormat").value);
+function openCollectionExport() {
+  const sum = cards => cards.reduce((total, card) => total + Number(card.quantity || 0), 0), filtered = collectionShownCards.length !== state.collection.length;
+  $("#collectionExportScope").innerHTML = `<option value="all">すべて（${sum(state.collection)}枚）</option>${filtered ? `<option value="shown">今の絞り込み結果だけ（${sum(collectionShownCards)}枚）</option>` : ""}`;
+  $("#collectionExportStatus").textContent = "";
+  renderCollectionExport();
+  $("#collectionExportDialog").showModal();
+  $("#collectionExportDialog .dialog-card").scrollTop = 0;
+}
+function renderCollectionExport() {
+  const text = collectionExportText(), format = $("#collectionExportFormat").value;
+  $("#collectionExportPreview").value = text;
+  $("#collectionExportHelp").textContent = {
+    csv: "版・言語・Foil・状態・保管場所まで残ります。表計算ソフトで開くときや、このアプリに読み込み直すときに使います。",
+    manabox: "ManaBoxと同じ形のCSVです。ManaBoxのCSVを読み込めるほかのアプリに移すときに使います。保管場所は入りません。",
+    text: "「4 Lightning Bolt (M10) 146」の形です。言語・状態・保管場所は入りません。",
+    "text-ja": "「4 稲妻」の形です。版の違うカードは合計します。",
+  }[format];
+  $("#downloadCollectionExport").disabled = $("#copyCollectionExport").disabled = !text;
+  if (!text) $("#collectionExportStatus").textContent = "書き出すカードがありません";
+}
+function downloadCollectionExport() {
+  const text = collectionExportText(), format = $("#collectionExportFormat").value, csv = !format.startsWith("text");
+  if (!text) return;
+  const link = document.createElement("a");
+  // Excel needs the mark at the start to read Japanese; other apps may take it for part of the first column's name.
+  link.href = URL.createObjectURL(new Blob([`${format === "csv" ? "\ufeff" : ""}${text}\n`], { type: csv ? "text/csv;charset=utf-8" : "text/plain;charset=utf-8" }));
+  link.download = `mtg-collection-${format === "manabox" ? "manabox-" : ""}${backupFileStamp()}.${csv ? "csv" : "txt"}`;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  $("#collectionExportStatus").textContent = `「${link.download}」としてダウンロードしました`;
+  showToast("ダウンロードしました");
+}
+async function copyCollectionExport() {
+  const preview = $("#collectionExportPreview");
+  try { await navigator.clipboard.writeText(preview.value); }
+  catch {
+    preview.focus(); preview.select();
+    if (!document.execCommand("copy")) { $("#collectionExportStatus").textContent = "コピーできませんでした。ダウンロードを使ってください"; return; }
+  }
+  $("#collectionExportStatus").textContent = "コピーしました";
+  showToast("コピーしました");
 }
 
 function openDeck(id) {
@@ -10551,6 +10988,27 @@ els.deckExportFormat?.addEventListener("change", () => {
 });
 els.deckExportMethod?.addEventListener("change", renderDeckExportPreview);
 els.deckExportButton?.addEventListener("click", runDeckExport);
+$("#openCollectionImport").addEventListener("click", openCollectionImport);
+$("#closeCollectionImport").addEventListener("click", () => $("#collectionImportDialog").close());
+$("#collectionImportDialog").addEventListener("close", closeCollectionImport);
+$("#collectionImportText").addEventListener("input", () => resetCollectionImport());
+$("#chooseCollectionImportFile").addEventListener("click", () => $("#collectionImportInput").click());
+$("#collectionImportInput").addEventListener("change", async event => {
+  try { await chooseCollectionImportFile(event.target.files?.[0]); }
+  catch (error) { console.error(error); $("#collectionImportMessage").textContent = "ファイルを読み込めませんでした"; }
+  finally { event.target.value = ""; }
+});
+$("#checkCollectionImport").addEventListener("click", checkCollectionImport);
+$("#collectionImportMode").addEventListener("change", renderCollectionImportPlan);
+$("#collectionImportLocation").addEventListener("change", renderCollectionImportPlan);
+$("#runCollectionImport").addEventListener("click", runCollectionImport);
+$("#undoCollectionImport").addEventListener("click", undoCollectionImport);
+$("#openCollectionExport").addEventListener("click", openCollectionExport);
+$("#closeCollectionExport").addEventListener("click", () => $("#collectionExportDialog").close());
+$("#collectionExportFormat").addEventListener("change", () => { $("#collectionExportStatus").textContent = ""; renderCollectionExport(); });
+$("#collectionExportScope").addEventListener("change", () => { $("#collectionExportStatus").textContent = ""; renderCollectionExport(); });
+$("#downloadCollectionExport").addEventListener("click", downloadCollectionExport);
+$("#copyCollectionExport").addEventListener("click", copyCollectionExport);
 $("#openDeckImport").addEventListener("click", openDeckImport);
 $("#closeDeckImport").addEventListener("click", () => $("#deckImportDialog").close());
 $("#deckImportDialog").addEventListener("close", cancelDeckImport);

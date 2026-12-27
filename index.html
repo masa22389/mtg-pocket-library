@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=447">
-  <link rel="stylesheet" href="mobile-inputs.css?v=447">
+  <link rel="stylesheet" href="styles.css?v=448">
+  <link rel="stylesheet" href="mobile-inputs.css?v=448">
 </head>
 <body>
   <header class="app-header">
@@ -94,6 +94,7 @@ const BACKGROUND_THEME_CHROME = {
       <div class="hero-card">
         <div><span class="eyebrow">MY COLLECTION</span><h1>持っているカード</h1></div>
         <div class="stats"><span><b id="totalCards">0</b>枚</span><span><b id="uniqueCards">0</b>種類</span><span class="value-stat"><b id="collectionValue">--</b>参考総額<small id="priceStatus">価格取得中</small><small id="collectionGain" class="collection-gain" hidden></small></span></div>
+        <div class="hero-actions collection-transfer"><button id="openCollectionImport" type="button" class="import-deck-button">インポート</button><button id="openCollectionExport" type="button" class="import-deck-button">エクスポート</button></div>
       </div>
 
       <div class="collection-modes" role="group" aria-label="コレクションの表示方法"><button type="button" data-collection-mode="individual" aria-pressed="true">個別</button><button type="button" data-collection-mode="sets" aria-pressed="false">セット別</button></div>
@@ -393,6 +394,49 @@ const BACKGROUND_THEME_CHROME = {
       <p id="reservedListStatus" class="muted" role="status"></p><p id="reservedListValue" class="reserved-list-value" hidden></p><button id="retryReservedList" type="button" class="ghost" hidden>再取得</button>
       <div id="reservedListSets" class="reserved-list-sets"></div>
       <button id="reservedListTop" class="reserved-list-top" type="button" hidden>↑ 上に戻る</button>
+    </form>
+  </dialog>
+  <dialog id="collectionImportDialog" aria-label="コレクションのインポート">
+    <form method="dialog" class="dialog-card deck-import-card">
+      <button id="closeCollectionImport" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2>コレクションのインポート</h2>
+      <p class="muted">Mythic Toolsなどから書き出したCSVや、カードのリストを読み込んで所持カードに登録します。確認画面を見てから登録できます。</p>
+      <button id="chooseCollectionImportFile" type="button">ファイルを選ぶ</button>
+      <input id="collectionImportInput" type="file" hidden>
+      <label>またはここに貼り付け<textarea id="collectionImportText" rows="6" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="4 稲妻&#10;2 Lightning Bolt (M10) 146"></textarea></label>
+      <details class="collection-import-help"><summary>読み取れるファイル</summary>
+        <p><b>Mythic Tools</b>：コレクションをCSVで書き出し、そのファイルを選びます。版・言語・Foil・状態・枚数・入れ物の名前を引き継ぎます。</p>
+        <p><b>ほかのアプリ</b>：ManaBox・MoxfieldなどのCSVも、列の名前から読み取ります。</p>
+        <p><b>リスト</b>：「4 稲妻」のように、枚数とカード名を1行ずつ書きます。Foilは行の最後に <code>*F*</code> と書きます。版を書かないと、版は自動で決まります。</p>
+        <p>価格・サイン・改造（Altered）などの情報は読み込みません。</p>
+      </details>
+      <p id="collectionImportSummary" class="muted"></p>
+      <label>すでに登録しているカード<select id="collectionImportMode"><option value="fill">足りない分だけ増やす</option><option value="add">ファイルの枚数をそのまま足す</option></select></label>
+      <label id="collectionImportLocationRow" class="collection-import-location" hidden><input id="collectionImportLocation" type="checkbox" checked><span>入れ物の名前を「保管場所」に入れる<small id="collectionImportLocationNames"></small></span></label>
+      <p id="collectionImportMessage" class="muted" role="status" aria-live="polite"></p>
+      <button id="checkCollectionImport" type="button">内容を確認</button>
+      <section id="collectionImportResult" class="collection-import-result" hidden>
+        <h3>登録する内容</h3>
+        <ul id="collectionImportCounts"></ul>
+        <details id="collectionImportFailed"><summary></summary><ul></ul></details>
+        <details id="collectionImportNotes"><summary></summary><ul></ul></details>
+        <button id="runCollectionImport" type="button">コレクションに登録</button>
+        <button id="undoCollectionImport" type="button" class="ghost" hidden>この登録を取り消す</button>
+      </section>
+    </form>
+  </dialog>
+  <dialog id="collectionExportDialog" aria-label="コレクションのエクスポート">
+    <form method="dialog" class="dialog-card deck-import-card">
+      <button id="closeCollectionExport" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2>コレクションのエクスポート</h2>
+      <label>形式<select id="collectionExportFormat"><option value="csv">CSV（表計算・このアプリ用）</option><option value="manabox">CSV（ほかのアプリ用・ManaBox形式）</option><option value="text">テキスト（英語名と版）</option><option value="text-ja">テキスト（日本語名）</option></select></label>
+      <p id="collectionExportHelp" class="muted"></p>
+      <label>範囲<select id="collectionExportScope"></select></label>
+      <label>プレビュー<textarea id="collectionExportPreview" rows="8" wrap="off" readonly spellcheck="false"></textarea></label>
+      <p id="collectionExportStatus" class="muted" role="status" aria-live="polite"></p>
+      <button id="downloadCollectionExport" type="button">ダウンロード</button>
+      <button id="copyCollectionExport" type="button" class="ghost">コピー</button>
+      <p class="muted">デッキや設定も含めて丸ごと残すときは、設定画面の「バックアップを保存」を使ってください。</p>
     </form>
   </dialog>
   <dialog id="deckImportDialog" aria-label="デッキリストのインポート">
@@ -783,15 +827,15 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=447" defer></script>
-  <script src="scanner-host.js?v=447" defer></script>
+  <script src="storage.js?v=448" defer></script>
+  <script src="scanner-host.js?v=448" defer></script>
   <script src="mtg-jp-card-index.js?h=0bf0ac7e0e56" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
   <script src="mtg-bracket.js?h=c654b60ebea7" defer></script>
-  <script src="scanner/card-images.js?v=447" defer></script>
-  <script src="app.js?v=447" defer></script>
+  <script src="scanner/card-images.js?v=448" defer></script>
+  <script src="app.js?v=448" defer></script>
 </body>
 </html>
