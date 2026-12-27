@@ -2,12 +2,12 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const code=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
 const pick=(from,to)=>code.slice(code.indexOf(from),code.indexOf(to,code.indexOf(from)));
-const none=()=>{};
+const none=()=>{},nodes={};
 const c={state:{collection:[],editingDeck:null,editingDeckEntry:null},cardScryfallId:x=>x?.scryfallId||x?.id||'',deckCardSnapshot:x=>({scryfallId:x.scryfallId||x.id,oracleId:'O',set:x.set,collectorNumber:x.collector_number||x.collectorNumber}),
-  isCommanderDeck:()=>false,scheduleDeckTextSave:none,autoSaveEditingDeck:none,renderDeckEntryEditor:none,renderDeckEditor:none,renderDeckEntryVariantGallery:none,showToast:none,
-  els:{deckEntryVariantDialog:{open:false},deckEntryDialog:{showModal:none}},$:()=>({})};
+  isCommanderDeck:()=>false,scheduleDeckTextSave:none,autoSaveEditingDeck:none,renderDeckEntryEditor:none,renderDeckEditor:none,renderDeckEntryVariantGallery:none,showToast:none,sectionLabel:x=>x,localizedImageAttrs:()=>'',imageOf:x=>x?.image,esc:String,
+  els:{deckEntryVariantDialog:{open:false},deckEntryDialog:{showModal:none}},$:s=>nodes[s]||={close(){this.open=false;},showModal(){this.open=true;}}};
 vm.createContext(c);
-vm.runInContext(pick('function cardForDeckEntry(','function ownedQuantityForEntry(')+pick('function deckEntryMatchesCard(','// Which decks use a card')+pick('function currentDeckEntry()','function deckEntryCurrentCard()')+pick('// 変える枚数','// The Japanese image swap runs only')+pick('function setDeckEntrySectionQuantity(','function setDeckEntryQuantity('),c);
+vm.runInContext(pick('function cardForDeckEntry(','function ownedQuantityForEntry(')+pick('function deckEntryMatchesCard(','// Which decks use a card')+pick('function currentDeckEntry()','function deckEntryCurrentCard()')+pick('// Picking another version asks','// The Japanese image swap runs only')+pick('function setDeckEntrySectionQuantity(','function setDeckEntryQuantity('),c);
 const print=(id,set)=>({scryfallId:id,oracleId:'O',set,collectorNumber:'1'});
 const load=()=>{c.state.collection=[];c.state.editingDeck={entries:[{cardId:'scryfall-new',section:'side',quantity:4,card:print('new','OTP')},{cardId:'scryfall-old',section:'side',quantity:1,card:print('old','NPH')}]};};
 const now=()=>c.state.editingDeck.entries.map(e=>`${e.section}:${e.card.scryfallId}x${e.quantity}`).join(' ');
@@ -29,4 +29,12 @@ c.state.editingDeckEntry={cardId:'scryfall-new',section:'side'};
 c.replaceDeckEntryVariant({id:'old',set:'NPH',collector_number:'1'},undefined,2);assert.equal(now(),'side:newx1 side:xx1 side:oldx3','joins a version already there');
 load();c.state.editingDeckEntry={cardId:'scryfall-new',section:'side'};
 c.replaceDeckEntryVariant({id:'x',set:'SOA',collector_number:'9'});assert.equal(now(),'side:xx4 side:oldx1','all copies by default');
+// Picking a version asks first: the copies there can stay, with the new version beside them.
+const pickNew=()=>{load();c.state.editingDeckEntry={cardId:'scryfall-new',section:'side'};c.chooseDeckEntryVariant({id:'x',set:'SOA',collector_number:'9'});};
+pickNew();assert.equal(now(),'side:newx4 side:oldx1','nothing changes until answered');assert.equal(nodes['#deckVariantUseDialog'].open,true);
+c.finishDeckVariantChoice('keep');assert.equal(now(),'side:newx4 side:xx1 side:oldx1');
+c.adjustDeckEntrySectionQuantity('side',1);assert.equal(now(),'side:newx4 side:xx2 side:oldx1','＋ then raises the added version');
+load();c.state.editingDeck.entries.push({cardId:'scryfall-new',section:'main',quantity:2,card:print('new','OTP')});c.state.editingDeckEntry={cardId:'scryfall-new',section:'side'};c.chooseDeckEntryVariant({id:'x',set:'SOA',collector_number:'9'});assert.match(nodes['#deckVariantAll'].textContent,/6枚とも/);
+pickNew();c.finishDeckVariantChoice('all');assert.equal(now(),'side:xx4 side:oldx1');
+pickNew();nodes['#deckVariantSomeAmount'].value='3';c.finishDeckVariantChoice('some');assert.equal(now(),'side:newx1 side:xx3 side:oldx1');
 console.log('PASS: each version of a card in a deck keeps its own count.');

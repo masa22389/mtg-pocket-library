@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v449";
+const APP_VERSION = "v450";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -9164,7 +9164,7 @@ function renderDeckEntryVariantGallery() {
   });
   els.deckEntryVariants.querySelectorAll("button[data-id]").forEach(button => button.addEventListener("click", () => {
     const card = state.deckEntryVariants.find(item => item.id === button.dataset.id);
-    if (card) replaceDeckEntryVariant(card, undefined, Number($("#deckVariantAmount").value));
+    if (card) chooseDeckEntryVariant(card);
   }));
   els.deckEntryVariants.querySelector("[data-more]")?.addEventListener("click", () => {
     deckVariantRenderLimit += VARIANT_RENDER_LIMIT;
@@ -9172,13 +9172,44 @@ function renderDeckEntryVariantGallery() {
   });
 }
 
-// 変える枚数: all copies (the default), or some of the open entry's.
-function renderDeckVariantAmounts() {
-  const quantity = Number(currentDeckEntry()?.quantity || 0);
-  document.querySelectorAll(".deck-variant-amount").forEach(label => {
-    label.hidden = quantity < 2;
-    label.querySelector("select").innerHTML = `<option value="">すべて（${quantity}枚）</option>${Array.from({ length: Math.max(0, Math.min(quantity, 100) - 1) }, (_, index) => `<option value="${index + 1}">${index + 1}枚だけ</option>`).join("")}`;
-  });
+// Picking another version asks what to do with the copies already in the deck: change them all, keep them and add the
+// new one beside them, or change only some. A single copy in a Commander deck (one of each) is just changed.
+let deckVariantChoice = null;
+function chooseDeckEntryVariant(card, newCardId = `scryfall-${card?.id}`) {
+  const entry = currentDeckEntry(), quantity = Number(entry?.quantity || 0);
+  if (!card || entry?.cardId === newCardId) return;
+  if (!quantity || (quantity === 1 && isCommanderDeck())) { replaceDeckEntryVariant(card, newCardId); return; }
+  deckVariantChoice = { card, newCardId };
+  const edition = item => `${String(item?.set || "").toUpperCase()} #${item?.collectorNumber || item?.collector_number || ""}`, old = cardForDeckEntry(entry);
+  $("#deckVariantUseCards").innerHTML = [["今", old], ["選んだ版", card]].map(([label, item]) => `<figure><img ${localizedImageAttrs(item)} src="${esc(imageOf(item) || item?.image || "")}" alt=""><figcaption>${label}<small>${esc(edition(item))}</small></figcaption></figure>`).join('<b aria-hidden="true">→</b>');
+  $("#deckVariantUseNow").textContent = `${sectionLabel(entry.section)}に${quantity}枚入っています`;
+  $("#deckVariantKeep").innerHTML = `元の${quantity}枚は残して追加する<small>選んだ版が1枚入ります。枚数は次の画面の＋で増やせます</small>`;
+  // 全部変える also changes the same version in the other sections, as it always has.
+  const total = state.editingDeck.entries.filter(item => item.cardId === entry.cardId).reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+  $("#deckVariantAll").textContent = total > quantity ? `ほかの区分も含めて${total}枚とも変える` : quantity === 1 ? "イラストを変える" : `${quantity}枚とも変える`;
+  $("#deckVariantSome").hidden = quantity < 2;
+  $("#deckVariantSomeAmount").innerHTML = Array.from({ length: Math.min(quantity, 100) - 1 }, (_, index) => `<option value="${index + 1}">${index + 1}枚だけ</option>`).join("");
+  $("#deckVariantUseDialog").showModal();
+}
+function finishDeckVariantChoice(use) {
+  const choice = deckVariantChoice;
+  $("#deckVariantUseDialog").close();
+  if (!choice) return;
+  if (use === "keep") addDeckEntryVariant(choice.card, choice.newCardId);
+  else replaceDeckEntryVariant(choice.card, choice.newCardId, use === "some" ? Number($("#deckVariantSomeAmount").value) : 0);
+}
+// Puts one copy of another version beside the open entry and opens that version.
+function addDeckEntryVariant(card, newCardId) {
+  const entry = currentDeckEntry();
+  if (!entry) return;
+  const entries = state.editingDeck.entries, target = entries.find(item => item.cardId === newCardId && item.section === entry.section);
+  if (target) target.quantity = Number(target.quantity || 0) + 1;
+  else entries.splice(entries.indexOf(entry) + 1, 0, { cardId: newCardId, card: deckCardSnapshot(card), section: entry.section, quantity: 1 });
+  state.editingDeckEntry = { cardId: newCardId, section: entry.section };
+  autoSaveEditingDeck();
+  renderDeckEditor(); renderDeckEntryEditor();
+  if (els.deckEntryVariantDialog.open) els.deckEntryVariantDialog.close();
+  showToast("元のカードを残して、選んだ版を1枚追加しました");
 }
 // Moves some copies of the open entry to another version; the rest stay as they are.
 function splitDeckEntryVariant(card, newCardId, amount) {
@@ -9280,7 +9311,6 @@ function renderDeckEntryEditor() {
   $("#setDeckGroupFront").hidden = block.length < 2;
   $("#setDeckGroupFront").disabled = inBlock === 0;
   $("#setDeckGroupFront").textContent = inBlock === 0 ? "まとめ表示の代表です" : "まとめ表示の代表にする";
-  renderDeckVariantAmounts();
   renderDeckEntryRemoveChoices();
   renderDeckEntryOwnedVariants(entry, card);
   renderDeckEntryLentRows();
@@ -11201,11 +11231,16 @@ els.deckEntrySection.addEventListener("change", () => moveDeckEntrySection(els.d
 els.openDeckEntryVariants?.addEventListener("click", openDeckEntryVariantDialog);
 els.deckEntryVariantFilter?.addEventListener("change", loadDeckEntryVariants);
 els.deckEntryVariantDialog.addEventListener("close", () => { if (els.deckEntryVariantDialog.open) return; ++deckVariantRequestId; els.deckEntryVariants.replaceChildren(); });
+$("#deckVariantUseDialog").addEventListener("close", () => { deckVariantChoice = null; });
+$("#deckVariantKeep").addEventListener("click", () => finishDeckVariantChoice("keep"));
+$("#deckVariantAll").addEventListener("click", () => finishDeckVariantChoice("all"));
+$("#deckVariantSomeRun").addEventListener("click", () => finishDeckVariantChoice("some"));
+$("#closeDeckVariantUse").addEventListener("click", () => $("#deckVariantUseDialog").close());
 $("#deckVariantBackToEntry").addEventListener("click", () => els.deckEntryVariantDialog.close());
 $("#closeDeckVariantAndEntry").addEventListener("click", () => { els.deckEntryVariantDialog.close(); els.deckEntryDialog.close(); });
 $("#deckEntryOwnedVariantList").addEventListener("click", event => {
   const lot = state.collection.find(item => item.id === event.target.closest("[data-owned-variant]")?.dataset.ownedVariant);
-  if (lot) replaceDeckEntryVariant(lot, lot.id, Number($("#deckOwnedVariantAmount").value));
+  if (lot) chooseDeckEntryVariant(lot, lot.id);
 });
 els.addDeckEntryToCollection?.addEventListener("click", addCurrentDeckEntryToCollection);
 $("#removeDeckEntryFromCollection").addEventListener("click", removeCurrentDeckEntryFromCollection);

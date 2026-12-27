@@ -35,7 +35,7 @@ assert(html.indexOf('id="deckEntryOwnedVariants"') > html.indexOf('data-section-
 assert(html.indexOf('id="deckEntryOwnedVariants"') < html.indexOf('id="removeDeckEntry"'), 'above デッキから削除');
 assert(code.split('$("#deckEntryOwnedVariants").open = false;\n  renderDeckEntryEditor();').length - 1 === 2, 'closed again whenever an entry is opened');
 assert(code.includes('$("#deckEntryOwnedVariantCount").textContent = lots.length ? `${lots.length}種` : "";'));
-assert(code.includes('if (lot) replaceDeckEntryVariant(lot, lot.id, Number($("#deckOwnedVariantAmount").value));'));
+assert(code.includes('if (lot) chooseDeckEntryVariant(lot, lot.id);'));
 assert(code.includes('function replaceDeckEntryVariant(card, newCardId = `scryfall-${card?.id}`, amount = 0) {'));
 assert(code.includes('  renderDeckEntryOwnedVariants(entry, card);\n  renderDeckEntryLentRows();\n}'));
 console.log('PASS deck owned variants');

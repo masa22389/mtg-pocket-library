@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=449">
-  <link rel="stylesheet" href="mobile-inputs.css?v=449">
+  <link rel="stylesheet" href="styles.css?v=450">
+  <link rel="stylesheet" href="mobile-inputs.css?v=450">
 </head>
 <body>
   <header class="app-header">
@@ -784,7 +784,6 @@ const BACKGROUND_THEME_CHROME = {
       <div id="deckEntryLentRows" class="deck-section-quantities deck-lent-quantities" aria-label="一時的に抜いている枚数" hidden></div>
       <details id="deckEntryOwnedVariants" class="deck-entry-owned-variants card-accordion" hidden>
         <summary><span>所持している別イラストに変更</span><small id="deckEntryOwnedVariantCount"></small></summary>
-        <label class="deck-variant-amount" hidden>変える枚数<select id="deckOwnedVariantAmount"><option value="">すべて</option></select></label>
         <div id="deckEntryOwnedVariantList" class="variant-list"></div>
       </details>
       <label class="owned-control" hidden>デッキに入れる枚数
@@ -799,12 +798,22 @@ const BACKGROUND_THEME_CHROME = {
       <div class="dialog-nav"><button id="deckVariantBackToEntry" class="dialog-back" type="button" aria-label="カードに戻る">←</button><button id="closeDeckVariantAndEntry" class="dialog-close" type="button" aria-label="閉じる">×</button></div>
       <h2>別イラスト・収録版を選ぶ</h2>
       <div class="variant-head"><span id="deckEntryVariantCount" class="variant-count"></span><label>言語<select id="deckEntryVariantFilter"><option value="en">英語</option><option value="ja">日本語</option></select></label></div>
-      <label class="deck-variant-amount" hidden>変える枚数<select id="deckVariantAmount"><option value="">すべて</option></select></label>
       <label class="variant-set-search">エキスパンション<input id="deckEntryVariantSetQuery" type="search" placeholder="例：イニストラード / ISD" autocomplete="off" enterkeyhint="search"></label>
       <div id="deckEntryVariants" class="variant-list deck-entry-variant-list"><span class="muted">収録版を読み込み中…</span></div>
     </form>
   </dialog>
 
+  <dialog id="deckVariantUseDialog" aria-label="選んだ版の入れ方">
+    <form method="dialog" class="dialog-card deck-variant-use">
+      <button id="closeDeckVariantUse" class="dialog-close" type="button" aria-label="閉じる">×</button>
+      <h2>選んだ版をどうしますか？</h2>
+      <div id="deckVariantUseCards" class="deck-variant-use-cards"></div>
+      <p id="deckVariantUseNow" class="muted"></p>
+      <button id="deckVariantAll" type="button"></button>
+      <button id="deckVariantKeep" type="button"></button>
+      <div id="deckVariantSome" class="deck-variant-some"><select id="deckVariantSomeAmount" aria-label="変える枚数"></select><button id="deckVariantSomeRun" type="button" class="ghost">変える</button></div>
+    </form>
+  </dialog>
   <dialog id="purchaseTransferDialog">
     <form id="purchaseTransferForm" class="dialog-card stack">
       <h2>購入済みカードをコレクションへ</h2>
@@ -829,15 +838,15 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=449" defer></script>
-  <script src="scanner-host.js?v=449" defer></script>
+  <script src="storage.js?v=450" defer></script>
+  <script src="scanner-host.js?v=450" defer></script>
   <script src="mtg-jp-card-index.js?h=0bf0ac7e0e56" defer></script>
   <script src="mtgjson-jp-search-index.js?h=950f31a46ea0" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
   <script src="mtg-bracket.js?h=c654b60ebea7" defer></script>
-  <script src="scanner/card-images.js?v=449" defer></script>
-  <script src="app.js?v=449" defer></script>
+  <script src="scanner/card-images.js?v=450" defer></script>
+  <script src="app.js?v=450" defer></script>
 </body>
 </html>
