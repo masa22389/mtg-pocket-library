@@ -765,6 +765,7 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .deck-import-help p{font-size:14px;line-height:1.6}
 .deck-import-help ul{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .deck-import-help code,.deck-import-help pre{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#f7f7f2;font:15px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.deck-variant-amount select{min-height:44px;font-size:16px}
 /* コレクションのインポート・エクスポート */
 .collection-transfer .import-deck-button{box-shadow:none}
 @media (max-width:600px){.collection-transfer{display:grid;grid-template-columns:1fr 1fr;width:100%}}
