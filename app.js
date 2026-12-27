@@ -9,8 +9,8 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v444";
-const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
+const APP_VERSION = "v445";
+const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
 // empty on screen, but never saved over, so the original stays for recovery; restoring a backup (a forced save) clears it.
@@ -57,6 +57,7 @@ const state = {
   // "split": the deck screen shows Foil / non-Foil and each language as separate tiles. "merged": one tile per card.
   deckDisplayMode: appStorage.getItem(KEYS.deckDisplayMode) === "merged" ? "merged" : "split",
   deckCardLayout: appStorage.getItem(KEYS.deckCardLayout) === "stack" ? "stack" : "tile",
+  deckSameName: appStorage.getItem(KEYS.deckSameName) === "grouped" ? "grouped" : "separate",
   // Reference prices on the purchase tab: shown unless turned off in settings.
   purchasePriceDisplay: appStorage.getItem(KEYS.purchasePriceDisplay) === "hidden" ? "hidden" : "shown",
   // Purchase tab layout: "detail" cards (default) or "images" only, where a tap opens the card's actions.
@@ -6558,6 +6559,7 @@ function switchDeckVersion(number) {
 }
 
 function fillDeckDialog() {
+  deckOpenGroups.clear();
   $("#deckCompareTarget").value = "";
   if (!els.deckDialog.open) {
     resetDeckTokenPanel();
@@ -7948,40 +7950,82 @@ async function setDeckCardLayout(value) {
   }
 }
 
+// 同名カードをまとめる (a setting): cards of one name in a section share one tile. The tile shows the entry marked
+// `front` (else the first one); the mark sits on the entry, so it stays through art changes, versions and copies.
+const deckOpenGroups = new Set();
+function deckEntryGroupKey(entry) {
+  const card = cardForDeckEntry(entry);
+  return card?.oracleId || card?.oracle_id || normalizeCardName(card?.name || "") || entry.cardId;
+}
+// A section's entries as blocks in display order, the front one first. Ungrouped, every entry is its own block.
+function deckSectionBlocks(section) {
+  const entries = state.editingDeck.entries.filter(entry => entry.section === section);
+  if (state.deckSameName !== "grouped") return entries.map(entry => [entry]);
+  const groups = new Map();
+  entries.forEach(entry => { const key = deckEntryGroupKey(entry); if (groups.has(key)) groups.get(key).push(entry); else groups.set(key, [entry]); });
+  return [...groups.values()].map(list => { const front = list.find(entry => entry.front) || list[0]; return [front, ...list.filter(entry => entry !== front)]; });
+}
+function setDeckSectionOrder(section, ordered) {
+  const next = [...ordered];
+  state.editingDeck.entries = state.editingDeck.entries.map(entry => entry.section === section ? next.shift() : entry);
+}
+function setDeckGroupFront() {
+  const entry = currentDeckEntry();
+  const block = entry && deckSectionBlocks(entry.section).find(list => list.includes(entry));
+  if (!block || block.length < 2) return;
+  block.forEach(item => { delete item.front; });
+  entry.front = true;
+  autoSaveEditingDeck();
+  renderDeckEditor(); renderDeckEntryEditor();
+  showToast("まとめて表示するときの代表にしました");
+}
+function toggleDeckGroup(id) {
+  if (!deckOpenGroups.delete(id)) deckOpenGroups.add(id);
+  renderDeckEditor();
+}
+
+// `group`: { id, count, open }. A closed group's part holds the totals of its cards.
+function deckContentTile(entry, part, section, group = null) {
+  const label = sectionLabel(section), card = part.card, closed = group && !group.open;
+  const missing = section === "maybe" ? 0 : part.missing ?? missingQuantityForEntry(entry);
+  const dragging = deckDragState?.dragging && deckDragState.cardId === entry.cardId && deckDragState.section === entry.section;
+  const selected = deckReorderSelection?.cardId === entry.cardId && deckReorderSelection?.section === entry.section;
+  const shown = part.quantity - part.lent;
+  const classes = ["deck-content-card", cardFinishClass(card), missing ? "missing-card" : "", part.lent ? "deck-lent-card" : "", part.lent && !shown ? "deck-lent-all" : "", dragging ? "deck-dragging-card" : "", deckReorderMode ? "deck-reorder-mode-card" : "", selected ? "deck-reorder-selected" : "", group?.open ? "deck-group-member" : ""].filter(Boolean).join(" ");
+  const cardName = card ? nameOf(card) : "削除済みカード";
+  return `<button type="button" class="${classes}" draggable="false" data-card-id="${esc(entry.cardId)}" data-section="${esc(entry.section)}"${closed ? ` data-deck-group="${esc(group.id)}" aria-expanded="false"` : ""} aria-label="${esc(`${cardName}${!closed && cardFinishKind(card) ? `（${cardFinishKind(card) === "foil" ? "Foil" : "Etched"}）` : ""} ${label} ${part.quantity}枚${closed ? `、${group.count}種類をまとめて表示中。タップで広げる` : "を編集"}${part.lent ? `、${part.lent}枚を一時的に抜いている` : ""}${missing ? `、${missing}枚不足` : ""}`)}">${deckStackBacks(card, shown)}<img ${card ? localizedImageAttrs(card) : ""} src="${esc(card?.image || "")}" alt="" loading="lazy" draggable="false"><span class="deck-card-quantity" aria-hidden="true">${shown}</span>${closed ? `<span class="deck-group-badge" aria-hidden="true">${group.count}種</span>` : cardFinishBadge(card)}${part.lent ? `<span class="deck-lent-badge" aria-hidden="true">抜き ${part.lent}</span>` : ""}${missing ? `<span class="deck-missing-badge">不足 ${missing}</span>` : ""}</button>`;
+}
+function deckBlockTiles(block, section, displayParts) {
+  const tiles = block.flatMap(entry => deckSectionPartsWithLent(entry, displayParts).map(part => ({ entry, part })));
+  if (state.deckSameName !== "grouped" || tiles.length < 2) return tiles.map(({ entry, part }) => deckContentTile(entry, part, section)).join("");
+  const id = `${section}|${deckEntryGroupKey(block[0])}`, open = deckOpenGroups.has(id), group = { id, count: tiles.length, open };
+  if (open) return tiles.map(({ entry, part }) => deckContentTile(entry, part, section, group)).join("") +
+    `<button type="button" class="deck-group-close" data-deck-group="${esc(id)}" aria-expanded="true" aria-label="${esc(nameOf(cardForDeckEntry(block[0]) || {}) || "カード")}をまとめて表示に戻す"><b aria-hidden="true">‹</b>まとめる</button>`;
+  const sum = value => tiles.reduce((total, tile) => total + Number(value(tile) || 0), 0);
+  return deckContentTile(block[0], { ...tiles[0].part, quantity: sum(tile => tile.part.quantity), lent: sum(tile => tile.part.lent), missing: sum(tile => Math.min(tile.part.quantity, tile.part.missing ?? missingQuantityForEntry(tile.entry))) }, section, group);
+}
+
 function renderDeckSection(section, entries, emptyText = "", displayParts = null) {
   const label = sectionLabel(section);
   const count = entries.reduce((sum, entry) => sum + Number(entry.quantity || 0), 0);
   const content = entries.length ? `
     <div class="deck-content-grid${state.deckCardLayout === "stack" ? " deck-stack-grid" : ""}">
-      ${entries.flatMap(entry => deckSectionPartsWithLent(entry, displayParts).map(part => ({ entry, part }))).map(({ entry, part }) => {
-        const card = part.card;
-        const missing = section === "maybe" ? 0 : part.missing ?? missingQuantityForEntry(entry);
-        const dragging = deckDragState?.dragging && deckDragState.cardId === entry.cardId && deckDragState.section === entry.section;
-        const selected = deckReorderSelection?.cardId === entry.cardId && deckReorderSelection?.section === entry.section;
-        const shown = part.quantity - part.lent;
-        const classes = ["deck-content-card", cardFinishClass(card), missing ? "missing-card" : "", part.lent ? "deck-lent-card" : "", part.lent && !shown ? "deck-lent-all" : "", dragging ? "deck-dragging-card" : "", deckReorderMode ? "deck-reorder-mode-card" : "", selected ? "deck-reorder-selected" : ""].filter(Boolean).join(" ");
-        const cardName = card ? nameOf(card) : "削除済みカード";
-        return `<button type="button" class="${classes}" draggable="false" data-card-id="${esc(entry.cardId)}" data-section="${esc(entry.section)}" aria-label="${esc(`${cardName}${cardFinishKind(card) ? `（${cardFinishKind(card) === "foil" ? "Foil" : "Etched"}）` : ""} ${label} ${part.quantity}枚を編集${part.lent ? `、${part.lent}枚を一時的に抜いている` : ""}${missing ? `、${missing}枚不足` : ""}`)}">${deckStackBacks(card, shown)}<img ${card ? localizedImageAttrs(card) : ""} src="${esc(card?.image || "")}" alt="" loading="lazy" draggable="false"><span class="deck-card-quantity" aria-hidden="true">${shown}</span>${cardFinishBadge(card)}${part.lent ? `<span class="deck-lent-badge" aria-hidden="true">抜き ${part.lent}</span>` : ""}${missing ? `<span class="deck-missing-badge">不足 ${missing}</span>` : ""}</button>`;
-      }).join("")}
+      ${deckSectionBlocks(section).map(block => deckBlockTiles(block, section, displayParts)).join("")}
     </div>` : `<div class="deck-section-empty">${esc(emptyText || `${label}にカードがありません`)}</div>`;
   const lent = deckLentTotal(state.editingDeck, entries);
   return `<section class="deck-section deck-section-${esc(section)}"><div class="deck-section-title"><span>${esc(label)}</span><b>${count}枚${lent ? `（抜き ${lent}枚）` : ""}</b></div>${content}</section>`;
 }
 
+// Cards shown as one tile move together.
 function reorderDeckEntryWithinSection(section, cardId, targetCardId) {
   if (!state.editingDeck || cardId === targetCardId) return false;
-  const sections = deckDisplaySections();
-  const sectionEntries = state.editingDeck.entries.filter(entry => entry.section === section);
-  const fromIndex = sectionEntries.findIndex(entry => entry.cardId === cardId);
-  const targetIndex = sectionEntries.findIndex(entry => entry.cardId === targetCardId);
+  const blocks = deckSectionBlocks(section);
+  const fromIndex = blocks.findIndex(block => block.some(entry => entry.cardId === cardId));
+  const targetIndex = blocks.findIndex(block => block.some(entry => entry.cardId === targetCardId));
   if (fromIndex < 0 || targetIndex < 0 || fromIndex === targetIndex) return false;
-  const [dragged] = sectionEntries.splice(fromIndex, 1);
-  sectionEntries.splice(targetIndex, 0, dragged);
-  const bySection = new Map();
-  sections.forEach(item => bySection.set(item, state.editingDeck.entries.filter(entry => entry.section === item)));
-  bySection.set(section, sectionEntries);
-  const extras = state.editingDeck.entries.filter(entry => !sections.includes(entry.section));
-  state.editingDeck.entries = sections.flatMap(item => bySection.get(item) || []).concat(extras);
+  const [moved] = blocks.splice(fromIndex, 1);
+  blocks.splice(targetIndex, 0, moved);
+  setDeckSectionOrder(section, blocks.flat());
   return true;
 }
 
@@ -8124,6 +8168,7 @@ function finishDeckReorderMode() {
 function setDeckReorderMode(enabled, selection = null) {
   endDeckDrag();
   deckReorderMode = enabled;
+  if (enabled) deckOpenGroups.clear();
   deckReorderSelection = selection;
   updateDeckReorderButton();
   renderDeckEditor();
@@ -8161,7 +8206,10 @@ function handleDeckReorderClick(button) {
 
 function startDeckReorderFromLongPress(button) {
   if (!deckDragState || deckDragState.button !== button) return;
-  setDeckReorderMode(true, { cardId: button.dataset.cardId, section: button.dataset.section });
+  // An opened group closes while moving, so its front card stands for it.
+  const { cardId, section } = button.dataset;
+  const block = deckSectionBlocks(section).find(list => list.some(entry => entry.cardId === cardId));
+  setDeckReorderMode(true, { cardId: block?.[0].cardId || cardId, section });
 }
 
 function attachDeckContentCardHandlers(button) {
@@ -8175,6 +8223,7 @@ function attachDeckContentCardHandlers(button) {
       suppressNextDeckCardClick = false;
       return;
     }
+    if (button.dataset.deckGroup) { toggleDeckGroup(button.dataset.deckGroup); return; }
     openDeckEntryEditor(button.dataset.cardId, button.dataset.section);
   });
   button.addEventListener("pointerdown", event => {
@@ -8284,6 +8333,7 @@ function renderDeckEditor() {
   els.deckCards.querySelectorAll(".deck-content-card").forEach(button => {
     attachDeckContentCardHandlers(button);
   });
+  els.deckCards.querySelectorAll(".deck-group-close").forEach(button => button.addEventListener("click", () => toggleDeckGroup(button.dataset.deckGroup)));
   refreshDeckLegality();
 }
 
@@ -8622,7 +8672,7 @@ function replaceDeckEntryVariant(card, newCardId = `scryfall-${card?.id}`) {
   const merged = [];
   state.editingDeck.entries.forEach(entry => {
     const existing = merged.find(item => item.cardId === entry.cardId && item.section === entry.section);
-    if (existing) existing.quantity += Number(entry.quantity || 0);
+    if (existing) { existing.quantity += Number(entry.quantity || 0); if (entry.front) existing.front = true; }
     else merged.push(entry);
   });
   state.editingDeck.entries = merged;
@@ -8686,10 +8736,13 @@ function renderDeckEntryEditor() {
   els.maybeDeckEntryQuantity.value = deckEntryForCurrentCardSection("maybe")?.quantity || 0;
   const commanderRow = document.querySelector('[data-section-row="commander"]');
   if (commanderRow) commanderRow.hidden = !isCommanderDeck();
-  const sectionEntries = entry ? state.editingDeck.entries.filter(item => item.section === entry.section) : [];
-  const sectionIndex = entry ? sectionEntries.findIndex(item => item === entry) : -1;
-  els.moveDeckEntryUp.disabled = sectionIndex <= 0;
-  els.moveDeckEntryDown.disabled = sectionIndex < 0 || sectionIndex >= sectionEntries.length - 1;
+  const blocks = entry ? deckSectionBlocks(entry.section) : [], blockIndex = blocks.findIndex(list => list.includes(entry)), block = blocks[blockIndex] || [];
+  const inBlock = block.indexOf(entry);
+  els.moveDeckEntryUp.disabled = blockIndex <= 0 && inBlock <= 1;
+  els.moveDeckEntryDown.disabled = blockIndex < 0 || blockIndex >= blocks.length - 1 && (inBlock === 0 || inBlock === block.length - 1);
+  $("#setDeckGroupFront").hidden = block.length < 2;
+  $("#setDeckGroupFront").disabled = inBlock === 0;
+  $("#setDeckGroupFront").textContent = inBlock === 0 ? "まとめ表示の代表です" : "まとめ表示の代表にする";
   renderDeckEntryRemoveChoices();
   renderDeckEntryOwnedVariants(entry, card);
   renderDeckEntryLentRows();
@@ -9022,13 +9075,13 @@ function sortDeckEntries(mode) {
 function moveCurrentDeckEntry(direction) {
   const entry = currentDeckEntry();
   if (!entry) return;
-  const sectionEntries = state.editingDeck.entries.filter(item => item.section === entry.section);
-  const sectionIndex = sectionEntries.findIndex(item => item === entry);
-  const targetSectionEntry = sectionEntries[sectionIndex + direction];
-  if (!targetSectionEntry) return;
-  const currentIndex = state.editingDeck.entries.indexOf(entry);
-  const targetIndex = state.editingDeck.entries.indexOf(targetSectionEntry);
-  [state.editingDeck.entries[currentIndex], state.editingDeck.entries[targetIndex]] = [state.editingDeck.entries[targetIndex], state.editingDeck.entries[currentIndex]];
+  // Among cards of one name the front one stays first; past the others, the whole group moves.
+  const blocks = deckSectionBlocks(entry.section), blockIndex = blocks.findIndex(list => list.includes(entry)), block = blocks[blockIndex];
+  const from = block.indexOf(entry), to = from + direction;
+  if (from >= 1 && to >= 1 && to < block.length) [block[from], block[to]] = [block[to], block[from]];
+  else if (blocks[blockIndex + direction]) [blocks[blockIndex], blocks[blockIndex + direction]] = [blocks[blockIndex + direction], blocks[blockIndex]];
+  else return;
+  setDeckSectionOrder(entry.section, blocks.flat());
   autoSaveEditingDeck();
   renderDeckEditor(); renderDeckEntryEditor();
 }
@@ -9906,7 +9959,7 @@ function backupPayload() {
     favoriteGroups: state.favoriteGroups,
     myEvents: state.myEvents,
     scannerDrafts,
-    settings: { defaultCardLanguage: state.defaultCardLanguage, deckDisplayMode: state.deckDisplayMode, deckCardLayout: state.deckCardLayout, purchasePriceDisplay: state.purchasePriceDisplay, backgroundTheme: state.backgroundTheme, priceSourceMode: priceSourceMode() },
+    settings: { defaultCardLanguage: state.defaultCardLanguage, deckDisplayMode: state.deckDisplayMode, deckCardLayout: state.deckCardLayout, deckSameName: state.deckSameName, purchasePriceDisplay: state.purchasePriceDisplay, backgroundTheme: state.backgroundTheme, priceSourceMode: priceSourceMode() },
   };
 }
 
@@ -10004,6 +10057,11 @@ async function importBackup(file) {
     state.deckCardLayout = data.settings.deckCardLayout;
     updateDeckLayoutSwitch();
   }
+  if (["separate", "grouped"].includes(data.settings?.deckSameName)) {
+    await appStorage.setItem(KEYS.deckSameName, data.settings.deckSameName);
+    state.deckSameName = data.settings.deckSameName;
+    $("#deckSameName").value = state.deckSameName;
+  }
   if (["shown", "hidden"].includes(data.settings?.purchasePriceDisplay)) {
     await appStorage.setItem(KEYS.purchasePriceDisplay, data.settings.purchasePriceDisplay);
     state.purchasePriceDisplay = data.settings.purchasePriceDisplay;
@@ -10061,6 +10119,21 @@ $("#deckDisplayMode").addEventListener("change", async event => {
     status.textContent = "保存しました";
   } catch {
     event.target.value = state.deckDisplayMode;
+    status.textContent = "保存できませんでした。端末の保存状態を確認してください。";
+  }
+});
+$("#deckSameName").value = state.deckSameName;
+$("#deckSameName").addEventListener("change", async event => {
+  const value = event.target.value === "grouped" ? "grouped" : "separate";
+  const status = $("#deckSameNameStatus");
+  try {
+    await appStorage.setItem(KEYS.deckSameName, value);
+    state.deckSameName = value;
+    deckOpenGroups.clear();
+    if (state.editingDeck && els.deckDialog.open) renderDeckEditor();
+    status.textContent = "保存しました";
+  } catch {
+    event.target.value = state.deckSameName;
     status.textContent = "保存できませんでした。端末の保存状態を確認してください。";
   }
 });
@@ -11125,6 +11198,7 @@ $('#setCardGrid').addEventListener('click',event=>{const button=event.target.clo
 })();
 $("#setDeckCover").addEventListener("click", () => setDeckCover());
 $("#clearDeckCover").addEventListener("click", () => setDeckCover(true));
+$("#setDeckGroupFront").addEventListener("click", setDeckGroupFront);
 $("#openCopyDeckCard").addEventListener("click", openCopyDeckCard);
 $("#copyDeckTarget").addEventListener("change", updateCopyDeckTarget);
 $("#copyDeckFormat").addEventListener("change", renderCopyDeckTargets);

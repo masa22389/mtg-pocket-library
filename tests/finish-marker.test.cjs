@@ -44,7 +44,8 @@ assert.equal(c.cardFinishText({ finish: 'foil' }), '<b class="finish-text finish
 assert(code.includes('class="collection-image-card ${cardFinishClass(card)}"'));
 assert(code.includes('<span class="collection-thumb-wrap ${cardFinishClass(card)}">'));
 assert(code.includes('const classes = ["deck-content-card", cardFinishClass(card),'));
-assert.equal(code.split('${cardFinishBadge(card)}').length - 1, 3);
+assert.equal(code.split('${cardFinishBadge(card)}').length - 1, 2);
+assert(code.includes('</span>` : cardFinishBadge(card)}'), 'a deck tile draws the marker unless it stands for several cards');
 // The deck's owned-card picker spells the finish out, since lots of one print differ only by it.
 assert(code.includes('${cardFinishKind(card) ? ` · ${cardFinishText(card)}` : ""}'));
 // The sheen uses ::before, since a missing deck card already uses ::after, and never blocks taps.
