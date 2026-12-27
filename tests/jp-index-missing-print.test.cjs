@@ -21,7 +21,8 @@ assert.equal(c.jpIndexAddsJapanesePrint({source:'mtg-jp-card-gallery'}),true);
 assert.equal(c.jpIndexAddsJapanesePrint({source:'manual補完'}),false);
 assert.equal(c.jpIndexAddsJapanesePrint(null),false);
 assert.equal(c.jpIndexImageMatchesCard(engine,{id:engine.scryfallId}),true);
-// The language switch, the print picker, stamped promos and set searches all use it.
+// The language switch, reopening an owned card, the print picker, stamped promos and set searches all use it.
+assert.equal(code.split('indexedJapaneseVariant(').length-1,3);
 assert.equal(code.split('jpIndexAddsJapanesePrint(').length-1,7);
 assert(!code.includes('source === "mtg-jp-card-gallery" && indexed.images'));
 // With 言語=日本語 the lang:ja name search finds nothing on Scryfall, so the index looks up the English print instead.
