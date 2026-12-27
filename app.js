@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v455";
+const APP_VERSION = "v456";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -8251,7 +8251,7 @@ function groupedOwnedDeckCards(query) {
     if (!groups.has(key)) groups.set(key, { card, quantity: 0 });
     groups.get(key).quantity += Number(card.quantity || 0);
   });
-  return [...groups.values()].slice(0, 40);
+  return [...groups.values()];
 }
 
 function deckImageButton(card, metadata, attributes, action = "デッキに追加") {
@@ -8903,13 +8903,19 @@ function renderDeckEditor() {
   refreshDeckLegality();
 }
 
+let deckOwnedRenderLimit = 50, deckOwnedRenderConditions = "";
 function renderDeckOwnedAddDialog() {
   const keepScroll = els.deckOwnedAddDialog.open;
   const dialogForm = els.deckOwnedAddDialog.querySelector(".deck-add-dialog");
   const dialogScrollTop = keepScroll && dialogForm ? dialogForm.scrollTop : 0;
   if (keepScroll && els.deckCandidates.contains(document.activeElement)) document.activeElement.blur();
   const query = els.deckCardFilter.value.trim().toLowerCase();
-  const candidates = groupedOwnedDeckCards(query);
+  // Another search starts again from the first 50.
+  const conditions = JSON.stringify([query, els.deckOwnedColor.value, els.deckOwnedMana.value, els.deckOwnedType.value, els.deckOwnedFavoriteGroup?.value || ""]);
+  if (conditions !== deckOwnedRenderConditions) { deckOwnedRenderConditions = conditions; deckOwnedRenderLimit = 50; }
+  const found = groupedOwnedDeckCards(query), candidates = found.slice(0, deckOwnedRenderLimit);
+  $("#moreDeckOwnedCards").hidden = found.length <= candidates.length;
+  $("#moreDeckOwnedCards").textContent = `さらに50件表示（${candidates.length} / ${found.length}件）`;
   updateDeckOwnedFilterSummary();
   els.deckCandidates.innerHTML = candidates.length ? candidates.map(({ card }) => deckOwnedChoiceButton(card)).join("") : '<span class="deck-search-empty">追加できる所持カードがありません</span>';
   els.deckCandidates.querySelectorAll("[data-owned-add-section]").forEach(button => {
@@ -8936,6 +8942,7 @@ function renderDeckSearchAddDialog() {
 }
 
 function openDeckOwnedAddDialog() {
+  deckOwnedRenderLimit = 50;
   els.deckOwnedAddStatus.textContent = "";
   els.deckOwnedAddStatus.classList.remove("show");
   els.deckOwnedAdvancedPanel.hidden = true;
@@ -11385,6 +11392,7 @@ els.backgroundColorChoices?.addEventListener("keydown", event => {
   if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); els.backgroundColorChoices.open = false; els.backgroundColorChoices.querySelector("summary").focus(); }
 });
 els.openDeckOwnedAdd.addEventListener("click", openDeckOwnedAddDialog);
+$("#moreDeckOwnedCards").addEventListener("click", () => { deckOwnedRenderLimit += 50; renderDeckOwnedAddDialog(); });
 els.openDeckSearchAdd.addEventListener("click", openDeckSearchAddDialog);
 els.deckSearchAddDialog.addEventListener("close", resetDeckSearchAddForm);
 els.reorderDeckCards?.addEventListener("click", () => setDeckReorderMode(!deckReorderMode));
