@@ -2,7 +2,7 @@
   "source": "CollectorVision Catalog v2 scryfall/mtg",
   "version": 64,
   "updatedAt": "2026-10-23T09:05:40.788Z",
-  "rows": 114664,
+  "rows": 114872,
   "embedding": {
     "model": "collectorvision@9d45a37ebfe40f22ece70507015645de134dc3ec:milo-1.0.0@sha256:bd13d8d60383c69da04dce261f32e93fdaeaa8fd618fbc991e7385f71b3d45df",
     "dimensions": 128,
@@ -21,6 +21,33 @@
       ],
       "imageSource": "Scryfall normal, fetched 2026-11-16",
       "rows": 1213,
+      "preprocessing": "448x448 bilinear, ImageNet mean/std, L2 normalised (scripts/build-set-scanner-embeddings.py)"
+    },
+    {
+      "sets": [
+        "8ed",
+        "9ed",
+        "iko",
+        "ktk",
+        "mbc",
+        "mid",
+        "pf26",
+        "pmei",
+        "pw26",
+        "slc",
+        "sld",
+        "slp",
+        "slz",
+        "smsh",
+        "spg",
+        "stla",
+        "trk",
+        "unf",
+        "znr"
+      ],
+      "printings": "single printings added 2026-12-28",
+      "imageSource": "Scryfall normal, fetched 2026-12-28",
+      "rows": 208,
       "preprocessing": "448x448 bilinear, ImageNet mean/std, L2 normalised (scripts/build-set-scanner-embeddings.py)"
     }
   ]

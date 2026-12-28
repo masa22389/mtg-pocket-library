@@ -1,9 +1,9 @@
 {
   "sourceDate": "2026-10-23",
-  "paperPrintingIds": 110763,
-  "printingFaceRecords": 110846,
-  "identityCount": 38343,
-  "referenceCount": 59185,
+  "paperPrintingIds": 110960,
+  "printingFaceRecords": 111043,
+  "identityCount": 38356,
+  "referenceCount": 59393,
   "missingIdentityReferences": 0,
   "failedImages": 0,
   "statement": "カタログ被覆率であり、実写正解率ではない。",
@@ -18,6 +18,32 @@
       ],
       "fetchedAt": "2026-11-16",
       "prints": 1213
+    },
+    {
+      "sets": [
+        "8ed",
+        "9ed",
+        "iko",
+        "ktk",
+        "mbc",
+        "mid",
+        "pf26",
+        "pmei",
+        "pw26",
+        "slc",
+        "sld",
+        "slp",
+        "slz",
+        "smsh",
+        "spg",
+        "stla",
+        "trk",
+        "unf",
+        "znr"
+      ],
+      "printings": "single printings added 2026-12-28",
+      "fetchedAt": "2026-12-28",
+      "prints": 197
     }
   ]
 }

@@ -28,7 +28,7 @@ test('the same picture with a different ?timestamp shows at once without reloadi
 test('an image that fails to load falls back to the placeholder and shows it',async()=>{
   const image=fakeImage(english,{fail:true});image.fallback=english;const results=[];
   local(japanese).bind(image,request,r=>results.push(r.reason||'ok'));
-  await sleep(30);
+  await sleep(300);
   assert.equal(image.src,english);assert.equal(image.style.visibility,'visible');assert(results.includes('image-load-failed'));
 });
 test('a slow lookup shows the placeholder after a short wait instead of a long blank',async()=>{

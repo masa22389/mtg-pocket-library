@@ -1,11 +1,11 @@
 {
   "algorithm": "art-dct64-low16-median-v1",
-  "rows": 59185,
+  "rows": 59393,
   "bits": 256,
   "sourceSnapshot": "Scryfall 2026-10-23 default_cards + unique_artwork, paper",
-  "sha256": "cd8556cb64b4cb51d0a606bc81f6f72cc7d4a9ba51f1f9ac34eb45a7e5adbc2c",
+  "sha256": "139a2b145ca0c28fdd7cce0ea3ba9fe08f263998b05e91bfe08ad480ef87917c",
   "buildRuntime": "Chrome canvas + fingerprint.mjs, same code as recognition",
-  "identityCount": 38343,
+  "identityCount": 38356,
   "supplements": [
     {
       "sets": [
@@ -17,6 +17,32 @@
       ],
       "imageSource": "Scryfall small, fetched 2026-11-16",
       "rows": 861
+    },
+    {
+      "sets": [
+        "8ed",
+        "9ed",
+        "iko",
+        "ktk",
+        "mbc",
+        "mid",
+        "pf26",
+        "pmei",
+        "pw26",
+        "slc",
+        "sld",
+        "slp",
+        "slz",
+        "smsh",
+        "spg",
+        "stla",
+        "trk",
+        "unf",
+        "znr"
+      ],
+      "printings": "single printings added 2026-12-28",
+      "imageSource": "Scryfall small, fetched 2026-12-28",
+      "rows": 208
     }
   ]
 }

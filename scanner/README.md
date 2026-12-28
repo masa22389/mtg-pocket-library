@@ -81,3 +81,8 @@ v319 fixes an update-path issue: a cached negative lookup must not take preceden
 `confidence.mjs` decides when the picture fingerprint is not sure (distance 84 or more); the same picture then goes through the detailed comparison (Milo) before a card is named. When that is unsure too, the camera reads once more and then offers choices instead of adding a card. The limits come from distorted Scryfall pictures, not from photos of real cards.
 
 An update writes only the changed files into the active cache after verifying them (`update` in `sw.js`); the stored pack forgets those files first, so an interrupted update is repeated. The camera can start while the recognition data is still loading, and an unused scanner stays in memory for 20 minutes.
+
+
+### Printings the snapshot lacked (v462)
+
+197 released printings missing from the 2026-10-23 snapshot (mostly Secret Lair) were added with `scripts/build-set-scanner-supplement.mjs prepare --ids <list>`; two-sided cards also get a row for the back. Not included: unreleased printings, joke-event cards and art cards. To find new gaps, compare `prints.json` per set with the `card_count` of https://api.scryfall.com/sets. The lead the detailed comparison needs rose from .06 to .08.

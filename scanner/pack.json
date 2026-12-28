@@ -1,9 +1,9 @@
 {
   "ready": true,
   "version": "full-0.1",
-  "rows": 59185,
-  "identityCount": 38343,
-  "printCount": 110763,
+  "rows": 59393,
+  "identityCount": 38356,
+  "printCount": 110960,
   "sourceDate": "2026-10-23",
   "scope": "Scryfall default/unique_artwork snapshots 2026-10-23, plus whole-set supplements listed in coverage.json; paper cards and available faces/artwork. Language-independent identity matching, English-first printing metadata; not a claim of perfect recognition.",
   "assets": [
@@ -44,23 +44,23 @@
     },
     {
       "path": "confidence.mjs",
-      "bytes": 696,
-      "sha256": "4a7cb7d8581ec6e98c7b796ef4c04be4411779f645a52bdba5b21fb1c0e34254"
+      "bytes": 815,
+      "sha256": "4d2b7ed5ef6bd7466b9b7c8b3371c56395eea97406e1ce22dd58b941e8ba1fb8"
     },
     {
       "path": "data/cards.json",
-      "bytes": 5703373,
-      "sha256": "6e5943318b72c1cbc62d039f5f2469d3f05203109456acaf6d3a4f2eb229174a"
+      "bytes": 5723407,
+      "sha256": "9a42bfe8ecf288eeea34a6b0e4f409957226e70f3aae8ee795d879775da3e051"
     },
     {
       "path": "data/full-features.f16.bin",
-      "bytes": 29353984,
-      "sha256": "3b2cfb48708da68c8cc6466c4293343e4547145fae211370831ddf855d6367ea"
+      "bytes": 29407232,
+      "sha256": "6c9f41dd22ffc59055aa81430116e89f271ac1c3cc3e198a95263814ce2f8260"
     },
     {
       "path": "data/identities.json",
-      "bytes": 5174491,
-      "sha256": "05ea6abcc66ba2bf20a481d06d96098647520c16aaacc7af0bd289632f729827"
+      "bytes": 5176082,
+      "sha256": "635b43f7f686aacdb5b8f62ac2154df2058857b7d85af6538fc6c1129f6b86f9"
     },
     {
       "path": "data/japanese-image-manifest.json",
@@ -74,33 +74,33 @@
     },
     {
       "path": "data/milo-cards.json",
-      "bytes": 11032309,
-      "sha256": "fc9f4e1bbbbd23bfae89b20aba23620d3f9fe9ec28810d09a02b95e3ad81e81c"
+      "bytes": 11052343,
+      "sha256": "c8be0738093978ad8c733db62534891688dd21ef1da7d657bba8f0dfcf14552e"
     },
     {
       "path": "data/milo-source.json",
-      "bytes": 749,
-      "sha256": "7ec71ba0ca3e54480c153a1c1f235f47280faed10f8302ff57a5eb34d0a76e1a"
+      "bytes": 1329,
+      "sha256": "7ec360b55510aced04ff1f44c77e765dfd676c016e75a90143d8a399db255248"
     },
     {
       "path": "data/phash-meta.json",
-      "bytes": 558,
-      "sha256": "400d1c49f17297cfb987a6f5c79a5f89ea949163de9aa6ca953b60885731bbcb"
+      "bytes": 1018,
+      "sha256": "b7194e7553bc6f9e6c051d354c6962a3466bfa662fc0ede6af5ab76899497ea3"
     },
     {
       "path": "data/phash.bin",
-      "bytes": 1893920,
-      "sha256": "cd8556cb64b4cb51d0a606bc81f6f72cc7d4a9ba51f1f9ac34eb45a7e5adbc2c"
+      "bytes": 1900576,
+      "sha256": "139a2b145ca0c28fdd7cce0ea3ba9fe08f263998b05e91bfe08ad480ef87917c"
     },
     {
       "path": "data/print-display.json",
-      "bytes": 870680,
-      "sha256": "88f58ae3f229d42cba6c141b19121960c5ad1954e6562560c7972b4b76970337"
+      "bytes": 870819,
+      "sha256": "ec17255518995753b27bd27f49bc26fc2b4544dd5cf8e1a925ac04569cdeb26d"
     },
     {
       "path": "data/prints.json",
-      "bytes": 17862522,
-      "sha256": "953d496d757ba89e95e95defd715783863b4975d4e87854296ff1d34cf4fbdea"
+      "bytes": 17894037,
+      "sha256": "7dbd7c6c6dd2983de2405713c2505b29f6f7b61a70b30f762f91812e704709db"
     },
     {
       "path": "draft-press.mjs",
@@ -243,6 +243,6 @@
       "sha256": "5159376db6143e4523b084a6359508aac29238338f79be7f9eec81c49eee0405"
     }
   ],
-  "totalBytes": 94319324,
-  "buildId": "226548b24835"
+  "totalBytes": 94453700,
+  "buildId": "bcc3ab499a2b"
 }

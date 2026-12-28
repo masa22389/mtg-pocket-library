@@ -6,6 +6,9 @@
 //   node scripts/build-set-scanner-supplement.mjs apply --work-dir <dir>
 //   python scanner/tools/refresh-pack.py
 //
+// Single printings the catalogue lacks (v462): prepare --ids <JSON list of Scryfall print ids> --work-dir <dir>, then
+// the same steps. Every printing gets its own fingerprint, and the sets' Japanese pictures and dates are left alone.
+//
 // prepare: reads every paper print of the sets from Scryfall (English and Japanese).
 // phash:   hashes one current Scryfall "small" image per artwork in headless Chrome with scanner/fingerprint.mjs,
 //          the same code and image size as the 2026-10-23 catalogue. It first re-hashes a few existing rows of other
@@ -44,13 +47,28 @@ async function scryfall(query) {
   return out;
 }
 
+async function scryfallIds(ids) {
+  const out = [];
+  for (let i = 0; i < ids.length; i += 75) {
+    const res = await fetch("https://api.scryfall.com/cards/collection", { method: "POST", body: JSON.stringify({ identifiers: ids.slice(i, i + 75).map(id => ({ id })) }),
+      headers: { "User-Agent": "MTG-Pocket-Catalog/1.0", Accept: "application/json", "Content-Type": "application/json" } });
+    const page = await res.json();
+    if (!page.data || page.not_found?.length) throw Error(page.details || "unknown print id");
+    out.push(...page.data); await sleep(550);
+  }
+  return out;
+}
+// One catalogue entry per supplement: running the same one again replaces its entry.
+const sameSupplement = (s, sup) => s.sets.join() === sup.sets.join() && (s.printings || "") === (sup.printings || "");
+const supplementOf = sup => ({ sets: sup.sets, ...(sup.printings ? { printings: sup.printings } : {}) });
+
 if (mode === "prepare") {
-  const sets = (opt("sets") || "").split(",").filter(Boolean);
-  if (!sets.length) throw Error("--sets required");
+  const idsFile = opt("ids"), sets = (opt("sets") || "").split(",").filter(Boolean);
+  if (!sets.length === !idsFile) throw Error("--sets or --ids required");
   const setQuery = "(" + sets.map(s => `set:${s}`).join(" or ") + ")";
   // Without a lang: filter Scryfall returns each print in its own language (English, or e.g. Klingon for TRK 436-445).
-  const english = (await scryfall(`${setQuery} game:paper`)).filter(c => c.lang !== "ja");
-  const ja = await scryfall(`${setQuery} lang:ja`);
+  const english = idsFile ? await scryfallIds(readJson(idsFile)) : (await scryfall(`${setQuery} game:paper`)).filter(c => c.lang !== "ja");
+  const ja = idsFile ? [] : await scryfall(`${setQuery} lang:ja`);
   const prints = english.map(c => {
     const face = c.image_uris ? c : c.card_faces?.[0] || {};
     return { id: c.id, lang: c.lang, oracleId: c.oracle_id || c.card_faces?.[0]?.oracle_id, set: c.set, number: c.collector_number, finishes: c.finishes,
@@ -63,15 +81,18 @@ if (mode === "prepare") {
     const face = c.image_uris ? c : c.card_faces?.[0] || {};
     return { set: c.set, number: c.collector_number, oracleId: c.oracle_id || c.card_faces?.[0]?.oracle_id, name, normal: face.image_uris?.normal, imageStatus: c.image_status };
   });
-  writeJson(path.join(work, "supplement.json"), { sets, fetchedAt: new Date().toISOString(), prints, japanesePrints });
-  writeJson(path.join(work, "milo-input.json"), prints.map(p => ({ id: p.id, image: p.normal })));
+  // Back faces are recognised too: like the snapshot, their rows are "<print id>-face1".
+  const backs = !idsFile ? [] : english.filter(c => !c.image_uris && c.card_faces?.[1]?.image_uris).map(c => ({ id: c.id + "-face1",
+    oracleId: c.oracle_id || c.card_faces[1].oracle_id, normal: c.card_faces[1].image_uris.normal, small: c.card_faces[1].image_uris.small }));
+  writeJson(path.join(work, "supplement.json"), { sets: idsFile ? [...new Set(prints.map(p => p.set))].sort() : sets, ...(idsFile ? { printings: "single printings added " + new Date().toISOString().slice(0, 10) } : {}), fetchedAt: new Date().toISOString(), prints, backs, japanesePrints });
+  writeJson(path.join(work, "milo-input.json"), [...prints, ...backs].map(p => ({ id: p.id, image: p.normal })));
   const existingCards = new Set(readJson(path.join(data, "cards.json")).map(c => c.id));
   const byArt = new Map();
   for (const p of prints) {
-    const old = byArt.get(p.illustration);
-    if (!old || (existingCards.has(p.id) && !existingCards.has(old.id))) byArt.set(p.illustration, p);
+    const art = idsFile ? p.id : p.illustration, old = byArt.get(art);
+    if (!old || (existingCards.has(p.id) && !existingCards.has(old.id))) byArt.set(art, p);
   }
-  writeJson(path.join(work, "phash-input.json"), [...byArt.values()].map(p => ({ id: p.id, image: p.small })));
+  writeJson(path.join(work, "phash-input.json"), [...byArt.values(), ...backs].map(p => ({ id: p.id, image: p.small })));
   const known = new Set(readJson(path.join(data, "milo-cards.json")).map(c => c.id));
   console.log(JSON.stringify({ prints: prints.length, alreadyInScanner: prints.filter(p => known.has(p.id)).length, artworks: byArt.size, japanese: ja.length }));
   console.log("check ids:", prints.filter(p => known.has(p.id)).filter((_, i) => i % 60 === 0).slice(0, 7).map(p => p.id).join(","));
@@ -81,7 +102,7 @@ if (mode === "phash") {
   const items = readJson(path.join(work, "phash-input.json"));
   const cards = readJson(path.join(data, "cards.json")), bin = readFileSync(path.join(data, "phash.bin"));
   const own = new Set(readJson(path.join(work, "supplement.json")).prints.map(p => p.id));
-  const checks = cards.map((c, i) => ({ c, i })).filter(({ c }) => !own.has(c.id)).filter((_, k) => k % 9000 === 17).slice(0, 6)
+  const checks = cards.map((c, i) => ({ c, i })).filter(({ c }) => !own.has(c.id) && !c.id.includes("-face")).filter((_, k) => k % 9000 === 17).slice(0, 6)
     .map(({ c, i }) => ({ id: c.id, image: `https://cards.scryfall.io/small/front/${c.id[0]}/${c.id[1]}/${c.id}.jpg`, expected: bin.subarray(i * 32, i * 32 + 32).toString("hex") }));
   const server = http.createServer((req, res) => {
     if (new URL(req.url, "http://x").pathname === "/") { res.writeHead(200, { "Content-Type": "text/html" }); res.end("<!doctype html><title>pHash</title>"); return; }
@@ -123,8 +144,8 @@ if (mode === "apply") {
   const sup = readJson(path.join(work, "supplement.json")), hashes = readJson(path.join(work, "phash.json"));
   const embIds = readJson(path.join(work, "embeddings-ids.json")), emb = readFileSync(path.join(work, "embeddings.f16.bin"));
   if (emb.length !== embIds.length * 256) throw Error("embedding size mismatch");
-  const byId = new Map(sup.prints.map(p => [p.id, p]));
-  if (embIds.length !== sup.prints.length || embIds.some(id => !byId.has(id))) throw Error("embeddings do not cover the prepared prints");
+  const byId = new Map([...sup.prints, ...(sup.backs || [])].map(p => [p.id, p]));
+  if (embIds.length !== byId.size || embIds.some(id => !byId.has(id))) throw Error("embeddings do not cover the prepared prints");
   const report = {};
 
   // prints.json: one row per paper print in its printed language, as the snapshot had.
@@ -168,7 +189,7 @@ if (mode === "apply") {
   writeFileSync(path.join(data, "phash.bin"), bin);
   const meta = readJson(path.join(data, "phash-meta.json"));
   meta.rows = cards.length; meta.sha256 = createHash("sha256").update(bin).digest("hex"); meta.identityCount = new Set(cards.map(c => c.oracleId)).size;
-  meta.supplements = [...(meta.supplements || []).filter(s => s.sets.join() !== sup.sets.join()), { sets: sup.sets, imageSource: "Scryfall small, fetched " + sup.fetchedAt.slice(0, 10), rows: Object.keys(hashes).length }];
+  meta.supplements = [...(meta.supplements || []).filter(s => !sameSupplement(s, sup)), { ...supplementOf(sup), imageSource: "Scryfall small, fetched " + sup.fetchedAt.slice(0, 10), rows: Object.keys(hashes).length }];
   writeFileSync(path.join(data, "phash-meta.json"), JSON.stringify(meta, null, 2));
   Object.assign(report, { addedFingerprints: added.length, refreshedFingerprints: replacedHashes });
 
@@ -187,15 +208,15 @@ if (mode === "apply") {
   writeFileSync(path.join(data, "full-features.f16.bin"), features);
   const source = readJson(path.join(data, "milo-source.json"));
   source.rows = milo.length;
-  source.supplements = [...(source.supplements || []).filter(s => s.sets.join() !== sup.sets.join()), { sets: sup.sets, imageSource: "Scryfall normal, fetched " + sup.fetchedAt.slice(0, 10), rows: embIds.length, preprocessing: "448x448 bilinear, ImageNet mean/std, L2 normalised (scripts/build-set-scanner-embeddings.py)" }];
+  source.supplements = [...(source.supplements || []).filter(s => !sameSupplement(s, sup)), { ...supplementOf(sup), imageSource: "Scryfall normal, fetched " + sup.fetchedAt.slice(0, 10), rows: embIds.length, preprocessing: "448x448 bilinear, ImageNet mean/std, L2 normalised (scripts/build-set-scanner-embeddings.py)" }];
   writeFileSync(path.join(data, "milo-source.json"), JSON.stringify(source, null, 2));
   Object.assign(report, { addedEmbeddings: newRows, refreshedEmbeddings: replacedEmbeddings });
 
   // print-display.json: set names and dates; Japanese image buckets for prints with a real Japanese scan.
   const display = readJson(path.join(data, "print-display.json"));
-  for (const p of sup.prints) { display.sets[p.set] ||= p.setName; if (!display.releaseDates[p.set] || p.released > display.releaseDates[p.set]) display.releaseDates[p.set] = p.released; }
+  for (const p of sup.prints) { display.sets[p.set] ||= p.setName; if (!display.releaseDates[p.set] || (!sup.printings && p.released > display.releaseDates[p.set])) display.releaseDates[p.set] = p.released; }
   const manifest = readJson(path.join(data, "japanese-image-manifest.json"));
-  for (const set of sup.sets) {
+  for (const set of sup.printings ? [] : sup.sets) {
     const rows = sup.japanesePrints.filter(j => j.set === set && j.normal && !["placeholder", "missing"].includes(j.imageStatus));
     const old = manifest.sets[set];
     if (old) { manifest.total -= old.records; manifest.stats.available -= old.records; manifest.stats.scryfallAvailable -= old.records; }
@@ -218,7 +239,7 @@ if (mode === "apply") {
   const referenced = new Set(cards.map(c => c.oracleId));
   if (sup.prints.some(p => !referenced.has(p.oracleId))) throw Error("a supplemented identity has no fingerprint row");
   Object.assign(coverage, { paperPrintingIds: new Set(prints.map(p => p.id)).size, printingFaceRecords: prints.length, identityCount: referenced.size, referenceCount: cards.length });
-  coverage.supplements = [...(coverage.supplements || []).filter(s => s.sets.join() !== sup.sets.join()), { sets: sup.sets, fetchedAt: sup.fetchedAt.slice(0, 10), prints: sup.prints.length }];
+  coverage.supplements = [...(coverage.supplements || []).filter(s => !sameSupplement(s, sup)), { ...supplementOf(sup), fetchedAt: sup.fetchedAt.slice(0, 10), prints: sup.prints.length }];
   writeFileSync(path.join(repo, "scanner", "coverage.json"), JSON.stringify(coverage, null, 2) + "\n");
   console.log(JSON.stringify(report));
 }
