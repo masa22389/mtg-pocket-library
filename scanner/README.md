@@ -74,3 +74,10 @@ The collector respects public pagination and the 25,000-product global API cap, 
 
 
 v319 fixes an update-path issue: a cached negative lookup must not take precedence over newly available local image data. The main service worker fetches the mutable image manifest network-first with offline fallback, and an initial manifest failure no longer permanently pins an empty set index for the session. Image load failures and lookup/connection failures have separate UI messages from missing catalogue pictures. Regression coverage includes NEM #30 Daze with an existing negative cache and an old manifest path, as well as transient-manifest recovery. The coverage file reports data/URL matching, not successful rendering in every user session.
+
+
+### Sure readings and quicker start (v461)
+
+`confidence.mjs` decides when the picture fingerprint is not sure (distance 84 or more); the same picture then goes through the detailed comparison (Milo) before a card is named. When that is unsure too, the camera reads once more and then offers choices instead of adding a card. The limits come from distorted Scryfall pictures, not from photos of real cards.
+
+An update writes only the changed files into the active cache after verifying them (`update` in `sw.js`); the stored pack forgets those files first, so an interrupted update is repeated. The camera can start while the recognition data is still loading, and an unused scanner stays in memory for 20 minutes.

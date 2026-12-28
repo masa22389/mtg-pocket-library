@@ -43,6 +43,11 @@
       "sha256": "f7580c0c7554c961f0a5dce31978ba011de99835db95e00e3a38eadc96487cef"
     },
     {
+      "path": "confidence.mjs",
+      "bytes": 696,
+      "sha256": "4a7cb7d8581ec6e98c7b796ef4c04be4411779f645a52bdba5b21fb1c0e34254"
+    },
+    {
       "path": "data/cards.json",
       "bytes": 5703373,
       "sha256": "6e5943318b72c1cbc62d039f5f2469d3f05203109456acaf6d3a4f2eb229174a"
@@ -149,13 +154,13 @@
     },
     {
       "path": "live.html",
-      "bytes": 8521,
-      "sha256": "f0dade9cd05831b12e41009c33888b531b58e484fca5f09d7f5428eca49693f0"
+      "bytes": 8548,
+      "sha256": "115e274c81973ea4224e337f881c69329e38cd56af7fbfadb2114d5e8b1f56c9"
     },
     {
       "path": "live.mjs",
-      "bytes": 47392,
-      "sha256": "27a162f844c40166f65933e5430ff6240e41aa012bac61b7a7efe868060905f6"
+      "bytes": 49007,
+      "sha256": "fdbb3ecb916c8a74b5f1153f5ec727f254b08be9895fb0b6478cf22efe5efc01"
     },
     {
       "path": "mobile-inputs.css",
@@ -209,8 +214,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 3991,
-      "sha256": "a2aa0f3d5f1741393eacf9724f166eb994ad0ac35c724e72abd5ae4a7294a37f"
+      "bytes": 5849,
+      "sha256": "cba2cfe0a21e9843c41f19f18adf62e89b93cefa8e6f875667fa9e41578e6b69"
     },
     {
       "path": "vendor/ort/LICENSE",
@@ -238,6 +243,6 @@
       "sha256": "5159376db6143e4523b084a6359508aac29238338f79be7f9eec81c49eee0405"
     }
   ],
-  "totalBytes": 94315128,
-  "buildId": "29b9d9c490e6"
+  "totalBytes": 94319324,
+  "buildId": "226548b24835"
 }

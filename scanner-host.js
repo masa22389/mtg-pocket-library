@@ -2,7 +2,7 @@
 (() => {
  // The scanner page is opened with this app version (scanner-host.js?v=NNN), not a fixed old number.
  const APP_VERSION=new URL(document.currentScript?.src||location.href).searchParams.get('v')||'';
- const META='mtg-pocket-hybrid-scanner-meta-v1',IDLE_RELEASE_MS=5*60*1000,SW_TIMEOUT_MS=20000;
+ const META='mtg-pocket-hybrid-scanner-meta-v1',IDLE_RELEASE_MS=20*60*1000,SW_TIMEOUT_MS=20000;
  let previousTab;
  let frame,shell,visible=false,phase='idle',requested=false,progress='',errorText='',consentMb=0,consentReply=null,idleTimer=null;
  const getEntry=()=>document.querySelector('[data-action="open-scanner"]');

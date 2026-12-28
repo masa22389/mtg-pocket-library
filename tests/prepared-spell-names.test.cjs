@@ -40,14 +40,20 @@ for (const row of JSON.parse(fs.readFileSync(path.join(root, 'scripts/main-japan
   assert(items.length && items.every(x => x.mainJaName === row.japanese), `${row.name}: run scripts/apply-main-japanese-names.mjs`);
 }
 const seenOneFaced = new Set();
+const namesByOracle = new Map();
+let checkedOneFaced = 0;
+for (const item of c.JP_CARD_SEARCH_INDEX) namesByOracle.set(item.oracleId, new Set([...(namesByOracle.get(item.oracleId) || []), ...(item.jaNames || [])]));
 for (const item of c.JP_CARD_SEARCH_INDEX) {
   const name = item.scryfallName || '';
   if (!name || [name, ...(item.enNames || [])].some(x => x.includes('//')) || item.images?.back || seenOneFaced.has(item.oracleId)) continue;
   seenOneFaced.add(item.oracleId);
+  // Only a card with several names, or a name holding //, can end up joined; the rest are skipped to keep this quick.
+  if (!(namesByOracle.get(item.oracleId).size > 1 || [...namesByOracle.get(item.oracleId)].some(x => x.includes('//')))) continue;
+  checkedOneFaced += 1;
   const card = { name, oracle_id: item.oracleId, lang: 'ja', printed_name: '' };
   assert(!c.nameOf(c.applyJpIndexToCard(card)).includes('//'), name);
 }
-assert(seenOneFaced.size > 20000);
+assert(seenOneFaced.size > 20000 && checkedOneFaced >= 70, `${checkedOneFaced} cards checked`);
 const solemn = { name: 'Solemn Simulacrum', oracle_id: '00c0543c-2a1f-4425-8283-4062d74a1637', lang: 'ja' };
 assert.equal(c.nameOf(c.applyJpIndexToCard(solemn)), '真面目な身代わり');
 assert.equal(c.nameOf({ ...solemn, printed_name: '厳粛な身代わり // 真面目な身代わり' }), '真面目な身代わり', 'a copy saved with the joined name');
