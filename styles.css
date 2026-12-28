@@ -886,3 +886,6 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 .deck-sort-dialog label{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;font-weight:700}
 .deck-sort-dialog select{min-height:46px;font-size:16px}
 .deck-editor .deck-sort-buttons button{flex:1 1 auto}
+.deck-sort-dialog .deck-sort-lands{grid-template-columns:24px minmax(0,1fr);gap:10px;min-height:48px}
+.deck-sort-lands input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--green)}
+.deck-sort-lands small{display:block;margin-top:2px;color:var(--muted);font-size:12px;font-weight:400}

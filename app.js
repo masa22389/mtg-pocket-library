@@ -9,8 +9,8 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v457";
-const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckSortKeys: "mtg-pocket.deckSortKeys.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
+const APP_VERSION = "v458";
+const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckSortKeys: "mtg-pocket.deckSortKeys.v1", deckSortKeepLands: "mtg-pocket.deckSortKeepLands.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
 // empty on screen, but never saved over, so the original stays for recovery; restoring a backup (a forced save) clears it.
@@ -58,6 +58,7 @@ const state = {
   deckDisplayMode: appStorage.getItem(KEYS.deckDisplayMode) === "merged" ? "merged" : "split",
   deckCardLayout: ["stack", "list"].includes(appStorage.getItem(KEYS.deckCardLayout)) ? appStorage.getItem(KEYS.deckCardLayout) : "tile",
   deckSortKeys: read(KEYS.deckSortKeys, []),
+  deckSortKeepLands: appStorage.getItem(KEYS.deckSortKeepLands) === "1",
   deckSameName: appStorage.getItem(KEYS.deckSameName) === "grouped" ? "grouped" : "separate",
   // Reference prices on the purchase tab: shown unless turned off in settings.
   purchasePriceDisplay: appStorage.getItem(KEYS.purchasePriceDisplay) === "hidden" ? "hidden" : "shown",
@@ -9882,6 +9883,22 @@ function deckSortKeysOf(value) {
   const keys = [...new Set(Array.isArray(value) ? value : [])].filter(key => Object.hasOwn(DECK_SORT_LABELS, key));
   return keys.length ? keys : Object.keys(DECK_SORT_LABELS);
 }
+function isDeckLandEntry(entry) { return deckTypeIndex(cardForDeckEntry(entry)) === DECK_TYPES.length - 1; }
+// Basic lands lead the lands, in the order 平地・島・沼・山・森; every other land comes after them.
+function deckBasicLandRank(entry) {
+  const card = cardForDeckEntry(entry), type = String(card?.typeLine || card?.type_line || "").split("//")[0];
+  if (!/\bBasic\b/.test(type)) return 9;
+  const index = ["Plains", "Island", "Swamp", "Mountain", "Forest"].findIndex(name => type.includes(name));
+  return index < 0 ? 5 : index;
+}
+function sortedDeckSection(entries, keys, keepLands) {
+  if (keepLands) return [...entries.filter(entry => !isDeckLandEntry(entry)).sort(compareDeckEntries(keys)), ...entries.filter(isDeckLandEntry)];
+  const sorted = [...entries].sort(compareDeckEntries(keys));
+  if (state.deckCardLayout !== "list") return sorted;
+  // The リスト view always has a group of lands, whatever the conditions are.
+  const lands = sorted.filter(isDeckLandEntry).sort((a, b) => deckBasicLandRank(a) - deckBasicLandRank(b));
+  return sorted.map(entry => isDeckLandEntry(entry) ? lands.shift() : entry);
+}
 function compareDeckEntries(keys) {
   return (a, b) => {
     for (const key of keys) {
@@ -9889,20 +9906,24 @@ function compareDeckEntries(keys) {
       const bv = deckEntrySortValue(b, key);
       const difference = typeof av === "number" || typeof bv === "number" ? Number(av) - Number(bv) : String(av).localeCompare(String(bv), "ja");
       if (difference) return difference;
+      if (key === "type" && isDeckLandEntry(a)) {
+        const basics = deckBasicLandRank(a) - deckBasicLandRank(b);
+        if (basics) return basics;
+      }
     }
     return nameOf(cardForDeckEntry(a) || {}).localeCompare(nameOf(cardForDeckEntry(b) || {}), "ja");
   };
 }
 
-function sortDeckEntries(keys) {
+function sortDeckEntries(keys, keepLands = false) {
   const sections = deckDisplaySections();
   const sorted = [];
-  sections.forEach(section => sorted.push(...state.editingDeck.entries.filter(entry => entry.section === section).sort(compareDeckEntries(keys))));
+  sections.forEach(section => sorted.push(...sortedDeckSection(state.editingDeck.entries.filter(entry => entry.section === section), keys, keepLands)));
   state.editingDeck.entries.filter(entry => !sections.includes(entry.section)).forEach(entry => sorted.push(entry));
   state.editingDeck.entries = sorted;
   autoSaveEditingDeck();
   renderDeckEditor();
-  showToast(`${keys.map(key => DECK_SORT_LABELS[key]).join("→")}の順に並び替えました`);
+  showToast(`${keys.map(key => DECK_SORT_LABELS[key]).join("→")}の順に並び替えました${keepLands ? "（土地はそのまま）" : ""}`);
 }
 // 並び替え dialog: one condition per place. It opens with the last ones used.
 function deckSortSelects() { return [...document.querySelectorAll("#deckSortDialog select")]; }
@@ -9919,11 +9940,11 @@ function changeDeckSortKey(select) {
   fillDeckSortSelects(deckSortKeysOf(keys));
 }
 async function applyDeckSort() {
-  const keys = deckSortKeysOf(deckSortSelects().map(select => select.value));
+  const keys = deckSortKeysOf(deckSortSelects().map(select => select.value)), keepLands = $("#deckSortKeepLands").checked;
   $("#deckSortDialog").close();
-  state.deckSortKeys = keys;
-  sortDeckEntries(keys);
-  try { await appStorage.setItem(KEYS.deckSortKeys, JSON.stringify(keys)); }
+  state.deckSortKeys = keys; state.deckSortKeepLands = keepLands;
+  sortDeckEntries(keys, keepLands);
+  try { await appStorage.setItem(KEYS.deckSortKeys, JSON.stringify(keys)); await appStorage.setItem(KEYS.deckSortKeepLands, keepLands ? "1" : "0"); }
   catch { showToast("並び替えましたが、この条件を次回用に保存できませんでした"); }
 }
 
@@ -10814,7 +10835,7 @@ function backupPayload() {
     favoriteGroups: state.favoriteGroups,
     myEvents: state.myEvents,
     scannerDrafts,
-    settings: { defaultCardLanguage: state.defaultCardLanguage, deckDisplayMode: state.deckDisplayMode, deckCardLayout: state.deckCardLayout, deckSameName: state.deckSameName, deckSortKeys: deckSortKeysOf(state.deckSortKeys), purchasePriceDisplay: state.purchasePriceDisplay, backgroundTheme: state.backgroundTheme, priceSourceMode: priceSourceMode() },
+    settings: { defaultCardLanguage: state.defaultCardLanguage, deckDisplayMode: state.deckDisplayMode, deckCardLayout: state.deckCardLayout, deckSameName: state.deckSameName, deckSortKeys: deckSortKeysOf(state.deckSortKeys), deckSortKeepLands: state.deckSortKeepLands, purchasePriceDisplay: state.purchasePriceDisplay, backgroundTheme: state.backgroundTheme, priceSourceMode: priceSourceMode() },
   };
 }
 
@@ -10910,6 +10931,10 @@ async function importBackup(file) {
   if (Array.isArray(data.settings?.deckSortKeys)) {
     state.deckSortKeys = deckSortKeysOf(data.settings.deckSortKeys);
     await appStorage.setItem(KEYS.deckSortKeys, JSON.stringify(state.deckSortKeys));
+  }
+  if (typeof data.settings?.deckSortKeepLands === "boolean") {
+    state.deckSortKeepLands = data.settings.deckSortKeepLands;
+    await appStorage.setItem(KEYS.deckSortKeepLands, state.deckSortKeepLands ? "1" : "0");
   }
   if (["tile", "stack", "list"].includes(data.settings?.deckCardLayout)) {
     await appStorage.setItem(KEYS.deckCardLayout, data.settings.deckCardLayout);
@@ -11633,7 +11658,7 @@ $("#collectionPageSize").addEventListener("change", event => {
   resetCollectionRenderLimit(); renderCollection();
 });
 $("#collectionSortMenu").addEventListener("change", event => { if (event.target.value) applyCollectionSort(event.target.value); event.target.value = ""; });
-$("#openDeckSort").addEventListener("click", () => { fillDeckSortSelects(deckSortKeysOf(state.deckSortKeys)); $("#deckSortDialog").showModal(); });
+$("#openDeckSort").addEventListener("click", () => { fillDeckSortSelects(deckSortKeysOf(state.deckSortKeys)); $("#deckSortKeepLands").checked = state.deckSortKeepLands; $("#deckSortDialog").showModal(); });
 $("#startDeckReorder").addEventListener("click", () => setDeckReorderMode(true));
 $("#closeDeckSort").addEventListener("click", () => $("#deckSortDialog").close());
 $("#runDeckSort").addEventListener("click", applyDeckSort);

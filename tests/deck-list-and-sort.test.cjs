@@ -21,11 +21,19 @@ assert.match(html(),/deck-list-row[^>]*data-card-id="Bolt"[^>]*>.*?quantity[^>]*
 assert.equal(html().includes('<img'),false);
 c.state.deckCardLayout='tile';assert.equal(html().includes('deck-type-group'),false);assert.ok(html().includes('deck-content-grid'));
 // Several conditions, in order; what is left equal goes by name.
-load();c.sortDeckEntries(['type','mana']);assert.equal(order(),'Ape Bear Drake Elk Golem Bolt Opt Fall Agadeem Shrine Relic Siege Jace Dryad Island Odd');assert.match(c.toast,/カードタイプ→マナ総量の順/);
-load();c.sortDeckEntries(['type','mana','color','name']);assert.equal(order(),'Ape Drake Bear Elk Golem Opt Bolt Fall Agadeem Shrine Relic Siege Jace Dryad Island Odd');
-load();c.sortDeckEntries(['mana','type']);assert.equal(order().split(' ').slice(0,7).join(' '),'Dryad Island Odd Ape Bolt Opt Relic');assert.equal(order('side'),'Side');
+load();c.sortDeckEntries(['type','mana']);assert.equal(order(),'Ape Bear Drake Elk Golem Bolt Opt Fall Agadeem Shrine Relic Siege Jace Island Dryad Odd');assert.match(c.toast,/カードタイプ→マナ総量の順/);
+load();c.sortDeckEntries(['type','mana','color','name']);assert.equal(order(),'Ape Drake Bear Elk Golem Opt Bolt Fall Agadeem Shrine Relic Siege Jace Island Dryad Odd');
+load();c.sortDeckEntries(['mana','type']);assert.equal(order().split(' ').slice(0,7).join(' '),'Island Dryad Odd Ape Bolt Opt Relic');assert.equal(order('side'),'Side');
 load();c.sortDeckEntries(['name']);assert.equal(order().split(' ').slice(0,3).join(' '),'Agadeem Ape Bear');
 assert.deepEqual([...c.deckSortKeysOf(['mana','','x','mana','name'])],['mana','name']);assert.deepEqual([...c.deckSortKeysOf(null)],['type','mana','color','name']);
+// Basic lands lead the lands (平地・島・沼・山・森), and unchecked lands are sorted after them.
+const lands=()=>{c.state.editingDeck={entries:[e('Tomb','Land',0,''),e('Forest','Basic Land — Forest',0,'G'),e('Bear','Creature',2,'G'),e('Wastes','Basic Land',0,''),e('Cavern','Land',0,''),e('Snow','Basic Snow Land — Island',0,'U'),e('Ape','Creature',1,'G'),e('Plains','Basic Land — Plains',0,'W')]};};
+c.state.deckCardLayout='tile';lands();c.sortDeckEntries(['type','mana','color','name']);assert.equal(order(),'Ape Bear Plains Snow Forest Wastes Cavern Tomb');
+lands();c.sortDeckEntries(['name']);assert.equal(order(),'Ape Bear Cavern Forest Plains Snow Tomb Wastes','without a group of lands, plain name order');
+c.state.deckCardLayout='list';lands();c.sortDeckEntries(['name']);assert.equal(groups()[1],'土地6枚:Plains,Snow,Forest,Wastes,Cavern,Tomb');
+// 土地は並び替えない: the lands keep their own order, after the other cards, however often it is sorted.
+for(const keys of [['type','mana','color','name'],['name'],['mana','type']])for(const layout of ['tile','list']){c.state.deckCardLayout=layout;lands();c.sortDeckEntries(keys,true);c.sortDeckEntries(keys,true);assert.equal(order(),'Ape Bear Tomb Forest Wastes Cavern Snow Plains');}
+assert.match(c.toast,/土地はそのまま/);c.state.deckCardLayout='tile';
 // The dialog: a condition already used elsewhere swaps places; 指定なし closes up.
 const shown=()=>selects.map(x=>x.value).join(',');
 c.fillDeckSortSelects(['type','mana']);assert.equal(shown(),'type,mana,,');
