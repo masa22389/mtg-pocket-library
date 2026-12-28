@@ -54,8 +54,8 @@
     },
     {
       "path": "data/identities.json",
-      "bytes": 5164095,
-      "sha256": "c9aa6fc4010272339475fdb44726ae7ead6806b34fe9e816dff6be0e4a5a5722"
+      "bytes": 5174470,
+      "sha256": "9c09971e9f7dd5a1373aaf90a66179bf911559fa45da9e999ba2ae103107e7dd"
     },
     {
       "path": "data/japanese-image-manifest.json",
@@ -139,8 +139,8 @@
     },
     {
       "path": "integrated-store.mjs",
-      "bytes": 5985,
-      "sha256": "722fc03f9899af164fecbcef01ee45dbef1705095411db9e0a6ae8efbaab8571"
+      "bytes": 7447,
+      "sha256": "a97ad71a2bf3a2f247fe818949df8958f4e5eb7ea83a47f576564399278d91ce"
     },
     {
       "path": "live.css",
@@ -154,8 +154,8 @@
     },
     {
       "path": "live.mjs",
-      "bytes": 47553,
-      "sha256": "6dcb888a36b8e0122c9e0b8fddec4747de3a53d3db549e9203a53add0d6ab176"
+      "bytes": 47392,
+      "sha256": "27a162f844c40166f65933e5430ff6240e41aa012bac61b7a7efe868060905f6"
     },
     {
       "path": "mobile-inputs.css",
@@ -194,8 +194,8 @@
     },
     {
       "path": "scan-display.mjs",
-      "bytes": 348,
-      "sha256": "1b13eddb0b52d654b827bf8a9e84a97afc55ad48bf61d28a32ee3cde43c9ccf7"
+      "bytes": 580,
+      "sha256": "9d373b476d3994ab3fbdf481d1852b0c34622e2638fc4a10fe72ca5c21abec0e"
     },
     {
       "path": "shared-storage.js",
@@ -238,6 +238,6 @@
       "sha256": "5159376db6143e4523b084a6359508aac29238338f79be7f9eec81c49eee0405"
     }
   ],
-  "totalBytes": 94303199,
-  "buildId": "cae5ff3546d9"
+  "totalBytes": 94315107,
+  "buildId": "a5d88930dae0"
 }

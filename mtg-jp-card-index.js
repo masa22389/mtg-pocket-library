@@ -58425,5 +58425,1943 @@ window.MTG_JP_CARD_INDEX = [
     },
     "releasedAt": "2026-01-23",
     "setName": "Lorwyn Eclipsed"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/176901",
+    "setCode": "TDM",
+    "collectorNumber": "136",
+    "jaNames": [
+      "咲蔦森の執政 // 縄張りの要求"
+    ],
+    "enNames": [
+      "Bloomvine Regent",
+      "Claim Territory",
+      "Bloomvine Regent // Claim Territory"
+    ],
+    "scryfallName": "Bloomvine Regent // Claim Territory",
+    "oracleId": "da1e019c-2ffb-412d-90d7-f2e5e5c44c4b",
+    "scryfallId": "10e0a9a3-f63a-4f92-a083-9d181580e498",
+    "releasedAt": "2025-04-11",
+    "setName": "Tarkir: Dragonstorm"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/166/ja",
+    "setCode": "HOB",
+    "collectorNumber": "166",
+    "jaNames": [
+      "シンダリンの領主、スランドゥイル // シルヴァンの集会"
+    ],
+    "enNames": [
+      "Thranduil, Sindarin Liege",
+      "Silvan Rally",
+      "Thranduil, Sindarin Liege // Silvan Rally"
+    ],
+    "scryfallName": "Thranduil, Sindarin Liege // Silvan Rally",
+    "oracleId": "f6771d32-395e-4832-b33d-cbc12dff1516",
+    "scryfallId": "481870ee-d1f7-421b-86e1-570ea933bbbc",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/32/ja",
+    "setCode": "HOB",
+    "collectorNumber": "32",
+    "jaNames": [
+      "幸運児、ビルボ // 忍びの者の計画"
+    ],
+    "enNames": [
+      "Bilbo, Luckwearer",
+      "Burglar's Plot",
+      "Bilbo, Luckwearer // Burglar's Plot"
+    ],
+    "scryfallName": "Bilbo, Luckwearer // Burglar's Plot",
+    "oracleId": "a73d9109-36e0-40ea-ab06-5c5f7eb4ac54",
+    "scryfallId": "8bff0aa6-16d9-4c83-b598-ef00a3b33d2c",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/53651",
+    "setCode": "SOK",
+    "collectorNumber": "35",
+    "jaNames": [
+      "上位の空民、エラヨウ // エラヨウの本質"
+    ],
+    "enNames": [
+      "Erayo, Soratami Ascendant",
+      "Erayo's Essence",
+      "Erayo, Soratami Ascendant // Erayo's Essence"
+    ],
+    "scryfallName": "Erayo, Soratami Ascendant // Erayo's Essence",
+    "oracleId": "d83bb32d-f409-421a-9d93-bd7ea3240b47",
+    "scryfallId": "0b61d772-2d8b-4acf-9dd2-b2e8b03538c8",
+    "releasedAt": "2005-06-03",
+    "setName": "Saviors of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/176890",
+    "setCode": "TDM",
+    "collectorNumber": "90",
+    "jaNames": [
+      "ゴミあさりの執政 // にじむ毒素"
+    ],
+    "enNames": [
+      "Scavenger Regent",
+      "Exude Toxin",
+      "Scavenger Regent // Exude Toxin"
+    ],
+    "scryfallName": "Scavenger Regent // Exude Toxin",
+    "oracleId": "7e97a242-0bac-4f18-9228-e98ecca36254",
+    "scryfallId": "0d4b46a3-847a-44a7-9f68-2cb4657cad61",
+    "releasedAt": "2025-04-11",
+    "setName": "Tarkir: Dragonstorm"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/96/ja",
+    "setCode": "HOB",
+    "collectorNumber": "96",
+    "jaNames": [
+      "ゴブリンの災い、ガンダルフ // 炎形成"
+    ],
+    "enNames": [
+      "Gandalf, Goblins' Bane",
+      "Flameshape",
+      "Gandalf, Goblins' Bane // Flameshape"
+    ],
+    "scryfallName": "Gandalf, Goblins' Bane // Flameshape",
+    "oracleId": "f48f2a9b-4ba5-4984-8180-3950889bba65",
+    "scryfallId": "9b0d29a1-7da9-4fb3-8536-8ff8d8acae0b",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34276",
+    "setCode": "BOK",
+    "collectorNumber": "122",
+    "jaNames": [
+      "武道家の学徒 // 樫倒しの伊馳我"
+    ],
+    "enNames": [
+      "Budoka Pupil",
+      "Ichiga, Who Topples Oaks",
+      "Budoka Pupil // Ichiga, Who Topples Oaks"
+    ],
+    "scryfallName": "Budoka Pupil // Ichiga, Who Topples Oaks",
+    "oracleId": "6f571092-7244-4223-aa14-f5133cc000d8",
+    "scryfallId": "73636ca0-2309-4bb3-9300-8bd0c0bb5b31",
+    "releasedAt": "2005-02-04",
+    "setName": "Betrayers of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/176/ja",
+    "setCode": "HOB",
+    "collectorNumber": "176",
+    "jaNames": [
+      "いとしいしと // 力の魅惑"
+    ],
+    "enNames": [
+      "My Precious",
+      "Allure of Power",
+      "My Precious // Allure of Power"
+    ],
+    "scryfallName": "My Precious // Allure of Power",
+    "oracleId": "2e728381-6db0-4c66-883d-82d718fef833",
+    "scryfallId": "15ae4d50-be2f-412c-bb6b-b0a06b60474a",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34284",
+    "setCode": "CHK",
+    "collectorNumber": "173",
+    "jaNames": [
+      "血の信徒 // 無法者の剛火"
+    ],
+    "enNames": [
+      "Initiate of Blood",
+      "Goka the Unjust",
+      "Initiate of Blood // Goka the Unjust"
+    ],
+    "scryfallName": "Initiate of Blood // Goka the Unjust",
+    "oracleId": "5b18d2fd-bc65-49a2-b812-c217f125571d",
+    "scryfallId": "b3523b8e-065f-427c-8d5b-eb731ca91ede",
+    "releasedAt": "2004-10-01",
+    "setName": "Champions of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/53653",
+    "setCode": "SOK",
+    "collectorNumber": "27",
+    "jaNames": [
+      "上位の狐、呪之尾 // 呪之尾の本質"
+    ],
+    "enNames": [
+      "Rune-Tail, Kitsune Ascendant",
+      "Rune-Tail's Essence",
+      "Rune-Tail, Kitsune Ascendant // Rune-Tail's Essence"
+    ],
+    "scryfallName": "Rune-Tail, Kitsune Ascendant // Rune-Tail's Essence",
+    "oracleId": "710f1f8a-e5f7-4889-9f12-2611f42d5c73",
+    "scryfallId": "42ba0e13-d20f-47f9-9c86-2b0b13c39ada",
+    "releasedAt": "2005-06-03",
+    "setName": "Saviors of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34277",
+    "setCode": "BOK",
+    "collectorNumber": "99",
+    "jaNames": [
+      "狡猾な山賊 // 背信の化身、痣矛奇"
+    ],
+    "enNames": [
+      "Cunning Bandit",
+      "Azamuki, Treachery Incarnate",
+      "Cunning Bandit // Azamuki, Treachery Incarnate"
+    ],
+    "scryfallName": "Cunning Bandit // Azamuki, Treachery Incarnate",
+    "oracleId": "3d416f83-32b8-4dad-8e4d-3acd182bbe44",
+    "scryfallId": "1fe2b76f-ddb7-49d5-933b-ccb06be5d46f",
+    "releasedAt": "2005-02-04",
+    "setName": "Betrayers of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/29/ja",
+    "setCode": "HOB",
+    "collectorNumber": "29",
+    "jaNames": [
+      "思いがけない客たち // 戸口にて"
+    ],
+    "enNames": [
+      "An Unexpected Party",
+      "At the Door",
+      "An Unexpected Party // At the Door"
+    ],
+    "scryfallName": "An Unexpected Party // At the Door",
+    "oracleId": "38503d34-f4f9-4eeb-9b1e-4fec1df921b3",
+    "scryfallId": "3aa29fe8-1687-486f-b4df-c04977869ab1",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/49/ja",
+    "setCode": "HOB",
+    "collectorNumber": "49",
+    "jaNames": [
+      "この上なくよぼよぼな年より鳥 // ひそひそ話"
+    ],
+    "enNames": [
+      "Most Decrepit Old Bird",
+      "Speak Secrets",
+      "Most Decrepit Old Bird // Speak Secrets"
+    ],
+    "scryfallName": "Most Decrepit Old Bird // Speak Secrets",
+    "oracleId": "34d34f2c-06ff-4acf-8f2f-ff867774b777",
+    "scryfallId": "2d838feb-89f2-4cdb-a5ab-ec880f28d873",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34274",
+    "setCode": "BOK",
+    "collectorNumber": "69",
+    "jaNames": [
+      "雇いの力男 // 傷をつけるもの、切紗深"
+    ],
+    "enNames": [
+      "Hired Muscle",
+      "Scarmaker",
+      "Hired Muscle // Scarmaker"
+    ],
+    "scryfallName": "Hired Muscle // Scarmaker",
+    "oracleId": "ea31c9a4-af4f-4cab-b53c-77ef4241d4a6",
+    "scryfallId": "28f72260-c8f9-4c44-92b5-23cef6690fdd",
+    "releasedAt": "2005-02-04",
+    "setName": "Betrayers of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34280",
+    "setCode": "CHK",
+    "collectorNumber": "129",
+    "jaNames": [
+      "鼠の墓荒らし // 冒涜する者、夜目"
+    ],
+    "enNames": [
+      "Nezumi Graverobber",
+      "Nighteyes the Desecrator",
+      "Nezumi Graverobber // Nighteyes the Desecrator"
+    ],
+    "scryfallName": "Nezumi Graverobber // Nighteyes the Desecrator",
+    "oracleId": "1373fa8d-0a39-4451-a482-ce2071438dc8",
+    "scryfallId": "77ffd913-8efa-48e5-a5cf-293d3068dbbf",
+    "releasedAt": "2004-10-01",
+    "setName": "Champions of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/170/ja",
+    "setCode": "HOB",
+    "collectorNumber": "170",
+    "jaNames": [
+      "アーケン石 // 精髄探し"
+    ],
+    "enNames": [
+      "The Arkenstone",
+      "Seek the Heart",
+      "The Arkenstone // Seek the Heart"
+    ],
+    "scryfallName": "The Arkenstone // Seek the Heart",
+    "oracleId": "09f09d0a-6054-4545-b81e-0295773cc5f0",
+    "scryfallId": "a56a88ba-fcfa-4b56-bdae-a080b297b871",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34282",
+    "setCode": "CHK",
+    "collectorNumber": "70",
+    "jaNames": [
+      "呪師の弟子 // 暴く者、智也"
+    ],
+    "enNames": [
+      "Jushi Apprentice",
+      "Tomoya the Revealer",
+      "Jushi Apprentice // Tomoya the Revealer"
+    ],
+    "scryfallName": "Jushi Apprentice // Tomoya the Revealer",
+    "oracleId": "2b565791-1b94-4dad-a48d-be7fc2198e19",
+    "scryfallId": "33a8e5b9-6bfb-4ff2-a16d-3168a5412807",
+    "releasedAt": "2004-10-01",
+    "setName": "Champions of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/53650",
+    "setCode": "SOK",
+    "collectorNumber": "78",
+    "jaNames": [
+      "上位の大峨、苦御 // 苦御の本質"
+    ],
+    "enNames": [
+      "Kuon, Ogre Ascendant",
+      "Kuon's Essence",
+      "Kuon, Ogre Ascendant // Kuon's Essence"
+    ],
+    "scryfallName": "Kuon, Ogre Ascendant // Kuon's Essence",
+    "oracleId": "f1b1cf99-b44c-4bcc-b0ed-98f69e66c54a",
+    "scryfallId": "41004bdf-8e09-4b2c-9e9c-26c25eac9854",
+    "releasedAt": "2005-06-03",
+    "setName": "Saviors of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/109/ja",
+    "setCode": "HOB",
+    "collectorNumber": "109",
+    "jaNames": [
+      "大いなる厄災、スマウグ // 炎吹き"
+    ],
+    "enNames": [
+      "Smaug, the Great Calamity",
+      "Spew Flame",
+      "Smaug, the Great Calamity // Spew Flame"
+    ],
+    "scryfallName": "Smaug, the Great Calamity // Spew Flame",
+    "oracleId": "fc75cfec-e1f6-4cb5-8a3c-2f7b2c39c03f",
+    "scryfallId": "419ca9e5-8413-4378-a4ef-eda5a1024218",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/44/ja",
+    "setCode": "HOB",
+    "collectorNumber": "44",
+    "jaNames": [
+      "湖の町の船乗り // 釣りにて不在"
+    ],
+    "enNames": [
+      "Lake-town Mariners",
+      "Gone Fishing",
+      "Lake-town Mariners // Gone Fishing"
+    ],
+    "scryfallName": "Lake-town Mariners // Gone Fishing",
+    "oracleId": "dba1d231-6b03-44ad-ab8c-be0c8fe1b6db",
+    "scryfallId": "4202a678-a5f4-47f9-9c18-e88ab9ad20a4",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/176882",
+    "setCode": "TDM",
+    "collectorNumber": "51",
+    "jaNames": [
+      "マラング川の執政 // 巻きつき捕らえ"
+    ],
+    "enNames": [
+      "Marang River Regent",
+      "Coil and Catch",
+      "Marang River Regent // Coil and Catch"
+    ],
+    "scryfallName": "Marang River Regent // Coil and Catch",
+    "oracleId": "099b8d2c-b482-48dd-b6bc-dedf546d66c5",
+    "scryfallId": "f890bdc7-32e6-4492-bac7-7cabf54a8bfd",
+    "releasedAt": "2025-04-11",
+    "setName": "Tarkir: Dragonstorm"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34283",
+    "setCode": "CHK",
+    "collectorNumber": "202",
+    "jaNames": [
+      "武道家の庭師 // 生命の織り手、土塊"
+    ],
+    "enNames": [
+      "Budoka Gardener",
+      "Dokai, Weaver of Life",
+      "Budoka Gardener // Dokai, Weaver of Life"
+    ],
+    "scryfallName": "Budoka Gardener // Dokai, Weaver of Life",
+    "oracleId": "cb952c81-c7bb-4670-938d-296d35551986",
+    "scryfallId": "49999b95-5e62-414c-b975-4191b9c1ab39",
+    "releasedAt": "2004-10-01",
+    "setName": "Champions of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34287",
+    "setCode": "CHK",
+    "collectorNumber": "28",
+    "jaNames": [
+      "狐の神秘家 // 狐の賢者、秋之尾"
+    ],
+    "enNames": [
+      "Kitsune Mystic",
+      "Autumn-Tail, Kitsune Sage",
+      "Kitsune Mystic // Autumn-Tail, Kitsune Sage"
+    ],
+    "scryfallName": "Kitsune Mystic // Autumn-Tail, Kitsune Sage",
+    "oracleId": "b269770d-2b48-4314-a1b8-0d79beb879a3",
+    "scryfallId": "f2ddf1a3-e6fa-4dd0-b80d-1a585b51b934",
+    "releasedAt": "2004-10-01",
+    "setName": "Champions of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/174/ja",
+    "setCode": "HOB",
+    "collectorNumber": "174",
+    "jaNames": [
+      "敵砕き、グラムドリング // 死の輝き"
+    ],
+    "enNames": [
+      "Glamdring, Foe-hammer",
+      "Gleam of Death",
+      "Glamdring, Foe-hammer // Gleam of Death"
+    ],
+    "scryfallName": "Glamdring, Foe-hammer // Gleam of Death",
+    "oracleId": "2802069f-201e-43a7-b5d3-43a95951a2ec",
+    "scryfallId": "a5cfbfde-783e-46ca-b3cf-11f16209d6cb",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/99/ja",
+    "setCode": "HOB",
+    "collectorNumber": "99",
+    "jaNames": [
+      "力強き者、グローイン // 容易い鍵開け"
+    ],
+    "enNames": [
+      "Glóin the Mighty",
+      "Easy Pickings",
+      "Glóin the Mighty // Easy Pickings"
+    ],
+    "scryfallName": "Glóin the Mighty // Easy Pickings",
+    "oracleId": "6505a53b-00db-44c4-8eaa-09a1a01451a4",
+    "scryfallId": "5793b8eb-2fc5-454d-8fa2-20346fef167a",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/30/ja",
+    "setCode": "HOB",
+    "collectorNumber": "30",
+    "jaNames": [
+      "ビロード羽の蝶 // 驚嘆の凝視"
+    ],
+    "enNames": [
+      "Velvetwing Butterflies",
+      "Gaze in Wonder",
+      "Velvetwing Butterflies // Gaze in Wonder"
+    ],
+    "scryfallName": "Velvetwing Butterflies // Gaze in Wonder",
+    "oracleId": "70a702fe-1dd6-4d7b-a85a-45744ecad741",
+    "scryfallId": "5cc0f994-5048-4898-926e-b56cbc97e0ca",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/74/ja",
+    "setCode": "HOB",
+    "collectorNumber": "74",
+    "jaNames": [
+      "大きな醜い顔のゴブリン // ドシン！バタン！"
+    ],
+    "enNames": [
+      "Great Ugly-Looking Goblin",
+      "Clap! Snap!",
+      "Great Ugly-Looking Goblin // Clap! Snap!"
+    ],
+    "scryfallName": "Great Ugly-Looking Goblin // Clap! Snap!",
+    "oracleId": "27e17542-549b-4c05-8091-c10a245c916b",
+    "scryfallId": "c87f6004-e1cf-42b2-9647-322bc4939339",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/34/ja",
+    "setCode": "HOB",
+    "collectorNumber": "34",
+    "jaNames": [
+      "忍びの者、ビルボ・バギンズ // ちら見"
+    ],
+    "enNames": [
+      "Bilbo Baggins, Burglar",
+      "Take a Glance",
+      "Bilbo Baggins, Burglar // Take a Glance"
+    ],
+    "scryfallName": "Bilbo Baggins, Burglar // Take a Glance",
+    "oracleId": "fa85f9e6-69ff-4669-b70a-440aa7b16c97",
+    "scryfallId": "6a109b3e-9f5b-4625-abb7-6b992c10530b",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/6/ja",
+    "setCode": "HOB",
+    "collectorNumber": "6",
+    "jaNames": [
+      "頼りになる守護者、ボフール // 申し合わせた気配り"
+    ],
+    "enNames": [
+      "Bofur, Reliable Guardian",
+      "Concerted Care",
+      "Bofur, Reliable Guardian // Concerted Care"
+    ],
+    "scryfallName": "Bofur, Reliable Guardian // Concerted Care",
+    "oracleId": "8a0e35ac-6c03-4922-b3b4-e419419fe3d7",
+    "scryfallId": "6b8e6435-7de4-41d5-bc7d-8e24c11897d0",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/71/ja",
+    "setCode": "HOB",
+    "collectorNumber": "71",
+    "jaNames": [
+      "だんまり忍び足、ゴラム // 乏しい食事"
+    ],
+    "enNames": [
+      "Gollum, Silent Slinker",
+      "Meager Meal",
+      "Gollum, Silent Slinker // Meager Meal"
+    ],
+    "scryfallName": "Gollum, Silent Slinker // Meager Meal",
+    "oracleId": "0296d57e-e5b9-456f-bb21-eb584adefb4c",
+    "scryfallId": "6cfaa182-3fec-4907-8814-b4d29c33cec3",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34285",
+    "setCode": "CHK",
+    "collectorNumber": "153",
+    "jaNames": [
+      "悪忌の溶岩走り // 溶岩生まれのトクトク"
+    ],
+    "enNames": [
+      "Akki Lavarunner",
+      "Tok-Tok, Volcano Born",
+      "Akki Lavarunner // Tok-Tok, Volcano Born"
+    ],
+    "scryfallName": "Akki Lavarunner // Tok-Tok, Volcano Born",
+    "oracleId": "47795817-73e5-4af6-bd1e-d69b193e8e9e",
+    "scryfallId": "6ee6cd34-c117-4d7e-97d1-8f8464bfaac8",
+    "releasedAt": "2004-10-01",
+    "setName": "Champions of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/hob/118/ja",
+    "setCode": "HOB",
+    "collectorNumber": "118",
+    "jaNames": [
+      "不本意なもてなし役、ビヨルン // 耕し肥やし"
+    ],
+    "enNames": [
+      "Beorn, Reluctant Host",
+      "Till and Tend",
+      "Beorn, Reluctant Host // Till and Tend"
+    ],
+    "scryfallName": "Beorn, Reluctant Host // Till and Tend",
+    "oracleId": "288da486-393c-4995-ad02-c5093a71970d",
+    "scryfallId": "804589b7-3ef9-473d-97cc-c61a2d41f70d",
+    "releasedAt": "2026-08-14",
+    "setName": "The Hobbit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/53647",
+    "setCode": "SOK",
+    "collectorNumber": "103",
+    "jaNames": [
+      "上位の人間、焔村 // 焔村の本質"
+    ],
+    "enNames": [
+      "Homura, Human Ascendant",
+      "Homura's Essence",
+      "Homura, Human Ascendant // Homura's Essence"
+    ],
+    "scryfallName": "Homura, Human Ascendant // Homura's Essence",
+    "oracleId": "fa023c32-2cec-416c-90b7-07b7a19c82d4",
+    "scryfallId": "84920a21-ee2a-41ac-a369-347633d10371",
+    "releasedAt": "2005-06-03",
+    "setName": "Saviors of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34281",
+    "setCode": "CHK",
+    "collectorNumber": "131",
+    "jaNames": [
+      "鼠の短牙 // 憎まれ者の傷弄り"
+    ],
+    "enNames": [
+      "Nezumi Shortfang",
+      "Stabwhisker the Odious",
+      "Nezumi Shortfang // Stabwhisker the Odious"
+    ],
+    "scryfallName": "Nezumi Shortfang // Stabwhisker the Odious",
+    "oracleId": "45c8e860-5ce5-4a1c-aebe-97ddffcb2f74",
+    "scryfallId": "c8265c39-d287-4c5a-baba-f2f09dd80a1c",
+    "releasedAt": "2004-10-01",
+    "setName": "Champions of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34279",
+    "setCode": "CHK",
+    "collectorNumber": "2",
+    "jaNames": [
+      "新参の武士 // 冷酷なる者、謙造"
+    ],
+    "enNames": [
+      "Bushi Tenderfoot",
+      "Kenzo the Hardhearted",
+      "Bushi Tenderfoot // Kenzo the Hardhearted"
+    ],
+    "scryfallName": "Bushi Tenderfoot // Kenzo the Hardhearted",
+    "oracleId": "82959ca2-cd96-4cca-9ce0-afb8db209860",
+    "scryfallId": "864ad989-19a6-4930-8efc-bbc077a18c32",
+    "releasedAt": "2004-10-01",
+    "setName": "Champions of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34286",
+    "setCode": "CHK",
+    "collectorNumber": "93",
+    "jaNames": [
+      "精霊の学び手 // 風の達人、鳶太"
+    ],
+    "enNames": [
+      "Student of Elements",
+      "Tobita, Master of Winds",
+      "Student of Elements // Tobita, Master of Winds"
+    ],
+    "scryfallName": "Student of Elements // Tobita, Master of Winds",
+    "oracleId": "59eab251-af80-4091-98de-9ed413c14cdc",
+    "scryfallId": "9de1eebf-5725-438c-bcf0-f3a4d8a89fb0",
+    "releasedAt": "2004-10-01",
+    "setName": "Champions of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/148540",
+    "setCode": "LCC",
+    "collectorNumber": "52",
+    "jaNames": [
+      "アクロゾズの約定 // 悪しき再誕"
+    ],
+    "enNames": [
+      "Promise of Aclazotz",
+      "Foul Rebirth",
+      "Promise of Aclazotz // Foul Rebirth"
+    ],
+    "scryfallName": "Promise of Aclazotz // Foul Rebirth",
+    "oracleId": "4ef4b4f9-47cd-4862-8cbb-b6e624d6e6fc",
+    "scryfallId": "a138b213-653d-4f1d-8674-db71e871c8d4",
+    "releasedAt": "2023-11-17",
+    "setName": "The Lost Caverns of Ixalan Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34288",
+    "setCode": "CHK",
+    "collectorNumber": "233",
+    "jaNames": [
+      "大蛇の卵張り // 育み手のしだ子"
+    ],
+    "enNames": [
+      "Orochi Eggwatcher",
+      "Shidako, Broodmistress",
+      "Orochi Eggwatcher // Shidako, Broodmistress"
+    ],
+    "scryfallName": "Orochi Eggwatcher // Shidako, Broodmistress",
+    "oracleId": "e448e27c-f66d-4369-8215-7f7275e456e1",
+    "scryfallId": "a4f4aa3b-c64a-4430-b1a2-a7fca87d0a22",
+    "releasedAt": "2004-10-01",
+    "setName": "Champions of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/34275",
+    "setCode": "BOK",
+    "collectorNumber": "31",
+    "jaNames": [
+      "未熟な呪士 // 横槍の邪等狗"
+    ],
+    "enNames": [
+      "Callow Jushi",
+      "Jaraku the Interloper",
+      "Callow Jushi // Jaraku the Interloper"
+    ],
+    "scryfallName": "Callow Jushi // Jaraku the Interloper",
+    "oracleId": "7ceaddba-6301-45f8-86a1-ad4c6e6d3297",
+    "scryfallId": "ca03131a-9bd4-4fba-b95c-90f1831e86e7",
+    "releasedAt": "2005-02-04",
+    "setName": "Betrayers of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://www.hareruyamtg.com/ja/products/detail/53648",
+    "setCode": "SOK",
+    "collectorNumber": "145",
+    "jaNames": [
+      "上位の大蛇、ささ弥 // ささ弥の本質"
+    ],
+    "enNames": [
+      "Sasaya, Orochi Ascendant",
+      "Sasaya's Essence",
+      "Sasaya, Orochi Ascendant // Sasaya's Essence"
+    ],
+    "scryfallName": "Sasaya, Orochi Ascendant // Sasaya's Essence",
+    "oracleId": "f07f3bf0-e1c8-4a24-87c7-1d6d0b5bd242",
+    "scryfallId": "d224c50f-8146-4c91-9401-04e5bd306d02",
+    "releasedAt": "2005-06-03",
+    "setName": "Saviors of Kamigawa"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/98/ja",
+    "setCode": "SOS",
+    "collectorNumber": "98",
+    "jaNames": [
+      "容赦なき妨術士 // 毒ある言葉"
+    ],
+    "enNames": [
+      "Scathing Shadelock",
+      "Venomous Words",
+      "Scathing Shadelock // Venomous Words"
+    ],
+    "scryfallName": "Scathing Shadelock // Venomous Words",
+    "oracleId": "2796c3d9-9e56-40f2-8398-7a131c4657ff",
+    "scryfallId": "03e664cd-c3a6-4263-b2d8-dd99058fb8ec",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/122/ja",
+    "setCode": "SOS",
+    "collectorNumber": "122",
+    "jaNames": [
+      "大渦の職工 // ロケット斉射"
+    ],
+    "enNames": [
+      "Maelstrom Artisan",
+      "Rocket Volley",
+      "Maelstrom Artisan // Rocket Volley"
+    ],
+    "scryfallName": "Maelstrom Artisan // Rocket Volley",
+    "oracleId": "03931270-504a-4b0b-af3f-918bf124ea07",
+    "scryfallId": "5c88391d-271f-4021-a5d9-158ebc1e6357",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/67/ja",
+    "setCode": "SOS",
+    "collectorNumber": "67",
+    "jaNames": [
+      "飛空バスの車掌 // 出発進行"
+    ],
+    "enNames": [
+      "Skycoach Conductor",
+      "All Aboard",
+      "Skycoach Conductor // All Aboard"
+    ],
+    "scryfallName": "Skycoach Conductor // All Aboard",
+    "oracleId": "788d3cfa-7706-4728-9c48-cf7bc963d002",
+    "scryfallId": "4ecbca71-9a1d-44c5-b709-d6f565941d5e",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/soc/50/ja",
+    "setCode": "SOC",
+    "collectorNumber": "50",
+    "jaNames": [
+      "一足飛びの司令塔 // 作戦通り"
+    ],
+    "enNames": [
+      "Striding Shotcaller",
+      "Run the Play",
+      "Striding Shotcaller // Run the Play"
+    ],
+    "scryfallName": "Striding Shotcaller // Run the Play",
+    "oracleId": "10389ff7-2ea4-4413-90cc-0e3ca268c64d",
+    "scryfallId": "159c2891-c1e2-4ec3-8c20-d6b97315dd1c",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/223/ja",
+    "setCode": "SOS",
+    "collectorNumber": "223",
+    "jaNames": [
+      "荒削りな天才、サナール // 突飛なアイデア"
+    ],
+    "enNames": [
+      "Sanar, Unfinished Genius",
+      "Wild Idea",
+      "Sanar, Unfinished Genius // Wild Idea"
+    ],
+    "scryfallName": "Sanar, Unfinished Genius // Wild Idea",
+    "oracleId": "a8c44bd9-6470-47d7-934f-77c76a44a984",
+    "scryfallId": "173157aa-712d-44f2-89ba-dd2511a07f26",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/12/ja",
+    "setCode": "SOS",
+    "collectorNumber": "12",
+    "jaNames": [
+      "精鋭の迎撃手 // 再答弁"
+    ],
+    "enNames": [
+      "Elite Interceptor",
+      "Rejoinder",
+      "Elite Interceptor // Rejoinder"
+    ],
+    "scryfallName": "Elite Interceptor // Rejoinder",
+    "oracleId": "d97de156-5a6d-4dc6-953e-d4bad63cbad2",
+    "scryfallId": "2970683e-e69c-42cb-a067-34abd56fb42b",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/soc/48/ja",
+    "setCode": "SOC",
+    "collectorNumber": "48",
+    "jaNames": [
+      "見事なる天描師 // 巨匠の贈り物"
+    ],
+    "enNames": [
+      "Inspired Skypainter",
+      "Maestro's Gift",
+      "Inspired Skypainter // Maestro's Gift"
+    ],
+    "scryfallName": "Inspired Skypainter // Maestro's Gift",
+    "oracleId": "d751580b-bb72-4d1d-be27-d0410f883b2a",
+    "scryfallId": "7fddd17b-8282-408e-a319-7f0bb437c52e",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/clb/13/ja",
+    "setCode": "CLB",
+    "collectorNumber": "13",
+    "jaNames": [
+      "クリスタル・ドラゴン // お宝奪い"
+    ],
+    "enNames": [
+      "Crystal Dragon",
+      "Rob the Hoard",
+      "Crystal Dragon // Rob the Hoard"
+    ],
+    "scryfallName": "Crystal Dragon // Rob the Hoard",
+    "oracleId": "56b0cb64-b886-413e-bb20-392bf12d3926",
+    "scryfallId": "384ec8b7-472e-4026-9632-349ab9df2b27",
+    "releasedAt": "2022-06-10",
+    "setName": "Commander Legends: Battle for Baldur's Gate"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/clb/638/ja",
+    "setCode": "CLB",
+    "collectorNumber": "638",
+    "jaNames": [
+      "トリンカリの狩人 // 獲物の回収"
+    ],
+    "enNames": [
+      "Tlincalli Hunter",
+      "Retrieve Prey",
+      "Tlincalli Hunter // Retrieve Prey"
+    ],
+    "scryfallName": "Tlincalli Hunter // Retrieve Prey",
+    "oracleId": "79b69b38-c01d-499a-a865-8c1cecf9fae0",
+    "scryfallId": "d7ebbbf7-8ece-41ba-b9be-cbd62f0ca473",
+    "releasedAt": "2022-06-10",
+    "setName": "Commander Legends: Battle for Baldur's Gate"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/166/ja",
+    "setCode": "SOS",
+    "collectorNumber": "166",
+    "jaNames": [
+      "大界の回収者 // 生命への束縛"
+    ],
+    "enNames": [
+      "Vastlands Scavenger",
+      "Bind to Life",
+      "Vastlands Scavenger // Bind to Life"
+    ],
+    "scryfallName": "Vastlands Scavenger // Bind to Life",
+    "oracleId": "3a97bc8d-bd81-468e-9277-eba4fac11ee0",
+    "scryfallId": "476b6a4d-cc05-4e98-8a45-a5c6582ec514",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/soc/46/ja",
+    "setCode": "SOC",
+    "collectorNumber": "46",
+    "jaNames": [
+      "変わり者の害獣探し // 石の裏返し"
+    ],
+    "enNames": [
+      "Eccentric Pestfinder",
+      "Turn Stones",
+      "Eccentric Pestfinder // Turn Stones"
+    ],
+    "scryfallName": "Eccentric Pestfinder // Turn Stones",
+    "oracleId": "dfaa02d4-4f3c-4e5d-b9e5-283a45395a53",
+    "scryfallId": "508e1dd7-edbd-4b76-90bc-ff58c55b58a3",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/27/ja",
+    "setCode": "SOS",
+    "collectorNumber": "27",
+    "jaNames": [
+      "羽ペン剣の桂冠詩人 // 二重の意図"
+    ],
+    "enNames": [
+      "Quill-Blade Laureate",
+      "Twofold Intent",
+      "Quill-Blade Laureate // Twofold Intent"
+    ],
+    "scryfallName": "Quill-Blade Laureate // Twofold Intent",
+    "oracleId": "bd9d3a70-faed-4bc6-97d8-1601b36cdb21",
+    "scryfallId": "62a47835-5719-48c4-a740-a0c5f00dce11",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/55/ja",
+    "setCode": "SOS",
+    "collectorNumber": "55",
+    "jaNames": [
+      "運命の執事、ジャズィ // 神託者の贈り物"
+    ],
+    "enNames": [
+      "Jadzi, Steward of Fate",
+      "Oracle's Gift",
+      "Jadzi, Steward of Fate // Oracle's Gift"
+    ],
+    "scryfallName": "Jadzi, Steward of Fate // Oracle's Gift",
+    "oracleId": "c63b3511-d597-4c6e-9094-eabdeaa8a394",
+    "scryfallId": "a95b6baf-01e6-49c3-9a26-394b127d53c3",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/198/ja",
+    "setCode": "SOS",
+    "collectorNumber": "198",
+    "jaNames": [
+      "歴史通、キーロル // 強拳の持ち主"
+    ],
+    "enNames": [
+      "Kirol, History Buff",
+      "Pack a Punch",
+      "Kirol, History Buff // Pack a Punch"
+    ],
+    "scryfallName": "Kirol, History Buff // Pack a Punch",
+    "oracleId": "df1c0d06-2109-4297-9271-8a003fc892bc",
+    "scryfallId": "676ba521-66e4-42cf-a315-70d03cb7334e",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/170/ja",
+    "setCode": "SOS",
+    "collectorNumber": "170",
+    "jaNames": [
+      "桂冠詩人、アビゲール // 英雄的一節"
+    ],
+    "enNames": [
+      "Abigale, Poet Laureate",
+      "Heroic Stanza",
+      "Abigale, Poet Laureate // Heroic Stanza"
+    ],
+    "scryfallName": "Abigale, Poet Laureate // Heroic Stanza",
+    "oracleId": "2f5f46ed-b8aa-4864-bd20-17281d4632bf",
+    "scryfallId": "77285d12-e658-4eb3-ba13-ff202afab9c8",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/19/ja",
+    "setCode": "SOS",
+    "collectorNumber": "19",
+    "jaNames": [
+      "名誉にかける小姓 // 討論所のはからい"
+    ],
+    "enNames": [
+      "Honorbound Page",
+      "Forum's Favor",
+      "Honorbound Page // Forum's Favor"
+    ],
+    "scryfallName": "Honorbound Page // Forum's Favor",
+    "oracleId": "66ee56b9-aca8-4efa-b9b5-50717e0784a7",
+    "scryfallId": "79a70863-860f-4a7b-9cb2-d3546b689d44",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/soc/18/ja",
+    "setCode": "SOC",
+    "collectorNumber": "18",
+    "jaNames": [
+      "ダルガーの専心魔道士 // 知識の噴出"
+    ],
+    "enNames": [
+      "Dirgur Focusmage",
+      "Braingeyser",
+      "Dirgur Focusmage // Braingeyser"
+    ],
+    "scryfallName": "Dirgur Focusmage // Braingeyser",
+    "oracleId": "655ee0db-1913-464f-bd06-072c6bf446bd",
+    "scryfallId": "7bdabeba-0cfb-4953-b725-50a48164a044",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/131/ja",
+    "setCode": "SOS",
+    "collectorNumber": "131",
+    "jaNames": [
+      "相争う学生 // 歴年の目覚め"
+    ],
+    "enNames": [
+      "Strife Scholar",
+      "Awaken the Ages",
+      "Strife Scholar // Awaken the Ages"
+    ],
+    "scryfallName": "Strife Scholar // Awaken the Ages",
+    "oracleId": "e85c6bd2-db15-4052-88c0-3ae25414f0ca",
+    "scryfallId": "8de79312-2046-425e-9919-49afe19be81b",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/soc/45/ja",
+    "setCode": "SOC",
+    "collectorNumber": "45",
+    "jaNames": [
+      "落書きの薄暮魔道士 // 蛮人による編集"
+    ],
+    "enNames": [
+      "Defacing Duskmage",
+      "Vandal's Edit",
+      "Defacing Duskmage // Vandal's Edit"
+    ],
+    "scryfallName": "Defacing Duskmage // Vandal's Edit",
+    "oracleId": "27c366cf-00d7-47d4-9577-736bfc4a3b81",
+    "scryfallId": "c35a1c6f-1656-4619-9ab8-40044c857a7f",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/199/ja",
+    "setCode": "SOS",
+    "collectorNumber": "199",
+    "jaNames": [
+      "交換留学生、ルーウェン // 害獣の親友"
+    ],
+    "enNames": [
+      "Lluwen, Exchange Student",
+      "Pest Friend",
+      "Lluwen, Exchange Student // Pest Friend"
+    ],
+    "scryfallName": "Lluwen, Exchange Student // Pest Friend",
+    "oracleId": "cb125cd4-c7c2-415d-b802-bdcfc2454403",
+    "scryfallId": "a0bcb638-c3c8-4973-9537-5c471f43f34f",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/soc/33/ja",
+    "setCode": "SOC",
+    "collectorNumber": "33",
+    "jaNames": [
+      "ナクタムンの伝承紡ぎ // 運命の輪"
+    ],
+    "enNames": [
+      "Naktamun Lorespinner",
+      "Wheel of Fortune",
+      "Naktamun Lorespinner // Wheel of Fortune"
+    ],
+    "scryfallName": "Naktamun Lorespinner // Wheel of Fortune",
+    "oracleId": "c78783e5-868d-4a8b-a4f8-95a92853cf0a",
+    "scryfallId": "acca1fd4-6384-460e-905f-118f01aa76ed",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/clb/11/ja",
+    "setCode": "CLB",
+    "collectorNumber": "11",
+    "jaNames": [
+      "祝福のヒポグリフ // ティアの祝福"
+    ],
+    "enNames": [
+      "Blessed Hippogriff",
+      "Tyr's Blessing",
+      "Blessed Hippogriff // Tyr's Blessing"
+    ],
+    "scryfallName": "Blessed Hippogriff // Tyr's Blessing",
+    "oracleId": "3372b994-47de-4e89-9bfc-76e1cb3f1cfa",
+    "scryfallId": "b4590e53-ca8d-4896-a8cf-6af1e4bc456f",
+    "releasedAt": "2022-06-10",
+    "setName": "Commander Legends: Battle for Baldur's Gate"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/33/ja",
+    "setCode": "SOS",
+    "collectorNumber": "33",
+    "jaNames": [
+      "精霊喚びの愛好者 // 巻物増幅"
+    ],
+    "enNames": [
+      "Spiritcall Enthusiast",
+      "Scrollboost",
+      "Spiritcall Enthusiast // Scrollboost"
+    ],
+    "scryfallName": "Spiritcall Enthusiast // Scrollboost",
+    "oracleId": "c77ddcac-ce54-4348-bde2-5d9caf3d5b04",
+    "scryfallId": "c0b85569-2cb3-4b64-b0fe-418195c4dab0",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/56/ja",
+    "setCode": "SOS",
+    "collectorNumber": "56",
+    "jaNames": [
+      "風景画家 // 鮮烈なアイデア"
+    ],
+    "enNames": [
+      "Landscape Painter",
+      "Vibrant Idea",
+      "Landscape Painter // Vibrant Idea"
+    ],
+    "scryfallName": "Landscape Painter // Vibrant Idea",
+    "oracleId": "5ba7abbc-f6e8-40c2-800b-11efd10cca5b",
+    "scryfallId": "c0bd30c4-3cdf-4eda-8be5-0fb5e5ddddbf",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/126/ja",
+    "setCode": "SOS",
+    "collectorNumber": "126",
+    "jaNames": [
+      "絵の具の世話人 // 目を見張るパレット"
+    ],
+    "enNames": [
+      "Pigment Wrangler",
+      "Striking Palette",
+      "Pigment Wrangler // Striking Palette"
+    ],
+    "scryfallName": "Pigment Wrangler // Striking Palette",
+    "oracleId": "c008d60a-ee06-4411-b8e7-c2df13616105",
+    "scryfallId": "c2faf4cf-c4b6-4721-ac06-0e045dd9704a",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/88/ja",
+    "setCode": "SOS",
+    "collectorNumber": "88",
+    "jaNames": [
+      "ヒルの収集家 // 流血"
+    ],
+    "enNames": [
+      "Leech Collector",
+      "Bloodletting",
+      "Leech Collector // Bloodletting"
+    ],
+    "scryfallName": "Leech Collector // Bloodletting",
+    "oracleId": "84bb960c-c34e-4979-8c0f-893c85cee27d",
+    "scryfallId": "c715fe4c-c0e7-4342-811f-b74687851097",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/117/ja",
+    "setCode": "SOS",
+    "collectorNumber": "117",
+    "jaNames": [
+      "ゴブリンのガラス職人 // 誇りを込めた製作"
+    ],
+    "enNames": [
+      "Goblin Glasswright",
+      "Craft with Pride",
+      "Goblin Glasswright // Craft with Pride"
+    ],
+    "scryfallName": "Goblin Glasswright // Craft with Pride",
+    "oracleId": "23c3de07-8aa2-48e9-848c-50b5a40bd133",
+    "scryfallId": "c85c5f06-dd31-4e2c-97be-2f64d65069ea",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/soc/49/ja",
+    "setCode": "SOC",
+    "collectorNumber": "49",
+    "jaNames": [
+      "ロアホールドの文書管理人 // 秘宝の修復"
+    ],
+    "enNames": [
+      "Lorehold Archivist",
+      "Restore Relic",
+      "Lorehold Archivist // Restore Relic"
+    ],
+    "scryfallName": "Lorehold Archivist // Restore Relic",
+    "oracleId": "a371d035-488e-4b3d-81de-ee7859452c0e",
+    "scryfallId": "cb535433-f062-4c35-977e-2f896251b1d8",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/72/ja",
+    "setCode": "SOS",
+    "collectorNumber": "72",
+    "jaNames": [
+      "ゲテモノ喰らい // ひとかじり"
+    ],
+    "enNames": [
+      "Adventurous Eater",
+      "Have a Bite",
+      "Adventurous Eater // Have a Bite"
+    ],
+    "scryfallName": "Adventurous Eater // Have a Bite",
+    "oracleId": "02125db4-4507-467a-ac0c-406de2c7d533",
+    "scryfallId": "d40cc7da-c731-418e-8547-7033d1939450",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/sos/40/ja",
+    "setCode": "SOS",
+    "collectorNumber": "40",
+    "jaNames": [
+      "構内の作曲家 // 水のアリア"
+    ],
+    "enNames": [
+      "Campus Composer",
+      "Aqueous Aria",
+      "Campus Composer // Aqueous Aria"
+    ],
+    "scryfallName": "Campus Composer // Aqueous Aria",
+    "oracleId": "9b3155c1-c662-4ff1-80e2-4064e6233dc5",
+    "scryfallId": "fac8ac39-ecb4-4142-bf37-131c65660a9b",
+    "releasedAt": "2026-04-24",
+    "setName": "Secrets of Strixhaven"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/gk1/45",
+    "setCode": "GK1",
+    "collectorNumber": "45",
+    "jaNames": [
+      "変化 // 点火"
+    ],
+    "enNames": [
+      "Turn",
+      "Burn",
+      "Turn // Burn"
+    ],
+    "scryfallName": "Turn // Burn",
+    "oracleId": "41841bbf-1c51-494b-b299-c997cce88e44",
+    "scryfallId": "01ce2601-ae94-4ab5-bbd2-65f47281ca28",
+    "releasedAt": "2018-11-02",
+    "setName": "GRN Guild Kit"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/fin/283",
+    "setCode": "FIN",
+    "collectorNumber": "283",
+    "jaNames": [
+      "山の都、イシュガルド // 信仰と欺瞞"
+    ],
+    "enNames": [
+      "Ishgard, the Holy See",
+      "Faith & Grief",
+      "Ishgard, the Holy See // Faith & Grief"
+    ],
+    "scryfallName": "Ishgard, the Holy See // Faith & Grief",
+    "oracleId": "4f4358cb-59df-46d9-be27-69929f5a615c",
+    "scryfallId": "068bc755-9d3d-430b-abc5-c775a5415bf9",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/fin/285",
+    "setCode": "FIN",
+    "collectorNumber": "285",
+    "jaNames": [
+      "工業公国、リンドブルム // 魔道士の包囲"
+    ],
+    "enNames": [
+      "Lindblum, Industrial Regency",
+      "Mage Siege",
+      "Lindblum, Industrial Regency // Mage Siege"
+    ],
+    "scryfallName": "Lindblum, Industrial Regency // Mage Siege",
+    "oracleId": "4cc014f3-05e0-442e-9dee-03eab1aa65a3",
+    "scryfallId": "548dd152-f0b6-4e8f-9afc-a4ec1671b648",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/tsr/186",
+    "setCode": "TSR",
+    "collectorNumber": "186",
+    "jaNames": [
+      "乱暴 // 転落"
+    ],
+    "enNames": [
+      "Rough",
+      "Tumble",
+      "Rough // Tumble"
+    ],
+    "scryfallName": "Rough // Tumble",
+    "oracleId": "5e2bf834-7f92-4da5-beac-0dad817dc233",
+    "scryfallId": "ea0cdb87-030a-4696-a16f-c971cdced3ca",
+    "releasedAt": "2021-03-19",
+    "setName": "Time Spiral Remastered"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dsc/33",
+    "setCode": "DSC",
+    "collectorNumber": "33",
+    "jaNames": [
+      "試験所 // 詰所"
+    ],
+    "enNames": [
+      "Experimental Lab",
+      "Staff Room",
+      "Experimental Lab // Staff Room"
+    ],
+    "scryfallName": "Experimental Lab // Staff Room",
+    "oracleId": "8869df0c-fe84-4964-8d38-a8ecefa9c252",
+    "scryfallId": "0ee64079-76f2-49da-bd62-3d22dc1ec0c0",
+    "releasedAt": "2024-09-27",
+    "setName": "Duskmourn: House of Horror Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/pip/222",
+    "setCode": "PIP",
+    "collectorNumber": "222",
+    "jaNames": [
+      "摩耗 // 損耗"
+    ],
+    "enNames": [
+      "Wear",
+      "Tear",
+      "Wear // Tear"
+    ],
+    "scryfallName": "Wear // Tear",
+    "oracleId": "9842734c-1eac-4509-a731-4c22017ae586",
+    "scryfallId": "427d7eab-24e3-41de-8444-d9a2c96f526f",
+    "releasedAt": "2024-03-08",
+    "setName": "Fallout"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/mh3/196",
+    "setCode": "MH3",
+    "collectorNumber": "196",
+    "jaNames": [
+      "オンドゥの縄名人 // 命綱投げ"
+    ],
+    "enNames": [
+      "Ondu Knotmaster",
+      "Throw a Line",
+      "Ondu Knotmaster // Throw a Line"
+    ],
+    "scryfallName": "Ondu Knotmaster // Throw a Line",
+    "oracleId": "dc69a130-967a-4d9f-992f-db7fad2fcd6d",
+    "scryfallId": "27912e61-97ef-406b-bb88-4fe89a54726e",
+    "releasedAt": "2024-06-14",
+    "setName": "Modern Horizons 3"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/tsr/161",
+    "setCode": "TSR",
+    "collectorNumber": "161",
+    "jaNames": [
+      "死亡 // 退場"
+    ],
+    "enNames": [
+      "Dead",
+      "Gone",
+      "Dead // Gone"
+    ],
+    "scryfallName": "Dead // Gone",
+    "oracleId": "86790a10-c564-44b7-a177-1e66ab9afe77",
+    "scryfallId": "45b090c7-f1ba-4656-8b51-915fc1876922",
+    "releasedAt": "2021-03-19",
+    "setName": "Time Spiral Remastered"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/otp/39",
+    "setCode": "OTP",
+    "collectorNumber": "39",
+    "jaNames": [
+      "罪 // 罰"
+    ],
+    "enNames": [
+      "Crime",
+      "Punishment",
+      "Crime // Punishment"
+    ],
+    "scryfallName": "Crime // Punishment",
+    "oracleId": "c3df3574-c4da-415f-a56b-807ed8e41d73",
+    "scryfallId": "ce4bc5b7-233c-4076-8268-7f9bd346ec55",
+    "releasedAt": "2024-04-19",
+    "setName": "Breaking News"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dis/156",
+    "setCode": "DIS",
+    "collectorNumber": "156",
+    "jaNames": [
+      "隆盛 // 下落"
+    ],
+    "enNames": [
+      "Rise",
+      "Fall",
+      "Rise // Fall"
+    ],
+    "scryfallName": "Rise // Fall",
+    "oracleId": "814f06aa-b48e-4c7f-b4cd-595d89176d0e",
+    "scryfallId": "a6bd585d-0155-4ed8-8b8a-9c0b7604e942",
+    "releasedAt": "2006-05-05",
+    "setName": "Dissension"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/c16/239",
+    "setCode": "C16",
+    "collectorNumber": "239",
+    "jaNames": [
+      "試行 // 錯誤"
+    ],
+    "enNames": [
+      "Trial",
+      "Error",
+      "Trial // Error"
+    ],
+    "scryfallName": "Trial // Error",
+    "oracleId": "a40bebe3-6f00-4754-9f70-351055e3b524",
+    "scryfallId": "383451e1-9b97-4c85-a044-7c68b61c8c65",
+    "releasedAt": "2016-11-11",
+    "setName": "Commander 2016"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dis/157",
+    "setCode": "DIS",
+    "collectorNumber": "157",
+    "jaNames": [
+      "供給 // 需要"
+    ],
+    "enNames": [
+      "Supply",
+      "Demand",
+      "Supply // Demand"
+    ],
+    "scryfallName": "Supply // Demand",
+    "oracleId": "d7158101-f6ac-4d61-9570-a3adc3c8b583",
+    "scryfallId": "d4628887-bda4-47e4-84d1-d31a8298f9e5",
+    "releasedAt": "2006-05-05",
+    "setName": "Dissension"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/fin/293",
+    "setCode": "FIN",
+    "collectorNumber": "293",
+    "jaNames": [
+      "古の大都市、ザナルカンド // 継承の祈り子"
+    ],
+    "enNames": [
+      "Zanarkand, Ancient Metropolis",
+      "Lasting Fayth",
+      "Zanarkand, Ancient Metropolis // Lasting Fayth"
+    ],
+    "scryfallName": "Zanarkand, Ancient Metropolis // Lasting Fayth",
+    "oracleId": "5f2b3ea8-99ee-47a4-8a1c-4b27478d524c",
+    "scryfallId": "881e4c00-3b9a-47a1-bf66-1badda994c88",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/mh2/60",
+    "setCode": "MH2",
+    "collectorNumber": "60",
+    "jaNames": [
+      "任務 // 完了"
+    ],
+    "enNames": [
+      "Said",
+      "Done",
+      "Said // Done"
+    ],
+    "scryfallName": "Said // Done",
+    "oracleId": "5d1d76e0-049c-4a33-96ec-8e60deed16d5",
+    "scryfallId": "43ab3ed2-2b50-4488-a21f-60965222970a",
+    "releasedAt": "2021-06-18",
+    "setName": "Modern Horizons 2"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dis/153",
+    "setCode": "DIS",
+    "collectorNumber": "153",
+    "jaNames": [
+      "確率 // 結末"
+    ],
+    "enNames": [
+      "Odds",
+      "Ends",
+      "Odds // Ends"
+    ],
+    "scryfallName": "Odds // Ends",
+    "oracleId": "82922f3a-a444-49cf-b136-f30a3c85f791",
+    "scryfallId": "4bb07091-86d6-4735-82b6-6e71e26710f4",
+    "releasedAt": "2006-05-05",
+    "setName": "Dissension"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/fin/284",
+    "setCode": "FIN",
+    "collectorNumber": "284",
+    "jaNames": [
+      "貴族の町、ジドール // オペラの幕開け"
+    ],
+    "enNames": [
+      "Jidoor, Aristocratic Capital",
+      "Overture",
+      "Jidoor, Aristocratic Capital // Overture"
+    ],
+    "scryfallName": "Jidoor, Aristocratic Capital // Overture",
+    "oracleId": "bd513d9d-5aa2-4860-bd86-8b5d9430f133",
+    "scryfallId": "98b2d5b5-f85b-4c42-a0f5-a76f6af304ba",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/mh2/123",
+    "setCode": "MH2",
+    "collectorNumber": "123",
+    "jaNames": [
+      "疾走 // 爆走"
+    ],
+    "enNames": [
+      "Fast",
+      "Furious",
+      "Fast // Furious"
+    ],
+    "scryfallName": "Fast // Furious",
+    "oracleId": "62411ced-843e-4b63-bdf6-dafb2ac27047",
+    "scryfallId": "5b209759-6215-49e8-a6a0-a6c94040adb2",
+    "releasedAt": "2021-06-18",
+    "setName": "Modern Horizons 2"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dis/155",
+    "setCode": "DIS",
+    "collectorNumber": "155",
+    "jaNames": [
+      "研究 // 開発"
+    ],
+    "enNames": [
+      "Research",
+      "Development",
+      "Research // Development"
+    ],
+    "scryfallName": "Research // Development",
+    "oracleId": "fa38394b-6ac4-460c-ae3a-54d50037715b",
+    "scryfallId": "5d48ee48-aaeb-4907-b9dc-32f22e95ae4c",
+    "releasedAt": "2006-05-05",
+    "setName": "Dissension"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/fic/83",
+    "setCode": "FIC",
+    "collectorNumber": "83",
+    "jaNames": [
+      "ヒルディブランド・マンダヴィル // 紳士的な事件屋"
+    ],
+    "enNames": [
+      "Hildibrand Manderville",
+      "Gentleman's Rise",
+      "Hildibrand Manderville // Gentleman's Rise"
+    ],
+    "scryfallName": "Hildibrand Manderville // Gentleman's Rise",
+    "oracleId": "6df03db9-e4b3-4931-94e3-c582d2b04110",
+    "scryfallId": "60aed76e-2265-471d-8e41-1d8605603b78",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dsc/23",
+    "setCode": "DSC",
+    "collectorNumber": "23",
+    "jaNames": [
+      "汚染された貯水槽 // 仄暗い地下牢"
+    ],
+    "enNames": [
+      "Polluted Cistern",
+      "Dim Oubliette",
+      "Polluted Cistern // Dim Oubliette"
+    ],
+    "scryfallName": "Polluted Cistern // Dim Oubliette",
+    "oracleId": "cfcf34ba-b412-447f-b200-d841371c0a1c",
+    "scryfallId": "6a7c3370-6f79-417e-a98e-4341307e151b",
+    "releasedAt": "2024-09-27",
+    "setName": "Duskmourn: House of Horror Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dsc/17",
+    "setCode": "DSC",
+    "collectorNumber": "17",
+    "jaNames": [
+      "手狭な通気口 // 進入迷路"
+    ],
+    "enNames": [
+      "Cramped Vents",
+      "Access Maze",
+      "Cramped Vents // Access Maze"
+    ],
+    "scryfallName": "Cramped Vents // Access Maze",
+    "oracleId": "1e847d69-e527-4bb9-a624-17c25ac4fed4",
+    "scryfallId": "7ba1e27e-ed0d-438c-9ec6-a48a04718512",
+    "releasedAt": "2024-09-27",
+    "setName": "Duskmourn: House of Horror Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/tsr/156",
+    "setCode": "TSR",
+    "collectorNumber": "156",
+    "jaNames": [
+      "爆裂 // 破綻"
+    ],
+    "enNames": [
+      "Boom",
+      "Bust",
+      "Boom // Bust"
+    ],
+    "scryfallName": "Boom // Bust",
+    "oracleId": "514fdac0-95f4-4034-b891-283fe0fb6da6",
+    "scryfallId": "8ffdee1b-bb5d-44e6-a90d-6f9e9266d4fd",
+    "releasedAt": "2021-03-19",
+    "setName": "Time Spiral Remastered"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/fin/286",
+    "setCode": "FIN",
+    "collectorNumber": "286",
+    "jaNames": [
+      "魔晄都市、ミッドガル // 魔晄炉爆破作戦"
+    ],
+    "enNames": [
+      "Midgar, City of Mako",
+      "Reactor Raid",
+      "Midgar, City of Mako // Reactor Raid"
+    ],
+    "scryfallName": "Midgar, City of Mako // Reactor Raid",
+    "oracleId": "4e34a49d-f031-48ac-a458-97b79124b76c",
+    "scryfallId": "8a837256-6bb4-4a60-962d-d2793548d26c",
+    "releasedAt": "2025-06-13",
+    "setName": "Final Fantasy"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dis/149",
+    "setCode": "DIS",
+    "collectorNumber": "149",
+    "jaNames": [
+      "拘束 // 決心"
+    ],
+    "enNames": [
+      "Bound",
+      "Determined",
+      "Bound // Determined"
+    ],
+    "scryfallName": "Bound // Determined",
+    "oracleId": "df39fbee-6ddc-4733-a32e-cdaf369ecccf",
+    "scryfallId": "9dc20e14-e304-4c14-a87b-322a76e214d5",
+    "releasedAt": "2006-05-05",
+    "setName": "Dissension"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/ncc/46",
+    "setCode": "NCC",
+    "collectorNumber": "46",
+    "jaNames": [
+      "放蕩 // 三昧"
+    ],
+    "enNames": [
+      "Indulge",
+      "Excess",
+      "Indulge // Excess"
+    ],
+    "scryfallName": "Indulge // Excess",
+    "oracleId": "abcb5b99-bf5e-402f-97a2-abb1ab39dd72",
+    "scryfallId": "d653b755-1e09-45c4-8d44-8a950151ca51",
+    "releasedAt": "2022-04-29",
+    "setName": "New Capenna Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/mh3/258",
+    "setCode": "MH3",
+    "collectorNumber": "258",
+    "jaNames": [
+      "収穫の力 // 収穫の安息地"
+    ],
+    "enNames": [
+      "Strength of the Harvest",
+      "Haven of the Harvest",
+      "Strength of the Harvest // Haven of the Harvest"
+    ],
+    "scryfallName": "Strength of the Harvest // Haven of the Harvest",
+    "oracleId": "1a8c996d-ca93-4c17-ace5-66ecd6b99317",
+    "scryfallId": "a7143aa7-b16d-4e63-910c-6ceec55483f3",
+    "releasedAt": "2024-06-14",
+    "setName": "Modern Horizons 3"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dis/151",
+    "setCode": "DIS",
+    "collectorNumber": "151",
+    "jaNames": [
+      "隠匿 // 探求"
+    ],
+    "enNames": [
+      "Hide",
+      "Seek",
+      "Hide // Seek"
+    ],
+    "scryfallName": "Hide // Seek",
+    "oracleId": "60e59923-ecd9-457e-b772-693138e05ab2",
+    "scryfallId": "ac347ec8-4537-4cdf-aeff-44da1f7be01b",
+    "releasedAt": "2006-05-05",
+    "setName": "Dissension"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dis/154",
+    "setCode": "DIS",
+    "collectorNumber": "154",
+    "jaNames": [
+      "純粋 // 単純"
+    ],
+    "enNames": [
+      "Pure",
+      "Simple",
+      "Pure // Simple"
+    ],
+    "scryfallName": "Pure // Simple",
+    "oracleId": "e119ba58-85e4-49ec-a2f8-3d094187c99d",
+    "scryfallId": "b3a5d913-0b78-4918-87cf-0bb33b9d120e",
+    "releasedAt": "2006-05-05",
+    "setName": "Dissension"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dis/152",
+    "setCode": "DIS",
+    "collectorNumber": "152",
+    "jaNames": [
+      "打撃 // 力走"
+    ],
+    "enNames": [
+      "Hit",
+      "Run",
+      "Hit // Run"
+    ],
+    "scryfallName": "Hit // Run",
+    "oracleId": "2554a591-8592-4a9f-a4dc-eb9a7e6dc3eb",
+    "scryfallId": "b44c30a9-1af4-4287-a809-d2de4e8b4070",
+    "releasedAt": "2006-05-05",
+    "setName": "Dissension"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dsc/28",
+    "setCode": "DSC",
+    "collectorNumber": "28",
+    "jaNames": [
+      "突刺回廊 // 拷問部屋"
+    ],
+    "enNames": [
+      "Spiked Corridor",
+      "Torture Pit",
+      "Spiked Corridor // Torture Pit"
+    ],
+    "scryfallName": "Spiked Corridor // Torture Pit",
+    "oracleId": "e49b902f-a556-4dab-8928-93caf0a3f609",
+    "scryfallId": "b90164a1-8b0a-4445-a0ad-43e4c3324925",
+    "releasedAt": "2024-09-27",
+    "setName": "Duskmourn: House of Horror Commander"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/mh2/376",
+    "setCode": "MH2",
+    "collectorNumber": "376",
+    "jaNames": [
+      "路傍 // 瓦解"
+    ],
+    "enNames": [
+      "Road",
+      "Ruin",
+      "Road // Ruin"
+    ],
+    "scryfallName": "Road // Ruin",
+    "oracleId": "f18d8939-7ee8-4a44-a1c8-6ae3a08f52fd",
+    "scryfallId": "edf8a080-2327-4ae0-97bc-ed488a619797",
+    "releasedAt": "2021-06-18",
+    "setName": "Modern Horizons 2"
+  },
+  {
+    "source": "manual補完",
+    "sourceUrl": "https://scryfall.com/card/dsc/10",
+    "setCode": "DSC",
+    "collectorNumber": "10",
+    "jaNames": [
+      "秘密のアーケード // 埃被った応接室"
+    ],
+    "enNames": [
+      "Secret Arcade",
+      "Dusty Parlor",
+      "Secret Arcade // Dusty Parlor"
+    ],
+    "scryfallName": "Secret Arcade // Dusty Parlor",
+    "oracleId": "c8abde48-a07a-42a0-a43b-c357e6d9cad4",
+    "scryfallId": "fe050c16-9be5-42ef-988f-0531a8bb2352",
+    "releasedAt": "2024-09-27",
+    "setName": "Duskmourn: House of Horror Commander"
   }
 ];

@@ -26,6 +26,14 @@ for (const [english, japanese] of [['Conflict', '対立の名誉教授 // 稲妻
   assert.equal(c.nameOf(c.applyJpIndexToCard({ name, lang: 'en' })), name);
   assert.equal(c.nameOf({ jpName: item.jaNames[0], lang: 'ja' }), japanese, 'previously cached mixed title');
 }
+// Two-part cards show both Japanese names, in the card's order, also when a saved copy holds only the first name.
+for (const [name, japanese] of [['Marang River Regent // Coil and Catch', 'マラング川の執政 // 巻きつき捕らえ'], ['Horned Loch-Whale // Lagoon Breach', '有角の湖鯨 // 礁湖の決壊'], ['Kitsune Mystic // Autumn-Tail, Kitsune Sage', '狐の神秘家 // 狐の賢者、秋之尾'],
+  ['Bilbo, Luckwearer // Burglar\'s Plot', '幸運児、ビルボ // 忍びの者の計画'], ['Ishgard, the Holy See // Faith & Grief', '山の都、イシュガルド // 信仰と欺瞞'], ['Campus Composer // Aqueous Aria', '構内の作曲家 // 水のアリア']]) {
+  const oracle_id = c.MTG_JP_CARD_INDEX.find(x => x.scryfallName === name).oracleId;
+  assert.equal(c.nameOf({ name, oracle_id, lang: 'ja', printed_name: japanese.split(' // ')[0] }), japanese);
+  assert.equal(c.nameOf(c.applyJpIndexToCard({ name, oracle_id, lang: 'ja', card_faces: name.split(' // ').map(name => ({ name })) })), japanese);
+  assert.equal(c.nameOf({ name, oracle_id, lang: 'en' }), name);
+}
 assert.equal(c.localizeJapaneseFaceNames('観念の名誉教授 // Ancestral Recall'), '観念の名誉教授 // 祖先の回想');
 assert.equal(c.localizeJapaneseFaceNames('対立の名誉教授 // 未知の呪文'), '対立の名誉教授 // 未知の呪文');
 assert.equal(c.localizeJapaneseFaceNames('English // Lightning Bolt'), 'English // Lightning Bolt');

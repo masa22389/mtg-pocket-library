@@ -40,6 +40,18 @@ export const integratedStore={
  async commitOne(id,options){await queue;if(failure)throw failure;const result=await transact('commitOne',{id,options});try{sessionStorage.setItem('mtg-pocket.scannerCollectionChanged','1')}catch{}return result;},
  async flush(){await queue;if(failure)throw failure;}
 };
+// Scryfall lists many Japanese (and other language) printings in English only. Those take the English print's data and ID,
+// as the main app does, with the chosen language and, when known, the Japanese name and picture of that exact printing.
+export async function loadPrinting(row,printing,language,{fetcher=(...a)=>fetch(...a),images=globalThis.MtgCardImages,japaneseName=''}={}){
+ const get=code=>fetcher(`https://api.scryfall.com/cards/${encodeURIComponent(printing.set)}/${encodeURIComponent(printing.number)}/${code}`,{signal:AbortSignal.timeout(15000)});
+ let response=await get(language),english=false;
+ if(response.status===404&&language!=='en'){response=await get('en');english=true;}
+ if(!response.ok)throw Error(response.status===404?'この収録版のカード情報が見つかりません。別の収録版を選んでください。':'カード情報を取得できません。少し待ってからもう一度お試しください。');
+ const card=await response.json();if(!english)return {card,image:''};
+ if(card.lang!=='en')throw Error('選択したカード・収録版・言語と取得情報が一致しません');
+ const found=language==='ja'&&images?await images.resolve({set:printing.set,number:printing.number,oracleId:row.oracleId,language}):null,image=found&&!found.fallback?found.url:'';
+ return {card:{...card,lang:language,oracle_id:card.oracle_id||row.oracleId,...(language==='ja'&&/[ぁ-んァ-ン一-龯]/u.test(japaneseName)?{printed_name:japaneseName}:{})},image};
+}
 export function verifyPrinting(row,printing,card,language,finish){
  const ids=[card.oracle_id,...(card.card_faces||[]).map(f=>f.oracle_id)];
  if(!ids.includes(row.oracleId)||card.set!==printing.set||String(card.collector_number)!==String(printing.number)||card.lang!==language)throw Error('選択したカード・収録版・言語と取得情報が一致しません');

@@ -2,7 +2,7 @@ import {bindDraftPress} from './draft-press.mjs';
 import {suggestPrinting} from './printing-default.mjs';
 import {localizedScanName,unselectedJapaneseReference} from './scan-display.mjs';
 import {EditionPicker,finishName,printingImage} from './edition-picker.mjs';
-import {integratedStore,verifyPrinting} from './integrated-store.mjs';
+import {integratedStore,loadPrinting,verifyPrinting} from './integrated-store.mjs';
 import {provisionalCard,correctProvisional} from './queue-model.mjs';
 import {AutoReadCycle} from './auto-cycle.mjs';
 import {AlignClient} from './align-client.mjs';
@@ -31,7 +31,7 @@ async function ensureReferences(){
  await referencesPromise;
 }
 async function ensurePrints(){
- if(!printsPromise)printsPromise=Promise.all([fetch('./data/prints.json').then(r=>{if(!r.ok)throw Error('版データを取得できません');return r.json()}),fetch('./data/print-display.json').then(r=>{if(!r.ok)throw Error('セット名を取得できません');return r.json()})]).then(([prints,display])=>{printDisplay=display;printsByOracle.clear();for(const c of prints){if(!printsByOracle.has(c.oracleId))printsByOracle.set(c.oracleId,[]);printsByOracle.get(c.oracleId).push(c);}}).catch(e=>{printsPromise=null;throw e;});
+ if(!printsPromise)printsPromise=Promise.all([fetch('./data/prints.json').then(r=>{if(!r.ok)throw Error('版データを取得できません');return r.json()}),fetch('./data/print-display.json').then(r=>{if(!r.ok)throw Error('セット名を取得できません');return r.json()})]).then(([prints,display])=>{printDisplay=display;printsByOracle.clear();for(const c of new Map(prints.map(p=>[p.id+p.oracleId,p])).values()){if(!printsByOracle.has(c.oracleId))printsByOracle.set(c.oracleId,[]);printsByOracle.get(c.oracleId).push(c);}}).catch(e=>{printsPromise=null;throw e;});
  await printsPromise;
 }
 function updateDraftSelection(){
@@ -92,8 +92,7 @@ $('addSave').onclick=async()=>{
 };
 function notifyCollectionChanged(){if(window.parent!==window)window.parent.postMessage({type:'mtg-scanner-collection-changed'},location.origin);}
 async function confirmPrinting(row,printing,language,finish,{automatic=false}={}){
- const oracleId=row.oracleId,response=await fetch(`https://api.scryfall.com/cards/${encodeURIComponent(printing.set)}/${encodeURIComponent(printing.number)}/${language}`,{signal:AbortSignal.timeout(15000)});
- if(!response.ok)throw Error('この版・言語のカード情報を取得できません。言語か収録版を変更してください。');const card=await response.json(),compact=verifyPrinting(row,printing,card,language,finish);if(!compact.image&&globalThis.MtgCardImages){const image=await globalThis.MtgCardImages.resolve({set:printing.set,number:printing.number,oracleId,language});if(!image.fallback)compact.image=image.url;}if(!events.includes(row)||row.oracleId!==oracleId)throw Error('対象の仮登録が変更されました。');row.printId=printing.id;row.language=language;row.finish=finish;compact.scanPrintingEstimated=automatic&&!!row.printingEstimated;row.confirmed=compact;if(!automatic){row.identityConfirmed=true;row.printingEstimated=false;}persist();await integratedStore.flush();renderList();
+ const oracleId=row.oracleId,loaded=await loadPrinting(row,printing,language,{japaneseName:displayName(oracleId)}),compact=verifyPrinting(row,printing,loaded.card,language,finish);if(loaded.image)compact.image=loaded.image;if(!compact.image&&globalThis.MtgCardImages){const image=await globalThis.MtgCardImages.resolve({set:printing.set,number:printing.number,oracleId,language});if(!image.fallback)compact.image=image.url;}if(!events.includes(row)||row.oracleId!==oracleId)throw Error('対象の仮登録が変更されました。');row.printId=printing.id;row.language=language;row.finish=finish;compact.scanPrintingEstimated=automatic&&!!row.printingEstimated;row.confirmed=compact;if(!automatic){row.identityConfirmed=true;row.printingEstimated=false;}persist();await integratedStore.flush();renderList();
 }
 function flushPendingPopup(){if(!$('candidateOptions').open&&!$('editionDialog').open&&pendingPopup){const p=pendingPopup,lastCrop=frozenCrop;frozenCrop=p.crop;showChoices(p.hits,p.method,p.rowId,true);frozenCrop=lastCrop;}}
 const editionPicker=new EditionPicker({dialog:$('editionDialog'),load:async oracleId=>{await ensurePrints();return {rows:printsByOracle.get(oracleId)||[],display:printDisplay}},apply:async(row,printing,language,finish)=>{await confirmPrinting(row,printing,language,finish);if($('addDialog').open)renderAddCard();state('収録版・言語・仕様を選択しました。');},onClose:flushPendingPopup});
