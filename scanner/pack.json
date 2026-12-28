@@ -54,8 +54,8 @@
     },
     {
       "path": "data/identities.json",
-      "bytes": 5174470,
-      "sha256": "9c09971e9f7dd5a1373aaf90a66179bf911559fa45da9e999ba2ae103107e7dd"
+      "bytes": 5174491,
+      "sha256": "05ea6abcc66ba2bf20a481d06d96098647520c16aaacc7af0bd289632f729827"
     },
     {
       "path": "data/japanese-image-manifest.json",
@@ -238,6 +238,6 @@
       "sha256": "5159376db6143e4523b084a6359508aac29238338f79be7f9eec81c49eee0405"
     }
   ],
-  "totalBytes": 94315107,
-  "buildId": "a5d88930dae0"
+  "totalBytes": 94315128,
+  "buildId": "29b9d9c490e6"
 }

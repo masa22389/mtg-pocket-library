@@ -34,6 +34,24 @@ for (const [name, japanese] of [['Marang River Regent // Coil and Catch', 'マ�
   assert.equal(c.nameOf(c.applyJpIndexToCard({ name, oracle_id, lang: 'ja', card_faces: name.split(' // ').map(name => ({ name })) })), japanese);
   assert.equal(c.nameOf({ name, oracle_id, lang: 'en' }), name);
 }
+// A one-faced card with several Japanese names shows its main one, never the names joined like faces (真面目な身代わり, v460).
+for (const row of JSON.parse(fs.readFileSync(path.join(root, 'scripts/main-japanese-names.json'), 'utf8'))) {
+  const items = c.JP_CARD_SEARCH_INDEX.filter(x => x.oracleId === row.oracleId);
+  assert(items.length && items.every(x => x.mainJaName === row.japanese), `${row.name}: run scripts/apply-main-japanese-names.mjs`);
+}
+const seenOneFaced = new Set();
+for (const item of c.JP_CARD_SEARCH_INDEX) {
+  const name = item.scryfallName || '';
+  if (!name || [name, ...(item.enNames || [])].some(x => x.includes('//')) || item.images?.back || seenOneFaced.has(item.oracleId)) continue;
+  seenOneFaced.add(item.oracleId);
+  const card = { name, oracle_id: item.oracleId, lang: 'ja', printed_name: '' };
+  assert(!c.nameOf(c.applyJpIndexToCard(card)).includes('//'), name);
+}
+assert(seenOneFaced.size > 20000);
+const solemn = { name: 'Solemn Simulacrum', oracle_id: '00c0543c-2a1f-4425-8283-4062d74a1637', lang: 'ja' };
+assert.equal(c.nameOf(c.applyJpIndexToCard(solemn)), '真面目な身代わり');
+assert.equal(c.nameOf({ ...solemn, printed_name: '厳粛な身代わり // 真面目な身代わり' }), '真面目な身代わり', 'a copy saved with the joined name');
+assert.equal(c.normalizeDisplayName('SP//dr, Piloted by Peni'), 'SP//dr, Piloted by Peni');
 assert.equal(c.localizeJapaneseFaceNames('観念の名誉教授 // Ancestral Recall'), '観念の名誉教授 // 祖先の回想');
 assert.equal(c.localizeJapaneseFaceNames('対立の名誉教授 // 未知の呪文'), '対立の名誉教授 // 未知の呪文');
 assert.equal(c.localizeJapaneseFaceNames('English // Lightning Bolt'), 'English // Lightning Bolt');

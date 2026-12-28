@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v459";
+const APP_VERSION = "v460";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckSortKeys: "mtg-pocket.deckSortKeys.v1", deckSortKeepLands: "mtg-pocket.deckSortKeepLands.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -546,6 +546,8 @@ function prefersJapaneseDisplay(card) { return shouldLocalizeDisplay(card); }
 function normalizeDisplayName(value) {
   const text = String(value || "").trim();
   if (!text.includes("//")) return text;
+  // SP//dr is one name, not two faces.
+  if (/SP\s*\/\/\s*dr(?![a-z])/i.test(text)) return text.replace(/SP\s*\/\/\s*dr/i, "SP//dr");
   const parts = text.split(/\s*\/\/\s*/).map(part => part.trim()).filter(Boolean);
   if (parts.length >= 2 && parts.length % 2 === 0) {
     const half = parts.length / 2;
@@ -598,6 +600,9 @@ function nameOf(card) {
   const name = normalizeDisplayName((prefersJapaneseDisplay(card) ? card.jpName : "") || card.printed_name || card.printedName || card.name || "名称不明");
   if (!prefersJapaneseDisplay(card)) return name;
   const indexed = preferredIndexedJapaneseName(card);
+  // Copies saved before v460 may hold two translations joined as if they were faces.
+  const oneFaced = card.name && !normalizeDisplayName(card.name).includes(" // ");
+  if (oneFaced && isJapanese(indexed) && (name.includes(" // ") || JP_INDEX_BY_ORACLE_ID.get(card.oracle_id || card.oracleId)?.mainJaName)) return indexed;
   return localizeJapaneseFaceNames(indexed && scoreJapaneseDisplayName(indexed) > scoreJapaneseDisplayName(name) ? indexed : name);
 }
 function altNameOf(card) {
@@ -3293,7 +3298,7 @@ function jpIndexImageMatchesCard(item, card) {
 // Prepared Ancestral Recall: https://mtg-jp.com/reading/iwashowdeck/0039415/
 function localizeJapaneseFaceNames(value) {
   const name = normalizeDisplayName(value);
-  if (!name.includes("//") || !isJapanese(name)) return name;
+  if (!name.includes("//") || !isJapanese(name) || name.includes("SP//dr")) return name;
   return name.split(/\s*\/\/\s*/).map(part =>
     isJapanese(part) ? part : (JP_STANDALONE_NAMES.get(normalizeCardName(part)) || (normalizeCardName(part) === "ancestral recall" ? "祖先の回想" : part))
   ).join(" // ");
@@ -3307,6 +3312,8 @@ function printedNameOf(card) {
 }
 
 function displayJaNamesForIndexItem(item) {
+  // A card known by several Japanese names shows its main one (scripts/main-japanese-names.json).
+  if (item?.mainJaName) return [item.mainJaName];
   const names = item?.jaNames || [];
   const cleanNames = names.map(stripJapaneseReadings).map(localizeJapaneseFaceNames).filter(Boolean);
   const japaneseNames = cleanNames.filter(isJapanese);
@@ -3359,7 +3366,8 @@ function applyJpIndexToCard(card) {
   const faceCount = Array.isArray(card.card_faces) ? card.card_faces.length : 0;
   const faceJaNames = splitDisplayNamesForFaces(rawDisplayJaNames, faceCount);
   const displayJaNames = faceJaNames.length ? faceJaNames : rawDisplayJaNames;
-  const displayJaName = joinedDisplayNameForFaces(faceJaNames, rawDisplayJaNames[0] || card.jpName);
+  // Several names of a one-faced card are other translations, never its faces.
+  const displayJaName = faceCount > 1 ? joinedDisplayNameForFaces(faceJaNames, rawDisplayJaNames[0] || card.jpName) : normalizeDisplayName(rawDisplayJaNames[0] || card.jpName);
   const faces = Array.isArray(card.card_faces) ? card.card_faces.map((face, index) => ({
     ...face,
     printed_name: normalizeDisplayName(localizeDisplay ? (faceJaNames[index] || displayJaNames[index] || face.printed_name) : face.printed_name),

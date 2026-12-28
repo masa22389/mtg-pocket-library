@@ -12723,7 +12723,8 @@ window.MTG_JP_CARD_INDEX = [
       "normal": "https://mtg-jp.com//img_sys/cardImages/TRC/563682/cardimage.png"
     },
     "releasedAt": "2026-11-13",
-    "setName": "Star Trek Commander"
+    "setName": "Star Trek Commander",
+    "mainJaName": "邪神の寺院"
   },
   {
     "source": "mtg-jp-card-gallery",
@@ -16374,7 +16375,8 @@ window.MTG_JP_CARD_INDEX = [
     "oracleId": "9aff3d55-e25d-4f06-a783-c3aa9eb9fd50",
     "scryfallId": "dfdabdda-bd46-4ea2-8b37-5d7f6cec6aff",
     "releasedAt": "2024-06-14",
-    "setName": "Modern Horizons 3"
+    "setName": "Modern Horizons 3",
+    "mainJaName": "コーヴェクダル、エラダムリー"
   },
   {
     "source": "mtg-jp-card-gallery-image",
