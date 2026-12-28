@@ -60,8 +60,8 @@ const BACKGROUND_THEME_CHROME = {
  }catch{}
 })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=464">
-  <link rel="stylesheet" href="mobile-inputs.css?v=464">
+  <link rel="stylesheet" href="styles.css?v=465">
+  <link rel="stylesheet" href="mobile-inputs.css?v=465">
 </head>
 <body>
   <header class="app-header">
@@ -232,6 +232,8 @@ const BACKGROUND_THEME_CHROME = {
         </div>
         <details class="settings-details settings-danger"><summary>データの削除</summary><div class="settings-details-body"><button id="clearButton" class="danger">すべてのデータを削除</button></div></details>
         <p class="version-note">現在のバージョン：<b id="currentAppVersion">読み込み中</b></p>
+        <a id="bugReportLink" class="bug-report-link" href="https://docs.google.com/forms/d/e/1FAIpQLScvdFGaquY3pdnUHOE1kry1ol5NZ4NI-v9RgvXCq4UvtMz6xQ/viewform" target="_blank" rel="noopener noreferrer">不具合を報告</a>
+        <p class="muted">報告用のGoogleフォームが開きます。アプリのバージョン、機種・ブラウザー、直前に開いていた画面が自動で入り、送信前に確認できます。所持カードやデッキの内容は送りません。</p>
         <details id="initialSettings" class="settings-details"><summary>初期設定</summary>
           <label>言語表示<select id="defaultCardLanguage"><option value="ja">日本語</option><option value="en">英語</option></select></label>
           <p class="muted">カード検索の初期言語です。変更は自動保存され、次回起動時も維持されます。検索ごとに詳細検索で変更できます。</p>
@@ -865,15 +867,15 @@ const BACKGROUND_THEME_CHROME = {
   </dialog>
   <button id="backToTop" class="back-to-top" type="button" aria-label="ページの上に戻る" hidden>↑ 上に戻る</button>
   <div id="toast" class="toast" role="status"></div>
-  <script src="storage.js?v=464" defer></script>
-  <script src="scanner-host.js?v=464" defer></script>
+  <script src="storage.js?v=465" defer></script>
+  <script src="scanner-host.js?v=465" defer></script>
   <script src="mtg-jp-card-index.js?h=38ab920fc82a" defer></script>
   <script src="mtgjson-jp-search-index.js?h=842de95bd2d4" defer></script>
   <script src="reserved-list.js?h=f25d12c86b70" defer></script>
   <script src="mtg-schedule.js?h=fd8246079e1c" defer></script>
   <script src="mtg-ban-list.js?h=e7f9c7fedebf" defer></script>
   <script src="mtg-bracket.js?h=c654b60ebea7" defer></script>
-  <script src="scanner/card-images.js?v=464" defer></script>
-  <script src="app.js?v=464" defer></script>
+  <script src="scanner/card-images.js?v=465" defer></script>
+  <script src="app.js?v=465" defer></script>
 </body>
 </html>

@@ -413,6 +413,7 @@ body.scannerHostOpen #scannerHostShell{height:calc(100dvh - 66px - env(safe-area
 #settingsView .settings-details summary{min-height:44px;padding-top:7px;padding-bottom:7px;font-size:14px}
 #settingsView .version-note{padding:7px 10px;font-size:12px}
 #settingsView .version-note b{font-size:13px}
+#settingsView .bug-report-link{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--green2);font-weight:700;font-size:14px;text-decoration:none}
 #settingsView hr{width:100%;margin:2px 0;border:0;border-top:1px solid var(--line)}
 #settingsView .price-settings-body{gap:12px}
 #settingsView .price-settings-section{gap:8px}

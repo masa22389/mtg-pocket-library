@@ -9,7 +9,7 @@ window.addEventListener('pageshow', event => {
 });
 async function startMtgApp() {
 const appStorage = await window.mtgStorage.ready;
-const APP_VERSION = "v464";
+const APP_VERSION = "v465";
 const KEYS = { defaultCardLanguage: "mtg-pocket.defaultCardLanguage.v1", deckDisplayMode: "mtg-pocket.deckDisplayMode.v1", deckCardLayout: "mtg-pocket.deckCardLayout.v1", deckSameName: "mtg-pocket.deckSameName.v1", deckSortKeys: "mtg-pocket.deckSortKeys.v1", deckSortKeepLands: "mtg-pocket.deckSortKeepLands.v1", deckInUseOnly: "mtg-pocket.deckInUseOnly.v1", deckBrokenOnly: "mtg-pocket.deckBrokenOnly.v1", inUseCardGrouping: "mtg-pocket.inUseCardGrouping.v1", purchases: "mtg-pocket.purchases.v1", purchasePriceDisplay: "mtg-pocket.purchasePriceDisplay.v1", purchaseViewMode: "mtg-pocket.purchaseViewMode.v1", collection: "mtg-pocket.collection.v1", decks: "mtg-pocket.decks.v1", fx: "mtg-pocket.fx.v1", priceCache: "mtg-pocket.priceCache.v1", favoriteGroups: "mtg-pocket.favoriteGroups.v1", collectionViewMode: "mtg-pocket.collectionViewMode.v2", collectionPriceDisplayMode: "mtg-pocket.collectionPriceDisplayMode.v1", priceSourceMode: "mtg-pocket.priceSourceMode.v1", collectionSortStack: "mtg-pocket.collectionSortStack.v1", deckFormatFilter: "mtg-pocket.deckFormatFilter.v1", backgroundTheme: "mtg-pocket.backgroundTheme.v1", sets: "mtg-pocket.sets.v1", backupMeta: "mtg-pocket.backupMeta.v1", cardTrader: "mtg-pocket.cardTrader.v1", wisdomGuild: "mtg-pocket.wisdomGuild.v1", myEvents: "mtg-pocket.myEvents.v1", rotationCards: "mtg-pocket.rotationCards.v1" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Saved user data that exists but cannot be read (broken JSON, or not a list where a list belongs). It is treated as
@@ -2824,6 +2824,35 @@ function showInlineStatus(element, message, options = {}) {
 const HOME_VIEW = "search";
 function historyDepth() { return Number(history.state?.mtgDepth) || 0; }
 function activeViewName() { return document.querySelector(".view.active")?.id.replace(/View$/, "") || HOME_VIEW; }
+// 「不具合を報告」 opens a Google Form with facts about the app and device filled in; never card or deck data.
+const BUG_REPORT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScvdFGaquY3pdnUHOE1kry1ol5NZ4NI-v9RgvXCq4UvtMz6xQ/viewform";
+const BUG_REPORT_INFO_FIELD = "entry.1034315406"; // the form's アプリ情報 question
+const BUG_REPORT_VIEW_LABELS = { search: "検索", collection: "コレクション", decks: "デッキ", purchases: "購入予定" };
+let viewBeforeSettings = "";
+function bugReportUrl(device = {}) {
+  const info = [
+    `バージョン：${APP_VERSION}`,
+    `直前の画面：${BUG_REPORT_VIEW_LABELS[viewBeforeSettings] || "不明"}`,
+    `開き方：${isStandaloneApp() ? "インストールしたアプリ" : "ブラウザー"}`,
+    device.model ? `機種：${device.model}` : "",
+    device.platform ? `OS：${[device.platform, device.platformVersion].filter(Boolean).join(" ")}` : "",
+    `画面の大きさ：${window.innerWidth}×${window.innerHeight}`,
+    `ブラウザー：${navigator.userAgent}`,
+  ].filter(Boolean).join("\n");
+  return `${BUG_REPORT_FORM}?${new URLSearchParams({ usp: "pp_url", [BUG_REPORT_INFO_FIELD]: info })}`;
+}
+function isStandaloneApp() { return Boolean(window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone); }
+async function updateBugReportLink() {
+  const link = $("#bugReportLink");
+  if (!link) return;
+  link.href = bugReportUrl();
+  // Android Chrome hides the model in the user agent and gives it only here; other browsers lack this.
+  try {
+    const device = await navigator.userAgentData?.getHighEntropyValues(["model", "platformVersion"]);
+    if (device) link.href = bugReportUrl(device);
+  } catch {}
+}
+
 function showView(name, { fromHistory = false } = {}) {
   if (!fromHistory) {
     const depth = historyDepth();
@@ -2833,12 +2862,13 @@ function showView(name, { fromHistory = false } = {}) {
       if (depth) history.replaceState(entry, ""); else history.pushState(entry, "");
     }
   }
+  if (name === "settings" && activeViewName() !== "settings") viewBeforeSettings = activeViewName();
   if (name !== "purchases") cancelPurchaseReorder();
   document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === `${name}View`));
   document.querySelectorAll(".bottom-nav button").forEach(button => button.classList.toggle("active", button.dataset.view === name));
   if (name === "decks") renderDecks();
   if (name === "purchases") { renderPurchases(); refreshPurchasePrices(); }
-  if (name === "settings") { renderBackupSummary(); updateWisdomGuildSettingsUi(); updateCardTraderSettingsUi(); }
+  if (name === "settings") { renderBackupSummary(); updateWisdomGuildSettingsUi(); updateCardTraderSettingsUi(); void updateBugReportLink(); }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
