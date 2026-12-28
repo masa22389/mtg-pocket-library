@@ -29,6 +29,7 @@ for key, record in overrides.items():
 # Japanese printings that Scryfall lists in English only (Booster Fun, commander decks, special foils), found by set and
 # number in Hareruya's Japanese products or the official Japanese gallery: [set, number, oracleId, name, picture, page].
 # The page stays in that file, so the app downloads less.
+# Also 119 printings (v463) whose Japanese Scryfall picture is another card's: FDN #355 showed the regular #258.
 for set_code, number, oracle, name, url, page in json.loads((scanner / 'data/japanese-image-shop-prints.json').read_text(encoding='utf-8')):
     key = set_code + ':' + number
     assert oracle and page and urlparse(url).netloc in ['files.hareruyamtg.com', 'mtg-jp.com'], key

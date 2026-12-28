@@ -86,3 +86,7 @@ An update writes only the changed files into the active cache after verifying th
 ### Printings the snapshot lacked (v462)
 
 197 released printings missing from the 2026-10-23 snapshot (mostly Secret Lair) were added with `scripts/build-set-scanner-supplement.mjs prepare --ids <list>`; two-sided cards also get a row for the back. Not included: unreleased printings, joke-event cards and art cards. To find new gaps, compare `prints.json` per set with the `card_count` of https://api.scryfall.com/sets. The lead the detailed comparison needs rose from .06 to .08.
+
+### Wrong Japanese pictures on Scryfall (v463)
+
+For 119 Japanese printings Scryfall serves the picture of another printing: FDN 84 (every borderless card, such as #355 Swiftfoot Boots showing #258), BRO 16, 2XM 2, REX 2 and RAV 15 (basic lands). Found by comparing the Japanese and English pictures of 7,628 Booster Fun, promo and basic land printings from 2017 on, and 867 older basic lands and promos; reviewed by eye. Their Hareruya pictures are in `data/japanese-image-shop-prints.json`, which wins over Scryfall in the app and the scanner.

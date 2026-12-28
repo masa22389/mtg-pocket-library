@@ -69,8 +69,8 @@
     },
     {
       "path": "data/japanese-images.json",
-      "bytes": 1345951,
-      "sha256": "9a623f246ae2967c38bddd1efa971cc45e20fd13cecfa7bee791ebec12f0a82c"
+      "bytes": 1376897,
+      "sha256": "1aef808d34da236b74d652eff16e1b39128a3b95a958ca62da477761327a13c1"
     },
     {
       "path": "data/milo-cards.json",
@@ -243,6 +243,6 @@
       "sha256": "5159376db6143e4523b084a6359508aac29238338f79be7f9eec81c49eee0405"
     }
   ],
-  "totalBytes": 94453700,
-  "buildId": "bcc3ab499a2b"
+  "totalBytes": 94484646,
+  "buildId": "a7c786f2ba7f"
 }
