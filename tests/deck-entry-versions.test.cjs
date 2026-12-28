@@ -41,6 +41,19 @@ load();c.state.editingDeckEntry={cardId:'scryfall-new',section:'side'};c.chooseD
 load();c.state.editingDeck.entries.push({cardId:'scryfall-new',section:'main',quantity:2,card:print('new','OTP')});c.state.editingDeckEntry={cardId:'scryfall-new',section:'side'};c.chooseDeckEntryVariant({id:'x',set:'SOA',collector_number:'9'});assert.match(nodes['#deckVariantAll'].textContent,/6枚とも/);
 pickNew();c.finishDeckVariantChoice('all');assert.equal(now(),'side:xx4 side:oldx1');
 pickNew();nodes['#deckVariantSomeAmount'].value='3';c.finishDeckVariantChoice('some');assert.equal(now(),'side:newx1 side:xx3 side:oldx1');
+// Tapping the version already open goes back to the card: no question, nothing changed.
+{
+  const picker=c.els.deckEntryVariantDialog;picker.close=()=>{picker.open=false;};
+  load();c.state.editingDeckEntry={cardId:'scryfall-new',section:'side'};picker.open=true;nodes['#deckVariantUseDialog'].open=false;
+  c.chooseDeckEntryVariant({id:'new',set:'OTP',collector_number:'1'});
+  assert.equal(picker.open,false);assert.equal(nodes['#deckVariantUseDialog'].open,false);assert.equal(now(),'side:newx4 side:oldx1');
+  const v={cardScryfallId:c.cardScryfallId,cardLanguage:x=>x.lang||x.language||'',shown:{id:'lot',scryfallId:'new',language:'ja'},deckEntryCurrentCard:()=>v.shown};
+  vm.createContext(v);vm.runInContext(pick('function isShownDeckVersion(','// Picking another version asks'),v);
+  assert.equal(v.isShownDeckVersion({id:'new',lang:'ja'}),true,'copies taken from the collection are the same version');
+  assert.equal(v.isShownDeckVersion({id:'new',lang:'en'}),false,'another language is a change');
+  assert.equal(v.isShownDeckVersion({id:'old',lang:'ja'}),false);
+  assert(code.includes('if (isShownDeckVersion(card)) els.deckEntryVariantDialog.close();'));
+}
 // 不足 is each section's own: owned copies fill the main deck first.
 vm.runInContext(pick('function isSameDeckCard(','function deckQuantityForEntry(')+pick('function ownedQuantityForEntry(','function deckEntryMatchesCard(')+pick('// What one entry itself lacks','function deckMissingGroups('),Object.assign(c,{isDeckBuildSection:x=>x!=='maybe'}));
 c.state.editingDeck={entries:[{cardId:'scryfall-x',section:'side',quantity:3,card:print('x','ONE')},{cardId:'scryfall-x',section:'main',quantity:1,card:print('x','ONE')}]};
